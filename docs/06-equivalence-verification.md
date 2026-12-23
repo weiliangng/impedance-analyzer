@@ -24,7 +24,7 @@ That interpretation was wrong:
 | Binary | PE machine | Optional magic | CLI header flags | Process bitness | `dwf.dll` loaded |
 | --- | --- | --- | --- | --- | --- |
 | Original (`a7406df9...`, 562,688 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
-| Rebuilt (`64551f1c...`, 765,952 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
+| Rebuilt (`142fc993...`, 728,064 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
 
 `0x14c` is the normal machine value for an IL-only PE32/AnyCPU assembly; `32BITREQUIRED`
 (`0x2`) and `32BITPREFERRED` (`0x20000`) are both clear. The rebuilt `.csproj` originally
@@ -51,11 +51,11 @@ Coverage:
   - **with synthetic calibration** (`CalFreq.dat`, `CalOpen.dat`, `CalClosed.dat`,
     `CalRef.dat` written by the harness),
   - **without calibration files**.
-- Unit list construction, `UnitOption` display/`ToString`, `UnitFormatter` format/parse,
-  `SweepMath` and `Fft`.
+- Unit list construction, `UnitOption` display/`ToString` and constructor/property setters,
+  `DataItem` constructor/property setters, `UnitFormatter` format/parse, `SweepMath` and `Fft`.
 
-Result: both modes produce **887 result lines per binary** (888 including the `target=` line).
-In each mode **885/887 lines are identical**; the only two differences are the
+Result: both modes produce **903 result lines per binary** (904 including the `target=` line).
+In each mode **901/903 lines are identical**; the only two differences are the
 `cal.description` line:
 
 | Mode | Original (via reflection) | Rebuilt |
@@ -116,14 +116,16 @@ The UI was driven with Win32 automation: dismiss the startup About dialog (`BM_C
 
 | Trace (latest run) | Original | Rebuilt |
 | --- | ---: | ---: |
-| Raw lines | 1,020 (510 pairs) | 962 (481 pairs) |
-| Adjacent duplicate `FDwfAnalogInStatus` polls | 211 | 182 |
+| Raw lines | 998 (499 pairs) | 1,016 (508 pairs) |
+| Total `FDwfAnalogInStatus` calls | 212 | 221 |
+| Adjacent duplicate `FDwfAnalogInStatus` polls collapsed | 200 | 209 |
 | Pairs after collapsing consecutive identical status polls | 299 | 299 |
 
-Earlier runs produced 890/926 raw lines and 279 collapsed pairs; raw counts depend on polling
-timing and shunt-state repeats, but the collapsed command sequence always matched after
-collapsing only consecutive identical `FDwfAnalogInStatus` polling calls. The latest complete
-call/return sequences are **identical, 0 diffs** (`python tools\verify\compare_dwf_traces.py ...`).
+Earlier runs produced different raw counts and status-poll repeats (for example 890/926 raw lines
+with 279 collapsed pairs); raw counts depend on polling timing and shunt-state repeats, but the
+collapsed command sequence matched after collapsing only consecutive identical
+`FDwfAnalogInStatus` polling calls. The latest complete call/return sequences are **identical,
+0 diffs** (`python tools\verify\compare_dwf_traces.py ...`).
 This covers every frequency point in the sweep, AWG amplitude/frequency programming, scope
 range/enable/buffer/trigger setup, scope readout, shunt digital masks, and device shutdown for
 the worker.
@@ -143,13 +145,13 @@ compile/behavior fixes. The pre-rename decompiled tree is kept in
 This static evidence was used to enumerate protections and reconstruct data tables, but the
 primary equivalence evidence is the dynamic boundary testing above. No claim of byte or
 IL-level identity is made: the rebuild is unprotected, targets `net48` instead of `net45`,
-preserves obfuscated field/property/designer names, restores the primary renamed members
-(55 types and 77 members, plus `UnitSymbols`), names all methods (485 `smethod_N` wrappers and
-the remaining ConfuserEx-renamed methods), and includes the behavioral fixes listed in
-`docs/02-protection-and-recovery.md`. The verification suite was rerun after the
-method-renaming/override pass: logic results still match (885/887 per mode, only the explained
-`cal.description` reflection artifact) and the full `Single` sweep still produces 279 identical
-collapsed DWF call pairs.
+has semantic names for all types/methods/fields/properties/parameters/locals, restores the
+primary renamed members (55 types and 77 members, plus `UnitSymbols`), names all methods
+(485 `smethod_N` wrappers and the remaining ConfuserEx-renamed methods), cleans up ConfuserEx
+BCL proxies and decompiler artifacts, and includes the behavioral fixes listed in
+`docs/02-protection-and-recovery.md`. The verification suite was rerun after the final cleanup:
+logic results still match (901/903 per mode, only the explained `cal.description` reflection
+artifact) and the full `Single` sweep still produces 299 identical collapsed DWF call pairs.
 
 ## Reproduction
 

@@ -54,6 +54,12 @@ are precompiled to embedded `.resources` by `tools\compile_resources.ps1`).
 ## Known limitations
 
 - The reconstruction is semantically faithful but not byte-identical: it was recompiled from
-  decompiled C# with `net48` instead of the original `net45`, without ConfuserEx protection, and
-  with obfuscated private names mostly left as generated.
+  decompiled C# with `net48` instead of the original `net45` and without ConfuserEx protection.
+  All types, methods, fields, properties, parameters and locals have semantic names; ConfuserEx
+  BCL proxy wrappers, dead closures/helpers/constants/usings, redundant components plumbing and
+  decompiler artifacts (auto-properties, field-like events, explicit lock/using scaffolding) have
+  been removed while preserving observable behavior.
+- The Release build completes with 0 warnings / 0 errors. Canonical `dist/ImpedanceAnalyzer.exe`
+  is 728,064 bytes (SHA-256 `142fc993...`); pure-logic and live AD2/DWF verification pass (see
+  `docs/06-equivalence-verification.md`).
 - Recovery/rebuild details and remaining caveats are in `docs/02-protection-and-recovery.md`.

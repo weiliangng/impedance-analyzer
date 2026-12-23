@@ -33,23 +33,19 @@ public static class AppConfigFile
 		XmlNode appSettingsNode = xmlDocument.SelectSingleNode("//appSettings");
 		if (appSettingsNode != null)
 		{
-			using (IEnumerator<KeyValuePair<string, string>> enumerator = settings.GetEnumerator())
+			foreach (KeyValuePair<string, string> setting in settings)
 			{
-				while (enumerator.MoveNext())
+				XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", setting.Key));
+				if (element == null)
 				{
-					KeyValuePair<string, string> setting = enumerator.Current;
-					XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", setting.Key));
-					if (element == null)
-					{
-						element = xmlDocument.CreateElement("add");
-						element.SetAttribute("key", setting.Key);
-						element.SetAttribute("value", setting.Value);
-						appSettingsNode.AppendChild(element);
-					}
-					else
-					{
-						element.SetAttribute("value", setting.Value);
-					}
+					element = xmlDocument.CreateElement("add");
+					element.SetAttribute("key", setting.Key);
+					element.SetAttribute("value", setting.Value);
+					appSettingsNode.AppendChild(element);
+				}
+				else
+				{
+					element.SetAttribute("value", setting.Value);
 				}
 			}
 			xmlDocument.Save(GetConfigFilePath());
@@ -66,26 +62,19 @@ public static class AppConfigFile
 		{
 			throw new InvalidOperationException("appSettings section not found in config file.");
 		}
-		try
+		XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", key));
+		if (element != null)
 		{
-			XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", key));
-			if (element != null)
-			{
-				element.SetAttribute("value", value);
-			}
-			else
-			{
-				element = xmlDocument.CreateElement("add");
-				element.SetAttribute("key", key);
-				element.SetAttribute("value", value);
-				appSettingsNode.AppendChild(element);
-			}
-			xmlDocument.Save(GetConfigFilePath());
+			element.SetAttribute("value", value);
 		}
-		catch
+		else
 		{
-			throw;
+			element = xmlDocument.CreateElement("add");
+			element.SetAttribute("key", key);
+			element.SetAttribute("value", value);
+			appSettingsNode.AppendChild(element);
 		}
+		xmlDocument.Save(GetConfigFilePath());
 	}
 
 	public static void RemoveSetting(string key)

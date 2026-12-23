@@ -46,65 +46,59 @@ public abstract class SettingsItemBase
 	private string GetSettingValue(string key)
 	{
 		PropertyInfo propertyInfo = FindPropertyByKey(key);
-		if (propertyInfo.PropertyType == typeof(string))
+		Type propertyType = propertyInfo.PropertyType;
+		if (propertyType == typeof(string))
 		{
 			return (string)propertyInfo.GetValue(this, null);
 		}
-		if (!(propertyInfo.PropertyType == typeof(int)))
+		if (propertyType == typeof(bool) || propertyType == typeof(int) || propertyType == typeof(double))
 		{
-			if (propertyInfo.PropertyType == typeof(bool))
-			{
-				return propertyInfo.GetValue(this, null).ToString();
-			}
-			if (!(propertyInfo.PropertyType == typeof(double)))
-			{
-				if (!(propertyInfo.PropertyType == typeof(Color)))
-				{
-					throw new InvalidOperationException(("Type: " + propertyInfo.PropertyType.ToString() + " not implemented"));
-				}
-				return ColorTranslator.ToHtml(((Color)propertyInfo.GetValue(this, null)));
-			}
 			return propertyInfo.GetValue(this, null).ToString();
 		}
-		return propertyInfo.GetValue(this, null).ToString();
+		if (propertyType == typeof(Color))
+		{
+			return ColorTranslator.ToHtml((Color)propertyInfo.GetValue(this, null));
+		}
+		throw new InvalidOperationException("Type: " + propertyType.ToString() + " not implemented");
 	}
 
 	private void SetSettingValue(string key, string rawValue)
 	{
 		PropertyInfo propertyInfo = FindPropertyByKey(key);
-		int intValue;
-		if (propertyInfo.PropertyType == typeof(string))
+		Type propertyType = propertyInfo.PropertyType;
+		if (propertyType == typeof(string))
 		{
 			propertyInfo.SetValue(this, rawValue, null);
 		}
-		else if (!(propertyInfo.PropertyType == typeof(int)))
+		else if (propertyType == typeof(int))
 		{
-			bool boolValue;
-			if (!(propertyInfo.PropertyType == typeof(bool)))
+			if (int.TryParse(rawValue, out int intValue))
 			{
-				double doubleValue;
-				if (!(propertyInfo.PropertyType == typeof(double)))
-				{
-					if (!(propertyInfo.PropertyType == typeof(Color)))
-					{
-						throw new InvalidOperationException(("Type: " + propertyInfo.PropertyType.ToString() + " not implemented"));
-					}
-					Color color = ColorTranslator.FromHtml(rawValue);
-					propertyInfo.SetValue(this, color, null);
-				}
-				else if (double.TryParse(rawValue, out doubleValue))
-				{
-					propertyInfo.SetValue(this, doubleValue, null);
-				}
+				propertyInfo.SetValue(this, intValue, null);
 			}
-			else if (bool.TryParse(rawValue, out boolValue))
+		}
+		else if (propertyType == typeof(bool))
+		{
+			if (bool.TryParse(rawValue, out bool boolValue))
 			{
 				propertyInfo.SetValue(this, boolValue, null);
 			}
 		}
-		else if (int.TryParse(rawValue, out intValue))
+		else if (propertyType == typeof(double))
 		{
-			propertyInfo.SetValue(this, intValue, null);
+			if (double.TryParse(rawValue, out double doubleValue))
+			{
+				propertyInfo.SetValue(this, doubleValue, null);
+			}
+		}
+		else if (propertyType == typeof(Color))
+		{
+			Color color = ColorTranslator.FromHtml(rawValue);
+			propertyInfo.SetValue(this, color, null);
+		}
+		else
+		{
+			throw new InvalidOperationException("Type: " + propertyType.ToString() + " not implemented");
 		}
 	}
 

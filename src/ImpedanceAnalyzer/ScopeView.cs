@@ -150,7 +150,7 @@ public class ScopeView : UserControl
 			else
 			{
 				double offset = samples.Average();
-				displaySamples = samples.Select((double sample) => sample -= offset).ToArray();
+				displaySamples = samples.Select((double sample) => sample - offset).ToArray();
 			}
 			double samplesPerPeriod = sampleRate / signalFrequency;
 			double minSample = displaySamples.Min();

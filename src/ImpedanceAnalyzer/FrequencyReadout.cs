@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -17,18 +16,13 @@ public class FrequencyReadout : UserControl
 	public void UpdateView(DataSeries series)
 	{
 		StringBuilder detailsText = new StringBuilder();
-		detailsText.AppendLine(("Freq :" + UnitFormatter.FormatValue(series.Items[0].Frequency, 3, 8, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true)));
+		detailsText.AppendLine("Freq :" + UnitFormatter.FormatValue(series.Items[0].Frequency, 3, 8, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true));
 		detailsText.AppendLine(" ");
-		int groupId;
-		for (groupId = 0; groupId < 4; groupId++)
+		for (int groupId = 0; groupId < 4; groupId++)
 		{
-			using (IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator())
+			foreach (DataItem currentItem in series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId))
 			{
-				while (itemEnumerator.MoveNext())
-				{
-					DataItem currentItem = itemEnumerator.Current;
-					detailsText.AppendLine((currentItem.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(currentItem.Value, 3, 8, addSpaceBeforeUnit: true, currentItem.Unit, useMetricPrefix: true)));
-				}
+				detailsText.AppendLine(currentItem.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(currentItem.Value, 3, 8, addSpaceBeforeUnit: true, currentItem.Unit, useMetricPrefix: true));
 			}
 			detailsText.AppendLine(" ");
 		}

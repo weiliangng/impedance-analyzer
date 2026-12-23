@@ -31,15 +31,15 @@ internal static class Program
 
 	internal static void OnUnhandledException(object sender, UnhandledExceptionEventArgs e)
 	{
-		if (e.ExceptionObject is Exception exception_)
+		if (e.ExceptionObject is Exception exception)
 		{
-			MessageBox.Show(("Fatal Error: " + exception_.Message), "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-			Environment.Exit((-1));
+			MessageBox.Show("Fatal Error: " + exception.Message, "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Environment.Exit(-1);
 		}
 		else
 		{
 			MessageBox.Show("Unknown Error", "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-			Environment.Exit((-1));
+			Environment.Exit(-1);
 		}
 	}
 }

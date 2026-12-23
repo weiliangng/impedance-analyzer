@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -90,16 +89,8 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	public void SetRelay(bool relayEnabled)
 	{
-		if (relayEnabled)
-		{
-			relayState = 1;
-		}
-		else
-		{
-			relayState = 0;
-		}
-		uint outputMask = (uint)relayState + (uint)Math.Pow(2.0, ((double)gainIndex));
-		SetDigitalOutputs(outputMask);
+		relayState = relayEnabled ? 1 : 0;
+		UpdateOutputMask();
 	}
 
 	public void SetAnalogInRange(int channelIndex, double rangeVolts)
@@ -113,7 +104,12 @@ internal class AnalogDiscoveryDevice : IDisposable
 	public void SetCalibrationGain(int newGainIndex)
 	{
 		gainIndex = newGainIndex;
-		uint outputMask = (uint)relayState + (uint)Math.Pow(2.0, ((double)gainIndex));
+		UpdateOutputMask();
+	}
+
+	private void UpdateOutputMask()
+	{
+		uint outputMask = (uint)relayState + (uint)Math.Pow(2.0, gainIndex);
 		SetDigitalOutputs(outputMask);
 	}
 
@@ -132,12 +128,13 @@ internal class AnalogDiscoveryDevice : IDisposable
 	{
 		StringBuilder errorMessage = new StringBuilder();
 		DwfDevice.FDwfGetLastErrorMsg(errorMessage);
+		string errorText = errorMessage.ToString().TrimEnd('\r', '\n');
 		if (isDeviceConnected)
 		{
 			isDeviceConnected = false;
-			DeviceError?.Invoke(this, new DeviceErrorEventArgs((operationName + ": " + errorMessage.ToString().TrimEnd((new char[2] { '\r', '\n' })))));
+			DeviceError?.Invoke(this, new DeviceErrorEventArgs(operationName + ": " + errorText));
 		}
-		throw new AnalogDiscoveryException(("Please make sure Analog Discovery is connected " + errorMessage.ToString().TrimEnd((new char[2] { '\r', '\n' }))));
+		throw new AnalogDiscoveryException("Please make sure Analog Discovery is connected " + errorText);
 	}
 
 	public void EnableDefaultPowerSupplies()
@@ -225,35 +222,35 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	public List<double[]> ReadAnalogInSamples(int bufferSizeValue, int channelCount)
 	{
-		if (channelCount >= 1 && channelCount <= 2)
+		if (channelCount < 1 || channelCount > 2)
 		{
-			if (bufferSizeValue <= 0 || bufferSizeValue > 16384)
-			{
-				throw new ArgumentException("bufferSize");
-			}
-			lock (this)
-			{
-				List<double[]> channelSamples = new List<double[]>();
-				if (!DwfAnalogIn.FDwfAnalogInConfigure(deviceHandle, reconfigure: true, start: true))
-				{
-					ThrowDeviceError("StartAcquisition");
-				}
-				DwfAnalogIn.DwfState dwfState = DwfAnalogIn.DwfState.Wait;
-				do
-				{
-					DwfAnalogIn.FDwfAnalogInStatus(deviceHandle, readData: true, ref dwfState);
-				}
-				while ((dwfState != DwfAnalogIn.DwfState.Done) | abortAcquisition);
-				for (int i = 0; i < channelCount; i++)
-				{
-					double[] channelData = new double[bufferSizeValue];
-					DwfAnalogIn.FDwfAnalogInStatusData(deviceHandle, i, channelData, channelData.Length);
-					channelSamples.Add(channelData);
-				}
-				return channelSamples;
-			}
+			throw new ArgumentException("channels");
 		}
-		throw new ArgumentException("channels");
+		if (bufferSizeValue <= 0 || bufferSizeValue > 16384)
+		{
+			throw new ArgumentException("bufferSize");
+		}
+		lock (this)
+		{
+			List<double[]> channelSamples = new List<double[]>();
+			if (!DwfAnalogIn.FDwfAnalogInConfigure(deviceHandle, reconfigure: true, start: true))
+			{
+				ThrowDeviceError("StartAcquisition");
+			}
+			DwfAnalogIn.DwfState dwfState = DwfAnalogIn.DwfState.Wait;
+			do
+			{
+				DwfAnalogIn.FDwfAnalogInStatus(deviceHandle, readData: true, ref dwfState);
+			}
+			while ((dwfState != DwfAnalogIn.DwfState.Done) | abortAcquisition);
+			for (int i = 0; i < channelCount; i++)
+			{
+				double[] channelData = new double[bufferSizeValue];
+				DwfAnalogIn.FDwfAnalogInStatusData(deviceHandle, i, channelData, channelData.Length);
+				channelSamples.Add(channelData);
+			}
+			return channelSamples;
+		}
 	}
 
 	public double ConfigureAnalogOut(int channelIndex, DwfAnalogOut.DwfFunction waveformFunction, double frequency, double amplitude, double offsetVolts)
@@ -321,15 +318,8 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	public List<double[]> AcquireAveragedSamples(int channelCount, double frequency, int bufferSizeValue, int averageCount)
 	{
-		List<double[]> samplePairs = null;
-		double[] averagedSamples = null;
-		samplePairs = ReadAnalogInSamples(bufferSizeValue, channelCount);
-		averagedSamples = new double[bufferSizeValue];
-		if (averageCount > 1)
-		{
-			samplePairs[1].Max();
-			samplePairs[1].Min();
-		}
+		List<double[]> samplePairs = ReadAnalogInSamples(bufferSizeValue, channelCount);
+		double[] averagedSamples = new double[bufferSizeValue];
 		if (averageCount > 1)
 		{
 			List<List<double[]>> capturedSampleSets = new List<List<double[]>>();

@@ -94,14 +94,7 @@ public class LcrMeasurementWorker
 		isCalibration = isCalibrationValue;
 		speed = acquisitionSpeed;
 		frequency = frequencyHz;
-		if (!isCalibration)
-		{
-			amplitude = 1.6;
-		}
-		else
-		{
-			amplitude = 2.4;
-		}
+		amplitude = isCalibration ? 2.4 : 1.6;
 		relayEnabled = true;
 	}
 
@@ -163,7 +156,7 @@ public class LcrMeasurementWorker
 					measuredFrequency = device.UpdateAnalogOut(0, currentAmplitude, Frequency);
 					double maxSampleRate = GetMaxSampleRate(measuredFrequency, speed);
 					double actualSampleRate = device.ConfigureAnalogInFrequency(maxSampleRate, bufferSize, 0.0);
-					StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(measuredFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true) + ", Shunt: " + UnitFormatter.FormatValue(shuntResistance, 3, 0, addSpaceBeforeUnit: true, "\u03a9", useMetricPrefix: true)));
+					StatusBarHelper.SetStatusText("Freq: " + UnitFormatter.FormatValue(measuredFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true) + ", Shunt: " + UnitFormatter.FormatValue(shuntResistance, 3, 0, addSpaceBeforeUnit: true, "\u03a9", useMetricPrefix: true));
 					List<double[]> samplePairs = AcquireAveragedSamples(measuredFrequency, actualSampleRate);
 					series = ComputeSeriesFromSamples(samplePairs[0], samplePairs[1], actualSampleRate, measuredFrequency);
 					double dutVoltagePeakPeak = series.Items.First((DataItem dataItem) => (dataItem.Identity == "DutVoltagePeakPeak")).Value;
@@ -172,11 +165,11 @@ public class LcrMeasurementWorker
 					double targetAmplitude = amplitude;
 					if (!(dutVoltagePeakPeak >= targetAmplitude * 0.99))
 					{
-						adjustedAmplitude = ((!(dutVoltagePeakPeak >= targetAmplitude * 0.75)) ? (adjustedAmplitude * 1.25) : (adjustedAmplitude * 1.05));
+						adjustedAmplitude = !(dutVoltagePeakPeak >= targetAmplitude * 0.75) ? adjustedAmplitude * 1.25 : adjustedAmplitude * 1.05;
 					}
 					else if (dutVoltagePeakPeak > targetAmplitude)
 					{
-						adjustedAmplitude = ((!(dutVoltagePeakPeak <= targetAmplitude * 1.5)) ? (adjustedAmplitude * 0.66) : (adjustedAmplitude * 0.95));
+						adjustedAmplitude = !(dutVoltagePeakPeak <= targetAmplitude * 1.5) ? adjustedAmplitude * 0.66 : adjustedAmplitude * 0.95;
 					}
 					if (adjustedAmplitude > 1.6)
 					{
@@ -201,7 +194,6 @@ public class LcrMeasurementWorker
 					}
 					int newShuntIndex = 2;
 					double impedance = series.Items.First((DataItem dataItem) => (dataItem.Identity == "Impedance")).Value;
-					_ = series.Items.First((DataItem dataItem) => (dataItem.Identity == "SeriesResistance")).Value;
 					lastImpedance = impedance;
 					if (impedance >= AppSettings.Main.Shunt1Limit)
 					{
@@ -244,52 +236,16 @@ public class LcrMeasurementWorker
 
 	private List<double[]> AcquireAveragedSamples(double frequency, double sampleRate)
 	{
-		List<double[]> samplePairs = device.ReadAnalogInSamples(bufferSize, 2);
-		double[] averagedSamples = new double[bufferSize];
-		samplePairs[1].Max();
-		samplePairs[1].Min();
-		double averagingCount = 1.0;
-		if (averagingCount <= 1.0)
-		{
-			averagedSamples = samplePairs[1];
-		}
-		else
-		{
-			List<List<double[]>> capturedSampleSets = new List<List<double[]>>();
-			capturedSampleSets.Add(samplePairs);
-			for (int i = 1; (double)i < averagingCount; i++)
-			{
-				device.ConfigureAnalogInFrequency(sampleRate, bufferSize, 0.0);
-				Thread.Sleep(20);
-				capturedSampleSets.Add(device.ReadAnalogInSamples(bufferSize, 2));
-				Thread.Sleep(20);
-			}
-			for (int j = 0; (double)j < averagingCount; j++)
-			{
-				for (int k = 0; k < bufferSize; k++)
-				{
-					averagedSamples[k] += capturedSampleSets[j][1][k];
-				}
-			}
-			for (int l = 0; l < bufferSize; l++)
-			{
-				averagedSamples[l] /= averagingCount;
-			}
-		}
-		return new List<double[]>
-		{
-			samplePairs[0],
-			averagedSamples
-		};
+		return device.ReadAnalogInSamples(bufferSize, 2);
 	}
 
 	private double GetMaxSampleRate(double frequency, AcquisitionSpeed acquisitionSpeed)
 	{
 		double samplesPerPeriod = acquisitionSpeed switch
 		{
-			AcquisitionSpeed.High => 16.0, 
-			AcquisitionSpeed.Medium => 32.0, 
-			_ => 64.0, 
+			AcquisitionSpeed.High => 16.0,
+			AcquisitionSpeed.Medium => 32.0,
+			_ => 64.0
 		};
 		if (frequency < 10.0)
 		{
@@ -339,10 +295,11 @@ public class LcrMeasurementWorker
 				break;
 			}
 		}
-		double sampleRate;
-		for (sampleRate = (double)bufferSize * frequency / samplesPerPeriod; sampleRate > 100000000.0; sampleRate = (double)bufferSize * frequency / samplesPerPeriod)
+		double sampleRate = (double)bufferSize * frequency / samplesPerPeriod;
+		while (sampleRate > 100000000.0)
 		{
 			samplesPerPeriod += 2.0;
+			sampleRate = (double)bufferSize * frequency / samplesPerPeriod;
 		}
 		return sampleRate;
 	}
@@ -392,7 +349,6 @@ public class LcrMeasurementWorker
 		}
 		double referenceVoltageMagnitude = referenceVoltagePhasor.Magnitude;
 		double dutVoltageMagnitude = dutVoltagePhasor.Magnitude;
-		_ = MeasurementEngine.Gain;
 		referenceVoltageMagnitude = Math.Max(1E-06, referenceVoltageMagnitude);
 		double referenceVoltageRms = referenceVoltageMagnitude * (1.0 / Math.Sqrt(2.0));
 		double dutVoltageRms = dutVoltageMagnitude * (1.0 / Math.Sqrt(2.0));

@@ -26,16 +26,11 @@ public class DataItemList : UserControl
 
 	public void UpdateView(DataSeries series)
 	{
-		int groupId;
-		for (groupId = 0; groupId < 4; groupId++)
+		for (int groupId = 0; groupId < 4; groupId++)
 		{
-			using (IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator())
+			foreach (DataItem item in series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId))
 			{
-				while (itemEnumerator.MoveNext())
-				{
-					DataItem currentItem = itemEnumerator.Current;
-					UpdateOrAddItem(currentItem);
-				}
+				UpdateOrAddItem(item);
 			}
 		}
 	}
@@ -43,15 +38,11 @@ public class DataItemList : UserControl
 	public List<TraceData> GetEnabledTraceDataList()
 	{
 		List<TraceData> traceDataList = new List<TraceData>();
-		using (IEnumerator<TraceSettingsRow> rowEnumerator = traceRows.Where((TraceSettingsRow row) => row.ShowTrace).GetEnumerator())
+		foreach (TraceSettingsRow traceRow in traceRows.Where((TraceSettingsRow row) => row.ShowTrace))
 		{
-			while (rowEnumerator.MoveNext())
-			{
-				TraceSettingsRow rowItem = rowEnumerator.Current;
-				traceDataList.Add(rowItem.CreateTraceData());
-			}
-			return traceDataList;
+			traceDataList.Add(traceRow.CreateTraceData());
 		}
+		return traceDataList;
 	}
 
 	public void CollapseTraceRows()
@@ -124,10 +115,6 @@ public class DataItemList : UserControl
 		OptionsChanged?.Invoke(this, EventArgs.Empty);
 	}
 
-	private void OnFormLoad(object sender, EventArgs e)
-	{
-	}
-
 	private void InitializeComponent()
 	{
 		this.SuspendLayout();
@@ -136,7 +123,6 @@ public class DataItemList : UserControl
 		AutoScroll = true;
 		base.Name = "DataItemList";
 		base.Size = new Size(620, 353);
-		base.Load += OnFormLoad;
 		ResumeLayout(performLayout: false);
 	}
 }

@@ -153,7 +153,7 @@ public class ImpedanceModeView : UserControl
 			memorySeries.Add(new List<DataSeries>());
 			memoryDescriptions.Add(string.Empty);
 		}
-		dataPanel.Width = (TraceSettingsRow.CollapsedWidth + 22);
+		dataPanel.Width = TraceSettingsRow.CollapsedWidth + 22;
 		traceItemList.OptionsChanged += OnOptionsChanged;
 		impedanceChart.CursorFrequencyChanged += OnMeasurementProgress;
 		comparisonTraces = new List<TraceData>();
@@ -310,9 +310,9 @@ public class ImpedanceModeView : UserControl
 			List<TraceData> traceList = traceItemList.GetEnabledTraceDataList();
 			foreach (TraceData trace in traceList)
 			{
-				byte red = (byte)(((double)(int)trace.Color.R * colorScale > 255.0) ? 255.0 : ((double)(int)trace.Color.R * colorScale));
-				byte green = (byte)(((double)(int)trace.Color.G * colorScale > 255.0) ? 255.0 : ((double)(int)trace.Color.G * colorScale));
-				byte blue = (byte)(((double)(int)trace.Color.B * colorScale > 255.0) ? 255.0 : ((double)(int)trace.Color.B * colorScale));
+				byte red = (byte)Math.Min(255.0, trace.Color.R * colorScale);
+				byte green = (byte)Math.Min(255.0, trace.Color.G * colorScale);
+				byte blue = (byte)Math.Min(255.0, trace.Color.B * colorScale);
 				if (trace.LineWidth - 1f >= 1f)
 				{
 					trace.LineWidth -= 1f;
@@ -440,10 +440,10 @@ public class ImpedanceModeView : UserControl
 	{
 		return speedComboBox.SelectedIndex switch
 		{
-			0 => SweepMeasurementWorker.AcquisitionSpeed.Low, 
-			1 => SweepMeasurementWorker.AcquisitionSpeed.Medium, 
-			2 => SweepMeasurementWorker.AcquisitionSpeed.High, 
-			_ => SweepMeasurementWorker.AcquisitionSpeed.Medium, 
+			0 => SweepMeasurementWorker.AcquisitionSpeed.Low,
+			1 => SweepMeasurementWorker.AcquisitionSpeed.Medium,
+			2 => SweepMeasurementWorker.AcquisitionSpeed.High,
+			_ => SweepMeasurementWorker.AcquisitionSpeed.Medium
 		};
 	}
 
@@ -511,10 +511,7 @@ public class ImpedanceModeView : UserControl
 	{
 		if (measurementWorker != null && measurementWorker.IsRunning)
 		{
-			if (measurementWorker != null)
-			{
-				measurementWorker.StartMeasurement();
-			}
+			measurementWorker.StartMeasurement();
 			return;
 		}
 		bool useCalibration = useCalibrationCheckBox.Checked;
@@ -873,13 +870,13 @@ public class ImpedanceModeView : UserControl
 	{
 		if (dataPanel.Width > TraceSettingsRow.CollapsedWidth + 22)
 		{
-			dataPanel.Width = (TraceSettingsRow.CollapsedWidth + 22);
+			dataPanel.Width = TraceSettingsRow.CollapsedWidth + 22;
 			expandButton.Text = "<<<<";
 			traceItemList.CollapseTraceRows();
 		}
 		else
 		{
-			dataPanel.Width = (TraceSettingsRow.ExpandedWidth + 22);
+			dataPanel.Width = TraceSettingsRow.ExpandedWidth + 22;
 			expandButton.Text = ">>>>";
 			traceItemList.ExpandTraceRows();
 		}
@@ -901,10 +898,7 @@ public class ImpedanceModeView : UserControl
 	{
 		if (measurementWorker != null && measurementWorker.IsRunning)
 		{
-			if (measurementWorker != null)
-			{
-				measurementWorker.StartMeasurement();
-			}
+			measurementWorker.StartMeasurement();
 			return;
 		}
 		bool useCalibration = useCalibrationCheckBox.Checked;
@@ -972,7 +966,7 @@ public class ImpedanceModeView : UserControl
 		}
 		using (StreamWriter writer = File.CreateText(filePath))
 		{
-			string descriptionLine = ("Description:" + HttpUtility.UrlEncode(memoryDescriptions[activeMemoryIndex]));
+			string descriptionLine = "Description:" + HttpUtility.UrlEncode(memoryDescriptions[activeMemoryIndex]);
 			writer.WriteLine(descriptionLine);
 			string[] columnIdentities = (from dataItem in memorySeries[activeMemoryIndex][0].Items
 				where dataItem.GroupId >= 0
@@ -1026,12 +1020,12 @@ public class ImpedanceModeView : UserControl
 				description = HttpUtility.UrlDecode(line.Substring(12));
 				line = reader.ReadLine();
 			}
-			List<string> columnNames = line.Split((new char[1] { ',' })).ToList();
+			List<string> columnNames = line.Split(',').ToList();
 			while (!reader.EndOfStream)
 			{
 				DataSeries series = new DataSeries();
 				line = reader.ReadLine();
-				List<string> columnValues = line.Split((new char[1] { ',' })).ToList();
+				List<string> columnValues = line.Split(',').ToList();
 				for (int i = 0; i < columnValues.Count; i++)
 				{
 					series.Items.Add(CreateDataItemByIdentity(columnNames[i], 0.0, Convert.ToDouble(columnValues[i])));
@@ -1235,10 +1229,6 @@ public class ImpedanceModeView : UserControl
 			}
 		}
 		UpdateTraces();
-	}
-
-	private void OnFormLoadEmpty(object sender, EventArgs e)
-	{
 	}
 
 	protected override void Dispose(bool disposing)
@@ -1872,7 +1862,6 @@ public class ImpedanceModeView : UserControl
 		deviceStatusView.Name = "deviceInfo1";
 		deviceStatusView.Size = new Size(173, 94);
 		deviceStatusView.TabIndex = 11;
-		deviceStatusView.Load += OnFormLoadEmpty;
 		expandButtonPanel.BackColor = Color.Black;
 		expandButtonPanel.Dock = DockStyle.Bottom;
 		expandButtonPanel.Location = new Point(0, 435);

@@ -239,26 +239,22 @@ public class ImpedanceChart : UserControl
 			chartPoints[trace.Unit].UseMetricPrefix = trace.UseMetricPrefix;
 			chartPoints[trace.Unit].DivisionCount = trace.DivisionCount;
 		}
-		using (IEnumerator<KeyValuePair<string, ChartPoint>> logarithmicEnumerator = chartPoints.Where((KeyValuePair<string, ChartPoint> pair) => pair.Value.IsLogarithmic).GetEnumerator())
+		foreach (KeyValuePair<string, ChartPoint> entry in chartPoints.Where((KeyValuePair<string, ChartPoint> pair) => pair.Value.IsLogarithmic))
 		{
-			while (logarithmicEnumerator.MoveNext())
+			chartPoints[entry.Key].MinValue = Math.Max(chartPoints[entry.Key].MinValue, 1E-12);
+			double threshold = 10000.0;
+			while (!(threshold < 1E-12))
 			{
-				KeyValuePair<string, ChartPoint> entry = logarithmicEnumerator.Current;
-				chartPoints[entry.Key].MinValue = Math.Max(chartPoints[entry.Key].MinValue, 1E-12);
-				double threshold = 10000.0;
-				while (!(threshold < 1E-12))
+				if (chartPoints[entry.Key].MinValue < threshold)
 				{
-					if (chartPoints[entry.Key].MinValue < threshold)
-					{
-						threshold /= 10.0;
-						continue;
-					}
-					chartPoints[entry.Key].MinValue = threshold;
-					break;
+					threshold /= 10.0;
+					continue;
 				}
+				chartPoints[entry.Key].MinValue = threshold;
+				break;
 			}
-			return chartPoints;
 		}
+		return chartPoints;
 	}
 
 	private void OnChartMouseMove(object sender, MouseEventArgs e)

@@ -17,7 +17,7 @@ public static class StatusBarHelper
 
 	public static void SetStatusText(string status)
 	{
-		statusText = ("Status: " + status);
+		statusText = "Status: " + status;
 		RefreshStatusLabel();
 	}
 
@@ -25,11 +25,11 @@ public static class StatusBarHelper
 	{
 		if (double.IsNaN(startFrequency) | double.IsNaN(endFrequency))
 		{
-			calibrationText = ("Cal: " + MeasurementEngine.GetCalibrationDescription());
+			calibrationText = "Cal: " + MeasurementEngine.GetCalibrationDescription();
 		}
 		else
 		{
-			calibrationText = string.Concat((new string[7]
+			calibrationText = string.Concat(new string[7]
 			{
 				"Cal: ",
 				UnitFormatter.FormatValue(startFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true),
@@ -38,7 +38,7 @@ public static class StatusBarHelper
 				"  (",
 				MeasurementEngine.GetCalibrationDescription(),
 				")"
-			}));
+			});
 		}
 		RefreshStatusLabel();
 	}
@@ -49,7 +49,7 @@ public static class StatusBarHelper
 		{
 			statusLabel.Invoke((Action)delegate
 			{
-				statusLabel.Text = (statusText + "     " + calibrationText);
+				statusLabel.Text = statusText + "     " + calibrationText;
 			});
 		}
 	}

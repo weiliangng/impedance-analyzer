@@ -20,11 +20,10 @@ internal static class AppInfo
 
 	public static double GetDpiScale()
 	{
-		int dpi = 0;
-		dpi = (int)Registry.GetValue("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", 0);
+		int dpi = (int)Registry.GetValue("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", 0);
 		if (dpi == 0)
 		{
-			dpi = Convert.ToInt32(((string)Registry.GetValue("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", "96")));
+			dpi = Convert.ToInt32((string)Registry.GetValue("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", "96"));
 		}
 		return (double)(float)dpi / 96.0;
 	}

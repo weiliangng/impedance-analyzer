@@ -41,7 +41,7 @@ public class TraceData
 	{
 		get
 		{
-			if (!((Points != null) & (Points.Count > 0)))
+			if (!(Points != null & Points.Count > 0))
 			{
 				return 0.0;
 			}
@@ -53,7 +53,7 @@ public class TraceData
 	{
 		get
 		{
-			if (!((Points != null) & (Points.Count > 0)))
+			if (!(Points != null & Points.Count > 0))
 			{
 				return 0.0;
 			}
@@ -65,7 +65,7 @@ public class TraceData
 	{
 		get
 		{
-			if (!((Points != null) & (Points.Count > 0)))
+			if (!(Points != null & Points.Count > 0))
 			{
 				return 0.0;
 			}
@@ -77,7 +77,7 @@ public class TraceData
 	{
 		get
 		{
-			if (!((Points != null) & (Points.Count > 0)))
+			if (!(Points != null & Points.Count > 0))
 			{
 				return 0.0;
 			}
@@ -144,20 +144,16 @@ public class TraceData
 
 	public void AddSeriesData(DataSeries series)
 	{
-		using (IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => (dataItem.Identity == identity)).GetEnumerator())
+		foreach (DataItem currentItem in series.Items.Where((DataItem dataItem) => (dataItem.Identity == identity)))
 		{
-			while (itemEnumerator.MoveNext())
+			Unit = currentItem.Unit;
+			if (!Points.ContainsKey(currentItem.Frequency))
 			{
-				DataItem currentItem = itemEnumerator.Current;
-				Unit = currentItem.Unit;
-				if (!Points.ContainsKey(currentItem.Frequency))
-				{
-					Points.Add(currentItem.Frequency, currentItem.Value);
-				}
-				else
-				{
-					Points[currentItem.Frequency] = currentItem.Value;
-				}
+				Points.Add(currentItem.Frequency, currentItem.Value);
+			}
+			else
+			{
+				Points[currentItem.Frequency] = currentItem.Value;
 			}
 		}
 	}

@@ -54,8 +54,8 @@ public class MainForm : Form
 	public MainForm()
 	{
 		InitializeComponent();
-		this.Load += OnDeviceStatusTimerTick;
-		this.Shown += OnAboutLabelClicked;
+		this.Load += OnFormLoad;
+		this.Shown += OnFormShown;
 		versionLabel.Text = AppInfo.GetVersionText();
 		StatusBarHelper.InitializeStatusLabel(statusLabel);
 		StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
@@ -75,7 +75,7 @@ public class MainForm : Form
 		this.FormClosed += OnFormClosed;
 	}
 
-	private void OnAboutLabelClicked(object sender, EventArgs e)
+	private void OnFormShown(object sender, EventArgs e)
 	{
 		using (AboutForm dialog = new AboutForm())
 		{
@@ -85,7 +85,7 @@ public class MainForm : Form
 
 	private void OnDeviceError(object sender, DeviceErrorEventArgs e)
 	{
-		StatusBarHelper.SetStatusText(("Analog Discovery Disconnected: [" + e.ErrorMessage + "]"));
+		StatusBarHelper.SetStatusText("Analog Discovery Disconnected: [" + e.ErrorMessage + "]");
 	}
 
 	private void OnDeviceConnected(object sender, DeviceConnectedEventArgs e)
@@ -96,7 +96,7 @@ public class MainForm : Form
 		device.SetDigitalOutputs(2u);
 	}
 
-	private void OnDeviceStatusTimerTick(object sender, EventArgs e)
+	private void OnFormLoad(object sender, EventArgs e)
 	{
 		if (device.IsDeviceConnected)
 		{
@@ -116,12 +116,12 @@ public class MainForm : Form
 		}
 	}
 
-	private void OnLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnHelpLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
 		Process.Start(Path.Combine(AppInfo.GetYouTubeUrl(), "Help"));
 	}
 
-	private void OnAboutButtonClicked(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnAboutLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
 		using (AboutForm dialog = new AboutForm())
 		{
@@ -310,7 +310,7 @@ public class MainForm : Form
 		aboutLink.TabIndex = 10;
 		aboutLink.TabStop = true;
 		aboutLink.Text = "about";
-		aboutLink.LinkClicked += OnAboutButtonClicked;
+		aboutLink.LinkClicked += OnAboutLinkClicked;
 		aboutSeparatorLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 		aboutSeparatorLabel.AutoSize = true;
 		aboutSeparatorLabel.Font = new Font("Microsoft Sans Serif", 12f);
@@ -339,7 +339,7 @@ public class MainForm : Form
 		helpLink.TabIndex = 18;
 		helpLink.TabStop = true;
 		helpLink.Text = "help";
-		helpLink.LinkClicked += OnLinkClicked;
+		helpLink.LinkClicked += OnHelpLinkClicked;
 		helpSeparatorLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 		helpSeparatorLabel.AutoSize = true;
 		helpSeparatorLabel.Font = new Font("Microsoft Sans Serif", 12f);

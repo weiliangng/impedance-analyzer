@@ -162,17 +162,18 @@ shunt values/limits, calibration flags), `MeasurementEngine` public API
 worker API (`StartMeasurement`, `StopMeasurement`, `SetFrequency`) and major
 `AnalogDiscoveryDevice` methods.
 
-## Remaining decompiler/obfuscation artifacts
+## Source cleanup status
 
-- Private field names for WinForms controls and worker state are still randomized (e.g.
-  `LKyGsfDwDYYrPeQShBLOyiDiefTEA` is the About `labelVersion`). This is readable enough via the
-  designer-style `Name`/`Text` assignments and event wiring at the bottom of each form file.
-- Many small helper methods are still `smethod_0`, `smethod_1`, etc. They correspond to inlined
-  BCL calls (`MessageBox.Show`, `Math.Pow`, `Monitor.Enter`, `FileStream` wrappers, etc.) produced
-  by ConfuserEx/decompilation.
-- Designer code is merged into each form class rather than split into `.Designer.cs` files.
-- Control-flow arithmetic and reflection wrappers remain in places; behavior matches the original
-  IL, but the code is not idiomatic.
+- All obfuscated types, methods, fields, properties, parameters, locals (including LINQ range and
+  lambda parameters) and member references have semantic names.
+- ConfuserEx BCL proxy wrappers (`smethod_N` and similar helpers) have been inlined or removed,
+  along with dead closures/helpers/constants/usings, unused WinForms `components` fields/Dispose
+  overrides, empty event handlers and decompiler no-op expressions.
+- Lock blocks use `lock (...)`, disposable scopes use `using`, auto-properties/field-like events
+  and explicit overrides are normalized, and redundant casts/parentheses/conditions were cleaned up.
+- Designer code is still merged into each form class rather than split into `.Designer.cs` files.
+- Control-flow arithmetic in a few numerical/device hot paths is preserved rather than rewritten,
+  to keep bit-exact behavior; the code is clean but not necessarily idiomatic line-for-line.
 - No original PDB, source comments, or symbol names survive (the binary was compiled without a
   public PDB and stripped/obfuscated).
 - The rebuilt exe is not byte-identical and does not include ConfuserEx protection; its startup is
@@ -180,7 +181,7 @@ worker API (`StartMeasurement`, `StopMeasurement`, `SetFrequency`) and major
 
 ## Validation performed
 
-- Full Release build: `Build succeeded. 0 Error(s)` (73 warnings).
+- Full Release build: `Build succeeded. 0 Warning(s), 0 Error(s)`.
 - Clean-folder smoke test with AD2 connected: main window opens with title
   `Impedance Analyzer by TheStuffMade`; About modal shows logo, `Copyright 2025 by TheStuffMade`,
   `Version 2.0`, `View Release Notes`; status bar shows `Status: Analog Discovery Connected` and
@@ -189,3 +190,7 @@ worker API (`StartMeasurement`, `StopMeasurement`, `SetFrequency`) and major
   window title (after ~20 s startup delay).
 - `App.config` settings survive into the built `ImpedanceAnalyzer.exe.config` unchanged, with no
   extra binding redirects (resources are embedded as precompiled `.resources`).
+- Differential verification after the final cleanup: logic harness produces 903 result lines per
+  binary in both calibration states with only the two explained `cal.description` reflection
+  diffs; the live AD2 `Single` sweep produces 299 identical collapsed DWF call/return pairs
+  (see `06-equivalence-verification.md`).

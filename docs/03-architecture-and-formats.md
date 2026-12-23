@@ -1,10 +1,11 @@
 # Software architecture, algorithms and data formats
 
 The recovered source keeps the original namespace-less type layout (all types in the global
-namespace, one type per file) and the original class responsibilities. Most renaming has been done
-for primary classes/public members; private field names are still randomized. The assembly is
-AnyCPU (`COR20` flags `0x1`), matching the original: on 64-bit Windows both run as 64-bit processes
-and P/Invoke the x64 `C:\Windows\System32\dwf.dll`.
+namespace, one type per file) and the original class responsibilities. All types, methods,
+fields, properties, parameters and locals have semantic names, and decompiler artifacts have
+been cleaned up while preserving observable behavior. The assembly is AnyCPU (`COR20` flags
+`0x1`), matching the original: on 64-bit Windows both run as 64-bit processes and P/Invoke the
+x64 `C:\Windows\System32\dwf.dll`.
 
 ## High-level structure
 

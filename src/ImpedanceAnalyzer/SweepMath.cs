@@ -48,7 +48,7 @@ public static class SweepMath
 	public static double ComputeNoiseMetric(double[] samples)
 	{
 		double offset = samples.Average();
-		double[] centered = samples.Select((double sample) => sample -= offset).ToArray();
+		double[] centered = samples.Select((double sample) => sample - offset).ToArray();
 		double positiveEnergy = 0.0;
 		double negativeEnergy = 0.0;
 		int positiveCount = 0;

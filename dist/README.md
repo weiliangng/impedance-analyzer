@@ -5,8 +5,8 @@
 `src/ImpedanceAnalyzer/bin/Release/net48/ImpedanceAnalyzer.exe`, copied here so there is one
 canonical release artifact).
 
-- Size: 765,952 bytes
-- SHA-256: `64551F1CB9DE09905B2FA7DC61E301B9586CC7029B1CB47E4408CDFC497481FD`
+- Size: 728,064 bytes
+- SHA-256: `142FC993304B26A3B3E1B379F02DB5FFDAA2E4DA37621253583964BCF3C78843`
 - Requires only .NET Framework 4.8 (BCL-only deployment; no bundled support DLLs)
 - `ImpedanceAnalyzer.exe.config` is the generated config (same text as the original config)
 

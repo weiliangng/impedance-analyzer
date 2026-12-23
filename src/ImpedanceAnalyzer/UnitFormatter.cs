@@ -7,11 +7,11 @@ public static class UnitFormatter
 	{
 		int frequency = 1;
 		List<UnitOption> options = new List<UnitOption>();
-		while ((double)frequency < 20000000.0)
+		while (frequency < 20000000)
 		{
 			options.Add(new UnitOption(FormatValue(frequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true), frequency));
 			options.Add(new UnitOption(FormatValue(2 * frequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true), 2 * frequency));
-			if ((double)frequency < 10000000.0)
+			if (frequency < 10000000)
 			{
 				options.Add(new UnitOption(FormatValue(5 * frequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true), 5 * frequency));
 			}
@@ -23,7 +23,7 @@ public static class UnitFormatter
 	public static bool TryParseFrequency(string text, out double value)
 	{
 		int suffixIndex;
-		for (suffixIndex = 0; suffixIndex < text.Length && (((text[suffixIndex] < 'a') | (text[suffixIndex] > 'z')) & ((text[suffixIndex] < 'A') | (text[suffixIndex] > 'Z'))); suffixIndex++)
+		for (suffixIndex = 0; suffixIndex < text.Length && !IsAsciiLetter(text[suffixIndex]); suffixIndex++)
 		{
 		}
 		value = 0.0;
@@ -63,10 +63,15 @@ public static class UnitFormatter
 		return false;
 	}
 
+	private static bool IsAsciiLetter(char c)
+	{
+		return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+	}
+
 	public static string FormatValue(double value, int decimalPlaces, int width, bool addSpaceBeforeUnit, string unit, bool useMetricPrefix)
 	{
 		string formattedUnit;
-		return (FormatValue(out formattedUnit, value, decimalPlaces, width, addSpaceBeforeUnit, unit, useMetricPrefix) + (addSpaceBeforeUnit ? " " : string.Empty) + formattedUnit);
+		return FormatValue(out formattedUnit, value, decimalPlaces, width, addSpaceBeforeUnit, unit, useMetricPrefix) + (addSpaceBeforeUnit ? " " : string.Empty) + formattedUnit;
 	}
 
 	public static string FormatValue(out string formattedUnit, double value, int decimalPlaces, int width, bool addSpaceBeforeUnit, string unit, bool useMetricPrefix)
@@ -87,15 +92,16 @@ public static class UnitFormatter
 			}
 			return value.ToString(numberFormat).PadLeft(width);
 		}
-		if (Math.Abs(value) >= 1.0)
+		double magnitude = Math.Abs(value);
+		if (magnitude >= 1.0)
 		{
-			if (Math.Abs(value) < 1000000000000.0)
+			if (magnitude < 1000000000000.0)
 			{
-				if (Math.Abs(value) < 1000000000.0)
+				if (magnitude < 1000000000.0)
 				{
-					if (Math.Abs(value) < 1000000.0)
+					if (magnitude < 1000000.0)
 					{
-						if (Math.Abs(value) >= 1000.0)
+						if (magnitude >= 1000.0)
 						{
 							value /= 1000.0;
 							formattedUnit = "k";
@@ -119,18 +125,18 @@ public static class UnitFormatter
 				formattedUnit = "T";
 			}
 		}
-		else if (Math.Abs(value) < 0.001)
+		else if (magnitude < 0.001)
 		{
-			if (Math.Abs(value) < 1E-06)
+			if (magnitude < 1E-06)
 			{
-				if (Math.Abs(value) < 1E-09)
+				if (magnitude < 1E-09)
 				{
-					if (Math.Abs(value) >= 1E-12)
+					if (magnitude >= 1E-12)
 					{
 						value *= 1000000000000.0;
 						formattedUnit = "p";
 					}
-					else if (Math.Abs(value) >= 1E-15)
+					else if (magnitude >= 1E-15)
 					{
 						value *= 1000000000000000.0;
 						formattedUnit = "f";
@@ -155,9 +161,9 @@ public static class UnitFormatter
 		}
 		if (decimalPlaces > 0)
 		{
-			numberFormat = (numberFormat + "." + new string('0', decimalPlaces));
+			numberFormat = numberFormat + "." + new string('0', decimalPlaces);
 		}
-		formattedUnit = (formattedUnit + unit);
+		formattedUnit += unit;
 		return value.ToString(numberFormat).PadLeft(width);
 	}
 }
