@@ -12,12 +12,7 @@ internal static class UnitSymbols
 
 		internal bool MatchesUnitSymbol(KeyValuePair<string, string> keyValuePair_0)
 		{
-			return StringEquals(keyValuePair_0.Value, gSHmcUhvWgDnneZfFczYDDgcEaEJ);
-		}
-
-		internal static bool StringEquals(string string_0, string string_1)
-		{
-			return string_0 == string_1;
+			return (keyValuePair_0.Value == gSHmcUhvWgDnneZfFczYDDgcEaEJ);
 		}
 	}
 
@@ -67,7 +62,7 @@ internal static class UnitSymbols
 	{
 		string gSHmcUhvWgDnneZfFczYDDgcEaEJ = Symbols[string_0];
 		return (from keyValuePair_0 in Symbols
-			where QxGbZTfmXrnCmwHlQuhaIVLwjGiI.StringEquals(keyValuePair_0.Value, gSHmcUhvWgDnneZfFczYDDgcEaEJ)
+			where (keyValuePair_0.Value == gSHmcUhvWgDnneZfFczYDDgcEaEJ)
 			select keyValuePair_0.Key).ToList();
 	}
 }

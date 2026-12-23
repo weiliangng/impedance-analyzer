@@ -30,44 +30,44 @@ public static class AppConfigFile
 	public static IDictionary<string, string> plKeIHRsTQLFzbYnpAaVRPqJPSUU()
 	{
 		Dictionary<string, string> dictionary = new Dictionary<string, string>();
-		RefreshSection2("appSettings");
-		string[] array = GetAllKeys(GetAppSettings());
+		ConfigurationManager.RefreshSection("appSettings");
+		string[] array = ConfigurationManager.AppSettings.AllKeys;
 		foreach (string text in array)
 		{
-			dictionary.Add(text, GetNamedValue(GetAppSettings(), text));
+			dictionary.Add(text, ConfigurationManager.AppSettings[text]);
 		}
 		return dictionary;
 	}
 
 	public static string GetSetting(string string_0)
 	{
-		RefreshSection2("appSettings");
-		return GetNamedValue(GetAppSettings(), string_0);
+		ConfigurationManager.RefreshSection("appSettings");
+		return ConfigurationManager.AppSettings[string_0];
 	}
 
 	public static void SaveAllSettings(IDictionary<string, string> idictionary_0)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode xmlNode = SelectSingleNode2((XmlNode)xmlDocument, "//appSettings");
+		XmlNode xmlNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
 		if (xmlNode != null)
 		{
 			IEnumerator<KeyValuePair<string, string>> enumerator = idictionary_0.GetEnumerator();
 			try
 			{
-				while (MoveNext2((IEnumerator)enumerator))
+				while (((IEnumerator)enumerator).MoveNext())
 				{
 					KeyValuePair<string, string> current = enumerator.Current;
-					XmlElement xmlElement = (XmlElement)SelectSingleNode2(xmlNode, Format2("//add[@key='{0}']", (object)current.Key));
+					XmlElement xmlElement = (XmlElement)xmlNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)current.Key)));
 					if (xmlElement == null)
 					{
-						xmlElement = CreateElement2(xmlDocument, "add");
-						SetAttribute2(xmlElement, "key", current.Key);
-						SetAttribute2(xmlElement, "value", current.Value);
-						AppendChild2(xmlNode, (XmlNode)xmlElement);
+						xmlElement = xmlDocument.CreateElement("add");
+						xmlElement.SetAttribute("key", current.Key);
+						xmlElement.SetAttribute("value", current.Value);
+						xmlNode.AppendChild(((XmlNode)xmlElement));
 					}
 					else
 					{
-						SetAttribute2(xmlElement, "value", current.Value);
+						xmlElement.SetAttribute("value", current.Value);
 					}
 				}
 			}
@@ -75,38 +75,38 @@ public static class AppConfigFile
 			{
 				if (enumerator != null)
 				{
-					DisposeObject((IDisposable)enumerator);
+					((IDisposable)enumerator).Dispose();
 				}
 			}
-			Save2(xmlDocument, GetConfigFilePath());
+			xmlDocument.Save(GetConfigFilePath());
 			return;
 		}
-		throw CreateInvalidOperationException("appSettings section not found in config file.");
+		throw new InvalidOperationException("appSettings section not found in config file.");
 	}
 
 	public static void SetSetting(string string_0, string string_1)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode xmlNode = SelectSingleNode2((XmlNode)xmlDocument, "//appSettings");
+		XmlNode xmlNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
 		if (xmlNode == null)
 		{
-			throw CreateInvalidOperationException("appSettings section not found in config file.");
+			throw new InvalidOperationException("appSettings section not found in config file.");
 		}
 		try
 		{
-			XmlElement xmlElement = (XmlElement)SelectSingleNode2(xmlNode, Format2("//add[@key='{0}']", (object)string_0));
+			XmlElement xmlElement = (XmlElement)xmlNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)string_0)));
 			if (xmlElement != null)
 			{
-				SetAttribute2(xmlElement, "value", string_1);
+				xmlElement.SetAttribute("value", string_1);
 			}
 			else
 			{
-				xmlElement = CreateElement2(xmlDocument, "add");
-				SetAttribute2(xmlElement, "key", string_0);
-				SetAttribute2(xmlElement, "value", string_1);
-				AppendChild2(xmlNode, (XmlNode)xmlElement);
+				xmlElement = xmlDocument.CreateElement("add");
+				xmlElement.SetAttribute("key", string_0);
+				xmlElement.SetAttribute("value", string_1);
+				xmlNode.AppendChild(((XmlNode)xmlElement));
 			}
-			Save2(xmlDocument, GetConfigFilePath());
+			xmlDocument.Save(GetConfigFilePath());
 		}
 		catch
 		{
@@ -117,19 +117,19 @@ public static class AppConfigFile
 	public static void RemoveSetting(string string_0)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode xmlNode = SelectSingleNode2((XmlNode)xmlDocument, "//appSettings");
+		XmlNode xmlNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
 		try
 		{
 			if (xmlNode == null)
 			{
-				throw CreateInvalidOperationException("appSettings section not found in config file.");
+				throw new InvalidOperationException("appSettings section not found in config file.");
 			}
-			RemoveChild2(xmlNode, SelectSingleNode2(xmlNode, Format2("//add[@key='{0}']", (object)string_0)));
-			Save2(xmlDocument, GetConfigFilePath());
+			xmlNode.RemoveChild(xmlNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)string_0))));
+			xmlDocument.Save(GetConfigFilePath());
 		}
 		catch (NullReferenceException exception_)
 		{
-			throw CreateException(Format2("The key {0} does not exist.", (object)string_0), (Exception)exception_);
+			throw new Exception(string.Format("The key {0} does not exist.", ((object)string_0)), ((Exception)exception_));
 		}
 	}
 
@@ -137,127 +137,22 @@ public static class AppConfigFile
 	{
 		try
 		{
-			XmlDocument xmlDocument = CreateXmlDocument();
-			Load2(xmlDocument, GetConfigFilePath());
+			XmlDocument xmlDocument = new XmlDocument();
+			xmlDocument.Load(GetConfigFilePath());
 			return xmlDocument;
 		}
 		catch (FileNotFoundException exception_)
 		{
-			throw CreateException("No configuration file found.", (Exception)exception_);
+			throw new Exception("No configuration file found.", ((Exception)exception_));
 		}
 	}
 
 	internal static string GetConfigFilePath()
 	{
-		if (!IsNullOrEmpty2(KJjFTeHgRgGaAABNDfblCArdPtSK))
+		if (!string.IsNullOrEmpty(KJjFTeHgRgGaAABNDfblCArdPtSK))
 		{
 			return KJjFTeHgRgGaAABNDfblCArdPtSK;
 		}
-		return ConcatStrings(GetLocation(GetEntryAssembly2()), ".config");
-	}
-
-	internal static void RefreshSection2(string string_0)
-	{
-		ConfigurationManager.RefreshSection(string_0);
-	}
-
-	internal static NameValueCollection GetAppSettings()
-	{
-		return ConfigurationManager.AppSettings;
-	}
-
-	internal static string[] GetAllKeys(NameValueCollection nameValueCollection_0)
-	{
-		return nameValueCollection_0.AllKeys;
-	}
-
-	internal static string GetNamedValue(NameValueCollection nameValueCollection_0, string string_0)
-	{
-		return nameValueCollection_0[string_0];
-	}
-
-	internal static XmlNode SelectSingleNode2(XmlNode xmlNode_0, string string_0)
-	{
-		return xmlNode_0.SelectSingleNode(string_0);
-	}
-
-	internal static InvalidOperationException CreateInvalidOperationException(string string_0)
-	{
-		return new InvalidOperationException(string_0);
-	}
-
-	internal static string Format2(string string_0, object object_0)
-	{
-		return string.Format(string_0, object_0);
-	}
-
-	internal static void SetAttribute2(XmlElement xmlElement_0, string string_0, string string_1)
-	{
-		xmlElement_0.SetAttribute(string_0, string_1);
-	}
-
-	internal static XmlElement CreateElement2(XmlDocument xmlDocument_0, string string_0)
-	{
-		return xmlDocument_0.CreateElement(string_0);
-	}
-
-	internal static XmlNode AppendChild2(XmlNode xmlNode_0, XmlNode xmlNode_1)
-	{
-		return xmlNode_0.AppendChild(xmlNode_1);
-	}
-
-	internal static bool MoveNext2(IEnumerator ienumerator_0)
-	{
-		return ienumerator_0.MoveNext();
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static void Save2(XmlDocument xmlDocument_0, string string_0)
-	{
-		xmlDocument_0.Save(string_0);
-	}
-
-	internal static XmlNode RemoveChild2(XmlNode xmlNode_0, XmlNode xmlNode_1)
-	{
-		return xmlNode_0.RemoveChild(xmlNode_1);
-	}
-
-	internal static Exception CreateException(string string_0, Exception exception_0)
-	{
-		return new Exception(string_0, exception_0);
-	}
-
-	internal static XmlDocument CreateXmlDocument()
-	{
-		return new XmlDocument();
-	}
-
-	internal static void Load2(XmlDocument xmlDocument_0, string string_0)
-	{
-		xmlDocument_0.Load(string_0);
-	}
-
-	internal static bool IsNullOrEmpty2(string string_0)
-	{
-		return string.IsNullOrEmpty(string_0);
-	}
-
-	internal static Assembly GetEntryAssembly2()
-	{
-		return Assembly.GetEntryAssembly();
-	}
-
-	internal static string GetLocation(Assembly assembly_0)
-	{
-		return assembly_0.Location;
-	}
-
-	internal static string ConcatStrings(string string_0, string string_1)
-	{
-		return string_0 + string_1;
+		return (Assembly.GetEntryAssembly().Location + ".config");
 	}
 }

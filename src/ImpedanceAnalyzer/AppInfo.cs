@@ -21,10 +21,10 @@ internal static class AppInfo
 	public static double GetDpiScale()
 	{
 		int num = 0;
-		num = (int)GetValue2("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", (object)0);
+		num = (int)Registry.GetValue("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", ((object)0));
 		if (num == 0)
 		{
-			num = ToInt322((string)GetValue2("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", (object)"96"));
+			num = Convert.ToInt32(((string)Registry.GetValue("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", ((object)"96"))));
 		}
 		return (double)(float)num / 96.0;
 	}
@@ -35,13 +35,13 @@ internal static class AppInfo
 		try
 		{
 			pCZSdLkBuvAZNiNypoPUJQIzeVyP.GsRDOGtnbwEhApTjhcBsChRRNIWm = string_0;
-			ShowDialog2((Form)pCZSdLkBuvAZNiNypoPUJQIzeVyP, iwin32Window_0);
+			((Form)pCZSdLkBuvAZNiNypoPUJQIzeVyP).ShowDialog(iwin32Window_0);
 		}
 		finally
 		{
 			if (pCZSdLkBuvAZNiNypoPUJQIzeVyP != null)
 			{
-				DisposeObject((IDisposable)pCZSdLkBuvAZNiNypoPUJQIzeVyP);
+				((IDisposable)pCZSdLkBuvAZNiNypoPUJQIzeVyP).Dispose();
 			}
 		}
 	}
@@ -54,25 +54,5 @@ internal static class AppInfo
 	public static string GetYouTubeUrl()
 	{
 		return "https://www.youtube.com/user/TheStuffMade";
-	}
-
-	internal static object GetValue2(string string_0, string string_1, object object_0)
-	{
-		return Registry.GetValue(string_0, string_1, object_0);
-	}
-
-	internal static int ToInt322(string string_0)
-	{
-		return Convert.ToInt32(string_0);
-	}
-
-	internal static DialogResult ShowDialog2(Form form_0, IWin32Window iwin32Window_0)
-	{
-		return form_0.ShowDialog(iwin32Window_0);
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
 	}
 }

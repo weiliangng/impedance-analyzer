@@ -51,10 +51,10 @@ public class ReferenceResistorForm : Form
 
 	private void OnOkClick(object sender, EventArgs e)
 	{
-		if (double.TryParse(GetText((Control)DKgspzDjKZwBVJhoQekJilQknOHPA), out var result))
+		if (double.TryParse(((Control)DKgspzDjKZwBVJhoQekJilQknOHPA).Text, out var result))
 		{
 			GQoBAKAlGtmXHlVWDfuCMdfPDJgyA = result;
-			SetDialogResult((Form)this, DialogResult.OK);
+			((Form)this).DialogResult = DialogResult.OK;
 		}
 	}
 
@@ -62,25 +62,25 @@ public class ReferenceResistorForm : Form
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = CreatePanel();
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = CreateButton();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
-		XcwoPKQtnwObCBuHqCWgfYmCAEUM = CreateLabel();
-		DKgspzDjKZwBVJhoQekJilQknOHPA = CreateTextBox();
-		EefEenfBPMZFlqMraozVuLzYxPpF = CreateLabel();
-		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = CreateLabel();
-		SuspendLayout2((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		SuspendLayout3((Control)this);
-		SetBackColor((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs, Color.FromArgb(224, 224, 224));
-		Add2(GetControls((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs), (Control)XbwbtNIVAjlQYAQtfFtsNdzIXLrm);
-		SetDock((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs, DockStyle.Bottom);
+		JNZfOUbtvVuRQKuKZOMBXpsOspFs = new Panel();
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = new Button();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = new Label();
+		XcwoPKQtnwObCBuHqCWgfYmCAEUM = new Label();
+		DKgspzDjKZwBVJhoQekJilQknOHPA = new TextBox();
+		EefEenfBPMZFlqMraozVuLzYxPpF = new Label();
+		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = new Label();
+		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).SuspendLayout();
+		((Control)this).SuspendLayout();
+		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).BackColor = Color.FromArgb(224, 224, 224);
+		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).Controls.Add(((Control)XbwbtNIVAjlQYAQtfFtsNdzIXLrm));
+		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).Dock = DockStyle.Bottom;
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Location = new Point(0, 140);
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Margin = new Padding(2, 2, 2, 2);
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Name = "panel1";
@@ -156,70 +156,5 @@ public class ReferenceResistorForm : Form
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.ResumeLayout(performLayout: false);
 		ResumeLayout(performLayout: false);
 		PerformLayout();
-	}
-
-	internal static string GetText(Control control_0)
-	{
-		return control_0.Text;
-	}
-
-	internal static void SetDialogResult(Form form_0, DialogResult dialogResult_0)
-	{
-		form_0.DialogResult = dialogResult_0;
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static Panel CreatePanel()
-	{
-		return new Panel();
-	}
-
-	internal static Button CreateButton()
-	{
-		return new Button();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static TextBox CreateTextBox()
-	{
-		return new TextBox();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SuspendLayout3(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SetBackColor(Control control_0, Color color_0)
-	{
-		control_0.BackColor = color_0;
-	}
-
-	internal static Control.ControlCollection GetControls(Control control_0)
-	{
-		return control_0.Controls;
-	}
-
-	internal static void Add2(Control.ControlCollection controlCollection_0, Control control_0)
-	{
-		controlCollection_0.Add(control_0);
-	}
-
-	internal static void SetDock(Control control_0, DockStyle dockStyle_0)
-	{
-		control_0.Dock = dockStyle_0;
 	}
 }

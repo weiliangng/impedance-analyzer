@@ -32,12 +32,12 @@ public class LcrDataGrid : UserControl
 
 	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
 
-	private int hEdZQAQLKHfVzdtUdnagFHvfKvSu => GetWidth((Control)this) / 3;
+	private int hEdZQAQLKHfVzdtUdnagFHvfKvSu => ((Control)this).Width / 3;
 
 	public LcrDataGrid()
 	{
 		InitializeComponent();
-		SubscribeResize((Control)this, (EventHandler)OnResize);
+		((Control)this).Resize += ((EventHandler)OnResize);
 	}
 
 	private void OnResize(object sender, EventArgs e)
@@ -96,38 +96,18 @@ public class LcrDataGrid : UserControl
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		SuspendLayout2((Control)this);
+		((Control)this).SuspendLayout();
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		base.Name = "LcrDataGrid";
 		base.Size = new Size(903, 456);
 		ResumeLayout(performLayout: false);
-	}
-
-	internal static void SubscribeResize(Control control_0, EventHandler eventHandler_0)
-	{
-		control_0.Resize += eventHandler_0;
-	}
-
-	internal static int GetWidth(Control control_0)
-	{
-		return control_0.Width;
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
 	}
 }

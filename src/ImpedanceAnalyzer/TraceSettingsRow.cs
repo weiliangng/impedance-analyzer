@@ -63,7 +63,7 @@ public class TraceSettingsRow : UserControl
 
 	public static int dIhiwGftHvfHLZjlamNBXCZXhqom => (int)(180.0 * AppInfo.GetDpiScale());
 
-	public bool YSwBKlBHhhUFUVCIdjbCILTCAWMZb => GetChecked(DVHsLcahERuLGNlTOYGjqCKYklKJ);
+	public bool YSwBKlBHhhUFUVCIdjbCILTCAWMZb => DVHsLcahERuLGNlTOYGjqCKYklKJ.Checked;
 
 	public string Identity
 	{
@@ -103,7 +103,7 @@ public class TraceSettingsRow : UserControl
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Combine2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler value2 = (EventHandler)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -116,7 +116,7 @@ public class TraceSettingsRow : UserControl
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Remove2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler value2 = (EventHandler)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -126,21 +126,21 @@ public class TraceSettingsRow : UserControl
 	public TraceSettingsRow()
 	{
 		InitializeComponent();
-		ComboBox.ObjectCollection objectCollection_ = GetItems(spdAfnsdmNDFEGDxckxHjTMeeqgsA);
+		ComboBox.ObjectCollection objectCollection_ = spdAfnsdmNDFEGDxckxHjTMeeqgsA.Items;
 		object[] object_ = CreateScaleOptions();
-		AddRange2(objectCollection_, object_);
-		SetSelectedIndex((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA, 0);
-		ComboBox.ObjectCollection objectCollection_2 = GetItems(RIkcagckyFcSrAqQGiNxooSxeyiV);
+		objectCollection_.AddRange(object_);
+		((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex = 0;
+		ComboBox.ObjectCollection objectCollection_2 = RIkcagckyFcSrAqQGiNxooSxeyiV.Items;
 		object_ = CreateScaleOptions();
-		AddRange2(objectCollection_2, object_);
-		SetSelectedIndex((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV, 0);
-		Add2(GetItems(LLGwUjRTfwdUZnnFcrMMABRQfJzt), (object)"Log");
-		Add2(GetItems(LLGwUjRTfwdUZnnFcrMMABRQfJzt), (object)"Lin");
-		SetSelectedIndex((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt, 0);
-		Add2(GetItems(MXODfLIeXMxbTdeODWjUfZwAzsuv), (object)"None");
-		Add2(GetItems(MXODfLIeXMxbTdeODWjUfZwAzsuv), (object)"Left");
-		Add2(GetItems(MXODfLIeXMxbTdeODWjUfZwAzsuv), (object)"Right");
-		SetSelectedIndex((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv, 0);
+		objectCollection_2.AddRange(object_);
+		((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex = 0;
+		LLGwUjRTfwdUZnnFcrMMABRQfJzt.Items.Add(((object)"Log"));
+		LLGwUjRTfwdUZnnFcrMMABRQfJzt.Items.Add(((object)"Lin"));
+		((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt).SelectedIndex = 0;
+		MXODfLIeXMxbTdeODWjUfZwAzsuv.Items.Add(((object)"None"));
+		MXODfLIeXMxbTdeODWjUfZwAzsuv.Items.Add(((object)"Left"));
+		MXODfLIeXMxbTdeODWjUfZwAzsuv.Items.Add(((object)"Right"));
+		((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv).SelectedIndex = 0;
 		qVdNKnNwiSnpVRvjRMInNORAKxEh.Value = 2m;
 		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.Text = string.Empty;
 		FOdcmyhapMIGhIDQCoxfvGOSefEZA.Text = string.Empty;
@@ -155,7 +155,7 @@ public class TraceSettingsRow : UserControl
 
 	private void OnPlotNegativeChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.PlotNegative = GetChecked(YFAvuVikjEUFzRBzeAbgnjcGytRQ);
+		udSuJHUADaGVxfXxVNEOKvhyxbBP.PlotNegative = YFAvuVikjEUFzRBzeAbgnjcGytRQ.Checked;
 		NotifySettingsChanged();
 	}
 
@@ -163,14 +163,14 @@ public class TraceSettingsRow : UserControl
 	{
 		if (!oFevUQrxqIhcsPDbxYPFuxCVNocI)
 		{
-			if (GetSelectedIndex((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV) > 0 && ((UnitOption)GetSelectedItem(RIkcagckyFcSrAqQGiNxooSxeyiV)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA <= ((UnitOption)GetSelectedItem(spdAfnsdmNDFEGDxckxHjTMeeqgsA)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA)
+			if (((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA)
 			{
 				oFevUQrxqIhcsPDbxYPFuxCVNocI = true;
 				udSuJHUADaGVxfXxVNEOKvhyxbBP.MaxScaleIndex = 0;
-				SetSelectedIndex((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV, 0);
+				((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex = 0;
 				oFevUQrxqIhcsPDbxYPFuxCVNocI = false;
 			}
-			udSuJHUADaGVxfXxVNEOKvhyxbBP.MinScaleIndex = GetSelectedIndex((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA);
+			udSuJHUADaGVxfXxVNEOKvhyxbBP.MinScaleIndex = ((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex;
 			NotifySettingsChanged();
 		}
 	}
@@ -179,33 +179,33 @@ public class TraceSettingsRow : UserControl
 	{
 		if (!oFevUQrxqIhcsPDbxYPFuxCVNocI)
 		{
-			if (GetSelectedIndex((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA) > 0 && ((UnitOption)GetSelectedItem(RIkcagckyFcSrAqQGiNxooSxeyiV)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA <= ((UnitOption)GetSelectedItem(spdAfnsdmNDFEGDxckxHjTMeeqgsA)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA)
+			if (((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA)
 			{
 				oFevUQrxqIhcsPDbxYPFuxCVNocI = true;
 				udSuJHUADaGVxfXxVNEOKvhyxbBP.MinScaleIndex = 0;
-				SetSelectedIndex((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA, 0);
+				((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex = 0;
 				oFevUQrxqIhcsPDbxYPFuxCVNocI = false;
 			}
-			udSuJHUADaGVxfXxVNEOKvhyxbBP.MaxScaleIndex = GetSelectedIndex((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV);
+			udSuJHUADaGVxfXxVNEOKvhyxbBP.MaxScaleIndex = ((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex;
 			NotifySettingsChanged();
 		}
 	}
 
 	private void OnLineWidthChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.Width = (int)GetValue(qVdNKnNwiSnpVRvjRMInNORAKxEh);
+		udSuJHUADaGVxfXxVNEOKvhyxbBP.Width = (int)qVdNKnNwiSnpVRvjRMInNORAKxEh.Value;
 		NotifySettingsChanged();
 	}
 
 	private void OnLinLogChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.LinLogIndex = GetSelectedIndex((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt);
+		udSuJHUADaGVxfXxVNEOKvhyxbBP.LinLogIndex = ((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt).SelectedIndex;
 		NotifySettingsChanged();
 	}
 
 	private void OnAxisSideChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.LeftRightIndex = GetSelectedIndex((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv);
+		udSuJHUADaGVxfXxVNEOKvhyxbBP.LeftRightIndex = ((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv).SelectedIndex;
 		NotifySettingsChanged();
 	}
 
@@ -213,22 +213,22 @@ public class TraceSettingsRow : UserControl
 	{
 		return new TraceData(Identity)
 		{
-			VIMGsxJaxmiYrOECwkmsKuqOUPCNA = ((UnitOption)GetSelectedItem(RIkcagckyFcSrAqQGiNxooSxeyiV)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA,
-			kBeAeRaHNkQJUvelIFGgMmZpEnGZA = ((UnitOption)GetSelectedItem(spdAfnsdmNDFEGDxckxHjTMeeqgsA)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA,
-			XcqDZKxmAkdNoMhfkynzzCAyhBNS = (StringEquals(ToString2(GetSelectedItem(RIkcagckyFcSrAqQGiNxooSxeyiV)), "Auto") ? true : false),
-			RhRPxOLXDFrKVZcWmCKAFfyiDUEj = (StringEquals(ToString2(GetSelectedItem(spdAfnsdmNDFEGDxckxHjTMeeqgsA)), "Auto") ? true : false),
-			jgdyTARGfeKRHBWTYKTNLVaVGpHe = GetBackColor((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU),
-			WYUfIIflsNTPfeqLGruxRLTwJGmJA = (float)GetValue(qVdNKnNwiSnpVRvjRMInNORAKxEh),
-			rjudKDEQZJIFVZLCJeSLCGEZtfTXA = (StringEquals(ToString2(GetSelectedItem(MXODfLIeXMxbTdeODWjUfZwAzsuv)), "Left") ? true : false),
-			vYSpljPVnJUfFyOwacvsjLbgYsQd = (StringEquals(ToString2(GetSelectedItem(LLGwUjRTfwdUZnnFcrMMABRQfJzt)), "Log") ? true : false),
-			lRlLaQmxQKZPSlOJFmopQcbfOblh = !StringEquals(ToString2(GetSelectedItem(MXODfLIeXMxbTdeODWjUfZwAzsuv)), "None"),
-			PlotNegative = GetChecked(YFAvuVikjEUFzRBzeAbgnjcGytRQ)
+			VIMGsxJaxmiYrOECwkmsKuqOUPCNA = ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA,
+			kBeAeRaHNkQJUvelIFGgMmZpEnGZA = ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA,
+			XcqDZKxmAkdNoMhfkynzzCAyhBNS = ((RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem.ToString() == "Auto") ? true : false),
+			RhRPxOLXDFrKVZcWmCKAFfyiDUEj = ((spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem.ToString() == "Auto") ? true : false),
+			jgdyTARGfeKRHBWTYKTNLVaVGpHe = ((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor,
+			WYUfIIflsNTPfeqLGruxRLTwJGmJA = (float)qVdNKnNwiSnpVRvjRMInNORAKxEh.Value,
+			rjudKDEQZJIFVZLCJeSLCGEZtfTXA = ((MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "Left") ? true : false),
+			vYSpljPVnJUfFyOwacvsjLbgYsQd = ((LLGwUjRTfwdUZnnFcrMMABRQfJzt.SelectedItem.ToString() == "Log") ? true : false),
+			lRlLaQmxQKZPSlOJFmopQcbfOblh = !(MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "None"),
+			PlotNegative = YFAvuVikjEUFzRBzeAbgnjcGytRQ.Checked
 		};
 	}
 
 	private void OnEnabledChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.Enabled = GetChecked(DVHsLcahERuLGNlTOYGjqCKYklKJ);
+		udSuJHUADaGVxfXxVNEOKvhyxbBP.Enabled = DVHsLcahERuLGNlTOYGjqCKYklKJ.Checked;
 		NotifySettingsChanged();
 	}
 
@@ -250,19 +250,19 @@ public class TraceSettingsRow : UserControl
 		udSuJHUADaGVxfXxVNEOKvhyxbBP = qfXMrWoookIQhOQpopYlASCBtTYQ_0;
 		Identity = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity;
 		GroupId = qfXMrWoookIQhOQpopYlASCBtTYQ_0.GroupId;
-		SetChecked(DVHsLcahERuLGNlTOYGjqCKYklKJ, qfXMrWoookIQhOQpopYlASCBtTYQ_0.Enabled);
-		SetBackColor((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU, qfXMrWoookIQhOQpopYlASCBtTYQ_0.Color);
-		SetSelectedIndex((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv, qfXMrWoookIQhOQpopYlASCBtTYQ_0.LeftRightIndex);
-		SetSelectedIndex((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt, qfXMrWoookIQhOQpopYlASCBtTYQ_0.LinLogIndex);
-		SetSelectedIndex((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV, qfXMrWoookIQhOQpopYlASCBtTYQ_0.MaxScaleIndex);
-		SetSelectedIndex((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA, qfXMrWoookIQhOQpopYlASCBtTYQ_0.MinScaleIndex);
-		SetValue(qVdNKnNwiSnpVRvjRMInNORAKxEh, (decimal)qfXMrWoookIQhOQpopYlASCBtTYQ_0.Width);
-		SetChecked(YFAvuVikjEUFzRBzeAbgnjcGytRQ, qfXMrWoookIQhOQpopYlASCBtTYQ_0.PlotNegative);
-		SetText((Control)zNApSNfRBzJELMOFIDRrffKnyCcD, qfXMrWoookIQhOQpopYlASCBtTYQ_0.ShortCode);
-		if (IsNullOrEmpty2(GetText((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH)))
+		DVHsLcahERuLGNlTOYGjqCKYklKJ.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Enabled;
+		((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Color;
+		((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LeftRightIndex;
+		((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LinLogIndex;
+		((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MaxScaleIndex;
+		((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MinScaleIndex;
+		qVdNKnNwiSnpVRvjRMInNORAKxEh.Value = ((decimal)qfXMrWoookIQhOQpopYlASCBtTYQ_0.Width);
+		YFAvuVikjEUFzRBzeAbgnjcGytRQ.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.PlotNegative;
+		((Control)zNApSNfRBzJELMOFIDRrffKnyCcD).Text = qfXMrWoookIQhOQpopYlASCBtTYQ_0.ShortCode;
+		if (string.IsNullOrEmpty(((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text))
 		{
-			SetText((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH, "0.000");
-			SetText((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA, string.Empty);
+			((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = "0.000";
+			((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA).Text = string.Empty;
 		}
 		UpdateControlVisibility();
 	}
@@ -279,29 +279,29 @@ public class TraceSettingsRow : UserControl
 			udSuJHUADaGVxfXxVNEOKvhyxbBP.ShortCode = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
 			AppSettings.Charts.Add(udSuJHUADaGVxfXxVNEOKvhyxbBP);
 		}
-		SetText((Control)zNApSNfRBzJELMOFIDRrffKnyCcD, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode);
-		SetText((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH, UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true));
-		SetText((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA, string_);
+		((Control)zNApSNfRBzJELMOFIDRrffKnyCcD).Text = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
+		((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true);
+		((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA).Text = string_;
 		UpdateControlVisibility();
 	}
 
 	private void UpdateControlVisibility()
 	{
-		if (StringEquals(Identity, "Frequency"))
+		if ((Identity == "Frequency"))
 		{
-			SetVisible((Control)DVHsLcahERuLGNlTOYGjqCKYklKJ, bool_0: false);
-			SetVisible((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU, bool_0: false);
-			SetVisible((Control)MXODfLIeXMxbTdeODWjUfZwAzsuv, bool_0: false);
-			SetVisible((Control)LLGwUjRTfwdUZnnFcrMMABRQfJzt, bool_0: false);
-			SetVisible((Control)RIkcagckyFcSrAqQGiNxooSxeyiV, bool_0: false);
-			SetVisible((Control)spdAfnsdmNDFEGDxckxHjTMeeqgsA, bool_0: false);
-			SetVisible((Control)qVdNKnNwiSnpVRvjRMInNORAKxEh, bool_0: false);
-			SetVisible((Control)FcrAKWEfsCkLwgKqgpdPPnGJqXVHB, bool_0: true);
-			SetVisible((Control)iDKpVCBuheSuSlBKIvOJxrtoaxLJ, bool_0: true);
-			SetVisible((Control)zdaoGmBhADZACWGHJijFyUBjhbhA, bool_0: true);
-			SetVisible((Control)TLVrTGLwslMAIlvsRqFyYSmKwRrV, bool_0: true);
-			SetVisible((Control)kMUdLnGGLnwcOSuPjsHOrBeTeyDbA, bool_0: true);
-			SetVisible((Control)vOXUgIvImKibVIbDhcNJbSoiDpab, bool_0: true);
+			((Control)DVHsLcahERuLGNlTOYGjqCKYklKJ).Visible = false;
+			((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).Visible = false;
+			((Control)MXODfLIeXMxbTdeODWjUfZwAzsuv).Visible = false;
+			((Control)LLGwUjRTfwdUZnnFcrMMABRQfJzt).Visible = false;
+			((Control)RIkcagckyFcSrAqQGiNxooSxeyiV).Visible = false;
+			((Control)spdAfnsdmNDFEGDxckxHjTMeeqgsA).Visible = false;
+			((Control)qVdNKnNwiSnpVRvjRMInNORAKxEh).Visible = false;
+			((Control)FcrAKWEfsCkLwgKqgpdPPnGJqXVHB).Visible = true;
+			((Control)iDKpVCBuheSuSlBKIvOJxrtoaxLJ).Visible = true;
+			((Control)zdaoGmBhADZACWGHJijFyUBjhbhA).Visible = true;
+			((Control)TLVrTGLwslMAIlvsRqFyYSmKwRrV).Visible = true;
+			((Control)kMUdLnGGLnwcOSuPjsHOrBeTeyDbA).Visible = true;
+			((Control)vOXUgIvImKibVIbDhcNJbSoiDpab).Visible = true;
 		}
 	}
 
@@ -320,14 +320,14 @@ public class TraceSettingsRow : UserControl
 
 	private void OnColorClick(object sender, EventArgs e)
 	{
-		ColorDialog colorDialog = CreateColorDialog();
+		ColorDialog colorDialog = new ColorDialog();
 		try
 		{
-			SetColor(colorDialog, GetBackColor((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU));
-			if (ShowDialog2((CommonDialog)colorDialog) == DialogResult.OK)
+			colorDialog.Color = ((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor;
+			if (((CommonDialog)colorDialog).ShowDialog() == DialogResult.OK)
 			{
-				SetBackColor((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU, GetColor(colorDialog));
-				udSuJHUADaGVxfXxVNEOKvhyxbBP.Color = GetColor(colorDialog);
+				((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor = colorDialog.Color;
+				udSuJHUADaGVxfXxVNEOKvhyxbBP.Color = colorDialog.Color;
 				NotifySettingsChanged();
 			}
 		}
@@ -335,7 +335,7 @@ public class TraceSettingsRow : UserControl
 		{
 			if (colorDialog != null)
 			{
-				DisposeObject((IDisposable)colorDialog);
+				((IDisposable)colorDialog).Dispose();
 			}
 		}
 	}
@@ -344,35 +344,35 @@ public class TraceSettingsRow : UserControl
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = CreateContainer();
-		zNApSNfRBzJELMOFIDRrffKnyCcD = CreateLabel();
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH = CreateLabel();
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA = CreateLabel();
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU = CreatePictureBox();
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA = CreateComboBox();
-		RIkcagckyFcSrAqQGiNxooSxeyiV = CreateComboBox();
-		DVHsLcahERuLGNlTOYGjqCKYklKJ = CreateCheckBox();
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt = CreateComboBox();
-		MXODfLIeXMxbTdeODWjUfZwAzsuv = CreateComboBox();
-		qVdNKnNwiSnpVRvjRMInNORAKxEh = CreateNumericUpDown();
-		zdaoGmBhADZACWGHJijFyUBjhbhA = CreateLabel();
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ = CreateLabel();
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV = CreateLabel();
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB = CreateLabel();
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA = CreateLabel();
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ = CreateCheckBox();
-		vOXUgIvImKibVIbDhcNJbSoiDpab = CreateLabel();
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = CreateToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
-		BeginInit2((ISupportInitialize)ccwNdEAUNYDqGbPJfijiBtAlpoJU);
-		BeginInit2((ISupportInitialize)qVdNKnNwiSnpVRvjRMInNORAKxEh);
-		SuspendLayout2((Control)this);
+		IFZNpzLrrzrOgYPzIrCsfknISoCu = new Container();
+		zNApSNfRBzJELMOFIDRrffKnyCcD = new Label();
+		ZzUCNUjLfqLAMIdXYuqSuedrAsgH = new Label();
+		FOdcmyhapMIGhIDQCoxfvGOSefEZA = new Label();
+		ccwNdEAUNYDqGbPJfijiBtAlpoJU = new PictureBox();
+		spdAfnsdmNDFEGDxckxHjTMeeqgsA = new ComboBox();
+		RIkcagckyFcSrAqQGiNxooSxeyiV = new ComboBox();
+		DVHsLcahERuLGNlTOYGjqCKYklKJ = new CheckBox();
+		LLGwUjRTfwdUZnnFcrMMABRQfJzt = new ComboBox();
+		MXODfLIeXMxbTdeODWjUfZwAzsuv = new ComboBox();
+		qVdNKnNwiSnpVRvjRMInNORAKxEh = new NumericUpDown();
+		zdaoGmBhADZACWGHJijFyUBjhbhA = new Label();
+		iDKpVCBuheSuSlBKIvOJxrtoaxLJ = new Label();
+		TLVrTGLwslMAIlvsRqFyYSmKwRrV = new Label();
+		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB = new Label();
+		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA = new Label();
+		YFAvuVikjEUFzRBzeAbgnjcGytRQ = new CheckBox();
+		vOXUgIvImKibVIbDhcNJbSoiDpab = new Label();
+		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = new ToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
+		((ISupportInitialize)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BeginInit();
+		((ISupportInitialize)qVdNKnNwiSnpVRvjRMInNORAKxEh).BeginInit();
+		((Control)this).SuspendLayout();
 		zNApSNfRBzJELMOFIDRrffKnyCcD.Location = new Point(13, 3);
 		zNApSNfRBzJELMOFIDRrffKnyCcD.Name = "labelDesc";
 		zNApSNfRBzJELMOFIDRrffKnyCcD.Size = new Size(49, 23);
@@ -527,175 +527,5 @@ public class TraceSettingsRow : UserControl
 		((ISupportInitialize)qVdNKnNwiSnpVRvjRMInNORAKxEh).EndInit();
 		ResumeLayout(performLayout: false);
 		PerformLayout();
-	}
-
-	internal static ComboBox.ObjectCollection GetItems(ComboBox comboBox_0)
-	{
-		return comboBox_0.Items;
-	}
-
-	internal static void AddRange2(ComboBox.ObjectCollection objectCollection_0, object[] object_0)
-	{
-		objectCollection_0.AddRange(object_0);
-	}
-
-	internal static void SetSelectedIndex(ListControl listControl_0, int int_0)
-	{
-		listControl_0.SelectedIndex = int_0;
-	}
-
-	internal static int Add2(ComboBox.ObjectCollection objectCollection_0, object object_0)
-	{
-		return objectCollection_0.Add(object_0);
-	}
-
-	internal static bool GetChecked(CheckBox checkBox_0)
-	{
-		return checkBox_0.Checked;
-	}
-
-	internal static int GetSelectedIndex(ListControl listControl_0)
-	{
-		return listControl_0.SelectedIndex;
-	}
-
-	internal static object GetSelectedItem(ComboBox comboBox_0)
-	{
-		return comboBox_0.SelectedItem;
-	}
-
-	internal static decimal GetValue(NumericUpDown numericUpDown_0)
-	{
-		return numericUpDown_0.Value;
-	}
-
-	internal static Delegate Combine2(Delegate delegate_0, Delegate delegate_1)
-	{
-		return Delegate.Combine(delegate_0, delegate_1);
-	}
-
-	internal static Delegate Remove2(Delegate delegate_0, Delegate delegate_1)
-	{
-		return Delegate.Remove(delegate_0, delegate_1);
-	}
-
-	internal static string ToString2(object object_0)
-	{
-		return object_0.ToString();
-	}
-
-	internal static bool StringEquals(string string_0, string string_1)
-	{
-		return string_0 == string_1;
-	}
-
-	internal static Color GetBackColor(Control control_0)
-	{
-		return control_0.BackColor;
-	}
-
-	internal static void SetChecked(CheckBox checkBox_0, bool bool_0)
-	{
-		checkBox_0.Checked = bool_0;
-	}
-
-	internal static void SetBackColor(Control control_0, Color color_0)
-	{
-		control_0.BackColor = color_0;
-	}
-
-	internal static void SetValue(NumericUpDown numericUpDown_0, decimal decimal_0)
-	{
-		numericUpDown_0.Value = decimal_0;
-	}
-
-	internal static void SetText(Control control_0, string string_0)
-	{
-		control_0.Text = string_0;
-	}
-
-	internal static string GetText(Control control_0)
-	{
-		return control_0.Text;
-	}
-
-	internal static bool IsNullOrEmpty2(string string_0)
-	{
-		return string.IsNullOrEmpty(string_0);
-	}
-
-	internal static void SetVisible(Control control_0, bool bool_0)
-	{
-		control_0.Visible = bool_0;
-	}
-
-	internal static ColorDialog CreateColorDialog()
-	{
-		return new ColorDialog();
-	}
-
-	internal static void SetColor(ColorDialog colorDialog_0, Color color_0)
-	{
-		colorDialog_0.Color = color_0;
-	}
-
-	internal static DialogResult ShowDialog2(CommonDialog commonDialog_0)
-	{
-		return commonDialog_0.ShowDialog();
-	}
-
-	internal static Color GetColor(ColorDialog colorDialog_0)
-	{
-		return colorDialog_0.Color;
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static Container CreateContainer()
-	{
-		return new Container();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static PictureBox CreatePictureBox()
-	{
-		return new PictureBox();
-	}
-
-	internal static ComboBox CreateComboBox()
-	{
-		return new ComboBox();
-	}
-
-	internal static CheckBox CreateCheckBox()
-	{
-		return new CheckBox();
-	}
-
-	internal static NumericUpDown CreateNumericUpDown()
-	{
-		return new NumericUpDown();
-	}
-
-	internal static ToolTip CreateToolTip(IContainer icontainer_0)
-	{
-		return new ToolTip(icontainer_0);
-	}
-
-	internal static void BeginInit2(ISupportInitialize isupportInitialize_0)
-	{
-		isupportInitialize_0.BeginInit();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
 	}
 }

@@ -21,18 +21,18 @@ internal class DeviceStatusView : UserControl
 	public void UpdateView(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0)
 	{
 		xrjKLQQuBftEdGWZGIAiDpnOidABA = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
-		Start2(CAoDmEIGVlEgFDcEpcotoLNTKRZL);
+		CAoDmEIGVlEgFDcEpcotoLNTKRZL.Start();
 	}
 
 	private void OnStatusTimerTick(object sender, EventArgs e)
 	{
 		if (xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
 		{
-			SetText((Control)MaofikGfntnCFvkvZncVKYIDCzTbA, "Device available");
+			((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Text = "Device available";
 		}
 		else
 		{
-			SetText((Control)MaofikGfntnCFvkvZncVKYIDCzTbA, "Device not available");
+			((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Text = "Device not available";
 		}
 	}
 
@@ -40,18 +40,18 @@ internal class DeviceStatusView : UserControl
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = CreateContainer();
-		MaofikGfntnCFvkvZncVKYIDCzTbA = CreateLabel();
-		CAoDmEIGVlEgFDcEpcotoLNTKRZL = CreateTimer(IFZNpzLrrzrOgYPzIrCsfknISoCu);
-		SuspendLayout2((Control)this);
-		SetAnchor((Control)MaofikGfntnCFvkvZncVKYIDCzTbA, AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
+		IFZNpzLrrzrOgYPzIrCsfknISoCu = new Container();
+		MaofikGfntnCFvkvZncVKYIDCzTbA = new Label();
+		CAoDmEIGVlEgFDcEpcotoLNTKRZL = new Timer(IFZNpzLrrzrOgYPzIrCsfknISoCu);
+		((Control)this).SuspendLayout();
+		((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
 		MaofikGfntnCFvkvZncVKYIDCzTbA.Location = new Point(12, 16);
 		MaofikGfntnCFvkvZncVKYIDCzTbA.Name = "labelInfo";
 		MaofikGfntnCFvkvZncVKYIDCzTbA.Size = new Size(202, 150);
@@ -65,45 +65,5 @@ internal class DeviceStatusView : UserControl
 		base.Name = "DeviceInfo";
 		base.Size = new Size(183, 125);
 		ResumeLayout(performLayout: false);
-	}
-
-	internal static void Start2(Timer timer_0)
-	{
-		timer_0.Start();
-	}
-
-	internal static void SetText(Control control_0, string string_0)
-	{
-		control_0.Text = string_0;
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static Container CreateContainer()
-	{
-		return new Container();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static Timer CreateTimer(IContainer icontainer_0)
-	{
-		return new Timer(icontainer_0);
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SetAnchor(Control control_0, AnchorStyles anchorStyles_0)
-	{
-		control_0.Anchor = anchorStyles_0;
 	}
 }

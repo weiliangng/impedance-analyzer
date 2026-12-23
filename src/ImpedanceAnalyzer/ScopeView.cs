@@ -20,9 +20,9 @@ public class ScopeView : UserControl
 		}
 	}
 
-	private Bitmap DHIiCEIexJZzMsfFHpVJGCqKDxlHA = CreateBitmap(10, 10);
+	private Bitmap DHIiCEIexJZzMsfFHpVJGCqKDxlHA = new Bitmap(10, 10);
 
-	private object tTbcpxGVzKfsKayzLpWakCsMSkLAA = CreateObject();
+	private object tTbcpxGVzKfsKayzLpWakCsMSkLAA = new object();
 
 	private double[] HYGthdlXfDVjiFlnQktuqNNRgZfu;
 
@@ -61,8 +61,8 @@ public class ScopeView : UserControl
 	{
 		InitializeComponent();
 		yMMCBnxWixJCMfhRiTUVepHElmqC = true;
-		SubscribeResize((Control)this, (EventHandler)OnSizeChanged);
-		SubscribeSizeChanged((Control)this, (EventHandler)OnResize);
+		((Control)this).Resize += ((EventHandler)OnSizeChanged);
+		((Control)this).SizeChanged += ((EventHandler)OnResize);
 	}
 
 	public void UpdateView(double[] double_0, double double_1, double double_2)
@@ -111,30 +111,30 @@ public class ScopeView : UserControl
 	{
 		if (DHIiCEIexJZzMsfFHpVJGCqKDxlHA == null)
 		{
-			Graphics graphics = FromHwnd2(method_0());
+			Graphics graphics = Graphics.FromHwnd(method_0());
 			try
 			{
-				Clear2(graphics, Color.White);
+				graphics.Clear(Color.White);
 				return;
 			}
 			finally
 			{
 				if (graphics != null)
 				{
-					DisposeObject((IDisposable)graphics);
+					((IDisposable)graphics).Dispose();
 				}
 			}
 		}
-		Graphics graphics2 = FromHwnd2(method_0());
+		Graphics graphics2 = Graphics.FromHwnd(method_0());
 		try
 		{
-			DrawImageUnscaled2(graphics2, (Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA, Point.Empty);
+			graphics2.DrawImageUnscaled(((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA), Point.Empty);
 		}
 		finally
 		{
 			if (graphics2 != null)
 			{
-				DisposeObject((IDisposable)graphics2);
+				((IDisposable)graphics2).Dispose();
 			}
 		}
 	}
@@ -146,11 +146,11 @@ public class ScopeView : UserControl
 		bool bool_ = false;
 		try
 		{
-			Enter2(object_, ref bool_);
+			Monitor.Enter(object_, ref bool_);
 			Bitmap dHIiCEIexJZzMsfFHpVJGCqKDxlHA = DHIiCEIexJZzMsfFHpVJGCqKDxlHA;
-			if (GetWidth((Control)this) > 0 && GetHeight((Control)this) > 0)
+			if (((Control)this).Width > 0 && ((Control)this).Height > 0)
 			{
-				DHIiCEIexJZzMsfFHpVJGCqKDxlHA = CreateBitmap(GetWidth((Control)this), GetHeight((Control)this));
+				DHIiCEIexJZzMsfFHpVJGCqKDxlHA = new Bitmap(((Control)this).Width, ((Control)this).Height);
 			}
 			else
 			{
@@ -158,14 +158,14 @@ public class ScopeView : UserControl
 			}
 			if (dHIiCEIexJZzMsfFHpVJGCqKDxlHA != null)
 			{
-				DisposeObject2((Image)dHIiCEIexJZzMsfFHpVJGCqKDxlHA);
+				((Image)dHIiCEIexJZzMsfFHpVJGCqKDxlHA).Dispose();
 			}
 		}
 		finally
 		{
 			if (bool_)
 			{
-				Exit2(object_);
+				Monitor.Exit(object_);
 			}
 		}
 		RecalculateAndRedraw();
@@ -178,21 +178,21 @@ public class ScopeView : UserControl
 		bool bool_ = false;
 		try
 		{
-			Enter2(obj, ref bool_);
+			Monitor.Enter(obj, ref bool_);
 			if (DHIiCEIexJZzMsfFHpVJGCqKDxlHA == null)
 			{
 				return;
 			}
-			using Graphics graphics = FromImage2((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA);
-			Clear2(graphics, Color.White);
-			using (Pen pen = CreatePen(Color.Silver))
+			using Graphics graphics = Graphics.FromImage(((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA));
+			graphics.Clear(Color.White);
+			using (Pen pen = new Pen(Color.Silver))
 			{
-				using SolidBrush brush = CreateSolidBrush(PBTISwaUXhkKWKLkWDebfdWDIHHlb);
-				int num = GetHeight((Control)this) / 2;
-				DrawLine2(graphics, pen, 0, GetHeight((Control)this) / 2, GetWidth((Control)this) - 1, GetHeight((Control)this) / 2);
+				using SolidBrush brush = new SolidBrush(PBTISwaUXhkKWKLkWDebfdWDIHHlb);
+				int num = ((Control)this).Height / 2;
+				graphics.DrawLine(pen, 0, (((Control)this).Height / 2), (((Control)this).Width - 1), (((Control)this).Height / 2));
 				string text = UnitFormatter.FormatValue(0.0, 3, 0, bool_0: false, "V", bool_1: false);
-				SizeF sizeF = MeasureString2(graphics, text, GetFont((Control)this));
-				int num2 = GetWidth((Control)this) - (int)(sizeF.Width + 5f);
+				SizeF sizeF = graphics.MeasureString(text, ((Control)this).Font);
+				int num2 = ((Control)this).Width - (int)(sizeF.Width + 5f);
 				graphics.DrawString(text, Font, brush, num2, (float)num - sizeF.Height / 2f);
 				graphics.DrawLine(pen, base.Width / 2, 0, base.Width / 2, base.Height - 1);
 			}
@@ -265,14 +265,14 @@ public class ScopeView : UserControl
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		SuspendLayout2((Control)this);
+		((Control)this).SuspendLayout();
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		base.Name = "ScopeView";
@@ -281,108 +281,8 @@ public class ScopeView : UserControl
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static Bitmap CreateBitmap(int int_0, int int_1)
-	{
-		return new Bitmap(int_0, int_1);
-	}
-
-	internal static object CreateObject()
-	{
-		return new object();
-	}
-
-	internal static void SubscribeResize(Control control_0, EventHandler eventHandler_0)
-	{
-		control_0.Resize += eventHandler_0;
-	}
-
-	internal static void SubscribeSizeChanged(Control control_0, EventHandler eventHandler_0)
-	{
-		control_0.SizeChanged += eventHandler_0;
-	}
-
 	IntPtr method_0()
 	{
 		return base.Handle;
-	}
-
-	internal static Graphics FromHwnd2(IntPtr intptr_0)
-	{
-		return Graphics.FromHwnd(intptr_0);
-	}
-
-	internal static void Clear2(Graphics graphics_0, Color color_0)
-	{
-		graphics_0.Clear(color_0);
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static void DrawImageUnscaled2(Graphics graphics_0, Image image_0, Point point_0)
-	{
-		graphics_0.DrawImageUnscaled(image_0, point_0);
-	}
-
-	internal static void Enter2(object object_0, ref bool bool_0)
-	{
-		Monitor.Enter(object_0, ref bool_0);
-	}
-
-	internal static int GetWidth(Control control_0)
-	{
-		return control_0.Width;
-	}
-
-	internal static int GetHeight(Control control_0)
-	{
-		return control_0.Height;
-	}
-
-	internal static void DisposeObject2(Image image_0)
-	{
-		image_0.Dispose();
-	}
-
-	internal static void Exit2(object object_0)
-	{
-		Monitor.Exit(object_0);
-	}
-
-	internal static Graphics FromImage2(Image image_0)
-	{
-		return Graphics.FromImage(image_0);
-	}
-
-	internal static Pen CreatePen(Color color_0)
-	{
-		return new Pen(color_0);
-	}
-
-	internal static SolidBrush CreateSolidBrush(Color color_0)
-	{
-		return new SolidBrush(color_0);
-	}
-
-	internal static void DrawLine2(Graphics graphics_0, Pen pen_0, int int_0, int int_1, int int_2, int int_3)
-	{
-		graphics_0.DrawLine(pen_0, int_0, int_1, int_2, int_3);
-	}
-
-	internal static Font GetFont(Control control_0)
-	{
-		return control_0.Font;
-	}
-
-	internal static SizeF MeasureString2(Graphics graphics_0, string string_0, Font font_0)
-	{
-		return graphics_0.MeasureString(string_0, font_0);
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
 	}
 }

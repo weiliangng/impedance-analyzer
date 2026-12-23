@@ -28,22 +28,17 @@ public class LcrMeasurementWorker
 
 		internal bool IsDutVoltageItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "DutVoltagePeakPeak");
+			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak");
 		}
 
 		internal bool IsImpedanceItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "Impedance");
+			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Impedance");
 		}
 
 		internal bool IsSeriesResistanceItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "SeriesResistance");
-		}
-
-		internal static bool StringEquals(string string_0, string string_1)
-		{
-			return string_0 == string_1;
+			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "SeriesResistance");
 		}
 	}
 
@@ -92,14 +87,14 @@ public class LcrMeasurementWorker
 			bool bool_ = false;
 			try
 			{
-				Enter2((object)this, ref bool_);
+				Monitor.Enter(((object)this), ref bool_);
 				return FFgONVYzPLCkDYHAtXTszhnvNJGe;
 			}
 			finally
 			{
 				if (bool_)
 				{
-					Exit2((object)this);
+					Monitor.Exit(((object)this));
 				}
 			}
 		}
@@ -108,14 +103,14 @@ public class LcrMeasurementWorker
 			bool bool_ = false;
 			try
 			{
-				Enter2((object)this, ref bool_);
+				Monitor.Enter(((object)this), ref bool_);
 				FFgONVYzPLCkDYHAtXTszhnvNJGe = value;
 			}
 			finally
 			{
 				if (bool_)
 				{
-					Exit2((object)this);
+					Monitor.Exit(((object)this));
 				}
 			}
 		}
@@ -128,14 +123,14 @@ public class LcrMeasurementWorker
 			bool bool_ = false;
 			try
 			{
-				Enter2((object)this, ref bool_);
+				Monitor.Enter(((object)this), ref bool_);
 				return GDAboUIpLQptoAZHUKiLZAvNldEoA;
 			}
 			finally
 			{
 				if (bool_)
 				{
-					Exit2((object)this);
+					Monitor.Exit(((object)this));
 				}
 			}
 		}
@@ -144,14 +139,14 @@ public class LcrMeasurementWorker
 			bool bool_ = false;
 			try
 			{
-				Enter2((object)this, ref bool_);
+				Monitor.Enter(((object)this), ref bool_);
 				GDAboUIpLQptoAZHUKiLZAvNldEoA = value;
 			}
 			finally
 			{
 				if (bool_)
 				{
-					Exit2((object)this);
+					Monitor.Exit(((object)this));
 				}
 			}
 		}
@@ -167,7 +162,7 @@ public class LcrMeasurementWorker
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Combine2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler value2 = (EventHandler)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -180,7 +175,7 @@ public class LcrMeasurementWorker
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Remove2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler value2 = (EventHandler)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -197,7 +192,7 @@ public class LcrMeasurementWorker
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Combine2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -210,7 +205,7 @@ public class LcrMeasurementWorker
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Remove2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -250,7 +245,7 @@ public class LcrMeasurementWorker
 		bool bool_ = false;
 		try
 		{
-			Enter2((object)this, ref bool_);
+			Monitor.Enter(((object)this), ref bool_);
 			if (KGYBftdAKYaYCsEIQWJOZwZAswom)
 			{
 				MwzePkGqElZFAYMtqZpKptECYXoA = true;
@@ -260,7 +255,7 @@ public class LcrMeasurementWorker
 		{
 			if (bool_)
 			{
-				Exit2((object)this);
+				Monitor.Exit(((object)this));
 			}
 		}
 	}
@@ -270,10 +265,10 @@ public class LcrMeasurementWorker
 		bool bool_ = false;
 		try
 		{
-			Enter2((object)this, ref bool_);
+			Monitor.Enter(((object)this), ref bool_);
 			if (KGYBftdAKYaYCsEIQWJOZwZAswom)
 			{
-				throw CreateException("Measurement already running");
+				throw new Exception("Measurement already running");
 			}
 			KGYBftdAKYaYCsEIQWJOZwZAswom = true;
 		}
@@ -281,14 +276,14 @@ public class LcrMeasurementWorker
 		{
 			if (bool_)
 			{
-				Exit2((object)this);
+				Monitor.Exit(((object)this));
 			}
 		}
 		StatusBarHelper.SetStatusText("Preparing for measurement");
-		mVeuQeXZyhELTuUGIiitkGNTQUWy = CreateThread((ThreadStart)RunMeasurement);
-		SetName(mVeuQeXZyhELTuUGIiitkGNTQUWy, "Measurement Worker");
-		SetIsBackground(mVeuQeXZyhELTuUGIiitkGNTQUWy, bool_0: true);
-		Start2(mVeuQeXZyhELTuUGIiitkGNTQUWy);
+		mVeuQeXZyhELTuUGIiitkGNTQUWy = new Thread(((ThreadStart)RunMeasurement));
+		mVeuQeXZyhELTuUGIiitkGNTQUWy.Name = "Measurement Worker";
+		mVeuQeXZyhELTuUGIiitkGNTQUWy.IsBackground = true;
+		mVeuQeXZyhELTuUGIiitkGNTQUWy.Start();
 	}
 
 	private void RunMeasurement()
@@ -313,10 +308,10 @@ public class LcrMeasurementWorker
 					num2 = xrjKLQQuBftEdGWZGIAiDpnOidABA.UpdateAnalogOut(0, num, aHObJCevTxesdCNKgZOLKlsmpYtub);
 					double double_ = GetMaxSampleRate(num2, EwChcAbuhbEChiQgwCtgXGIwFmOYA);
 					double num3 = xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogInFrequency(double_, WYRjczePiuyJEBRvtQYlgYZsPRqp, 0.0);
-					StatusBarHelper.SetStatusText(ConcatStrings("Freq: ", UnitFormatter.FormatValue(num2, 3, 0, bool_0: true, "Hz", bool_1: true), ", Shunt: ", UnitFormatter.FormatValue(poJsSqyBlnAmNZjSPjMdxNvjBMbu, 3, 0, bool_0: true, "\u03a9", bool_1: true)));
+					StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(num2, 3, 0, bool_0: true, "Hz", bool_1: true) + ", Shunt: " + UnitFormatter.FormatValue(poJsSqyBlnAmNZjSPjMdxNvjBMbu, 3, 0, bool_0: true, "\u03a9", bool_1: true)));
 					List<double[]> list = AcquireAveragedSamples(num2, num3);
 					tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = ComputeSeriesFromSamples(list[0], list[1], num3, num2);
-					double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => onOHHNVGcenAceDUWqdCbFXKSdgt.StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "DutVoltagePeakPeak")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+					double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 					gQoBAKAlGtmXHlVWDfuCMdfPDJgyA *= 8.0;
 					double num4 = num;
 					double num5 = ukZnTBlpHahDNLHiANLqoqBklWEj;
@@ -350,8 +345,8 @@ public class LcrMeasurementWorker
 						continue;
 					}
 					int num6 = 2;
-					double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => onOHHNVGcenAceDUWqdCbFXKSdgt.StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "Impedance")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
-					_ = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => onOHHNVGcenAceDUWqdCbFXKSdgt.StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "SeriesResistance")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+					double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Impedance")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+					_ = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "SeriesResistance")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 					GdnvEtEOfONOqLojyXDkERJSUQKe = gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2;
 					if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 >= AppSettings.Main.Shunt1Limit)
 					{
@@ -402,8 +397,8 @@ public class LcrMeasurementWorker
 	{
 		List<double[]> list = xrjKLQQuBftEdGWZGIAiDpnOidABA.ReadAnalogInSamples(WYRjczePiuyJEBRvtQYlgYZsPRqp, 2);
 		double[] array = new double[WYRjczePiuyJEBRvtQYlgYZsPRqp];
-		Max2((IEnumerable<double>)list[1]);
-		Min2((IEnumerable<double>)list[1]);
+		((IEnumerable<double>)list[1]).Max();
+		((IEnumerable<double>)list[1]).Min();
 		double num = 1.0;
 		if (num <= 1.0)
 		{
@@ -416,9 +411,9 @@ public class LcrMeasurementWorker
 			for (int i = 1; (double)i < num; i++)
 			{
 				xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogInFrequency(double_1, WYRjczePiuyJEBRvtQYlgYZsPRqp, 0.0);
-				Sleep2(20);
+				Thread.Sleep(20);
 				list2.Add(xrjKLQQuBftEdGWZGIAiDpnOidABA.ReadAnalogInSamples(WYRjczePiuyJEBRvtQYlgYZsPRqp, 2));
-				Sleep2(20);
+				Thread.Sleep(20);
 			}
 			for (int j = 0; (double)j < num; j++)
 			{
@@ -516,8 +511,8 @@ public class LcrMeasurementWorker
 		for (int i = 0; i < num2; i++)
 		{
 			double double_4 = (double)(i * 2) * Math.PI * double_3 / double_2;
-			array5[0] = Cos2(double_4);
-			array5[1] = Sin2(double_4);
+			array5[0] = Math.Cos(double_4);
+			array5[1] = Math.Sin(double_4);
 			array5[2] = 1.0;
 			for (int j = 0; j < num; j++)
 			{
@@ -625,9 +620,9 @@ public class LcrMeasurementWorker
 			int num2 = i;
 			for (int j = i; j < int_0; j++)
 			{
-				if (Abs2(double_0[j, i]) > num)
+				if (Math.Abs(double_0[j, i]) > num)
 				{
-					num = Abs2(double_0[j, i]);
+					num = Math.Abs(double_0[j, i]);
 					num2 = j;
 				}
 			}
@@ -660,85 +655,5 @@ public class LcrMeasurementWorker
 				}
 			}
 		}
-	}
-
-	internal static Delegate Combine2(Delegate delegate_0, Delegate delegate_1)
-	{
-		return Delegate.Combine(delegate_0, delegate_1);
-	}
-
-	internal static Delegate Remove2(Delegate delegate_0, Delegate delegate_1)
-	{
-		return Delegate.Remove(delegate_0, delegate_1);
-	}
-
-	internal static void Enter2(object object_0, ref bool bool_0)
-	{
-		Monitor.Enter(object_0, ref bool_0);
-	}
-
-	internal static void Exit2(object object_0)
-	{
-		Monitor.Exit(object_0);
-	}
-
-	internal static Exception CreateException(string string_0)
-	{
-		return new Exception(string_0);
-	}
-
-	internal static Thread CreateThread(ThreadStart threadStart_0)
-	{
-		return new Thread(threadStart_0);
-	}
-
-	internal static void SetName(Thread thread_0, string string_0)
-	{
-		thread_0.Name = string_0;
-	}
-
-	internal static void SetIsBackground(Thread thread_0, bool bool_0)
-	{
-		thread_0.IsBackground = bool_0;
-	}
-
-	internal static void Start2(Thread thread_0)
-	{
-		thread_0.Start();
-	}
-
-	internal static string ConcatStrings(string string_0, string string_1, string string_2, string string_3)
-	{
-		return string_0 + string_1 + string_2 + string_3;
-	}
-
-	internal static double Max2(IEnumerable<double> ienumerable_0)
-	{
-		return ienumerable_0.Max();
-	}
-
-	internal static double Min2(IEnumerable<double> ienumerable_0)
-	{
-		return ienumerable_0.Min();
-	}
-
-	internal static void Sleep2(int int_0)
-	{
-		Thread.Sleep(int_0);
-	}
-
-	internal static double Cos2(double double_0)
-	{
-		return Math.Cos(double_0);
-	}
-
-	internal static double Sin2(double double_0)
-	{
-		return Math.Sin(double_0);
-	}
-
-	internal static double Abs2(double double_0)
-	{
-		return Math.Abs(double_0);
 	}
 }

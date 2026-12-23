@@ -31,40 +31,15 @@ internal static class Program
 
 	internal static void OnUnhandledException(object sender, UnhandledExceptionEventArgs e)
 	{
-		if (GetExceptionObject(e) is Exception exception_)
+		if (e.ExceptionObject is Exception exception_)
 		{
-			Show2(ConcatStrings("Fatal Error: ", GetMessage(exception_)), "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-			Exit2(-1);
+			MessageBox.Show(("Fatal Error: " + exception_.Message), "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Environment.Exit((-1));
 		}
 		else
 		{
-			Show2("Unknown Error", "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-			Exit2(-1);
+			MessageBox.Show("Unknown Error", "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			Environment.Exit((-1));
 		}
-	}
-
-	internal static string ConcatStrings(string string_0, string string_1)
-	{
-		return string_0 + string_1;
-	}
-
-	internal static DialogResult Show2(string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
-	{
-		return MessageBox.Show(string_0, string_1, messageBoxButtons_0, messageBoxIcon_0);
-	}
-
-	internal static void Exit2(int int_0)
-	{
-		Environment.Exit(int_0);
-	}
-
-	internal static object GetExceptionObject(UnhandledExceptionEventArgs unhandledExceptionEventArgs_0)
-	{
-		return unhandledExceptionEventArgs_0.ExceptionObject;
-	}
-
-	internal static string GetMessage(Exception exception_0)
-	{
-		return exception_0.Message;
 	}
 }

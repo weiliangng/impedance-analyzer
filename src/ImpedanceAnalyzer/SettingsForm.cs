@@ -65,12 +65,12 @@ public class SettingsForm : Form
 	{
 		try
 		{
-			AppSettings.Main.Gain = double.Parse(GetText((Control)uBUFjZbMxtotwFqqFsXLaJeHMGKnc));
-			AppSettings.Main.Shunt0 = double.Parse(GetText((Control)DGhrKmJmnzrHiCwvMwumgXWFYCnE));
-			AppSettings.Main.Shunt1 = double.Parse(GetText((Control)huvtCRQCpthcEZeZoEDhKfzdwEFhA));
-			AppSettings.Main.Shunt2 = double.Parse(GetText((Control)fnRbSQwVmNJAQkbBhJjrKCetLsDU));
-			AppSettings.Main.UseActivePlugIn = GetChecked(gYeBdIKQXAygMlhQsbXUqgZfuhlsA);
-			AppSettings.Main.PassiveShunt = double.Parse(GetText((Control)NskCqYuWVreUUKvdIijozlMQNhMO));
+			AppSettings.Main.Gain = double.Parse(((Control)uBUFjZbMxtotwFqqFsXLaJeHMGKnc).Text);
+			AppSettings.Main.Shunt0 = double.Parse(((Control)DGhrKmJmnzrHiCwvMwumgXWFYCnE).Text);
+			AppSettings.Main.Shunt1 = double.Parse(((Control)huvtCRQCpthcEZeZoEDhKfzdwEFhA).Text);
+			AppSettings.Main.Shunt2 = double.Parse(((Control)fnRbSQwVmNJAQkbBhJjrKCetLsDU).Text);
+			AppSettings.Main.UseActivePlugIn = gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Checked;
+			AppSettings.Main.PassiveShunt = double.Parse(((Control)NskCqYuWVreUUKvdIijozlMQNhMO).Text);
 			AppSettings.SaveToConfig();
 			MeasurementEngine.SetCalibrationGain(0, AppSettings.Main.Shunt0);
 			MeasurementEngine.SetCalibrationGain(1, AppSettings.Main.Shunt1);
@@ -78,7 +78,7 @@ public class SettingsForm : Form
 		}
 		catch
 		{
-			Show2("Invalid values", "Impedance Analyzer");
+			MessageBox.Show("Invalid values", "Impedance Analyzer");
 		}
 	}
 
@@ -86,36 +86,36 @@ public class SettingsForm : Form
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		gYeBdIKQXAygMlhQsbXUqgZfuhlsA = CreateRadioButton();
-		zKEDxRenaqKagEkElLNVeNjyIxLM = CreateRadioButton();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
-		NskCqYuWVreUUKvdIijozlMQNhMO = CreateTextBox();
-		EefEenfBPMZFlqMraozVuLzYxPpF = CreateLabel();
-		XcwoPKQtnwObCBuHqCWgfYmCAEUM = CreateLabel();
-		DGhrKmJmnzrHiCwvMwumgXWFYCnE = CreateTextBox();
-		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = CreateLabel();
-		wZFEtrkRijMsJFQlqHyabZcKqOyIA = CreateLabel();
-		huvtCRQCpthcEZeZoEDhKfzdwEFhA = CreateTextBox();
-		IfwRXVmktiFvlHBhuxpHvZRjjJQQ = CreateLabel();
-		NzKeKnvlbiMdynvpmQKqdRDQlLzo = CreateLabel();
-		fnRbSQwVmNJAQkbBhJjrKCetLsDU = CreateTextBox();
-		WTJLuxmszdzOVwnDpLteiPXIVwAC = CreateLabel();
-		oAwNNJtdjcClRqVtuNyEbbIgtjCO = CreateLabel();
-		uBUFjZbMxtotwFqqFsXLaJeHMGKnc = CreateTextBox();
-		xnrIFWRwPTEhjOSpKbSUDfAsXic = CreateLabel();
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = CreatePanel();
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = CreateButton();
-		SuspendLayout2((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		SuspendLayout3((Control)this);
-		SetAutoSize((Control)gYeBdIKQXAygMlhQsbXUqgZfuhlsA, bool_0: true);
-		SetChecked(gYeBdIKQXAygMlhQsbXUqgZfuhlsA, bool_0: true);
+		gYeBdIKQXAygMlhQsbXUqgZfuhlsA = new RadioButton();
+		zKEDxRenaqKagEkElLNVeNjyIxLM = new RadioButton();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = new Label();
+		NskCqYuWVreUUKvdIijozlMQNhMO = new TextBox();
+		EefEenfBPMZFlqMraozVuLzYxPpF = new Label();
+		XcwoPKQtnwObCBuHqCWgfYmCAEUM = new Label();
+		DGhrKmJmnzrHiCwvMwumgXWFYCnE = new TextBox();
+		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = new Label();
+		wZFEtrkRijMsJFQlqHyabZcKqOyIA = new Label();
+		huvtCRQCpthcEZeZoEDhKfzdwEFhA = new TextBox();
+		IfwRXVmktiFvlHBhuxpHvZRjjJQQ = new Label();
+		NzKeKnvlbiMdynvpmQKqdRDQlLzo = new Label();
+		fnRbSQwVmNJAQkbBhJjrKCetLsDU = new TextBox();
+		WTJLuxmszdzOVwnDpLteiPXIVwAC = new Label();
+		oAwNNJtdjcClRqVtuNyEbbIgtjCO = new Label();
+		uBUFjZbMxtotwFqqFsXLaJeHMGKnc = new TextBox();
+		xnrIFWRwPTEhjOSpKbSUDfAsXic = new Label();
+		JNZfOUbtvVuRQKuKZOMBXpsOspFs = new Panel();
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = new Button();
+		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).SuspendLayout();
+		((Control)this).SuspendLayout();
+		((Control)gYeBdIKQXAygMlhQsbXUqgZfuhlsA).AutoSize = true;
+		gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Checked = true;
 		gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Location = new Point(12, 12);
 		gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Name = "radioButtonUsePlugin";
 		gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Size = new Size(181, 21);
@@ -269,70 +269,5 @@ public class SettingsForm : Form
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.ResumeLayout(performLayout: false);
 		ResumeLayout(performLayout: false);
 		PerformLayout();
-	}
-
-	internal static string GetText(Control control_0)
-	{
-		return control_0.Text;
-	}
-
-	internal static bool GetChecked(RadioButton radioButton_0)
-	{
-		return radioButton_0.Checked;
-	}
-
-	internal static DialogResult Show2(string string_0, string string_1)
-	{
-		return MessageBox.Show(string_0, string_1);
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static RadioButton CreateRadioButton()
-	{
-		return new RadioButton();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static TextBox CreateTextBox()
-	{
-		return new TextBox();
-	}
-
-	internal static Panel CreatePanel()
-	{
-		return new Panel();
-	}
-
-	internal static Button CreateButton()
-	{
-		return new Button();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SuspendLayout3(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SetAutoSize(Control control_0, bool bool_0)
-	{
-		control_0.AutoSize = bool_0;
-	}
-
-	internal static void SetChecked(RadioButton radioButton_0, bool bool_0)
-	{
-		radioButton_0.Checked = bool_0;
 	}
 }

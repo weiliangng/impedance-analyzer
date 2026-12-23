@@ -24,7 +24,7 @@ internal class AppImages
 		{
 			if (LnHfcKMboASfUdKLiFWzbyCNmGupA == null)
 			{
-				LnHfcKMboASfUdKLiFWzbyCNmGupA = CreateResourceManager("AppImages", GetAssembly(GetTypeFromHandle2(typeof(AppImages).TypeHandle)));
+				LnHfcKMboASfUdKLiFWzbyCNmGupA = new ResourceManager("AppImages", Type.GetTypeFromHandle(typeof(AppImages).TypeHandle).Assembly);
 			}
 			return LnHfcKMboASfUdKLiFWzbyCNmGupA;
 		}
@@ -39,44 +39,19 @@ internal class AppImages
 		}
 	}
 
-	internal static Bitmap HCiEtrSPbmEXabmKcgGtDJyZInvO => (Bitmap)GetObject2(QlphwfphZmlPwbWSXtSOIqOHSywb, "clear", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap HCiEtrSPbmEXabmKcgGtDJyZInvO => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("clear", dIEDNujxAaepEnTcowYqBmFjUlBJ);
 
-	internal static Bitmap OtIYOJlMtTqErUGmyNTfROjLnoye => (Bitmap)GetObject2(QlphwfphZmlPwbWSXtSOIqOHSywb, "Data-Export", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap OtIYOJlMtTqErUGmyNTfROjLnoye => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("Data-Export", dIEDNujxAaepEnTcowYqBmFjUlBJ);
 
-	internal static Bitmap gkIyvCsNejweNejsYbeBJLpeAfZz => (Bitmap)GetObject2(QlphwfphZmlPwbWSXtSOIqOHSywb, "Data-Export1", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap gkIyvCsNejweNejsYbeBJLpeAfZz => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("Data-Export1", dIEDNujxAaepEnTcowYqBmFjUlBJ);
 
-	internal static Bitmap hCyQvRZxemxgJalGgkgltZqNoPME => (Bitmap)GetObject2(QlphwfphZmlPwbWSXtSOIqOHSywb, "import", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap hCyQvRZxemxgJalGgkgltZqNoPME => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("import", dIEDNujxAaepEnTcowYqBmFjUlBJ);
 
-	internal static Bitmap ixNlSIswdlOIpiZSptxCZnyQMHzl => (Bitmap)GetObject2(QlphwfphZmlPwbWSXtSOIqOHSywb, "ohm", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap ixNlSIswdlOIpiZSptxCZnyQMHzl => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("ohm", dIEDNujxAaepEnTcowYqBmFjUlBJ);
 
-	internal static string tCEkdJeYFAurDqFiINmuYGptbGPK => GetString2(QlphwfphZmlPwbWSXtSOIqOHSywb, "strVersion", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static string tCEkdJeYFAurDqFiINmuYGptbGPK => QlphwfphZmlPwbWSXtSOIqOHSywb.GetString("strVersion", dIEDNujxAaepEnTcowYqBmFjUlBJ);
 
 	internal AppImages()
 	{
-	}
-
-	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
-	{
-		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
-	}
-
-	internal static Assembly GetAssembly(Type type_0)
-	{
-		return type_0.Assembly;
-	}
-
-	internal static ResourceManager CreateResourceManager(string string_0, Assembly assembly_0)
-	{
-		return new ResourceManager(string_0, assembly_0);
-	}
-
-	internal static object GetObject2(ResourceManager resourceManager_0, string string_0, CultureInfo cultureInfo_0)
-	{
-		return resourceManager_0.GetObject(string_0, cultureInfo_0);
-	}
-
-	internal static string GetString2(ResourceManager resourceManager_0, string string_0, CultureInfo cultureInfo_0)
-	{
-		return resourceManager_0.GetString(string_0, cultureInfo_0);
 	}
 }

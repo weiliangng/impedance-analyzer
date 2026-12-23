@@ -37,46 +37,46 @@ public class AboutForm : Form
 
 	private void OnLoad(object sender, EventArgs e)
 	{
-		SetText((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA, ConcatStrings(AboutResources.tCEkdJeYFAurDqFiINmuYGptbGPK, " ", AppInfo.GetVersionText()));
-		SetText((Control)VxeFNPHQfOoPPMeTXCRIagjbFYrbb, string.Empty);
+		((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA).Text = (AboutResources.tCEkdJeYFAurDqFiINmuYGptbGPK + " " + AppInfo.GetVersionText());
+		((Control)VxeFNPHQfOoPPMeTXCRIagjbFYrbb).Text = string.Empty;
 	}
 
 	private void OnReleaseNotesLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		Start2(AppInfo.GetYouTubeUrl());
+		Process.Start(AppInfo.GetYouTubeUrl());
 	}
 
 	private void OnOkClick(object sender, EventArgs e)
 	{
-		SetDialogResult((Form)this, DialogResult.OK);
+		((Form)this).DialogResult = DialogResult.OK;
 	}
 
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		ComponentResourceManager componentResourceManager = CreateComponentResourceManager(GetTypeFromHandle2(typeof(AboutForm).TypeHandle));
-		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = CreateLabel();
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA = CreateLabel();
-		XcwoPKQtnwObCBuHqCWgfYmCAEUM = CreateLabel();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA = CreatePictureBox();
-		tCJhOpfWmsoalOVGCPaCJawkwUIy = CreateButton();
-		orfwpDdgIOKCcfJXQgEsBnZQmMDT = CreateLinkLabel();
-		gooTNcmLqvqfKvojTWLrmPmhNxrQ = CreateSaveFileDialog();
-		EefEenfBPMZFlqMraozVuLzYxPpF = CreateLabel();
-		VxeFNPHQfOoPPMeTXCRIagjbFYrbb = CreateLabel();
-		wZFEtrkRijMsJFQlqHyabZcKqOyIA = CreateLabel();
-		BeginInit2((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA);
-		SuspendLayout2((Control)this);
-		SetAnchor((Control)WlTPYcdegrDaBbNDiHTLyUVWfVnrA, AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right);
+		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(AboutForm).TypeHandle));
+		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = new Label();
+		LKyGsfDwDYYrPeQShBLOyiDiefTEA = new Label();
+		XcwoPKQtnwObCBuHqCWgfYmCAEUM = new Label();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = new Label();
+		eZmccyCSZUaxeidNKuMWWnMlsOKaA = new PictureBox();
+		tCJhOpfWmsoalOVGCPaCJawkwUIy = new Button();
+		orfwpDdgIOKCcfJXQgEsBnZQmMDT = new LinkLabel();
+		gooTNcmLqvqfKvojTWLrmPmhNxrQ = new SaveFileDialog();
+		EefEenfBPMZFlqMraozVuLzYxPpF = new Label();
+		VxeFNPHQfOoPPMeTXCRIagjbFYrbb = new Label();
+		wZFEtrkRijMsJFQlqHyabZcKqOyIA = new Label();
+		((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA).BeginInit();
+		((Control)this).SuspendLayout();
+		((Control)WlTPYcdegrDaBbNDiHTLyUVWfVnrA).Anchor = (AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right);
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Location = new Point(9, 118);
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Name = "label4";
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Size = new Size(739, 135);
@@ -173,80 +173,5 @@ public class AboutForm : Form
 		((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA).EndInit();
 		ResumeLayout(performLayout: false);
 		PerformLayout();
-	}
-
-	internal static string ConcatStrings(string string_0, string string_1, string string_2)
-	{
-		return string_0 + string_1 + string_2;
-	}
-
-	internal static void SetText(Control control_0, string string_0)
-	{
-		control_0.Text = string_0;
-	}
-
-	internal static Process Start2(string string_0)
-	{
-		return Process.Start(string_0);
-	}
-
-	internal static void SetDialogResult(Form form_0, DialogResult dialogResult_0)
-	{
-		form_0.DialogResult = dialogResult_0;
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
-	{
-		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
-	}
-
-	internal static ComponentResourceManager CreateComponentResourceManager(Type type_0)
-	{
-		return new ComponentResourceManager(type_0);
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static PictureBox CreatePictureBox()
-	{
-		return new PictureBox();
-	}
-
-	internal static Button CreateButton()
-	{
-		return new Button();
-	}
-
-	internal static LinkLabel CreateLinkLabel()
-	{
-		return new LinkLabel();
-	}
-
-	internal static SaveFileDialog CreateSaveFileDialog()
-	{
-		return new SaveFileDialog();
-	}
-
-	internal static void BeginInit2(ISupportInitialize isupportInitialize_0)
-	{
-		isupportInitialize_0.BeginInit();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SetAnchor(Control control_0, AnchorStyles anchorStyles_0)
-	{
-		control_0.Anchor = anchorStyles_0;
 	}
 }

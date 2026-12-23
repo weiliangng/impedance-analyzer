@@ -45,30 +45,30 @@ public class LcrModeView : UserControl
 		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceConnected += OnDeviceConnected;
 		if (!xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
 		{
-			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
+			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = false;
 		}
-		Clear2(GetItems(ctttAfZVwRRIgOfIdLcHOXmCPmA));
-		ComboBox.ObjectCollection objectCollection_ = GetItems(ctttAfZVwRRIgOfIdLcHOXmCPmA);
+		ctttAfZVwRRIgOfIdLcHOXmCPmA.Items.Clear();
+		ComboBox.ObjectCollection objectCollection_ = ctttAfZVwRRIgOfIdLcHOXmCPmA.Items;
 		object[] object_ = UnitFormatter.GetFrequencyUnits();
-		AddRange2(objectCollection_, object_);
-		SetSelectedIndex((ListControl)ctttAfZVwRRIgOfIdLcHOXmCPmA, 9);
-		SubscribeSelectedValueChanged((ListControl)ctttAfZVwRRIgOfIdLcHOXmCPmA, (EventHandler)OnFrequencySelectionChanged);
+		objectCollection_.AddRange(object_);
+		((ListControl)ctttAfZVwRRIgOfIdLcHOXmCPmA).SelectedIndex = 9;
+		((ListControl)ctttAfZVwRRIgOfIdLcHOXmCPmA).SelectedValueChanged += ((EventHandler)OnFrequencySelectionChanged);
 	}
 
 	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
 	{
-		Invoke2((Control)this, (Delegate)(Action)delegate
+		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
-			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-		});
+			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = true;
+		}));
 	}
 
 	private void OnDeviceError(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
 	{
-		Invoke2((Control)this, (Delegate)(Action)delegate
+		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
-			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
-		});
+			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = false;
+		}));
 	}
 
 	public void StartMeasurement()
@@ -81,7 +81,7 @@ public class LcrModeView : UserControl
 
 	private void OnFrequencySelectionChanged(object sender, EventArgs e)
 	{
-		if (UnitFormatter.TryParseFrequency(GetText((Control)ctttAfZVwRRIgOfIdLcHOXmCPmA), out var double_) && !(double_ < 1.0 || double_ > 20000000.0) && znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg)
+		if (UnitFormatter.TryParseFrequency(((Control)ctttAfZVwRRIgOfIdLcHOXmCPmA).Text, out var double_) && !(double_ < 1.0 || double_ > 20000000.0) && znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg)
 		{
 			znwbhFrLzHCqUeMHLnLMljdIztOIA.SetFrequency(double_);
 		}
@@ -99,50 +99,50 @@ public class LcrModeView : UserControl
 		{
 			znwbhFrLzHCqUeMHLnLMljdIztOIA.StartMeasurement();
 			znwbhFrLzHCqUeMHLnLMljdIztOIA = null;
-			SetText((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Start");
+			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Text = "Start";
 		}
-		else if (!UnitFormatter.TryParseFrequency(GetText((Control)ctttAfZVwRRIgOfIdLcHOXmCPmA), out double_))
+		else if (!UnitFormatter.TryParseFrequency(((Control)ctttAfZVwRRIgOfIdLcHOXmCPmA).Text, out double_))
 		{
-			Show2("Invalid frequency");
+			MessageBox.Show("Invalid frequency");
 		}
 		else if (!(double_ < 1.0 || double_ > 20000000.0))
 		{
 			znwbhFrLzHCqUeMHLnLMljdIztOIA = new LcrMeasurementWorker(xrjKLQQuBftEdGWZGIAiDpnOidABA, double_, 0, bool_0: true, bool_1: false, bool_2: true, LcrMeasurementWorker.AAgfvRbzePrSXXDPWVVcgwsNgtRX.High);
 			znwbhFrLzHCqUeMHLnLMljdIztOIA.ByyRQiygBtVKCVgMkHlZzmKqAbap += OnMeasurementCompleted;
 			znwbhFrLzHCqUeMHLnLMljdIztOIA.StopMeasurement();
-			SetText((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Stop");
+			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Text = "Stop";
 		}
 		else
 		{
-			Show2("Invalid frequency");
+			MessageBox.Show("Invalid frequency");
 		}
 	}
 
 	private void OnMeasurementCompleted(object object_0, MeasurementCompletedEventArgs ytDSRLKBKLuNwRvxxiOxTQpOARyh_0)
 	{
-		Invoke2((Control)this, (Delegate)(Action)delegate
+		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
 			GoajtkaNHpGQViHckBgdlrPEUSrp.UpdateView(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
-		});
+		}));
 	}
 
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
-		ctttAfZVwRRIgOfIdLcHOXmCPmA = CreateComboBox();
-		colWeUfLDkMQMkqhHwbYcRQdSIBi = CreateButton();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = new Label();
+		ctttAfZVwRRIgOfIdLcHOXmCPmA = new ComboBox();
+		colWeUfLDkMQMkqhHwbYcRQdSIBi = new Button();
 		GoajtkaNHpGQViHckBgdlrPEUSrp = new LcrDataGrid();
-		SuspendLayout2((Control)this);
-		SetAutoSize((Control)hynTgjagoXrizrkJvqgPyaNCwOAu, bool_0: true);
+		((Control)this).SuspendLayout();
+		((Control)hynTgjagoXrizrkJvqgPyaNCwOAu).AutoSize = true;
 		hynTgjagoXrizrkJvqgPyaNCwOAu.Location = new Point(33, 23);
 		hynTgjagoXrizrkJvqgPyaNCwOAu.Name = "label1";
 		hynTgjagoXrizrkJvqgPyaNCwOAu.Size = new Size(79, 17);
@@ -185,92 +185,12 @@ public class LcrModeView : UserControl
 	[CompilerGenerated]
 	private void EnableStartButton()
 	{
-		SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+		((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = true;
 	}
 
 	[CompilerGenerated]
 	private void DisableStartButton()
 	{
-		SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
-	}
-
-	internal static void SetEnabled(Control control_0, bool bool_0)
-	{
-		control_0.Enabled = bool_0;
-	}
-
-	internal static ComboBox.ObjectCollection GetItems(ComboBox comboBox_0)
-	{
-		return comboBox_0.Items;
-	}
-
-	internal static void Clear2(ComboBox.ObjectCollection objectCollection_0)
-	{
-		objectCollection_0.Clear();
-	}
-
-	internal static void AddRange2(ComboBox.ObjectCollection objectCollection_0, object[] object_0)
-	{
-		objectCollection_0.AddRange(object_0);
-	}
-
-	internal static void SetSelectedIndex(ListControl listControl_0, int int_0)
-	{
-		listControl_0.SelectedIndex = int_0;
-	}
-
-	internal static void SubscribeSelectedValueChanged(ListControl listControl_0, EventHandler eventHandler_0)
-	{
-		listControl_0.SelectedValueChanged += eventHandler_0;
-	}
-
-	internal static object Invoke2(Control control_0, Delegate delegate_0)
-	{
-		return control_0.Invoke(delegate_0);
-	}
-
-	internal static string GetText(Control control_0)
-	{
-		return control_0.Text;
-	}
-
-	internal static void SetText(Control control_0, string string_0)
-	{
-		control_0.Text = string_0;
-	}
-
-	internal static DialogResult Show2(string string_0)
-	{
-		return MessageBox.Show(string_0);
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static ComboBox CreateComboBox()
-	{
-		return new ComboBox();
-	}
-
-	internal static Button CreateButton()
-	{
-		return new Button();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SetAutoSize(Control control_0, bool bool_0)
-	{
-		control_0.AutoSize = bool_0;
+		((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = false;
 	}
 }

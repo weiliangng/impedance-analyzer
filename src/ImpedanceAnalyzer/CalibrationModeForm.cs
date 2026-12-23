@@ -62,35 +62,35 @@ public class CalibrationModeForm : Form
 	private void OnOpenShortCalibrationClick(object sender, EventArgs e)
 	{
 		alvMZOXaCcEahkYSDErRQEEEGVSSA = true;
-		SetDialogResult((Form)this, DialogResult.OK);
+		((Form)this).DialogResult = DialogResult.OK;
 	}
 
 	private void OnOpenShortRefCalibrationClick(object sender, EventArgs e)
 	{
 		NXESxCZjFIjtdNYdRDlHnBUSUyOc = true;
-		SetDialogResult((Form)this, DialogResult.OK);
+		((Form)this).DialogResult = DialogResult.OK;
 	}
 
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		rSynsIBdYErXyOzptJKUMlzOVqjx = CreateButton();
-		PAcWYEJznnJhjolgxdbvcSrqnWyI = CreateButton();
-		JOWChqfjrzwjOjHYHhfGvLOrFcvIA = CreateButton();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = CreatePanel();
-		SuspendLayout2((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		SuspendLayout3((Control)this);
-		SetBackColor((Control)rSynsIBdYErXyOzptJKUMlzOVqjx, Color.White);
-		SetFlatStyle((ButtonBase)rSynsIBdYErXyOzptJKUMlzOVqjx, FlatStyle.Flat);
+		rSynsIBdYErXyOzptJKUMlzOVqjx = new Button();
+		PAcWYEJznnJhjolgxdbvcSrqnWyI = new Button();
+		JOWChqfjrzwjOjHYHhfGvLOrFcvIA = new Button();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = new Label();
+		JNZfOUbtvVuRQKuKZOMBXpsOspFs = new Panel();
+		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).SuspendLayout();
+		((Control)this).SuspendLayout();
+		((Control)rSynsIBdYErXyOzptJKUMlzOVqjx).BackColor = Color.White;
+		((ButtonBase)rSynsIBdYErXyOzptJKUMlzOVqjx).FlatStyle = FlatStyle.Flat;
 		rSynsIBdYErXyOzptJKUMlzOVqjx.Location = new Point(12, 12);
 		rSynsIBdYErXyOzptJKUMlzOVqjx.Name = "buttonOpenShort";
 		rSynsIBdYErXyOzptJKUMlzOVqjx.Size = new Size(408, 39);
@@ -148,50 +148,5 @@ public class CalibrationModeForm : Form
 		Text = "Calibration";
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.ResumeLayout(performLayout: false);
 		ResumeLayout(performLayout: false);
-	}
-
-	internal static void SetDialogResult(Form form_0, DialogResult dialogResult_0)
-	{
-		form_0.DialogResult = dialogResult_0;
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static Button CreateButton()
-	{
-		return new Button();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static Panel CreatePanel()
-	{
-		return new Panel();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SuspendLayout3(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SetBackColor(Control control_0, Color color_0)
-	{
-		control_0.BackColor = color_0;
-	}
-
-	internal static void SetFlatStyle(ButtonBase buttonBase_0, FlatStyle flatStyle_0)
-	{
-		buttonBase_0.FlatStyle = flatStyle_0;
 	}
 }

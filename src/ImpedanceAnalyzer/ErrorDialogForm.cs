@@ -24,7 +24,7 @@ public class ErrorDialogForm : Form
 	{
 		set
 		{
-			SetText((Control)WtSZlXgmEcmeEBYIZrLjETrFhZcS, value);
+			((Control)WtSZlXgmEcmeEBYIZrLjETrFhZcS).Text = value;
 		}
 	}
 
@@ -35,35 +35,35 @@ public class ErrorDialogForm : Form
 
 	private void OnLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		Start2(AppInfo.GetYouTubeUrl());
+		Process.Start(AppInfo.GetYouTubeUrl());
 	}
 
 	private void OnSecondLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		Start2(AppInfo.GetYouTubeUrl());
+		Process.Start(AppInfo.GetYouTubeUrl());
 	}
 
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		ComponentResourceManager componentResourceManager = CreateComponentResourceManager(GetTypeFromHandle2(typeof(ErrorDialogForm).TypeHandle));
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA = CreatePictureBox();
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = CreatePanel();
-		WClCYWQRSrYtwruZPiMyYNfafSkB = CreateLinkLabel();
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf = CreateLinkLabel();
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = CreateButton();
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS = CreateLabel();
-		BeginInit2((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA);
-		SuspendLayout2((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		SuspendLayout3((Control)this);
+		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(ErrorDialogForm).TypeHandle));
+		eZmccyCSZUaxeidNKuMWWnMlsOKaA = new PictureBox();
+		JNZfOUbtvVuRQKuKZOMBXpsOspFs = new Panel();
+		WClCYWQRSrYtwruZPiMyYNfafSkB = new LinkLabel();
+		BXvXeyulTpwfQEoKoZkzOBPQjTGf = new LinkLabel();
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = new Button();
+		WtSZlXgmEcmeEBYIZrLjETrFhZcS = new Label();
+		((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA).BeginInit();
+		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).SuspendLayout();
+		((Control)this).SuspendLayout();
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Location = new Point(17, 25);
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Name = "pictureBox1";
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Size = new Size(65, 63);
@@ -133,70 +133,5 @@ public class ErrorDialogForm : Form
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.ResumeLayout(performLayout: false);
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.PerformLayout();
 		ResumeLayout(performLayout: false);
-	}
-
-	internal static void SetText(Control control_0, string string_0)
-	{
-		control_0.Text = string_0;
-	}
-
-	internal static Process Start2(string string_0)
-	{
-		return Process.Start(string_0);
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
-	{
-		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
-	}
-
-	internal static ComponentResourceManager CreateComponentResourceManager(Type type_0)
-	{
-		return new ComponentResourceManager(type_0);
-	}
-
-	internal static PictureBox CreatePictureBox()
-	{
-		return new PictureBox();
-	}
-
-	internal static Panel CreatePanel()
-	{
-		return new Panel();
-	}
-
-	internal static LinkLabel CreateLinkLabel()
-	{
-		return new LinkLabel();
-	}
-
-	internal static Button CreateButton()
-	{
-		return new Button();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static void BeginInit2(ISupportInitialize isupportInitialize_0)
-	{
-		isupportInitialize_0.BeginInit();
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SuspendLayout3(Control control_0)
-	{
-		control_0.SuspendLayout();
 	}
 }

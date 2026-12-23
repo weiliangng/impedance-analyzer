@@ -59,7 +59,7 @@ public static class Fft
 
 	internal static void InitializeTables(uint uint_0)
 	{
-		yciqRXskAYDJgtocsJUoRGomFIpw = (uint)Log2((double)uint_0, 2.0);
+		yciqRXskAYDJgtocsJUoRGomFIpw = (uint)Math.Log(((double)uint_0), 2.0);
 		bdaiYjiVlmjauidyDZfTNOCfRMwwB = (uint)(1 << (int)yciqRXskAYDJgtocsJUoRGomFIpw);
 		JndfIMHkgozKnjJVNpNXpbOZHAlJA = new iydNIPRxQOjGiLcrwgJwdNreAbxzA[bdaiYjiVlmjauidyDZfTNOCfRMwwB];
 		for (uint num = 0u; num < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num++)
@@ -99,8 +99,8 @@ public static class Fft
 			{
 				num8 *= -1.0;
 			}
-			double num9 = Cos2(num8);
-			double num10 = Sin2(num8);
+			double num9 = Math.Cos(num8);
+			double num10 = Math.Sin(num8);
 			for (uint num11 = 0u; num11 < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num11 += num3)
 			{
 				iydNIPRxQOjGiLcrwgJwdNreAbxzA iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = JndfIMHkgozKnjJVNpNXpbOZHAlJA[num11];
@@ -149,21 +149,6 @@ public static class Fft
 			uint_0 >>= 1;
 		}
 		return num;
-	}
-
-	internal static double Log2(double double_0, double double_1)
-	{
-		return Math.Log(double_0, double_1);
-	}
-
-	internal static double Cos2(double double_0)
-	{
-		return Math.Cos(double_0);
-	}
-
-	internal static double Sin2(double double_0)
-	{
-		return Math.Sin(double_0);
 	}
 }
 

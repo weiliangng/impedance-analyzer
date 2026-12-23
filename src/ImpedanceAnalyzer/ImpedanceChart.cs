@@ -25,9 +25,9 @@ public class ImpedanceChart : UserControl
 		}
 	}
 
-	private Bitmap DHIiCEIexJZzMsfFHpVJGCqKDxlHA = CreateBitmap(10, 10);
+	private Bitmap DHIiCEIexJZzMsfFHpVJGCqKDxlHA = new Bitmap(10, 10);
 
-	private object tTbcpxGVzKfsKayzLpWakCsMSkLAA = CreateObject();
+	private object tTbcpxGVzKfsKayzLpWakCsMSkLAA = new object();
 
 	private double wcYIYrbCNgnvefIZuYdrbsPOkvmA = 10000000.0;
 
@@ -77,7 +77,7 @@ public class ImpedanceChart : UserControl
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Combine2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_ExSdRBDLEJksicwMLGkxUFCsFtaVA, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -90,7 +90,7 @@ public class ImpedanceChart : UserControl
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Remove2((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
 				eventHandler = Interlocked.CompareExchange(ref this.m_ExSdRBDLEJksicwMLGkxUFCsFtaVA, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -100,16 +100,16 @@ public class ImpedanceChart : UserControl
 	public ImpedanceChart()
 	{
 		InitializeComponent();
-		SubscribeResize((Control)this, (EventHandler)OnChartSettingsChanged);
-		SubscribeSizeChanged((Control)this, (EventHandler)OnSettingsChanged);
-		SubscribeMouseMove((Control)this, (MouseEventHandler)OnChartMouseMove);
+		((Control)this).Resize += ((EventHandler)OnChartSettingsChanged);
+		((Control)this).SizeChanged += ((EventHandler)OnSettingsChanged);
+		((Control)this).MouseMove += ((MouseEventHandler)OnChartMouseMove);
 		xRZZutqoSQTTkVTWCaTqNXpqUqqk = new List<TraceData>();
 	}
 
 	public void SetCursorPosition(double double_0)
 	{
-		double num = (float)((double)GetWidth((Control)this) / (Log102(wcYIYrbCNgnvefIZuYdrbsPOkvmA) - Log102(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)));
-		int num2 = (int)((Log102(double_0) - Log102(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * num);
+		double num = (float)((double)((Control)this).Width / (Math.Log10(wcYIYrbCNgnvefIZuYdrbsPOkvmA) - Math.Log10(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)));
+		int num2 = (int)((Math.Log10(double_0) - Math.Log10(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * num);
 		sXAIrCmDCosoOyypnFHiGqKWPIzk = num2;
 	}
 
@@ -136,28 +136,28 @@ public class ImpedanceChart : UserControl
 	{
 		Color silver = Color.Silver;
 		Color black = Color.Black;
-		int num = GetHeight((Control)this);
-		int num2 = GetWidth((Control)this);
+		int num = ((Control)this).Height;
+		int num2 = ((Control)this).Width;
 		UlutoQjlmxRbHNAkWfjXtEreQjr = 0;
 		ptAgXIOYYegiZUjMmfeYrQKlsICm = 0;
 		Dictionary<string, ChartPoint> dictionary = ciVDoobSIZincEbpSnMuOxYoZSZw(xRZZutqoSQTTkVTWCaTqNXpqUqqk, tKkQOYQrexdRPRKhpdMwcjBcBYJNA, wcYIYrbCNgnvefIZuYdrbsPOkvmA);
-		float num3 = (yOnbMJjXTRFSNMumTDnlkXgSReBm ? ((float)((double)num2 / (Log102(wcYIYrbCNgnvefIZuYdrbsPOkvmA) - Log102(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)))) : ((float)((double)num2 / (wcYIYrbCNgnvefIZuYdrbsPOkvmA - tKkQOYQrexdRPRKhpdMwcjBcBYJNA))));
+		float num3 = (yOnbMJjXTRFSNMumTDnlkXgSReBm ? ((float)((double)num2 / (Math.Log10(wcYIYrbCNgnvefIZuYdrbsPOkvmA) - Math.Log10(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)))) : ((float)((double)num2 / (wcYIYrbCNgnvefIZuYdrbsPOkvmA - tKkQOYQrexdRPRKhpdMwcjBcBYJNA))));
 		object obj = tTbcpxGVzKfsKayzLpWakCsMSkLAA;
 		bool bool_ = false;
 		try
 		{
-			Enter2(obj, ref bool_);
+			Monitor.Enter(obj, ref bool_);
 			if (DHIiCEIexJZzMsfFHpVJGCqKDxlHA == null)
 			{
 				return;
 			}
-			using Graphics graphics = FromImage2((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA);
-			SetSmoothingMode(graphics, SmoothingMode.AntiAlias);
-			Clear2(graphics, Color.White);
+			using Graphics graphics = Graphics.FromImage(((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA));
+			graphics.SmoothingMode = SmoothingMode.AntiAlias;
+			graphics.Clear(Color.White);
 			DrawXAxisTicks(graphics, num3, silver, num, yOnbMJjXTRFSNMumTDnlkXgSReBm);
 			foreach (KeyValuePair<string, ChartPoint> item in dictionary)
 			{
-				double double_ = (item.Value.vYSpljPVnJUfFyOwacvsjLbgYsQd ? ((double)(float)((double)num / (Log102(item.Value.TlgJUqVjqMscSOgOcvpLnNvWDruX) - Log102(item.Value.AMjnYuzTGtGrguxNmHPnkjvUHmCH)))) : ((double)(float)((double)num / (item.Value.TlgJUqVjqMscSOgOcvpLnNvWDruX - item.Value.AMjnYuzTGtGrguxNmHPnkjvUHmCH))));
+				double double_ = (item.Value.vYSpljPVnJUfFyOwacvsjLbgYsQd ? ((double)(float)((double)num / (Math.Log10(item.Value.TlgJUqVjqMscSOgOcvpLnNvWDruX) - Math.Log10(item.Value.AMjnYuzTGtGrguxNmHPnkjvUHmCH)))) : ((double)(float)((double)num / (item.Value.TlgJUqVjqMscSOgOcvpLnNvWDruX - item.Value.AMjnYuzTGtGrguxNmHPnkjvUHmCH))));
 				if (item.Value.rbfahoDSYlMQdzGIgHZembVAhilEA)
 				{
 					DrawYAxisTicks(graphics, silver, double_, num2, num, item.Value.AMjnYuzTGtGrguxNmHPnkjvUHmCH, item.Value.TlgJUqVjqMscSOgOcvpLnNvWDruX, item.Value.vYSpljPVnJUfFyOwacvsjLbgYsQd, item.Value.GxEFctKSDcxCTExEmwBYcvbILlxq);
@@ -170,7 +170,7 @@ public class ImpedanceChart : UserControl
 				Dictionary<double, double> vilimbyfwcxTKsgvGyvrsNYuFFnJA = item2.VilimbyfwcxTKsgvGyvrsNYuFFnJA;
 				if (nFVqAJLAHzoNgFUqKkfThjaJHGLO2.vYSpljPVnJUfFyOwacvsjLbgYsQd)
 				{
-					double double_ = (float)((double)num / (Log102(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.TlgJUqVjqMscSOgOcvpLnNvWDruX) - Log102(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.AMjnYuzTGtGrguxNmHPnkjvUHmCH)));
+					double double_ = (float)((double)num / (Math.Log10(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.TlgJUqVjqMscSOgOcvpLnNvWDruX) - Math.Log10(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.AMjnYuzTGtGrguxNmHPnkjvUHmCH)));
 					foreach (KeyValuePair<double, double> item3 in vilimbyfwcxTKsgvGyvrsNYuFFnJA)
 					{
 						double num4 = item3.Value;
@@ -180,8 +180,8 @@ public class ImpedanceChart : UserControl
 						}
 						float num5 = 0f;
 						float num6 = 0f;
-						num5 = (yOnbMJjXTRFSNMumTDnlkXgSReBm ? ((float)((Log102(item3.Key) - Log102(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * (double)num3)) : ((float)((item3.Key - tKkQOYQrexdRPRKhpdMwcjBcBYJNA) * (double)num3)));
-						num6 = (float)((double)num - (Log102(num4) - Log102(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.AMjnYuzTGtGrguxNmHPnkjvUHmCH)) * double_);
+						num5 = (yOnbMJjXTRFSNMumTDnlkXgSReBm ? ((float)((Math.Log10(item3.Key) - Math.Log10(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * (double)num3)) : ((float)((item3.Key - tKkQOYQrexdRPRKhpdMwcjBcBYJNA) * (double)num3)));
+						num6 = (float)((double)num - (Math.Log10(num4) - Math.Log10(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.AMjnYuzTGtGrguxNmHPnkjvUHmCH)) * double_);
 						num5 = ClampFloat(num5, -1000f, 10000f);
 						num6 = ClampFloat(num6, -1000f, 10000f);
 						list.Add(new PointF(num5, num6));
@@ -255,7 +255,7 @@ public class ImpedanceChart : UserControl
 				}
 				else
 				{
-					double num2 = Abs2(item.GetMaxValueInRange(double_0, double_1) - item.GetMinValueInRange(double_0, double_1)) * 0.1;
+					double num2 = Math.Abs((item.GetMaxValueInRange(double_0, double_1) - item.GetMinValueInRange(double_0, double_1))) * 0.1;
 					num = ((num < 0.0) ? (num + num2) : (num - num2));
 				}
 			}
@@ -272,13 +272,13 @@ public class ImpedanceChart : UserControl
 			}
 			else
 			{
-				dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH = Min2(dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH, num);
+				dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH = Math.Min(dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH, num);
 			}
 			if (item.XcqDZKxmAkdNoMhfkynzzCAyhBNS)
 			{
 				if (!item.vYSpljPVnJUfFyOwacvsjLbgYsQd)
 				{
-					double num3 = Abs2(item.GetMaxValueInRange(double_0, double_1) - item.GetMinValueInRange(double_0, double_1)) * 0.1;
+					double num3 = Math.Abs((item.GetMaxValueInRange(double_0, double_1) - item.GetMinValueInRange(double_0, double_1))) * 0.1;
 					num = item.GetMaxValueInRange(double_0, double_1) + num3;
 				}
 				else
@@ -290,12 +290,12 @@ public class ImpedanceChart : UserControl
 			{
 				num = item.VIMGsxJaxmiYrOECwkmsKuqOUPCNA;
 			}
-			dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].TlgJUqVjqMscSOgOcvpLnNvWDruX = Max2(dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].TlgJUqVjqMscSOgOcvpLnNvWDruX, num);
+			dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].TlgJUqVjqMscSOgOcvpLnNvWDruX = Math.Max(dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].TlgJUqVjqMscSOgOcvpLnNvWDruX, num);
 			dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].vYSpljPVnJUfFyOwacvsjLbgYsQd = item.vYSpljPVnJUfFyOwacvsjLbgYsQd;
 			dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].PlotNegative = item.PlotNegative;
 			if (!item.vYSpljPVnJUfFyOwacvsjLbgYsQd && !item.PlotNegative)
 			{
-				dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH = Max2(dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH, 0.0);
+				dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH = Math.Max(dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].AMjnYuzTGtGrguxNmHPnkjvUHmCH, 0.0);
 				if (dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].TlgJUqVjqMscSOgOcvpLnNvWDruX < 0.0)
 				{
 					dictionary[item.fDrnHoXTAVTDkuBPUnDDbXoVDnOS].TlgJUqVjqMscSOgOcvpLnNvWDruX = 0.0;
@@ -317,10 +317,10 @@ public class ImpedanceChart : UserControl
 		IEnumerator<KeyValuePair<string, ChartPoint>> enumerator2 = dictionary.Where((KeyValuePair<string, ChartPoint> keyValuePair_0) => keyValuePair_0.Value.vYSpljPVnJUfFyOwacvsjLbgYsQd).GetEnumerator();
 		try
 		{
-			while (MoveNext2((IEnumerator)enumerator2))
+			while (((IEnumerator)enumerator2).MoveNext())
 			{
 				KeyValuePair<string, ChartPoint> current2 = enumerator2.Current;
-				dictionary[current2.Key].AMjnYuzTGtGrguxNmHPnkjvUHmCH = Max2(dictionary[current2.Key].AMjnYuzTGtGrguxNmHPnkjvUHmCH, 1E-12);
+				dictionary[current2.Key].AMjnYuzTGtGrguxNmHPnkjvUHmCH = Math.Max(dictionary[current2.Key].AMjnYuzTGtGrguxNmHPnkjvUHmCH, 1E-12);
 				double num4 = 10000.0;
 				while (!(num4 < 1E-12))
 				{
@@ -339,7 +339,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (enumerator2 != null)
 			{
-				DisposeObject((IDisposable)enumerator2);
+				((IDisposable)enumerator2).Dispose();
 			}
 		}
 	}
@@ -373,39 +373,39 @@ public class ImpedanceChart : UserControl
 	{
 		if (DHIiCEIexJZzMsfFHpVJGCqKDxlHA == null)
 		{
-			Graphics graphics = FromHwnd2(method_0());
+			Graphics graphics = Graphics.FromHwnd(method_0());
 			try
 			{
-				Clear2(graphics, Color.White);
+				graphics.Clear(Color.White);
 				return;
 			}
 			finally
 			{
 				if (graphics != null)
 				{
-					DisposeObject((IDisposable)graphics);
+					((IDisposable)graphics).Dispose();
 				}
 			}
 		}
-		Graphics graphics2 = FromHwnd2(method_0());
+		Graphics graphics2 = Graphics.FromHwnd(method_0());
 		try
 		{
-			DrawImageUnscaled2(graphics2, (Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA, Point.Empty);
+			graphics2.DrawImageUnscaled(((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA), Point.Empty);
 			if (!((sXAIrCmDCosoOyypnFHiGqKWPIzk >= 0) & (sXAIrCmDCosoOyypnFHiGqKWPIzk <= 100000000)))
 			{
 				return;
 			}
-			Pen pen = CreatePen(Color.Orange);
+			Pen pen = new Pen(Color.Orange);
 			try
 			{
-				SetWidth(pen, 2f);
-				DrawLine2(graphics2, pen, sXAIrCmDCosoOyypnFHiGqKWPIzk, 0, sXAIrCmDCosoOyypnFHiGqKWPIzk, GetHeight((Control)this) - 1);
+				pen.Width = 2f;
+				graphics2.DrawLine(pen, sXAIrCmDCosoOyypnFHiGqKWPIzk, 0, sXAIrCmDCosoOyypnFHiGqKWPIzk, (((Control)this).Height - 1));
 			}
 			finally
 			{
 				if (pen != null)
 				{
-					DisposeObject((IDisposable)pen);
+					((IDisposable)pen).Dispose();
 				}
 			}
 		}
@@ -413,7 +413,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (graphics2 != null)
 			{
-				DisposeObject((IDisposable)graphics2);
+				((IDisposable)graphics2).Dispose();
 			}
 		}
 	}
@@ -481,14 +481,14 @@ public class ImpedanceChart : UserControl
 	{
 		if (bool_0)
 		{
-			using (SolidBrush brush = CreateSolidBrush(color_0))
+			using (SolidBrush brush = new SolidBrush(color_0))
 			{
 				for (double num = 0.001; num <= 10000000.0; num *= 10.0)
 				{
-					if ((int)((Log102(num) - Log102(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * double_0) > 50)
+					if ((int)((Math.Log10(num) - Math.Log10(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * double_0) > 50)
 					{
 						string text = UnitFormatter.FormatValue(num, 0, 0, bool_0: false, string.Empty, bool_1: true);
-						double num2 = MeasureString2(graphics_0, text, GetFont((Control)this)).Width;
+						double num2 = graphics_0.MeasureString(text, ((Control)this).Font).Width;
 						graphics_0.DrawString(text, font_0, brush, (int)((Math.Log10(num) - Math.Log10(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * double_0) - (int)(num2 / 2.0), int_0 - 20);
 					}
 				}
@@ -509,7 +509,7 @@ public class ImpedanceChart : UserControl
 
 	private void DrawXAxisTicks(Graphics graphics_0, double double_0, Color color_0, int int_0, bool bool_0)
 	{
-		Pen pen = CreatePen(color_0);
+		Pen pen = new Pen(color_0);
 		try
 		{
 			if (bool_0)
@@ -518,9 +518,9 @@ public class ImpedanceChart : UserControl
 				{
 					for (double num2 = num; num2 <= num * 10.0; num2 += num)
 					{
-						int int_1 = (int)((Log102(num2) - Log102(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * double_0);
-						int_1 = ClampInt(int_1, -10, GetWidth((Control)this));
-						DrawLine2(graphics_0, pen, int_1, 0, int_1, int_0 - 1);
+						int int_1 = (int)((Math.Log10(num2) - Math.Log10(tKkQOYQrexdRPRKhpdMwcjBcBYJNA)) * double_0);
+						int_1 = ClampInt(int_1, -10, ((Control)this).Width);
+						graphics_0.DrawLine(pen, int_1, 0, int_1, (int_0 - 1));
 					}
 				}
 			}
@@ -530,8 +530,8 @@ public class ImpedanceChart : UserControl
 				double num4 = (wcYIYrbCNgnvefIZuYdrbsPOkvmA - tKkQOYQrexdRPRKhpdMwcjBcBYJNA) / 10.0;
 				for (int i = 1; i < num3; i++)
 				{
-					float num5 = (float)GetWidth((Control)this) - (float)((double)i * num4 * double_0);
-					DrawLine3(graphics_0, pen, num5, 0f, num5, (float)(int_0 - 1));
+					float num5 = (float)((Control)this).Width - (float)((double)i * num4 * double_0);
+					graphics_0.DrawLine(pen, num5, 0f, num5, ((float)(int_0 - 1)));
 				}
 			}
 		}
@@ -539,7 +539,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (pen != null)
 			{
-				DisposeObject((IDisposable)pen);
+				((IDisposable)pen).Dispose();
 			}
 		}
 	}
@@ -560,15 +560,15 @@ public class ImpedanceChart : UserControl
 	private void DrawYAxisLabels(Graphics graphics_0, Color color_0, Font font_0, bool bool_0, string string_0, double double_0, double double_1, double double_2, int int_0, int int_1, bool bool_1, bool bool_2, int int_2)
 	{
 		double num = 0.0;
-		using (SolidBrush brush = CreateSolidBrush(color_0))
+		using (SolidBrush brush = new SolidBrush(color_0))
 		{
 			if (bool_1)
 			{
 				for (double num2 = 1E-12; num2 < 10000000.0; num2 *= 10.0)
 				{
 					string text = UnitFormatter.FormatValue(num2, 0, 0, bool_0: false, string_0, bool_2);
-					SizeF sizeF = MeasureString2(graphics_0, text, GetFont((Control)this));
-					float num3 = (float)int_0 - ((float)((Log102(num2) - Log102(double_2)) * double_0) + sizeF.Height / 2f);
+					SizeF sizeF = graphics_0.MeasureString(text, ((Control)this).Font);
+					float num3 = (float)int_0 - ((float)((Math.Log10(num2) - Math.Log10(double_2)) * double_0) + sizeF.Height / 2f);
 					if (num3 > 0f - sizeF.Height && num3 < (float)int_0)
 					{
 						num = Math.Max(sizeF.Width, num);
@@ -606,7 +606,7 @@ public class ImpedanceChart : UserControl
 
 	private void DrawYAxisTicks(Graphics graphics_0, Color color_0, double double_0, int int_0, int int_1, double double_1, double double_2, bool bool_0, int int_2)
 	{
-		Pen pen = CreatePen(color_0);
+		Pen pen = new Pen(color_0);
 		try
 		{
 			if (bool_0)
@@ -616,9 +616,9 @@ public class ImpedanceChart : UserControl
 				{
 					for (long num2 = num; num2 <= num * 10L; num2 += num)
 					{
-						int int_3 = int_1 - (int)(Log102((double)num2) * double_0);
+						int int_3 = int_1 - (int)(Math.Log10(((double)num2)) * double_0);
 						int_3 = ClampInt(int_3, -10, int_1);
-						DrawLine2(graphics_0, pen, 0, int_3, int_0 - 1, int_3);
+						graphics_0.DrawLine(pen, 0, int_3, (int_0 - 1), int_3);
 					}
 					num *= 10L;
 				}
@@ -630,7 +630,7 @@ public class ImpedanceChart : UserControl
 				float num4 = (float)int_1 - (float)((double)i * num3 * double_0);
 				if (!float.IsNaN(num4))
 				{
-					DrawLine3(graphics_0, pen, 0f, num4, (float)(int_0 - 1), num4);
+					graphics_0.DrawLine(pen, 0f, num4, ((float)(int_0 - 1)), num4);
 				}
 			}
 		}
@@ -638,7 +638,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (pen != null)
 			{
-				DisposeObject((IDisposable)pen);
+				((IDisposable)pen).Dispose();
 			}
 		}
 	}
@@ -649,26 +649,26 @@ public class ImpedanceChart : UserControl
 		bool bool_ = false;
 		try
 		{
-			Enter2(object_, ref bool_);
+			Monitor.Enter(object_, ref bool_);
 			Bitmap dHIiCEIexJZzMsfFHpVJGCqKDxlHA = DHIiCEIexJZzMsfFHpVJGCqKDxlHA;
-			if (GetWidth((Control)this) <= 0 || GetHeight((Control)this) <= 0)
+			if (((Control)this).Width <= 0 || ((Control)this).Height <= 0)
 			{
 				DHIiCEIexJZzMsfFHpVJGCqKDxlHA = null;
 			}
 			else
 			{
-				DHIiCEIexJZzMsfFHpVJGCqKDxlHA = CreateBitmap(GetWidth((Control)this), GetHeight((Control)this));
+				DHIiCEIexJZzMsfFHpVJGCqKDxlHA = new Bitmap(((Control)this).Width, ((Control)this).Height);
 			}
 			if (dHIiCEIexJZzMsfFHpVJGCqKDxlHA != null)
 			{
-				DisposeObject2((Image)dHIiCEIexJZzMsfFHpVJGCqKDxlHA);
+				((Image)dHIiCEIexJZzMsfFHpVJGCqKDxlHA).Dispose();
 			}
 		}
 		finally
 		{
 			if (bool_)
 			{
-				Exit2(object_);
+				Monitor.Exit(object_);
 			}
 		}
 		RecalculateAndRedraw();
@@ -679,14 +679,14 @@ public class ImpedanceChart : UserControl
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		SuspendLayout2((Control)this);
+		((Control)this).SuspendLayout();
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		base.Name = "ImpedanceAnalyzerChart2";
@@ -694,163 +694,8 @@ public class ImpedanceChart : UserControl
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static Bitmap CreateBitmap(int int_0, int int_1)
-	{
-		return new Bitmap(int_0, int_1);
-	}
-
-	internal static object CreateObject()
-	{
-		return new object();
-	}
-
-	internal static void SubscribeResize(Control control_0, EventHandler eventHandler_0)
-	{
-		control_0.Resize += eventHandler_0;
-	}
-
-	internal static void SubscribeSizeChanged(Control control_0, EventHandler eventHandler_0)
-	{
-		control_0.SizeChanged += eventHandler_0;
-	}
-
-	internal static void SubscribeMouseMove(Control control_0, MouseEventHandler mouseEventHandler_0)
-	{
-		control_0.MouseMove += mouseEventHandler_0;
-	}
-
-	internal static Delegate Combine2(Delegate delegate_0, Delegate delegate_1)
-	{
-		return Delegate.Combine(delegate_0, delegate_1);
-	}
-
-	internal static Delegate Remove2(Delegate delegate_0, Delegate delegate_1)
-	{
-		return Delegate.Remove(delegate_0, delegate_1);
-	}
-
-	internal static int GetWidth(Control control_0)
-	{
-		return control_0.Width;
-	}
-
-	internal static double Log102(double double_0)
-	{
-		return Math.Log10(double_0);
-	}
-
-	internal static int GetHeight(Control control_0)
-	{
-		return control_0.Height;
-	}
-
-	internal static void Enter2(object object_0, ref bool bool_0)
-	{
-		Monitor.Enter(object_0, ref bool_0);
-	}
-
-	internal static Graphics FromImage2(Image image_0)
-	{
-		return Graphics.FromImage(image_0);
-	}
-
-	internal static void SetSmoothingMode(Graphics graphics_0, SmoothingMode smoothingMode_0)
-	{
-		graphics_0.SmoothingMode = smoothingMode_0;
-	}
-
-	internal static void Clear2(Graphics graphics_0, Color color_0)
-	{
-		graphics_0.Clear(color_0);
-	}
-
-	internal static double Abs2(double double_0)
-	{
-		return Math.Abs(double_0);
-	}
-
-	internal static double Min2(double double_0, double double_1)
-	{
-		return Math.Min(double_0, double_1);
-	}
-
-	internal static double Max2(double double_0, double double_1)
-	{
-		return Math.Max(double_0, double_1);
-	}
-
-	internal static bool MoveNext2(IEnumerator ienumerator_0)
-	{
-		return ienumerator_0.MoveNext();
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
 	IntPtr method_0()
 	{
 		return base.Handle;
-	}
-
-	internal static Graphics FromHwnd2(IntPtr intptr_0)
-	{
-		return Graphics.FromHwnd(intptr_0);
-	}
-
-	internal static void DrawImageUnscaled2(Graphics graphics_0, Image image_0, Point point_0)
-	{
-		graphics_0.DrawImageUnscaled(image_0, point_0);
-	}
-
-	internal static Pen CreatePen(Color color_0)
-	{
-		return new Pen(color_0);
-	}
-
-	internal static void SetWidth(Pen pen_0, float float_0)
-	{
-		pen_0.Width = float_0;
-	}
-
-	internal static void DrawLine2(Graphics graphics_0, Pen pen_0, int int_0, int int_1, int int_2, int int_3)
-	{
-		graphics_0.DrawLine(pen_0, int_0, int_1, int_2, int_3);
-	}
-
-	internal static SolidBrush CreateSolidBrush(Color color_0)
-	{
-		return new SolidBrush(color_0);
-	}
-
-	internal static Font GetFont(Control control_0)
-	{
-		return control_0.Font;
-	}
-
-	internal static SizeF MeasureString2(Graphics graphics_0, string string_0, Font font_0)
-	{
-		return graphics_0.MeasureString(string_0, font_0);
-	}
-
-	internal static void DrawLine3(Graphics graphics_0, Pen pen_0, float float_0, float float_1, float float_2, float float_3)
-	{
-		graphics_0.DrawLine(pen_0, float_0, float_1, float_2, float_3);
-	}
-
-	internal static void DisposeObject2(Image image_0)
-	{
-		image_0.Dispose();
-	}
-
-	internal static void Exit2(object object_0)
-	{
-		Monitor.Exit(object_0);
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
 	}
 }

@@ -22,7 +22,7 @@ public static class SweepMath
 		double[] array = new double[int_0];
 		for (int i = 0; i < int_0; i++)
 		{
-			array[i] = double_0 * Sin2(Math.PI * 2.0 * double_1 * (double)i / (double)int_1);
+			array[i] = double_0 * Math.Sin((Math.PI * 2.0 * double_1 * (double)i / (double)int_1));
 		}
 		return array;
 	}
@@ -32,7 +32,7 @@ public static class SweepMath
 		double[] array = new double[double_0.Length];
 		for (int i = 0; i < double_0.Length; i++)
 		{
-			double num = 0.5 * (1.0 - Cos2(Math.PI * 2.0 * (double)i / (double)(double_0.Length - 1)));
+			double num = 0.5 * (1.0 - Math.Cos((Math.PI * 2.0 * (double)i / (double)(double_0.Length - 1))));
 			array[i] = num * double_0[i];
 		}
 		return array;
@@ -60,7 +60,7 @@ public static class SweepMath
 
 	public static double ComputeNoiseMetric(double[] double_0)
 	{
-		double NTfGNffeBNEHvwvtFCVVBfumXMXbb = Average2((IEnumerable<double>)double_0);
+		double NTfGNffeBNEHvwvtFCVVBfumXMXbb = ((IEnumerable<double>)double_0).Average();
 		double[] array = double_0.Select((double num6) => num6 -= NTfGNffeBNEHvwvtFCVVBfumXMXbb).ToArray();
 		double num = 0.0;
 		double num2 = 0.0;
@@ -72,43 +72,18 @@ public static class SweepMath
 			{
 				if (array[num5] < 0.0)
 				{
-					num2 += Pow2(array[num5], 2.0);
+					num2 += Math.Pow(array[num5], 2.0);
 					num4++;
 				}
 			}
 			else
 			{
-				num += Pow2(array[num5], 2.0);
+				num += Math.Pow(array[num5], 2.0);
 				num3++;
 			}
 		}
 		num2 /= (double)num4;
 		num /= (double)num3;
-		return (Sqrt2(num) + Sqrt2(num2)) / 2.0;
-	}
-
-	internal static double Sin2(double double_0)
-	{
-		return Math.Sin(double_0);
-	}
-
-	internal static double Cos2(double double_0)
-	{
-		return Math.Cos(double_0);
-	}
-
-	internal static double Average2(IEnumerable<double> ienumerable_0)
-	{
-		return ienumerable_0.Average();
-	}
-
-	internal static double Pow2(double double_0, double double_1)
-	{
-		return Math.Pow(double_0, double_1);
-	}
-
-	internal static double Sqrt2(double double_0)
-	{
-		return Math.Sqrt(double_0);
+		return (Math.Sqrt(num) + Math.Sqrt(num2)) / 2.0;
 	}
 }

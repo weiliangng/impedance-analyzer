@@ -11,17 +11,12 @@ public class ChartSettingList : SettingsList<ChartSetting>
 
 		internal bool MatchesIdentity(ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ_0)
 		{
-			return StringEquals(qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity, RBnBGDkemGInugdfjPWsqDxEmqaBA);
-		}
-
-		internal static bool StringEquals(string string_0, string string_1)
-		{
-			return string_0 == string_1;
+			return (qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity == RBnBGDkemGInugdfjPWsqDxEmqaBA);
 		}
 	}
 
 	public ChartSetting FindByIdentity(string string_0)
 	{
-		return this.FirstOrDefault((ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ_0) => guMPBSjtviFEzaVQRanmMAFesGNO.StringEquals(qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity, string_0));
+		return this.FirstOrDefault((ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ_0) => (qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity == string_0));
 	}
 }

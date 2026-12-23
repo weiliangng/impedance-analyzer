@@ -58,9 +58,9 @@ public class MainForm : Form
 	public MainForm()
 	{
 		InitializeComponent();
-		SubscribeLoad((Form)this, (EventHandler)OnDeviceStatusTimerTick);
-		SubscribeShown((Form)this, (EventHandler)OnAboutLabelClicked);
-		SetText((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA, AppInfo.GetVersionText());
+		((Form)this).Load += ((EventHandler)OnDeviceStatusTimerTick);
+		((Form)this).Shown += ((EventHandler)OnAboutLabelClicked);
+		((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA).Text = AppInfo.GetVersionText();
 		StatusBarHelper.InitializeStatusLabel(GzsCjClqmkUvUcDupPtlUocvsLoM);
 		StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 		xrjKLQQuBftEdGWZGIAiDpnOidABA = new AnalogDiscoveryDevice();
@@ -68,15 +68,15 @@ public class MainForm : Form
 		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceError += OnDeviceError;
 		iIESaOTTYonsxQyGulsSyHBVaLdI = new LcrModeView();
 		iIESaOTTYonsxQyGulsSyHBVaLdI.AttachDevice(xrjKLQQuBftEdGWZGIAiDpnOidABA);
-		Add2(GetControls((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA), (Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
-		SetDock((Control)iIESaOTTYonsxQyGulsSyHBVaLdI, DockStyle.Fill);
-		Hide2((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
+		((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA).Controls.Add(((Control)iIESaOTTYonsxQyGulsSyHBVaLdI));
+		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Dock = DockStyle.Fill;
+		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Hide();
 		yiErITWlEdGbbELDSMiVWOgaAskFb = new ImpedanceModeView();
 		yiErITWlEdGbbELDSMiVWOgaAskFb.AttachDevice(xrjKLQQuBftEdGWZGIAiDpnOidABA);
-		Add2(GetControls((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA), (Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
-		SetDock((Control)yiErITWlEdGbbELDSMiVWOgaAskFb, DockStyle.Fill);
-		Show2((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
-		SubscribeFormClosed((Form)this, (FormClosedEventHandler)OnFormClosed);
+		((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA).Controls.Add(((Control)yiErITWlEdGbbELDSMiVWOgaAskFb));
+		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Dock = DockStyle.Fill;
+		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Show();
+		((Form)this).FormClosed += ((FormClosedEventHandler)OnFormClosed);
 	}
 
 	private void OnAboutLabelClicked(object sender, EventArgs e)
@@ -84,20 +84,20 @@ public class MainForm : Form
 		AboutForm yDqSvGuQuYMgPWFaqerVCzKdypiKA = new AboutForm();
 		try
 		{
-			ShowDialog2((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, (IWin32Window)this);
+			((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA).ShowDialog(((IWin32Window)this));
 		}
 		finally
 		{
 			if (yDqSvGuQuYMgPWFaqerVCzKdypiKA != null)
 			{
-				DisposeObject((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA);
+				((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA).Dispose();
 			}
 		}
 	}
 
 	private void OnDeviceError(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
 	{
-		StatusBarHelper.SetStatusText(ConcatStrings("Analog Discovery Disconnected: [", hSrbTokTtkkGIfgaoFRqqfSVnovz_0.ErrorMessage, "]"));
+		StatusBarHelper.SetStatusText(("Analog Discovery Disconnected: [" + hSrbTokTtkkGIfgaoFRqqfSVnovz_0.ErrorMessage + "]"));
 	}
 
 	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
@@ -130,7 +130,7 @@ public class MainForm : Form
 
 	private void OnLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		Start2(Combine2(AppInfo.GetYouTubeUrl(), "Help"));
+		Process.Start(Path.Combine(AppInfo.GetYouTubeUrl(), "Help"));
 	}
 
 	private void OnAboutButtonClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -138,14 +138,14 @@ public class MainForm : Form
 		AboutForm yDqSvGuQuYMgPWFaqerVCzKdypiKA = new AboutForm();
 		try
 		{
-			SetShowInTaskbar((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, bool_0: true);
-			ShowDialog2((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, (IWin32Window)this);
+			((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA).ShowInTaskbar = true;
+			((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA).ShowDialog(((IWin32Window)this));
 		}
 		finally
 		{
 			if (yDqSvGuQuYMgPWFaqerVCzKdypiKA != null)
 			{
-				DisposeObject((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA);
+				((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA).Dispose();
 			}
 		}
 	}
@@ -155,22 +155,22 @@ public class MainForm : Form
 		SettingsForm sYfwsfXXyMrZRjhpVqZjMKmeBMGo2 = new SettingsForm();
 		try
 		{
-			SetShowInTaskbar((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2, bool_0: true);
+			((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2).ShowInTaskbar = true;
 			sYfwsfXXyMrZRjhpVqZjMKmeBMGo2.UpdateView();
-			ShowDialog2((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2, (IWin32Window)this);
+			((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2).ShowDialog(((IWin32Window)this));
 		}
 		finally
 		{
 			if (sYfwsfXXyMrZRjhpVqZjMKmeBMGo2 != null)
 			{
-				DisposeObject((IDisposable)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2);
+				((IDisposable)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2).Dispose();
 			}
 		}
 	}
 
 	private void OnYouTubeLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		Start2(AppInfo.GetYouTubeUrl());
+		Process.Start(AppInfo.GetYouTubeUrl());
 	}
 
 	private void OnModeSwitchLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -187,62 +187,62 @@ public class MainForm : Form
 
 	private void SwitchToImpedanceMode()
 	{
-		SetText((Control)ICnruAfMtaLisPAPSmkehzrscWdk, "Impedance Mode");
+		((Control)ICnruAfMtaLisPAPSmkehzrscWdk).Text = "Impedance Mode";
 		VFEqDKxEhgYEcuZRJHofNfNsMSOM = false;
-		Hide2((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
+		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Hide();
 		yiErITWlEdGbbELDSMiVWOgaAskFb.StartMeasurement();
-		Show2((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
+		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Show();
 	}
 
 	private void SwitchToLcrMode()
 	{
-		SetText((Control)ICnruAfMtaLisPAPSmkehzrscWdk, "LCR Mode");
+		((Control)ICnruAfMtaLisPAPSmkehzrscWdk).Text = "LCR Mode";
 		VFEqDKxEhgYEcuZRJHofNfNsMSOM = true;
-		Hide2((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
+		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Hide();
 		iIESaOTTYonsxQyGulsSyHBVaLdI.StartMeasurement();
-		Show2((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
+		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Show();
 	}
 
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = CreateContainer();
-		ComponentResourceManager componentResourceManager = CreateComponentResourceManager(GetTypeFromHandle2(typeof(MainForm).TypeHandle));
-		WkGtjmXTzioAcXVoHJjoDEYGkefk = CreatePanel();
-		OedRwMmQhDXofqqEQHNwNEMRUVE = CreateLinkLabel();
-		GzsCjClqmkUvUcDupPtlUocvsLoM = CreateLabel();
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb = CreatePanel();
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA = CreateFlowLayoutPanel();
-		pIZblxUPzWBWMWUVUUBULxdJzfDj = CreateLabel();
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA = CreateLabel();
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA = CreateFlowLayoutPanel();
-		XKmANrePdRbvYgSlnePtxCvHZRnA = CreateLinkLabel();
-		xnrIFWRwPTEhjOSpKbSUDfAsXic = CreateLabel();
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf = CreateLinkLabel();
-		KkqzApBeMybHvaqjyuKmUJudxUzU = CreateLabel();
-		eQHgtjcARVZBGDbYDPctxgGlwZCo = CreateLinkLabel();
-		pXItoeUciavjUEcASVesOEizLywD = CreateLabel();
-		ICnruAfMtaLisPAPSmkehzrscWdk = CreateLinkLabel();
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = CreateToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
-		rXBeoBHFnJxcFnNdrCihtODifOrPA = CreatePanel();
-		SuspendLayout2((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk);
-		SuspendLayout2((Control)YSAHTyLIJbbrzgWRaznuOTbidpXDb);
-		SuspendLayout2((Control)EmnplPtdPNmnLoDaLHcLJHTUOGpJA);
-		SuspendLayout2((Control)fYXCEaRIBuUnsoIuPoPiCjCYaGQaA);
-		SuspendLayout3((Control)this);
-		SetBackColor((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk, Color.SteelBlue);
-		SetBorderStyle(WkGtjmXTzioAcXVoHJjoDEYGkefk, BorderStyle.FixedSingle);
-		Add2(GetControls((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk), (Control)OedRwMmQhDXofqqEQHNwNEMRUVE);
-		Add2(GetControls((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk), (Control)GzsCjClqmkUvUcDupPtlUocvsLoM);
-		SetDock((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk, DockStyle.Bottom);
+		IFZNpzLrrzrOgYPzIrCsfknISoCu = new Container();
+		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(MainForm).TypeHandle));
+		WkGtjmXTzioAcXVoHJjoDEYGkefk = new Panel();
+		OedRwMmQhDXofqqEQHNwNEMRUVE = new LinkLabel();
+		GzsCjClqmkUvUcDupPtlUocvsLoM = new Label();
+		YSAHTyLIJbbrzgWRaznuOTbidpXDb = new Panel();
+		EmnplPtdPNmnLoDaLHcLJHTUOGpJA = new FlowLayoutPanel();
+		pIZblxUPzWBWMWUVUUBULxdJzfDj = new Label();
+		LKyGsfDwDYYrPeQShBLOyiDiefTEA = new Label();
+		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA = new FlowLayoutPanel();
+		XKmANrePdRbvYgSlnePtxCvHZRnA = new LinkLabel();
+		xnrIFWRwPTEhjOSpKbSUDfAsXic = new Label();
+		BXvXeyulTpwfQEoKoZkzOBPQjTGf = new LinkLabel();
+		KkqzApBeMybHvaqjyuKmUJudxUzU = new Label();
+		eQHgtjcARVZBGDbYDPctxgGlwZCo = new LinkLabel();
+		pXItoeUciavjUEcASVesOEizLywD = new Label();
+		ICnruAfMtaLisPAPSmkehzrscWdk = new LinkLabel();
+		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = new ToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
+		rXBeoBHFnJxcFnNdrCihtODifOrPA = new Panel();
+		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).SuspendLayout();
+		((Control)YSAHTyLIJbbrzgWRaznuOTbidpXDb).SuspendLayout();
+		((Control)EmnplPtdPNmnLoDaLHcLJHTUOGpJA).SuspendLayout();
+		((Control)fYXCEaRIBuUnsoIuPoPiCjCYaGQaA).SuspendLayout();
+		((Control)this).SuspendLayout();
+		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).BackColor = Color.SteelBlue;
+		WkGtjmXTzioAcXVoHJjoDEYGkefk.BorderStyle = BorderStyle.FixedSingle;
+		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).Controls.Add(((Control)OedRwMmQhDXofqqEQHNwNEMRUVE));
+		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).Controls.Add(((Control)GzsCjClqmkUvUcDupPtlUocvsLoM));
+		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).Dock = DockStyle.Bottom;
 		WkGtjmXTzioAcXVoHJjoDEYGkefk.Location = new Point(0, 638);
 		WkGtjmXTzioAcXVoHJjoDEYGkefk.Name = "panelStatus";
 		WkGtjmXTzioAcXVoHJjoDEYGkefk.Size = new Size(1195, 28);
@@ -449,140 +449,5 @@ public class MainForm : Form
 		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.ResumeLayout(performLayout: false);
 		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.PerformLayout();
 		ResumeLayout(performLayout: false);
-	}
-
-	internal static void SubscribeLoad(Form form_0, EventHandler eventHandler_0)
-	{
-		form_0.Load += eventHandler_0;
-	}
-
-	internal static void SubscribeShown(Form form_0, EventHandler eventHandler_0)
-	{
-		form_0.Shown += eventHandler_0;
-	}
-
-	internal static void SetText(Control control_0, string string_0)
-	{
-		control_0.Text = string_0;
-	}
-
-	internal static Control.ControlCollection GetControls(Control control_0)
-	{
-		return control_0.Controls;
-	}
-
-	internal static void Add2(Control.ControlCollection controlCollection_0, Control control_0)
-	{
-		controlCollection_0.Add(control_0);
-	}
-
-	internal static void SetDock(Control control_0, DockStyle dockStyle_0)
-	{
-		control_0.Dock = dockStyle_0;
-	}
-
-	internal static void Hide2(Control control_0)
-	{
-		control_0.Hide();
-	}
-
-	internal static void Show2(Control control_0)
-	{
-		control_0.Show();
-	}
-
-	internal static void SubscribeFormClosed(Form form_0, FormClosedEventHandler formClosedEventHandler_0)
-	{
-		form_0.FormClosed += formClosedEventHandler_0;
-	}
-
-	internal static DialogResult ShowDialog2(Form form_0, IWin32Window iwin32Window_0)
-	{
-		return form_0.ShowDialog(iwin32Window_0);
-	}
-
-	internal static void DisposeObject(IDisposable idisposable_0)
-	{
-		idisposable_0.Dispose();
-	}
-
-	internal static string ConcatStrings(string string_0, string string_1, string string_2)
-	{
-		return string_0 + string_1 + string_2;
-	}
-
-	internal static string Combine2(string string_0, string string_1)
-	{
-		return Path.Combine(string_0, string_1);
-	}
-
-	internal static Process Start2(string string_0)
-	{
-		return Process.Start(string_0);
-	}
-
-	internal static void SetShowInTaskbar(Form form_0, bool bool_0)
-	{
-		form_0.ShowInTaskbar = bool_0;
-	}
-
-	internal static Container CreateContainer()
-	{
-		return new Container();
-	}
-
-	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
-	{
-		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
-	}
-
-	internal static ComponentResourceManager CreateComponentResourceManager(Type type_0)
-	{
-		return new ComponentResourceManager(type_0);
-	}
-
-	internal static Panel CreatePanel()
-	{
-		return new Panel();
-	}
-
-	internal static LinkLabel CreateLinkLabel()
-	{
-		return new LinkLabel();
-	}
-
-	internal static Label CreateLabel()
-	{
-		return new Label();
-	}
-
-	internal static FlowLayoutPanel CreateFlowLayoutPanel()
-	{
-		return new FlowLayoutPanel();
-	}
-
-	internal static ToolTip CreateToolTip(IContainer icontainer_0)
-	{
-		return new ToolTip(icontainer_0);
-	}
-
-	internal static void SuspendLayout2(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SuspendLayout3(Control control_0)
-	{
-		control_0.SuspendLayout();
-	}
-
-	internal static void SetBackColor(Control control_0, Color color_0)
-	{
-		control_0.BackColor = color_0;
-	}
-
-	internal static void SetBorderStyle(Panel panel_0, BorderStyle borderStyle_0)
-	{
-		panel_0.BorderStyle = borderStyle_0;
 	}
 }
