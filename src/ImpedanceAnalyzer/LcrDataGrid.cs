@@ -10,9 +10,9 @@ public class LcrDataGrid : UserControl
 {
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class iWAXzxFCkQEMDnwFhJlrxOCAkwOc
+	private sealed class LcrParameterSelector
 	{
-		public static readonly iWAXzxFCkQEMDnwFhJlrxOCAkwOc _003C_003E9 = new iWAXzxFCkQEMDnwFhJlrxOCAkwOc();
+		public static readonly LcrParameterSelector _003C_003E9 = new LcrParameterSelector();
 
 		public static Func<DataItem, bool> _003C_003E9__9_0;
 
@@ -22,17 +22,17 @@ public class LcrDataGrid : UserControl
 		}
 	}
 
-	private Color ovGcvvGnuELfNvYlJuilsaktmbff = Color.Cornsilk;
+	private Color oddRowColor = Color.Cornsilk;
 
-	private Color OjEXcbcidDtGbWHozuGboitTdoTh = Color.White;
+	private Color evenRowColor = Color.White;
 
-	private const int kqvfuINJJIPiaGhNeteMkrpuhVQI = 3;
+	private const int ColumnCount = 3;
 
-	private Dictionary<string, ParameterReadout> pDgtnsrifXjEWhfwWMGVlStNCSDoA = new Dictionary<string, ParameterReadout>();
+	private Dictionary<string, ParameterReadout> readouts = new Dictionary<string, ParameterReadout>();
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
-	private int hEdZQAQLKHfVzdtUdnagFHvfKvSu => ((Control)this).Width / 3;
+	private int ColumnWidth => ((Control)this).Width / 3;
 
 	public LcrDataGrid()
 	{
@@ -48,12 +48,12 @@ public class LcrDataGrid : UserControl
 	private void LayoutReadouts()
 	{
 		int num = 0;
-		foreach (ParameterReadout value in pDgtnsrifXjEWhfwWMGVlStNCSDoA.Values)
+		foreach (ParameterReadout value in readouts.Values)
 		{
 			Point point = default(Point);
 			point.Y = num / 3;
 			point.X = num - point.Y * 3;
-			value.Width = hEdZQAQLKHfVzdtUdnagFHvfKvSu;
+			value.Width = ColumnWidth;
 			value.Top = point.Y * value.Height;
 			value.Left = point.X * value.Width;
 			num++;
@@ -64,29 +64,29 @@ public class LcrDataGrid : UserControl
 	{
 		foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId < 4)))
 		{
-			if (!pDgtnsrifXjEWhfwWMGVlStNCSDoA.ContainsKey(item.Identity))
+			if (!readouts.ContainsKey(item.Identity))
 			{
 				ParameterReadout osxksaSZVmJGcDdtUIoIcEohhlyQ = new ParameterReadout();
 				osxksaSZVmJGcDdtUIoIcEohhlyQ.UpdateView(item);
 				Point point = default(Point);
-				point.Y = pDgtnsrifXjEWhfwWMGVlStNCSDoA.Count / 3;
-				point.X = pDgtnsrifXjEWhfwWMGVlStNCSDoA.Count - point.Y * 3;
+				point.Y = readouts.Count / 3;
+				point.X = readouts.Count - point.Y * 3;
 				base.Controls.Add(osxksaSZVmJGcDdtUIoIcEohhlyQ);
 				osxksaSZVmJGcDdtUIoIcEohhlyQ.Top = point.Y * osxksaSZVmJGcDdtUIoIcEohhlyQ.Height;
-				osxksaSZVmJGcDdtUIoIcEohhlyQ.Left = point.X * hEdZQAQLKHfVzdtUdnagFHvfKvSu;
-				if (pDgtnsrifXjEWhfwWMGVlStNCSDoA.Count % 2 != 1)
+				osxksaSZVmJGcDdtUIoIcEohhlyQ.Left = point.X * ColumnWidth;
+				if (readouts.Count % 2 != 1)
 				{
-					osxksaSZVmJGcDdtUIoIcEohhlyQ.BackColor = OjEXcbcidDtGbWHozuGboitTdoTh;
+					osxksaSZVmJGcDdtUIoIcEohhlyQ.BackColor = evenRowColor;
 				}
 				else
 				{
-					osxksaSZVmJGcDdtUIoIcEohhlyQ.BackColor = ovGcvvGnuELfNvYlJuilsaktmbff;
+					osxksaSZVmJGcDdtUIoIcEohhlyQ.BackColor = oddRowColor;
 				}
-				pDgtnsrifXjEWhfwWMGVlStNCSDoA.Add(item.Identity, osxksaSZVmJGcDdtUIoIcEohhlyQ);
+				readouts.Add(item.Identity, osxksaSZVmJGcDdtUIoIcEohhlyQ);
 			}
 			else
 			{
-				pDgtnsrifXjEWhfwWMGVlStNCSDoA[item.Identity].UpdateView(item);
+				readouts[item.Identity].UpdateView(item);
 			}
 			LayoutReadouts();
 		}
@@ -94,9 +94,9 @@ public class LcrDataGrid : UserControl
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}

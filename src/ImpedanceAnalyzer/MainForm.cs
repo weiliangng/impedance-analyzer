@@ -7,75 +7,75 @@ using System.Windows.Forms;
 
 public class MainForm : Form
 {
-	private const double aeTvhaDGdUFqcgrEiqaxiAOBkRxcb = 1.0;
+	private const double MinFrequency = 1.0;
 
-	private const double TZhRbDFHiOukzHAtkLHIragRkfge = 20000000.0;
+	private const double MaxFrequency = 20000000.0;
 
-	private AnalogDiscoveryDevice xrjKLQQuBftEdGWZGIAiDpnOidABA;
+	private AnalogDiscoveryDevice device;
 
-	private bool VFEqDKxEhgYEcuZRJHofNfNsMSOM = true;
+	private bool isImpedanceModeActive = true;
 
-	private ImpedanceModeView yiErITWlEdGbbELDSMiVWOgaAskFb;
+	private ImpedanceModeView impedanceModeView;
 
-	private LcrModeView iIESaOTTYonsxQyGulsSyHBVaLdI;
+	private LcrModeView lcrModeView;
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
-	private Panel WkGtjmXTzioAcXVoHJjoDEYGkefk;
+	private Panel statusPanel;
 
-	private Label GzsCjClqmkUvUcDupPtlUocvsLoM;
+	private Label statusLabel;
 
-	private Panel YSAHTyLIJbbrzgWRaznuOTbidpXDb;
+	private Panel headerPanel;
 
-	private FlowLayoutPanel fYXCEaRIBuUnsoIuPoPiCjCYaGQaA;
+	private FlowLayoutPanel headerLinksPanel;
 
-	private LinkLabel XKmANrePdRbvYgSlnePtxCvHZRnA;
+	private LinkLabel aboutLink;
 
-	private Label xnrIFWRwPTEhjOSpKbSUDfAsXic;
+	private Label aboutSeparatorLabel;
 
-	private LinkLabel BXvXeyulTpwfQEoKoZkzOBPQjTGf;
+	private LinkLabel helpLink;
 
-	private Label KkqzApBeMybHvaqjyuKmUJudxUzU;
+	private Label helpSeparatorLabel;
 
-	private LinkLabel eQHgtjcARVZBGDbYDPctxgGlwZCo;
+	private LinkLabel settingsLink;
 
-	private FlowLayoutPanel EmnplPtdPNmnLoDaLHcLJHTUOGpJA;
+	private FlowLayoutPanel headerTitlePanel;
 
-	private Label pIZblxUPzWBWMWUVUUBULxdJzfDj;
+	private Label titleLabel;
 
-	private Label LKyGsfDwDYYrPeQShBLOyiDiefTEA;
+	private Label versionLabel;
 
-	private LinkLabel OedRwMmQhDXofqqEQHNwNEMRUVE;
+	private LinkLabel websiteLink;
 
-	private Label pXItoeUciavjUEcASVesOEizLywD;
+	private Label settingsSeparatorLabel;
 
-	private LinkLabel ICnruAfMtaLisPAPSmkehzrscWdk;
+	private LinkLabel modeLink;
 
-	private Panel rXBeoBHFnJxcFnNdrCihtODifOrPA;
+	private Panel screenPanel;
 
-	private ToolTip HqHGtdkkDHlHZvdBLniUWPvEdRiZ;
+	private ToolTip toolTip;
 
 	public MainForm()
 	{
 		InitializeComponent();
 		((Form)this).Load += ((EventHandler)OnDeviceStatusTimerTick);
 		((Form)this).Shown += ((EventHandler)OnAboutLabelClicked);
-		((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA).Text = AppInfo.GetVersionText();
-		StatusBarHelper.InitializeStatusLabel(GzsCjClqmkUvUcDupPtlUocvsLoM);
+		((Control)versionLabel).Text = AppInfo.GetVersionText();
+		StatusBarHelper.InitializeStatusLabel(statusLabel);
 		StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
-		xrjKLQQuBftEdGWZGIAiDpnOidABA = new AnalogDiscoveryDevice();
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceConnected += OnDeviceConnected;
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceError += OnDeviceError;
-		iIESaOTTYonsxQyGulsSyHBVaLdI = new LcrModeView();
-		iIESaOTTYonsxQyGulsSyHBVaLdI.AttachDevice(xrjKLQQuBftEdGWZGIAiDpnOidABA);
-		((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA).Controls.Add(((Control)iIESaOTTYonsxQyGulsSyHBVaLdI));
-		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Dock = DockStyle.Fill;
-		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Hide();
-		yiErITWlEdGbbELDSMiVWOgaAskFb = new ImpedanceModeView();
-		yiErITWlEdGbbELDSMiVWOgaAskFb.AttachDevice(xrjKLQQuBftEdGWZGIAiDpnOidABA);
-		((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA).Controls.Add(((Control)yiErITWlEdGbbELDSMiVWOgaAskFb));
-		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Dock = DockStyle.Fill;
-		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Show();
+		device = new AnalogDiscoveryDevice();
+		device.DeviceConnected += OnDeviceConnected;
+		device.DeviceError += OnDeviceError;
+		lcrModeView = new LcrModeView();
+		lcrModeView.AttachDevice(device);
+		((Control)screenPanel).Controls.Add(((Control)lcrModeView));
+		((Control)lcrModeView).Dock = DockStyle.Fill;
+		((Control)lcrModeView).Hide();
+		impedanceModeView = new ImpedanceModeView();
+		impedanceModeView.AttachDevice(device);
+		((Control)screenPanel).Controls.Add(((Control)impedanceModeView));
+		((Control)impedanceModeView).Dock = DockStyle.Fill;
+		((Control)impedanceModeView).Show();
 		((Form)this).FormClosed += ((FormClosedEventHandler)OnFormClosed);
 	}
 
@@ -103,14 +103,14 @@ public class MainForm : Form
 	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
 	{
 		StatusBarHelper.SetStatusText("Analog Discovery Connected");
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.EnableDefaultPowerSupplies();
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureDigitalOutputs(15u);
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.SetDigitalOutputs(2u);
+		device.EnableDefaultPowerSupplies();
+		device.ConfigureDigitalOutputs(15u);
+		device.SetDigitalOutputs(2u);
 	}
 
 	private void OnDeviceStatusTimerTick(object sender, EventArgs e)
 	{
-		if (xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
+		if (device.IsDeviceConnected)
 		{
 			StatusBarHelper.SetStatusText("Analog Discovery Ready");
 		}
@@ -122,9 +122,9 @@ public class MainForm : Form
 
 	private void OnFormClosed(object sender, FormClosedEventArgs e)
 	{
-		if (xrjKLQQuBftEdGWZGIAiDpnOidABA != null)
+		if (device != null)
 		{
-			xrjKLQQuBftEdGWZGIAiDpnOidABA.Dispose();
+			device.Dispose();
 		}
 	}
 
@@ -175,7 +175,7 @@ public class MainForm : Form
 
 	private void OnModeSwitchLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		if (VFEqDKxEhgYEcuZRJHofNfNsMSOM)
+		if (isImpedanceModeActive)
 		{
 			SwitchToImpedanceMode();
 		}
@@ -187,267 +187,267 @@ public class MainForm : Form
 
 	private void SwitchToImpedanceMode()
 	{
-		((Control)ICnruAfMtaLisPAPSmkehzrscWdk).Text = "Impedance Mode";
-		VFEqDKxEhgYEcuZRJHofNfNsMSOM = false;
-		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Hide();
-		yiErITWlEdGbbELDSMiVWOgaAskFb.StartMeasurement();
-		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Show();
+		((Control)modeLink).Text = "Impedance Mode";
+		isImpedanceModeActive = false;
+		((Control)impedanceModeView).Hide();
+		impedanceModeView.StartMeasurement();
+		((Control)lcrModeView).Show();
 	}
 
 	private void SwitchToLcrMode()
 	{
-		((Control)ICnruAfMtaLisPAPSmkehzrscWdk).Text = "LCR Mode";
-		VFEqDKxEhgYEcuZRJHofNfNsMSOM = true;
-		((Control)iIESaOTTYonsxQyGulsSyHBVaLdI).Hide();
-		iIESaOTTYonsxQyGulsSyHBVaLdI.StartMeasurement();
-		((Control)yiErITWlEdGbbELDSMiVWOgaAskFb).Show();
+		((Control)modeLink).Text = "LCR Mode";
+		isImpedanceModeActive = true;
+		((Control)lcrModeView).Hide();
+		lcrModeView.StartMeasurement();
+		((Control)impedanceModeView).Show();
 	}
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = new Container();
+		components = new Container();
 		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(MainForm).TypeHandle));
-		WkGtjmXTzioAcXVoHJjoDEYGkefk = new Panel();
-		OedRwMmQhDXofqqEQHNwNEMRUVE = new LinkLabel();
-		GzsCjClqmkUvUcDupPtlUocvsLoM = new Label();
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb = new Panel();
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA = new FlowLayoutPanel();
-		pIZblxUPzWBWMWUVUUBULxdJzfDj = new Label();
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA = new Label();
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA = new FlowLayoutPanel();
-		XKmANrePdRbvYgSlnePtxCvHZRnA = new LinkLabel();
-		xnrIFWRwPTEhjOSpKbSUDfAsXic = new Label();
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf = new LinkLabel();
-		KkqzApBeMybHvaqjyuKmUJudxUzU = new Label();
-		eQHgtjcARVZBGDbYDPctxgGlwZCo = new LinkLabel();
-		pXItoeUciavjUEcASVesOEizLywD = new Label();
-		ICnruAfMtaLisPAPSmkehzrscWdk = new LinkLabel();
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = new ToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
-		rXBeoBHFnJxcFnNdrCihtODifOrPA = new Panel();
-		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).SuspendLayout();
-		((Control)YSAHTyLIJbbrzgWRaznuOTbidpXDb).SuspendLayout();
-		((Control)EmnplPtdPNmnLoDaLHcLJHTUOGpJA).SuspendLayout();
-		((Control)fYXCEaRIBuUnsoIuPoPiCjCYaGQaA).SuspendLayout();
+		statusPanel = new Panel();
+		websiteLink = new LinkLabel();
+		statusLabel = new Label();
+		headerPanel = new Panel();
+		headerTitlePanel = new FlowLayoutPanel();
+		titleLabel = new Label();
+		versionLabel = new Label();
+		headerLinksPanel = new FlowLayoutPanel();
+		aboutLink = new LinkLabel();
+		aboutSeparatorLabel = new Label();
+		helpLink = new LinkLabel();
+		helpSeparatorLabel = new Label();
+		settingsLink = new LinkLabel();
+		settingsSeparatorLabel = new Label();
+		modeLink = new LinkLabel();
+		toolTip = new ToolTip(components);
+		screenPanel = new Panel();
+		((Control)statusPanel).SuspendLayout();
+		((Control)headerPanel).SuspendLayout();
+		((Control)headerTitlePanel).SuspendLayout();
+		((Control)headerLinksPanel).SuspendLayout();
 		((Control)this).SuspendLayout();
-		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).BackColor = Color.SteelBlue;
-		WkGtjmXTzioAcXVoHJjoDEYGkefk.BorderStyle = BorderStyle.FixedSingle;
-		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).Controls.Add(((Control)OedRwMmQhDXofqqEQHNwNEMRUVE));
-		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).Controls.Add(((Control)GzsCjClqmkUvUcDupPtlUocvsLoM));
-		((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk).Dock = DockStyle.Bottom;
-		WkGtjmXTzioAcXVoHJjoDEYGkefk.Location = new Point(0, 638);
-		WkGtjmXTzioAcXVoHJjoDEYGkefk.Name = "panelStatus";
-		WkGtjmXTzioAcXVoHJjoDEYGkefk.Size = new Size(1195, 28);
-		WkGtjmXTzioAcXVoHJjoDEYGkefk.TabIndex = 24;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.ActiveLinkColor = Color.FromArgb(13, 119, 182);
-		OedRwMmQhDXofqqEQHNwNEMRUVE.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.AutoSize = true;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.DisabledLinkColor = Color.Gray;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.Font = new Font("Microsoft Sans Serif", 8.25f);
-		OedRwMmQhDXofqqEQHNwNEMRUVE.ForeColor = Color.White;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.ImeMode = ImeMode.NoControl;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.LinkBehavior = LinkBehavior.NeverUnderline;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.LinkColor = Color.White;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.Location = new Point(1073, 5);
-		OedRwMmQhDXofqqEQHNwNEMRUVE.Margin = new Padding(0);
-		OedRwMmQhDXofqqEQHNwNEMRUVE.Name = "linkWeb";
-		OedRwMmQhDXofqqEQHNwNEMRUVE.Size = new Size(75, 13);
-		OedRwMmQhDXofqqEQHNwNEMRUVE.TabIndex = 23;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.TabStop = true;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.Text = "TheStuffMade";
-		OedRwMmQhDXofqqEQHNwNEMRUVE.TextAlign = ContentAlignment.MiddleCenter;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.LinkClicked += OnYouTubeLinkClicked;
-		GzsCjClqmkUvUcDupPtlUocvsLoM.AutoSize = true;
-		GzsCjClqmkUvUcDupPtlUocvsLoM.ForeColor = Color.White;
-		GzsCjClqmkUvUcDupPtlUocvsLoM.Location = new Point(5, 4);
-		GzsCjClqmkUvUcDupPtlUocvsLoM.Name = "labelStatus";
-		GzsCjClqmkUvUcDupPtlUocvsLoM.Size = new Size(40, 13);
-		GzsCjClqmkUvUcDupPtlUocvsLoM.TabIndex = 0;
-		GzsCjClqmkUvUcDupPtlUocvsLoM.Text = "Status:";
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.Controls.Add(EmnplPtdPNmnLoDaLHcLJHTUOGpJA);
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.Controls.Add(fYXCEaRIBuUnsoIuPoPiCjCYaGQaA);
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.Dock = DockStyle.Top;
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.Location = new Point(0, 0);
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.Name = "panelHeader";
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.Size = new Size(1195, 33);
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.TabIndex = 26;
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.AutoSize = true;
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.Controls.Add(pIZblxUPzWBWMWUVUUBULxdJzfDj);
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.Controls.Add(LKyGsfDwDYYrPeQShBLOyiDiefTEA);
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.Location = new Point(3, 4);
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.Margin = new Padding(2);
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.Name = "flowLayoutPanel1";
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.Size = new Size(354, 25);
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.TabIndex = 29;
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.AutoSize = true;
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.Font = new Font("Microsoft Sans Serif", 12f);
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.ForeColor = Color.White;
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.ImeMode = ImeMode.NoControl;
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.Location = new Point(2, 0);
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.Margin = new Padding(2, 0, 2, 0);
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.Name = "label12";
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.Size = new Size(221, 20);
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.TabIndex = 25;
-		pIZblxUPzWBWMWUVUUBULxdJzfDj.Text = "Impedance Analyzer - Version";
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.AutoSize = true;
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.Font = new Font("Microsoft Sans Serif", 12f);
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.ForeColor = Color.White;
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.ImeMode = ImeMode.NoControl;
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.Location = new Point(227, 0);
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.Margin = new Padding(2, 0, 2, 0);
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.Name = "labelVersion";
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.Size = new Size(57, 20);
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.TabIndex = 26;
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA.Text = "1.0.0.0";
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.AutoSize = true;
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Controls.Add(XKmANrePdRbvYgSlnePtxCvHZRnA);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Controls.Add(xnrIFWRwPTEhjOSpKbSUDfAsXic);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Controls.Add(BXvXeyulTpwfQEoKoZkzOBPQjTGf);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Controls.Add(KkqzApBeMybHvaqjyuKmUJudxUzU);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Controls.Add(eQHgtjcARVZBGDbYDPctxgGlwZCo);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Controls.Add(pXItoeUciavjUEcASVesOEizLywD);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Controls.Add(ICnruAfMtaLisPAPSmkehzrscWdk);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.FlowDirection = FlowDirection.RightToLeft;
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Location = new Point(815, 4);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Margin = new Padding(0);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Name = "flowLayoutPanel2";
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.Size = new Size(375, 25);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.TabIndex = 27;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.ActiveLinkColor = Color.FromArgb(13, 119, 182);
-		XKmANrePdRbvYgSlnePtxCvHZRnA.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.AutoSize = true;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.DisabledLinkColor = Color.Gray;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.Font = new Font("Microsoft Sans Serif", 12f);
-		XKmANrePdRbvYgSlnePtxCvHZRnA.ForeColor = Color.White;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.ImeMode = ImeMode.NoControl;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.LinkBehavior = LinkBehavior.NeverUnderline;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.LinkColor = Color.White;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.Location = new Point(325, 0);
-		XKmANrePdRbvYgSlnePtxCvHZRnA.Margin = new Padding(0);
-		XKmANrePdRbvYgSlnePtxCvHZRnA.Name = "linkLabelAbout";
-		XKmANrePdRbvYgSlnePtxCvHZRnA.Size = new Size(50, 20);
-		XKmANrePdRbvYgSlnePtxCvHZRnA.TabIndex = 10;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.TabStop = true;
-		XKmANrePdRbvYgSlnePtxCvHZRnA.Text = "about";
-		XKmANrePdRbvYgSlnePtxCvHZRnA.LinkClicked += OnAboutButtonClicked;
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.AutoSize = true;
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.Font = new Font("Microsoft Sans Serif", 12f);
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.ForeColor = Color.White;
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.ImeMode = ImeMode.NoControl;
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.Location = new Point(311, 0);
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.Margin = new Padding(0);
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.Name = "label10";
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.Size = new Size(14, 20);
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.TabIndex = 15;
-		xnrIFWRwPTEhjOSpKbSUDfAsXic.Text = "|";
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.ActiveLinkColor = Color.FromArgb(13, 119, 182);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.AutoSize = true;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.BackColor = Color.Transparent;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.DisabledLinkColor = Color.Gray;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Font = new Font("Microsoft Sans Serif", 12f);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.ForeColor = Color.White;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.ImeMode = ImeMode.NoControl;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkBehavior = LinkBehavior.NeverUnderline;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkColor = Color.White;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Location = new Point(272, 0);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Margin = new Padding(0);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Name = "linkLabelHelp";
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Size = new Size(39, 20);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabIndex = 18;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabStop = true;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Text = "help";
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkClicked += OnLinkClicked;
-		KkqzApBeMybHvaqjyuKmUJudxUzU.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		KkqzApBeMybHvaqjyuKmUJudxUzU.AutoSize = true;
-		KkqzApBeMybHvaqjyuKmUJudxUzU.Font = new Font("Microsoft Sans Serif", 12f);
-		KkqzApBeMybHvaqjyuKmUJudxUzU.ForeColor = Color.White;
-		KkqzApBeMybHvaqjyuKmUJudxUzU.ImeMode = ImeMode.NoControl;
-		KkqzApBeMybHvaqjyuKmUJudxUzU.Location = new Point(258, 0);
-		KkqzApBeMybHvaqjyuKmUJudxUzU.Margin = new Padding(0);
-		KkqzApBeMybHvaqjyuKmUJudxUzU.Name = "label11";
-		KkqzApBeMybHvaqjyuKmUJudxUzU.Size = new Size(14, 20);
-		KkqzApBeMybHvaqjyuKmUJudxUzU.TabIndex = 19;
-		KkqzApBeMybHvaqjyuKmUJudxUzU.Text = "|";
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.ActiveLinkColor = Color.FromArgb(13, 119, 182);
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.AutoSize = true;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.DisabledLinkColor = Color.Gray;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.Font = new Font("Microsoft Sans Serif", 12f);
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.ForeColor = Color.White;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.ImeMode = ImeMode.NoControl;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.LinkBehavior = LinkBehavior.NeverUnderline;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.LinkColor = Color.White;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.Location = new Point(193, 0);
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.Margin = new Padding(0);
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.Name = "linkLabelSettings";
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.Size = new Size(65, 20);
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.TabIndex = 22;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.TabStop = true;
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.Text = "settings";
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.LinkClicked += OnSettingsLinkClicked;
-		pXItoeUciavjUEcASVesOEizLywD.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		pXItoeUciavjUEcASVesOEizLywD.AutoSize = true;
-		pXItoeUciavjUEcASVesOEizLywD.Font = new Font("Microsoft Sans Serif", 12f);
-		pXItoeUciavjUEcASVesOEizLywD.ForeColor = Color.White;
-		pXItoeUciavjUEcASVesOEizLywD.ImeMode = ImeMode.NoControl;
-		pXItoeUciavjUEcASVesOEizLywD.Location = new Point(179, 0);
-		pXItoeUciavjUEcASVesOEizLywD.Margin = new Padding(0);
-		pXItoeUciavjUEcASVesOEizLywD.Name = "label13";
-		pXItoeUciavjUEcASVesOEizLywD.Size = new Size(14, 20);
-		pXItoeUciavjUEcASVesOEizLywD.TabIndex = 23;
-		pXItoeUciavjUEcASVesOEizLywD.Text = "|";
-		ICnruAfMtaLisPAPSmkehzrscWdk.ActiveLinkColor = Color.FromArgb(13, 119, 182);
-		ICnruAfMtaLisPAPSmkehzrscWdk.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		ICnruAfMtaLisPAPSmkehzrscWdk.AutoSize = true;
-		ICnruAfMtaLisPAPSmkehzrscWdk.DisabledLinkColor = Color.Gray;
-		ICnruAfMtaLisPAPSmkehzrscWdk.Font = new Font("Microsoft Sans Serif", 12f);
-		ICnruAfMtaLisPAPSmkehzrscWdk.ForeColor = Color.White;
-		ICnruAfMtaLisPAPSmkehzrscWdk.ImeMode = ImeMode.NoControl;
-		ICnruAfMtaLisPAPSmkehzrscWdk.LinkBehavior = LinkBehavior.NeverUnderline;
-		ICnruAfMtaLisPAPSmkehzrscWdk.LinkColor = Color.White;
-		ICnruAfMtaLisPAPSmkehzrscWdk.Location = new Point(94, 0);
-		ICnruAfMtaLisPAPSmkehzrscWdk.Margin = new Padding(0);
-		ICnruAfMtaLisPAPSmkehzrscWdk.Name = "linkLabelMode";
-		ICnruAfMtaLisPAPSmkehzrscWdk.Size = new Size(85, 20);
-		ICnruAfMtaLisPAPSmkehzrscWdk.TabIndex = 24;
-		ICnruAfMtaLisPAPSmkehzrscWdk.TabStop = true;
-		ICnruAfMtaLisPAPSmkehzrscWdk.Text = "LCR mode";
-		ICnruAfMtaLisPAPSmkehzrscWdk.LinkClicked += OnModeSwitchLinkClicked;
-		rXBeoBHFnJxcFnNdrCihtODifOrPA.Dock = DockStyle.Fill;
-		rXBeoBHFnJxcFnNdrCihtODifOrPA.Location = new Point(0, 33);
-		rXBeoBHFnJxcFnNdrCihtODifOrPA.Name = "panelScreen";
-		rXBeoBHFnJxcFnNdrCihtODifOrPA.Size = new Size(1195, 605);
-		rXBeoBHFnJxcFnNdrCihtODifOrPA.TabIndex = 29;
+		((Control)statusPanel).BackColor = Color.SteelBlue;
+		statusPanel.BorderStyle = BorderStyle.FixedSingle;
+		((Control)statusPanel).Controls.Add(((Control)websiteLink));
+		((Control)statusPanel).Controls.Add(((Control)statusLabel));
+		((Control)statusPanel).Dock = DockStyle.Bottom;
+		statusPanel.Location = new Point(0, 638);
+		statusPanel.Name = "panelStatus";
+		statusPanel.Size = new Size(1195, 28);
+		statusPanel.TabIndex = 24;
+		websiteLink.ActiveLinkColor = Color.FromArgb(13, 119, 182);
+		websiteLink.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+		websiteLink.AutoSize = true;
+		websiteLink.DisabledLinkColor = Color.Gray;
+		websiteLink.Font = new Font("Microsoft Sans Serif", 8.25f);
+		websiteLink.ForeColor = Color.White;
+		websiteLink.ImeMode = ImeMode.NoControl;
+		websiteLink.LinkBehavior = LinkBehavior.NeverUnderline;
+		websiteLink.LinkColor = Color.White;
+		websiteLink.Location = new Point(1073, 5);
+		websiteLink.Margin = new Padding(0);
+		websiteLink.Name = "linkWeb";
+		websiteLink.Size = new Size(75, 13);
+		websiteLink.TabIndex = 23;
+		websiteLink.TabStop = true;
+		websiteLink.Text = "TheStuffMade";
+		websiteLink.TextAlign = ContentAlignment.MiddleCenter;
+		websiteLink.LinkClicked += OnYouTubeLinkClicked;
+		statusLabel.AutoSize = true;
+		statusLabel.ForeColor = Color.White;
+		statusLabel.Location = new Point(5, 4);
+		statusLabel.Name = "labelStatus";
+		statusLabel.Size = new Size(40, 13);
+		statusLabel.TabIndex = 0;
+		statusLabel.Text = "Status:";
+		headerPanel.Controls.Add(headerTitlePanel);
+		headerPanel.Controls.Add(headerLinksPanel);
+		headerPanel.Dock = DockStyle.Top;
+		headerPanel.Location = new Point(0, 0);
+		headerPanel.Name = "panelHeader";
+		headerPanel.Size = new Size(1195, 33);
+		headerPanel.TabIndex = 26;
+		headerTitlePanel.AutoSize = true;
+		headerTitlePanel.Controls.Add(titleLabel);
+		headerTitlePanel.Controls.Add(versionLabel);
+		headerTitlePanel.Location = new Point(3, 4);
+		headerTitlePanel.Margin = new Padding(2);
+		headerTitlePanel.Name = "flowLayoutPanel1";
+		headerTitlePanel.Size = new Size(354, 25);
+		headerTitlePanel.TabIndex = 29;
+		titleLabel.AutoSize = true;
+		titleLabel.Font = new Font("Microsoft Sans Serif", 12f);
+		titleLabel.ForeColor = Color.White;
+		titleLabel.ImeMode = ImeMode.NoControl;
+		titleLabel.Location = new Point(2, 0);
+		titleLabel.Margin = new Padding(2, 0, 2, 0);
+		titleLabel.Name = "label12";
+		titleLabel.Size = new Size(221, 20);
+		titleLabel.TabIndex = 25;
+		titleLabel.Text = "Impedance Analyzer - Version";
+		versionLabel.AutoSize = true;
+		versionLabel.Font = new Font("Microsoft Sans Serif", 12f);
+		versionLabel.ForeColor = Color.White;
+		versionLabel.ImeMode = ImeMode.NoControl;
+		versionLabel.Location = new Point(227, 0);
+		versionLabel.Margin = new Padding(2, 0, 2, 0);
+		versionLabel.Name = "labelVersion";
+		versionLabel.Size = new Size(57, 20);
+		versionLabel.TabIndex = 26;
+		versionLabel.Text = "1.0.0.0";
+		headerLinksPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		headerLinksPanel.AutoSize = true;
+		headerLinksPanel.Controls.Add(aboutLink);
+		headerLinksPanel.Controls.Add(aboutSeparatorLabel);
+		headerLinksPanel.Controls.Add(helpLink);
+		headerLinksPanel.Controls.Add(helpSeparatorLabel);
+		headerLinksPanel.Controls.Add(settingsLink);
+		headerLinksPanel.Controls.Add(settingsSeparatorLabel);
+		headerLinksPanel.Controls.Add(modeLink);
+		headerLinksPanel.FlowDirection = FlowDirection.RightToLeft;
+		headerLinksPanel.Location = new Point(815, 4);
+		headerLinksPanel.Margin = new Padding(0);
+		headerLinksPanel.Name = "flowLayoutPanel2";
+		headerLinksPanel.Size = new Size(375, 25);
+		headerLinksPanel.TabIndex = 27;
+		aboutLink.ActiveLinkColor = Color.FromArgb(13, 119, 182);
+		aboutLink.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		aboutLink.AutoSize = true;
+		aboutLink.DisabledLinkColor = Color.Gray;
+		aboutLink.Font = new Font("Microsoft Sans Serif", 12f);
+		aboutLink.ForeColor = Color.White;
+		aboutLink.ImeMode = ImeMode.NoControl;
+		aboutLink.LinkBehavior = LinkBehavior.NeverUnderline;
+		aboutLink.LinkColor = Color.White;
+		aboutLink.Location = new Point(325, 0);
+		aboutLink.Margin = new Padding(0);
+		aboutLink.Name = "linkLabelAbout";
+		aboutLink.Size = new Size(50, 20);
+		aboutLink.TabIndex = 10;
+		aboutLink.TabStop = true;
+		aboutLink.Text = "about";
+		aboutLink.LinkClicked += OnAboutButtonClicked;
+		aboutSeparatorLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		aboutSeparatorLabel.AutoSize = true;
+		aboutSeparatorLabel.Font = new Font("Microsoft Sans Serif", 12f);
+		aboutSeparatorLabel.ForeColor = Color.White;
+		aboutSeparatorLabel.ImeMode = ImeMode.NoControl;
+		aboutSeparatorLabel.Location = new Point(311, 0);
+		aboutSeparatorLabel.Margin = new Padding(0);
+		aboutSeparatorLabel.Name = "label10";
+		aboutSeparatorLabel.Size = new Size(14, 20);
+		aboutSeparatorLabel.TabIndex = 15;
+		aboutSeparatorLabel.Text = "|";
+		helpLink.ActiveLinkColor = Color.FromArgb(13, 119, 182);
+		helpLink.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		helpLink.AutoSize = true;
+		helpLink.BackColor = Color.Transparent;
+		helpLink.DisabledLinkColor = Color.Gray;
+		helpLink.Font = new Font("Microsoft Sans Serif", 12f);
+		helpLink.ForeColor = Color.White;
+		helpLink.ImeMode = ImeMode.NoControl;
+		helpLink.LinkBehavior = LinkBehavior.NeverUnderline;
+		helpLink.LinkColor = Color.White;
+		helpLink.Location = new Point(272, 0);
+		helpLink.Margin = new Padding(0);
+		helpLink.Name = "linkLabelHelp";
+		helpLink.Size = new Size(39, 20);
+		helpLink.TabIndex = 18;
+		helpLink.TabStop = true;
+		helpLink.Text = "help";
+		helpLink.LinkClicked += OnLinkClicked;
+		helpSeparatorLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		helpSeparatorLabel.AutoSize = true;
+		helpSeparatorLabel.Font = new Font("Microsoft Sans Serif", 12f);
+		helpSeparatorLabel.ForeColor = Color.White;
+		helpSeparatorLabel.ImeMode = ImeMode.NoControl;
+		helpSeparatorLabel.Location = new Point(258, 0);
+		helpSeparatorLabel.Margin = new Padding(0);
+		helpSeparatorLabel.Name = "label11";
+		helpSeparatorLabel.Size = new Size(14, 20);
+		helpSeparatorLabel.TabIndex = 19;
+		helpSeparatorLabel.Text = "|";
+		settingsLink.ActiveLinkColor = Color.FromArgb(13, 119, 182);
+		settingsLink.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		settingsLink.AutoSize = true;
+		settingsLink.DisabledLinkColor = Color.Gray;
+		settingsLink.Font = new Font("Microsoft Sans Serif", 12f);
+		settingsLink.ForeColor = Color.White;
+		settingsLink.ImeMode = ImeMode.NoControl;
+		settingsLink.LinkBehavior = LinkBehavior.NeverUnderline;
+		settingsLink.LinkColor = Color.White;
+		settingsLink.Location = new Point(193, 0);
+		settingsLink.Margin = new Padding(0);
+		settingsLink.Name = "linkLabelSettings";
+		settingsLink.Size = new Size(65, 20);
+		settingsLink.TabIndex = 22;
+		settingsLink.TabStop = true;
+		settingsLink.Text = "settings";
+		settingsLink.LinkClicked += OnSettingsLinkClicked;
+		settingsSeparatorLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		settingsSeparatorLabel.AutoSize = true;
+		settingsSeparatorLabel.Font = new Font("Microsoft Sans Serif", 12f);
+		settingsSeparatorLabel.ForeColor = Color.White;
+		settingsSeparatorLabel.ImeMode = ImeMode.NoControl;
+		settingsSeparatorLabel.Location = new Point(179, 0);
+		settingsSeparatorLabel.Margin = new Padding(0);
+		settingsSeparatorLabel.Name = "label13";
+		settingsSeparatorLabel.Size = new Size(14, 20);
+		settingsSeparatorLabel.TabIndex = 23;
+		settingsSeparatorLabel.Text = "|";
+		modeLink.ActiveLinkColor = Color.FromArgb(13, 119, 182);
+		modeLink.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		modeLink.AutoSize = true;
+		modeLink.DisabledLinkColor = Color.Gray;
+		modeLink.Font = new Font("Microsoft Sans Serif", 12f);
+		modeLink.ForeColor = Color.White;
+		modeLink.ImeMode = ImeMode.NoControl;
+		modeLink.LinkBehavior = LinkBehavior.NeverUnderline;
+		modeLink.LinkColor = Color.White;
+		modeLink.Location = new Point(94, 0);
+		modeLink.Margin = new Padding(0);
+		modeLink.Name = "linkLabelMode";
+		modeLink.Size = new Size(85, 20);
+		modeLink.TabIndex = 24;
+		modeLink.TabStop = true;
+		modeLink.Text = "LCR mode";
+		modeLink.LinkClicked += OnModeSwitchLinkClicked;
+		screenPanel.Dock = DockStyle.Fill;
+		screenPanel.Location = new Point(0, 33);
+		screenPanel.Name = "panelScreen";
+		screenPanel.Size = new Size(1195, 605);
+		screenPanel.TabIndex = 29;
 		base.AutoScaleMode = AutoScaleMode.None;
 		BackColor = Color.SteelBlue;
 		base.ClientSize = new Size(1195, 666);
-		base.Controls.Add(rXBeoBHFnJxcFnNdrCihtODifOrPA);
-		base.Controls.Add(YSAHTyLIJbbrzgWRaznuOTbidpXDb);
-		base.Controls.Add(WkGtjmXTzioAcXVoHJjoDEYGkefk);
+		base.Controls.Add(screenPanel);
+		base.Controls.Add(headerPanel);
+		base.Controls.Add(statusPanel);
 		base.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
 		MinimumSize = new Size(1024, 600);
 		base.Name = "FormImpedanceAnalyzer";
 		base.SizeGripStyle = SizeGripStyle.Show;
 		Text = "Impedance Analyzer by TheStuffMade";
-		WkGtjmXTzioAcXVoHJjoDEYGkefk.ResumeLayout(performLayout: false);
-		WkGtjmXTzioAcXVoHJjoDEYGkefk.PerformLayout();
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.ResumeLayout(performLayout: false);
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb.PerformLayout();
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.ResumeLayout(performLayout: false);
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA.PerformLayout();
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.ResumeLayout(performLayout: false);
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA.PerformLayout();
+		statusPanel.ResumeLayout(performLayout: false);
+		statusPanel.PerformLayout();
+		headerPanel.ResumeLayout(performLayout: false);
+		headerPanel.PerformLayout();
+		headerTitlePanel.ResumeLayout(performLayout: false);
+		headerTitlePanel.PerformLayout();
+		headerLinksPanel.ResumeLayout(performLayout: false);
+		headerLinksPanel.PerformLayout();
 		ResumeLayout(performLayout: false);
 	}
 }

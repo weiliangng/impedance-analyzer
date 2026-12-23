@@ -34,7 +34,7 @@ internal static class AppInfo
 		ErrorDialogForm pCZSdLkBuvAZNiNypoPUJQIzeVyP = new ErrorDialogForm();
 		try
 		{
-			pCZSdLkBuvAZNiNypoPUJQIzeVyP.GsRDOGtnbwEhApTjhcBsChRRNIWm = string_0;
+			pCZSdLkBuvAZNiNypoPUJQIzeVyP.Message = string_0;
 			((Form)pCZSdLkBuvAZNiNypoPUJQIzeVyP).ShowDialog(iwin32Window_0);
 		}
 		finally

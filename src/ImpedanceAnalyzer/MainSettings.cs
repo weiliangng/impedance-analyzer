@@ -1,70 +1,70 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 
 [SettingsKeyAttribute(Key = "MainSettings")]
 public class MainSettings : SettingsItemBase
 {
 	[CompilerGenerated]
-	private double aftANxhKgxEpiECrjEuxPaDIombaA;
+	private double startFrequency;
 
 	[CompilerGenerated]
-	private double TeWcXXNGRuRBpARYQucmETcxgiZb;
+	private double stopFrequency;
 
 	[CompilerGenerated]
-	private double oKkShnHTjBeFvmAvCwBlsrauAxqV;
+	private double centerFrequency;
 
 	[CompilerGenerated]
-	private double JIHxUXyyQhPwUUhLAJTePZJXdQdK;
+	private double spanFrequency;
 
 	[CompilerGenerated]
-	private int QxszzqGpCJiUXqrQwbFkqTsgkycM;
+	private int maxAmplitudeIndex;
 
 	[CompilerGenerated]
-	private int zSeBeoVRgpzojkuuMHRuoEEESKKW;
+	private int samples;
 
 	[CompilerGenerated]
-	private bool aHegsKTnlxScaMauMXyMWzClXWBl;
+	private bool useCalibration;
 
 	[CompilerGenerated]
-	private bool POcPbzGFbkVYhLiHMPFuWKeDFAfh;
+	private bool usePhaseCompensation;
 
 	[CompilerGenerated]
-	private double hQWhHPQGFEQQHdiOdbszbyMQHNSrA;
+	private double calibrationStart;
 
 	[CompilerGenerated]
-	private double wiLcfdtQhiBLfHSqjKBeZFuSFmxhb;
+	private double calibrationEnd;
 
 	[CompilerGenerated]
-	private bool QDLTnDknGTvWHkGEtNPbGUDinwjb;
+	private bool isReferenceCalibration;
 
 	[CompilerGenerated]
-	private double ZwndAtBEPTPbszMxtbnlWTyDNiim;
+	private double shunt1Limit;
 
 	[CompilerGenerated]
-	private double xIEfdFCvyuPPTNxrLdVnZqrENufQ;
+	private double shunt2Limit;
 
 	[CompilerGenerated]
-	private double adyScKhGOHIYXmyljKOLEBwtQar;
+	private double shunt0;
 
 	[CompilerGenerated]
-	private double FJnlUndYRauwBvYdXbJSpcDqGroKA;
+	private double shunt1;
 
 	[CompilerGenerated]
-	private double hDJmDAgKRCCaJDdiLSSJaFgoUGHlA;
+	private double shunt2;
 
 	[CompilerGenerated]
-	private int KtToxYyOfBCfDmXmdftLVrjjxdCN;
+	private int speed;
 
 	[CompilerGenerated]
-	private double MlhBZdEPoveOIfrnHllhtxLANEUGB;
+	private double reference;
 
 	[CompilerGenerated]
-	private bool cGhcmmsWkdGXEtolwfvnlIZmSgBr;
+	private bool useActivePlugIn;
 
 	[CompilerGenerated]
-	private double kEnxzNnUtuOYhLmACcdsspjpJdcm;
+	private double passiveShunt;
 
 	[CompilerGenerated]
-	private double wVMTRxdWuUfMFEgJYSdaDSfgZUvD;
+	private double gain;
 
 	[SettingsKeyAttribute(Key = "StartFrequency")]
 	public double StartFrequency
@@ -72,12 +72,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return aftANxhKgxEpiECrjEuxPaDIombaA;
+			return startFrequency;
 		}
 		[CompilerGenerated]
 		set
 		{
-			aftANxhKgxEpiECrjEuxPaDIombaA = value;
+			startFrequency = value;
 		}
 	}
 
@@ -87,12 +87,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return TeWcXXNGRuRBpARYQucmETcxgiZb;
+			return stopFrequency;
 		}
 		[CompilerGenerated]
 		set
 		{
-			TeWcXXNGRuRBpARYQucmETcxgiZb = value;
+			stopFrequency = value;
 		}
 	}
 
@@ -102,12 +102,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return oKkShnHTjBeFvmAvCwBlsrauAxqV;
+			return centerFrequency;
 		}
 		[CompilerGenerated]
 		set
 		{
-			oKkShnHTjBeFvmAvCwBlsrauAxqV = value;
+			centerFrequency = value;
 		}
 	}
 
@@ -117,12 +117,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return JIHxUXyyQhPwUUhLAJTePZJXdQdK;
+			return spanFrequency;
 		}
 		[CompilerGenerated]
 		set
 		{
-			JIHxUXyyQhPwUUhLAJTePZJXdQdK = value;
+			spanFrequency = value;
 		}
 	}
 
@@ -132,12 +132,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return QxszzqGpCJiUXqrQwbFkqTsgkycM;
+			return maxAmplitudeIndex;
 		}
 		[CompilerGenerated]
 		set
 		{
-			QxszzqGpCJiUXqrQwbFkqTsgkycM = value;
+			maxAmplitudeIndex = value;
 		}
 	}
 
@@ -147,12 +147,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return zSeBeoVRgpzojkuuMHRuoEEESKKW;
+			return samples;
 		}
 		[CompilerGenerated]
 		set
 		{
-			zSeBeoVRgpzojkuuMHRuoEEESKKW = value;
+			samples = value;
 		}
 	}
 
@@ -162,12 +162,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return aHegsKTnlxScaMauMXyMWzClXWBl;
+			return useCalibration;
 		}
 		[CompilerGenerated]
 		set
 		{
-			aHegsKTnlxScaMauMXyMWzClXWBl = value;
+			useCalibration = value;
 		}
 	}
 
@@ -177,12 +177,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return POcPbzGFbkVYhLiHMPFuWKeDFAfh;
+			return usePhaseCompensation;
 		}
 		[CompilerGenerated]
 		set
 		{
-			POcPbzGFbkVYhLiHMPFuWKeDFAfh = value;
+			usePhaseCompensation = value;
 		}
 	}
 
@@ -192,12 +192,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return hQWhHPQGFEQQHdiOdbszbyMQHNSrA;
+			return calibrationStart;
 		}
 		[CompilerGenerated]
 		set
 		{
-			hQWhHPQGFEQQHdiOdbszbyMQHNSrA = value;
+			calibrationStart = value;
 		}
 	}
 
@@ -207,12 +207,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return wiLcfdtQhiBLfHSqjKBeZFuSFmxhb;
+			return calibrationEnd;
 		}
 		[CompilerGenerated]
 		set
 		{
-			wiLcfdtQhiBLfHSqjKBeZFuSFmxhb = value;
+			calibrationEnd = value;
 		}
 	}
 
@@ -222,12 +222,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return QDLTnDknGTvWHkGEtNPbGUDinwjb;
+			return isReferenceCalibration;
 		}
 		[CompilerGenerated]
 		set
 		{
-			QDLTnDknGTvWHkGEtNPbGUDinwjb = value;
+			isReferenceCalibration = value;
 		}
 	}
 
@@ -237,12 +237,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return ZwndAtBEPTPbszMxtbnlWTyDNiim;
+			return shunt1Limit;
 		}
 		[CompilerGenerated]
 		set
 		{
-			ZwndAtBEPTPbszMxtbnlWTyDNiim = value;
+			shunt1Limit = value;
 		}
 	}
 
@@ -252,12 +252,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return xIEfdFCvyuPPTNxrLdVnZqrENufQ;
+			return shunt2Limit;
 		}
 		[CompilerGenerated]
 		set
 		{
-			xIEfdFCvyuPPTNxrLdVnZqrENufQ = value;
+			shunt2Limit = value;
 		}
 	}
 
@@ -267,12 +267,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return adyScKhGOHIYXmyljKOLEBwtQar;
+			return shunt0;
 		}
 		[CompilerGenerated]
 		set
 		{
-			adyScKhGOHIYXmyljKOLEBwtQar = value;
+			shunt0 = value;
 		}
 	}
 
@@ -282,12 +282,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return FJnlUndYRauwBvYdXbJSpcDqGroKA;
+			return shunt1;
 		}
 		[CompilerGenerated]
 		set
 		{
-			FJnlUndYRauwBvYdXbJSpcDqGroKA = value;
+			shunt1 = value;
 		}
 	}
 
@@ -297,12 +297,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return hDJmDAgKRCCaJDdiLSSJaFgoUGHlA;
+			return shunt2;
 		}
 		[CompilerGenerated]
 		set
 		{
-			hDJmDAgKRCCaJDdiLSSJaFgoUGHlA = value;
+			shunt2 = value;
 		}
 	}
 
@@ -312,12 +312,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return KtToxYyOfBCfDmXmdftLVrjjxdCN;
+			return speed;
 		}
 		[CompilerGenerated]
 		set
 		{
-			KtToxYyOfBCfDmXmdftLVrjjxdCN = value;
+			speed = value;
 		}
 	}
 
@@ -327,12 +327,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return MlhBZdEPoveOIfrnHllhtxLANEUGB;
+			return reference;
 		}
 		[CompilerGenerated]
 		set
 		{
-			MlhBZdEPoveOIfrnHllhtxLANEUGB = value;
+			reference = value;
 		}
 	}
 
@@ -342,12 +342,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return cGhcmmsWkdGXEtolwfvnlIZmSgBr;
+			return useActivePlugIn;
 		}
 		[CompilerGenerated]
 		set
 		{
-			cGhcmmsWkdGXEtolwfvnlIZmSgBr = value;
+			useActivePlugIn = value;
 		}
 	}
 
@@ -357,12 +357,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return kEnxzNnUtuOYhLmACcdsspjpJdcm;
+			return passiveShunt;
 		}
 		[CompilerGenerated]
 		set
 		{
-			kEnxzNnUtuOYhLmACcdsspjpJdcm = value;
+			passiveShunt = value;
 		}
 	}
 
@@ -372,12 +372,12 @@ public class MainSettings : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return wVMTRxdWuUfMFEgJYSdaDSfgZUvD;
+			return gain;
 		}
 		[CompilerGenerated]
 		set
 		{
-			wVMTRxdWuUfMFEgJYSdaDSfgZUvD = value;
+			gain = value;
 		}
 	}
 }

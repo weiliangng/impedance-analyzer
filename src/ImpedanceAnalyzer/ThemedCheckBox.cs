@@ -6,22 +6,22 @@ using System.Windows.Forms;
 public class ThemedCheckBox : CheckBox
 {
 	[CompilerGenerated]
-	private bool BSmsBoDskJYKToAriDWvRaMvXnYP;
+	private bool isActiveMemory;
 
 	[CompilerGenerated]
-	private int snDrswpHfDfqOHzEOPZgeQXEkWBUA;
+	private int index;
 
-	public bool kxRpwvPTUwTBHYbnjWKNuUGzEHgx
+	public bool IsActiveMemory
 	{
 		[CompilerGenerated]
 		get
 		{
-			return BSmsBoDskJYKToAriDWvRaMvXnYP;
+			return isActiveMemory;
 		}
 		[CompilerGenerated]
 		set
 		{
-			BSmsBoDskJYKToAriDWvRaMvXnYP = value;
+			isActiveMemory = value;
 		}
 	}
 
@@ -30,12 +30,12 @@ public class ThemedCheckBox : CheckBox
 		[CompilerGenerated]
 		get
 		{
-			return snDrswpHfDfqOHzEOPZgeQXEkWBUA;
+			return index;
 		}
 		[CompilerGenerated]
 		set
 		{
-			snDrswpHfDfqOHzEOPZgeQXEkWBUA = value;
+			index = value;
 		}
 	}
 

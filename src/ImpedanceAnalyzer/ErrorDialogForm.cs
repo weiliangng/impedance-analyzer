@@ -6,25 +6,25 @@ using System.Windows.Forms;
 
 public class ErrorDialogForm : Form
 {
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
-	private PictureBox eZmccyCSZUaxeidNKuMWWnMlsOKaA;
+	private PictureBox iconPictureBox;
 
-	private Panel JNZfOUbtvVuRQKuKZOMBXpsOspFs;
+	private Panel buttonPanel;
 
-	private Button XbwbtNIVAjlQYAQtfFtsNdzIXLrm;
+	private Button okButton;
 
-	private LinkLabel BXvXeyulTpwfQEoKoZkzOBPQjTGf;
+	private LinkLabel helpLink;
 
-	private Label WtSZlXgmEcmeEBYIZrLjETrFhZcS;
+	private Label messageLabel;
 
-	private LinkLabel WClCYWQRSrYtwruZPiMyYNfafSkB;
+	private LinkLabel reportBugLink;
 
-	public string GsRDOGtnbwEhApTjhcBsChRRNIWm
+	public string Message
 	{
 		set
 		{
-			((Control)WtSZlXgmEcmeEBYIZrLjETrFhZcS).Text = value;
+			((Control)messageLabel).Text = value;
 		}
 	}
 
@@ -45,9 +45,9 @@ public class ErrorDialogForm : Form
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}
@@ -55,83 +55,83 @@ public class ErrorDialogForm : Form
 	private void InitializeComponent()
 	{
 		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(ErrorDialogForm).TypeHandle));
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA = new PictureBox();
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = new Panel();
-		WClCYWQRSrYtwruZPiMyYNfafSkB = new LinkLabel();
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf = new LinkLabel();
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = new Button();
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS = new Label();
-		((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA).BeginInit();
-		((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs).SuspendLayout();
+		iconPictureBox = new PictureBox();
+		buttonPanel = new Panel();
+		reportBugLink = new LinkLabel();
+		helpLink = new LinkLabel();
+		okButton = new Button();
+		messageLabel = new Label();
+		((ISupportInitialize)iconPictureBox).BeginInit();
+		((Control)buttonPanel).SuspendLayout();
 		((Control)this).SuspendLayout();
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Location = new Point(17, 25);
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Name = "pictureBox1";
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Size = new Size(65, 63);
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA.SizeMode = PictureBoxSizeMode.Zoom;
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA.TabIndex = 0;
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA.TabStop = false;
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.BackColor = Color.WhiteSmoke;
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Controls.Add(WClCYWQRSrYtwruZPiMyYNfafSkB);
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Controls.Add(BXvXeyulTpwfQEoKoZkzOBPQjTGf);
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Controls.Add(XbwbtNIVAjlQYAQtfFtsNdzIXLrm);
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Dock = DockStyle.Bottom;
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Location = new Point(0, 183);
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Name = "panel1";
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Size = new Size(549, 60);
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.TabIndex = 1;
-		WClCYWQRSrYtwruZPiMyYNfafSkB.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-		WClCYWQRSrYtwruZPiMyYNfafSkB.AutoSize = true;
-		WClCYWQRSrYtwruZPiMyYNfafSkB.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Regular, GraphicsUnit.Point, 0);
-		WClCYWQRSrYtwruZPiMyYNfafSkB.LinkColor = Color.FromArgb(13, 119, 182);
-		WClCYWQRSrYtwruZPiMyYNfafSkB.Location = new Point(152, 17);
-		WClCYWQRSrYtwruZPiMyYNfafSkB.Name = "linkLabelReportBug";
-		WClCYWQRSrYtwruZPiMyYNfafSkB.Size = new Size(109, 25);
-		WClCYWQRSrYtwruZPiMyYNfafSkB.TabIndex = 21;
-		WClCYWQRSrYtwruZPiMyYNfafSkB.TabStop = true;
-		WClCYWQRSrYtwruZPiMyYNfafSkB.Text = "Report Bug";
-		WClCYWQRSrYtwruZPiMyYNfafSkB.LinkClicked += OnSecondLinkClicked;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.AutoSize = true;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Regular, GraphicsUnit.Point, 0);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkColor = Color.FromArgb(13, 119, 182);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Location = new Point(12, 17);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Name = "linkLabelHelp";
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Size = new Size(100, 25);
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabIndex = 20;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabStop = true;
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Text = "View Help";
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkClicked += OnLinkClicked;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.BackColor = Color.FromArgb(13, 119, 182);
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.DialogResult = DialogResult.OK;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.FlatStyle = FlatStyle.Flat;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.ForeColor = Color.White;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Location = new Point(438, 14);
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Name = "buttonOk";
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Size = new Size(99, 34);
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.TabIndex = 0;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Text = "OK";
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.UseVisualStyleBackColor = false;
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS.Font = new Font("Microsoft Sans Serif", 10.2f, FontStyle.Regular, GraphicsUnit.Point, 0);
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS.Location = new Point(109, 25);
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS.Name = "labelText";
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS.Size = new Size(428, 146);
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS.TabIndex = 2;
+		iconPictureBox.Location = new Point(17, 25);
+		iconPictureBox.Name = "pictureBox1";
+		iconPictureBox.Size = new Size(65, 63);
+		iconPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+		iconPictureBox.TabIndex = 0;
+		iconPictureBox.TabStop = false;
+		buttonPanel.BackColor = Color.WhiteSmoke;
+		buttonPanel.Controls.Add(reportBugLink);
+		buttonPanel.Controls.Add(helpLink);
+		buttonPanel.Controls.Add(okButton);
+		buttonPanel.Dock = DockStyle.Bottom;
+		buttonPanel.Location = new Point(0, 183);
+		buttonPanel.Name = "panel1";
+		buttonPanel.Size = new Size(549, 60);
+		buttonPanel.TabIndex = 1;
+		reportBugLink.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+		reportBugLink.AutoSize = true;
+		reportBugLink.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Regular, GraphicsUnit.Point, 0);
+		reportBugLink.LinkColor = Color.FromArgb(13, 119, 182);
+		reportBugLink.Location = new Point(152, 17);
+		reportBugLink.Name = "linkLabelReportBug";
+		reportBugLink.Size = new Size(109, 25);
+		reportBugLink.TabIndex = 21;
+		reportBugLink.TabStop = true;
+		reportBugLink.Text = "Report Bug";
+		reportBugLink.LinkClicked += OnSecondLinkClicked;
+		helpLink.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+		helpLink.AutoSize = true;
+		helpLink.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Regular, GraphicsUnit.Point, 0);
+		helpLink.LinkColor = Color.FromArgb(13, 119, 182);
+		helpLink.Location = new Point(12, 17);
+		helpLink.Name = "linkLabelHelp";
+		helpLink.Size = new Size(100, 25);
+		helpLink.TabIndex = 20;
+		helpLink.TabStop = true;
+		helpLink.Text = "View Help";
+		helpLink.LinkClicked += OnLinkClicked;
+		okButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+		okButton.BackColor = Color.FromArgb(13, 119, 182);
+		okButton.DialogResult = DialogResult.OK;
+		okButton.FlatStyle = FlatStyle.Flat;
+		okButton.ForeColor = Color.White;
+		okButton.Location = new Point(438, 14);
+		okButton.Name = "buttonOk";
+		okButton.Size = new Size(99, 34);
+		okButton.TabIndex = 0;
+		okButton.Text = "OK";
+		okButton.UseVisualStyleBackColor = false;
+		messageLabel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+		messageLabel.Font = new Font("Microsoft Sans Serif", 10.2f, FontStyle.Regular, GraphicsUnit.Point, 0);
+		messageLabel.Location = new Point(109, 25);
+		messageLabel.Name = "labelText";
+		messageLabel.Size = new Size(428, 146);
+		messageLabel.TabIndex = 2;
 		base.AutoScaleMode = AutoScaleMode.None;
 		BackColor = Color.White;
 		base.ClientSize = new Size(549, 243);
-		base.Controls.Add(WtSZlXgmEcmeEBYIZrLjETrFhZcS);
-		base.Controls.Add(JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		base.Controls.Add(eZmccyCSZUaxeidNKuMWWnMlsOKaA);
+		base.Controls.Add(messageLabel);
+		base.Controls.Add(buttonPanel);
+		base.Controls.Add(iconPictureBox);
 		base.FormBorderStyle = FormBorderStyle.FixedToolWindow;
 		base.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
 		base.Name = "FormErrorDialog";
 		base.StartPosition = FormStartPosition.CenterParent;
 		Text = "Impedance Analyzer";
-		((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA).EndInit();
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.ResumeLayout(performLayout: false);
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs.PerformLayout();
+		((ISupportInitialize)iconPictureBox).EndInit();
+		buttonPanel.ResumeLayout(performLayout: false);
+		buttonPanel.PerformLayout();
 		ResumeLayout(performLayout: false);
 	}
 }

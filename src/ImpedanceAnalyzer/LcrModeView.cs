@@ -7,31 +7,31 @@ using System.Windows.Forms;
 public class LcrModeView : UserControl
 {
 	[CompilerGenerated]
-	private sealed class AOaJyazrQDvlcwlNmOMlQEdSliGf
+	private sealed class MeasurementCompletionUpdater
 	{
-		public LcrModeView JZUATUErCBxOOgPEFxzXBrotBwuT;
+		public LcrModeView view;
 
-		public MeasurementCompletedEventArgs UsckDTTmQwlfTgkMtQguXCbKIvwV;
+		public MeasurementCompletedEventArgs completedArgs;
 
 		internal void UpdateResultGrid()
 		{
-			JZUATUErCBxOOgPEFxzXBrotBwuT.GoajtkaNHpGQViHckBgdlrPEUSrp.UpdateView(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series);
+			view.lcrDataGrid.UpdateView(completedArgs.Series);
 		}
 	}
 
-	private AnalogDiscoveryDevice xrjKLQQuBftEdGWZGIAiDpnOidABA;
+	private AnalogDiscoveryDevice device;
 
-	private LcrMeasurementWorker znwbhFrLzHCqUeMHLnLMljdIztOIA;
+	private LcrMeasurementWorker measurementWorker;
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
-	private Label hynTgjagoXrizrkJvqgPyaNCwOAu;
+	private Label frequencyLabel;
 
-	private ComboBox ctttAfZVwRRIgOfIdLcHOXmCPmA;
+	private ComboBox frequencyComboBox;
 
-	private Button colWeUfLDkMQMkqhHwbYcRQdSIBi;
+	private Button startButton;
 
-	private LcrDataGrid GoajtkaNHpGQViHckBgdlrPEUSrp;
+	private LcrDataGrid lcrDataGrid;
 
 	public LcrModeView()
 	{
@@ -40,26 +40,26 @@ public class LcrModeView : UserControl
 
 	internal void AttachDevice(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0)
 	{
-		xrjKLQQuBftEdGWZGIAiDpnOidABA = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceError += OnDeviceError;
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceConnected += OnDeviceConnected;
-		if (!xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
+		device = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
+		device.DeviceError += OnDeviceError;
+		device.DeviceConnected += OnDeviceConnected;
+		if (!device.IsDeviceConnected)
 		{
-			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = false;
+			((Control)startButton).Enabled = false;
 		}
-		ctttAfZVwRRIgOfIdLcHOXmCPmA.Items.Clear();
-		ComboBox.ObjectCollection objectCollection_ = ctttAfZVwRRIgOfIdLcHOXmCPmA.Items;
+		frequencyComboBox.Items.Clear();
+		ComboBox.ObjectCollection objectCollection_ = frequencyComboBox.Items;
 		object[] object_ = UnitFormatter.GetFrequencyUnits();
 		objectCollection_.AddRange(object_);
-		((ListControl)ctttAfZVwRRIgOfIdLcHOXmCPmA).SelectedIndex = 9;
-		((ListControl)ctttAfZVwRRIgOfIdLcHOXmCPmA).SelectedValueChanged += ((EventHandler)OnFrequencySelectionChanged);
+		((ListControl)frequencyComboBox).SelectedIndex = 9;
+		((ListControl)frequencyComboBox).SelectedValueChanged += ((EventHandler)OnFrequencySelectionChanged);
 	}
 
 	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
-			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = true;
+			((Control)startButton).Enabled = true;
 		}));
 	}
 
@@ -67,13 +67,13 @@ public class LcrModeView : UserControl
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
-			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = false;
+			((Control)startButton).Enabled = false;
 		}));
 	}
 
 	public void StartMeasurement()
 	{
-		if (znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg)
+		if (measurementWorker != null && measurementWorker.IsRunning)
 		{
 			ToggleLcrMeasurement();
 		}
@@ -81,9 +81,9 @@ public class LcrModeView : UserControl
 
 	private void OnFrequencySelectionChanged(object sender, EventArgs e)
 	{
-		if (UnitFormatter.TryParseFrequency(((Control)ctttAfZVwRRIgOfIdLcHOXmCPmA).Text, out var double_) && !(double_ < 1.0 || double_ > 20000000.0) && znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg)
+		if (UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out var double_) && !(double_ < 1.0 || double_ > 20000000.0) && measurementWorker != null && measurementWorker.IsRunning)
 		{
-			znwbhFrLzHCqUeMHLnLMljdIztOIA.SetFrequency(double_);
+			measurementWorker.SetFrequency(double_);
 		}
 	}
 
@@ -95,22 +95,22 @@ public class LcrModeView : UserControl
 	private void ToggleLcrMeasurement()
 	{
 		double double_ = 1000.0;
-		if (znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg)
+		if (measurementWorker != null && measurementWorker.IsRunning)
 		{
-			znwbhFrLzHCqUeMHLnLMljdIztOIA.StartMeasurement();
-			znwbhFrLzHCqUeMHLnLMljdIztOIA = null;
-			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Text = "Start";
+			measurementWorker.StartMeasurement();
+			measurementWorker = null;
+			((Control)startButton).Text = "Start";
 		}
-		else if (!UnitFormatter.TryParseFrequency(((Control)ctttAfZVwRRIgOfIdLcHOXmCPmA).Text, out double_))
+		else if (!UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out double_))
 		{
 			MessageBox.Show("Invalid frequency");
 		}
 		else if (!(double_ < 1.0 || double_ > 20000000.0))
 		{
-			znwbhFrLzHCqUeMHLnLMljdIztOIA = new LcrMeasurementWorker(xrjKLQQuBftEdGWZGIAiDpnOidABA, double_, 0, bool_0: true, bool_1: false, bool_2: true, LcrMeasurementWorker.AAgfvRbzePrSXXDPWVVcgwsNgtRX.High);
-			znwbhFrLzHCqUeMHLnLMljdIztOIA.ByyRQiygBtVKCVgMkHlZzmKqAbap += OnMeasurementCompleted;
-			znwbhFrLzHCqUeMHLnLMljdIztOIA.StopMeasurement();
-			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Text = "Stop";
+			measurementWorker = new LcrMeasurementWorker(device, double_, 0, bool_0: true, bool_1: false, bool_2: true, LcrMeasurementWorker.AcquisitionSpeed.High);
+			measurementWorker.MeasurementCompleted += OnMeasurementCompleted;
+			measurementWorker.StopMeasurement();
+			((Control)startButton).Text = "Stop";
 		}
 		else
 		{
@@ -122,60 +122,60 @@ public class LcrModeView : UserControl
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
-			GoajtkaNHpGQViHckBgdlrPEUSrp.UpdateView(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+			lcrDataGrid.UpdateView(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
 		}));
 	}
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		hynTgjagoXrizrkJvqgPyaNCwOAu = new Label();
-		ctttAfZVwRRIgOfIdLcHOXmCPmA = new ComboBox();
-		colWeUfLDkMQMkqhHwbYcRQdSIBi = new Button();
-		GoajtkaNHpGQViHckBgdlrPEUSrp = new LcrDataGrid();
+		frequencyLabel = new Label();
+		frequencyComboBox = new ComboBox();
+		startButton = new Button();
+		lcrDataGrid = new LcrDataGrid();
 		((Control)this).SuspendLayout();
-		((Control)hynTgjagoXrizrkJvqgPyaNCwOAu).AutoSize = true;
-		hynTgjagoXrizrkJvqgPyaNCwOAu.Location = new Point(33, 23);
-		hynTgjagoXrizrkJvqgPyaNCwOAu.Name = "label1";
-		hynTgjagoXrizrkJvqgPyaNCwOAu.Size = new Size(79, 17);
-		hynTgjagoXrizrkJvqgPyaNCwOAu.TabIndex = 12;
-		hynTgjagoXrizrkJvqgPyaNCwOAu.Text = "Frequency:";
-		ctttAfZVwRRIgOfIdLcHOXmCPmA.FormattingEnabled = true;
-		ctttAfZVwRRIgOfIdLcHOXmCPmA.Location = new Point(128, 20);
-		ctttAfZVwRRIgOfIdLcHOXmCPmA.Name = "comboBoxFrequency";
-		ctttAfZVwRRIgOfIdLcHOXmCPmA.Size = new Size(132, 24);
-		ctttAfZVwRRIgOfIdLcHOXmCPmA.TabIndex = 11;
-		ctttAfZVwRRIgOfIdLcHOXmCPmA.Text = "100 Hz";
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.FlatStyle = FlatStyle.Flat;
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.Location = new Point(848, 15);
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.Name = "buttonStart";
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.Size = new Size(97, 33);
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.TabIndex = 28;
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.Text = "Start";
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.UseVisualStyleBackColor = true;
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.Click += OnStartStopClick;
-		GoajtkaNHpGQViHckBgdlrPEUSrp.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-		GoajtkaNHpGQViHckBgdlrPEUSrp.BorderStyle = BorderStyle.FixedSingle;
-		GoajtkaNHpGQViHckBgdlrPEUSrp.Location = new Point(13, 63);
-		GoajtkaNHpGQViHckBgdlrPEUSrp.Name = "lcrDataGrid1";
-		GoajtkaNHpGQViHckBgdlrPEUSrp.Size = new Size(932, 419);
-		GoajtkaNHpGQViHckBgdlrPEUSrp.TabIndex = 31;
+		((Control)frequencyLabel).AutoSize = true;
+		frequencyLabel.Location = new Point(33, 23);
+		frequencyLabel.Name = "label1";
+		frequencyLabel.Size = new Size(79, 17);
+		frequencyLabel.TabIndex = 12;
+		frequencyLabel.Text = "Frequency:";
+		frequencyComboBox.FormattingEnabled = true;
+		frequencyComboBox.Location = new Point(128, 20);
+		frequencyComboBox.Name = "comboBoxFrequency";
+		frequencyComboBox.Size = new Size(132, 24);
+		frequencyComboBox.TabIndex = 11;
+		frequencyComboBox.Text = "100 Hz";
+		startButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+		startButton.FlatStyle = FlatStyle.Flat;
+		startButton.Location = new Point(848, 15);
+		startButton.Name = "buttonStart";
+		startButton.Size = new Size(97, 33);
+		startButton.TabIndex = 28;
+		startButton.Text = "Start";
+		startButton.UseVisualStyleBackColor = true;
+		startButton.Click += OnStartStopClick;
+		lcrDataGrid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+		lcrDataGrid.BorderStyle = BorderStyle.FixedSingle;
+		lcrDataGrid.Location = new Point(13, 63);
+		lcrDataGrid.Name = "lcrDataGrid1";
+		lcrDataGrid.Size = new Size(932, 419);
+		lcrDataGrid.TabIndex = 31;
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		BackColor = Color.White;
-		base.Controls.Add(GoajtkaNHpGQViHckBgdlrPEUSrp);
-		base.Controls.Add(colWeUfLDkMQMkqhHwbYcRQdSIBi);
-		base.Controls.Add(hynTgjagoXrizrkJvqgPyaNCwOAu);
-		base.Controls.Add(ctttAfZVwRRIgOfIdLcHOXmCPmA);
+		base.Controls.Add(lcrDataGrid);
+		base.Controls.Add(startButton);
+		base.Controls.Add(frequencyLabel);
+		base.Controls.Add(frequencyComboBox);
 		base.Name = "ScreenLcr";
 		base.Size = new Size(961, 502);
 		ResumeLayout(performLayout: false);
@@ -185,12 +185,12 @@ public class LcrModeView : UserControl
 	[CompilerGenerated]
 	private void EnableStartButton()
 	{
-		((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = true;
+		((Control)startButton).Enabled = true;
 	}
 
 	[CompilerGenerated]
 	private void DisableStartButton()
 	{
-		((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = false;
+		((Control)startButton).Enabled = false;
 	}
 }

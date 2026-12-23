@@ -39,7 +39,7 @@ public class ScopeView : UserControl
 	[CompilerGenerated]
 	private bool useRawSamples;
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
 	public bool UseRawSamples
 	{
@@ -263,9 +263,9 @@ public class ScopeView : UserControl
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}

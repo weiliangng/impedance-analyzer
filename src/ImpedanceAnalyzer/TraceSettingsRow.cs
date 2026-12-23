@@ -8,74 +8,74 @@ using System.Windows.Forms;
 
 public class TraceSettingsRow : UserControl
 {
-	private ChartSetting udSuJHUADaGVxfXxVNEOKvhyxbBP;
+	private ChartSetting chartSetting;
 
-	private bool oFevUQrxqIhcsPDbxYPFuxCVNocI;
-
-	[CompilerGenerated]
-	private EventHandler m_goLDGhRGhJIhCEMxTxoHBghxxhTt;
+	private bool isUpdatingScale;
 
 	[CompilerGenerated]
-	private string VViLACSSqydujbkOkKgYBSOHiiwtb;
+	private EventHandler settingsChangedHandlers;
 
 	[CompilerGenerated]
-	private int KdJQuhFtWlZfxTblYLOdNmMhuUfF;
+	private string identity;
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	[CompilerGenerated]
+	private int groupId;
 
-	private Label zNApSNfRBzJELMOFIDRrffKnyCcD;
+	private IContainer components;
 
-	private Label ZzUCNUjLfqLAMIdXYuqSuedrAsgH;
+	private Label descriptionLabel;
 
-	private Label FOdcmyhapMIGhIDQCoxfvGOSefEZA;
+	private Label valueLabel;
 
-	private PictureBox ccwNdEAUNYDqGbPJfijiBtAlpoJU;
+	private Label unitLabel;
 
-	private ComboBox spdAfnsdmNDFEGDxckxHjTMeeqgsA;
+	private PictureBox colorBox;
 
-	private ComboBox RIkcagckyFcSrAqQGiNxooSxeyiV;
+	private ComboBox minScaleComboBox;
 
-	private CheckBox DVHsLcahERuLGNlTOYGjqCKYklKJ;
+	private ComboBox maxScaleComboBox;
 
-	private ComboBox LLGwUjRTfwdUZnnFcrMMABRQfJzt;
+	private CheckBox showCheckBox;
 
-	private ComboBox MXODfLIeXMxbTdeODWjUfZwAzsuv;
+	private ComboBox logLinComboBox;
 
-	private NumericUpDown qVdNKnNwiSnpVRvjRMInNORAKxEh;
+	private ComboBox leftRightComboBox;
 
-	private Label zdaoGmBhADZACWGHJijFyUBjhbhA;
+	private NumericUpDown widthNumericUpDown;
 
-	private Label iDKpVCBuheSuSlBKIvOJxrtoaxLJ;
+	private Label minLabel;
 
-	private Label TLVrTGLwslMAIlvsRqFyYSmKwRrV;
+	private Label maxLabel;
 
-	private Label FcrAKWEfsCkLwgKqgpdPPnGJqXVHB;
+	private Label plotLabel;
 
-	private Label kMUdLnGGLnwcOSuPjsHOrBeTeyDbA;
+	private Label indicatorLabel;
 
-	private CheckBox YFAvuVikjEUFzRBzeAbgnjcGytRQ;
+	private Label sizeLabel;
 
-	private Label vOXUgIvImKibVIbDhcNJbSoiDpab;
+	private CheckBox negativeCheckBox;
 
-	private ToolTip HqHGtdkkDHlHZvdBLniUWPvEdRiZ;
+	private Label negativeLabel;
 
-	public static int XFgLAHOJbBCnBjAnHzItwLYqtzed => (int)(512.0 * AppInfo.GetDpiScale());
+	private ToolTip toolTip;
 
-	public static int dIhiwGftHvfHLZjlamNBXCZXhqom => (int)(180.0 * AppInfo.GetDpiScale());
+	public static int ExpandedWidth => (int)(512.0 * AppInfo.GetDpiScale());
 
-	public bool YSwBKlBHhhUFUVCIdjbCILTCAWMZb => DVHsLcahERuLGNlTOYGjqCKYklKJ.Checked;
+	public static int CollapsedWidth => (int)(180.0 * AppInfo.GetDpiScale());
+
+	public bool ShowTrace => showCheckBox.Checked;
 
 	public string Identity
 	{
 		[CompilerGenerated]
 		get
 		{
-			return VViLACSSqydujbkOkKgYBSOHiiwtb;
+			return identity;
 		}
 		[CompilerGenerated]
 		set
 		{
-			VViLACSSqydujbkOkKgYBSOHiiwtb = value;
+			identity = value;
 		}
 	}
 
@@ -84,40 +84,40 @@ public class TraceSettingsRow : UserControl
 		[CompilerGenerated]
 		get
 		{
-			return KdJQuhFtWlZfxTblYLOdNmMhuUfF;
+			return groupId;
 		}
 		[CompilerGenerated]
 		set
 		{
-			KdJQuhFtWlZfxTblYLOdNmMhuUfF = value;
+			groupId = value;
 		}
 	}
 
-	public event EventHandler goLDGhRGhJIhCEMxTxoHBghxxhTt
+	public event EventHandler SettingsChanged
 	{
 		[CompilerGenerated]
 		add
 		{
-			EventHandler eventHandler = this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt;
+			EventHandler eventHandler = this.settingsChangedHandlers;
 			EventHandler eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler value2 = (EventHandler)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.settingsChangedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
 		[CompilerGenerated]
 		remove
 		{
-			EventHandler eventHandler = this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt;
+			EventHandler eventHandler = this.settingsChangedHandlers;
 			EventHandler eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler value2 = (EventHandler)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.settingsChangedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
@@ -126,86 +126,86 @@ public class TraceSettingsRow : UserControl
 	public TraceSettingsRow()
 	{
 		InitializeComponent();
-		ComboBox.ObjectCollection objectCollection_ = spdAfnsdmNDFEGDxckxHjTMeeqgsA.Items;
+		ComboBox.ObjectCollection objectCollection_ = minScaleComboBox.Items;
 		object[] object_ = CreateScaleOptions();
 		objectCollection_.AddRange(object_);
-		((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex = 0;
-		ComboBox.ObjectCollection objectCollection_2 = RIkcagckyFcSrAqQGiNxooSxeyiV.Items;
+		((ListControl)minScaleComboBox).SelectedIndex = 0;
+		ComboBox.ObjectCollection objectCollection_2 = maxScaleComboBox.Items;
 		object_ = CreateScaleOptions();
 		objectCollection_2.AddRange(object_);
-		((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex = 0;
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.Items.Add(((object)"Log"));
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.Items.Add(((object)"Lin"));
-		((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt).SelectedIndex = 0;
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.Items.Add(((object)"None"));
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.Items.Add(((object)"Left"));
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.Items.Add(((object)"Right"));
-		((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv).SelectedIndex = 0;
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Value = 2m;
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.Text = string.Empty;
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA.Text = string.Empty;
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.CheckedChanged += OnEnabledChanged;
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedValueChanged += OnAxisSideChanged;
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.SelectedValueChanged += OnLinLogChanged;
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.ValueChanged += OnLineWidthChanged;
-		RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedValueChanged += OnMinScaleChanged;
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedValueChanged += OnMaxScaleChanged;
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.CheckedChanged += OnPlotNegativeChanged;
+		((ListControl)maxScaleComboBox).SelectedIndex = 0;
+		logLinComboBox.Items.Add(((object)"Log"));
+		logLinComboBox.Items.Add(((object)"Lin"));
+		((ListControl)logLinComboBox).SelectedIndex = 0;
+		leftRightComboBox.Items.Add(((object)"None"));
+		leftRightComboBox.Items.Add(((object)"Left"));
+		leftRightComboBox.Items.Add(((object)"Right"));
+		((ListControl)leftRightComboBox).SelectedIndex = 0;
+		widthNumericUpDown.Value = 2m;
+		valueLabel.Text = string.Empty;
+		unitLabel.Text = string.Empty;
+		showCheckBox.CheckedChanged += OnEnabledChanged;
+		leftRightComboBox.SelectedValueChanged += OnAxisSideChanged;
+		logLinComboBox.SelectedValueChanged += OnLinLogChanged;
+		widthNumericUpDown.ValueChanged += OnLineWidthChanged;
+		maxScaleComboBox.SelectedValueChanged += OnMinScaleChanged;
+		minScaleComboBox.SelectedValueChanged += OnMaxScaleChanged;
+		negativeCheckBox.CheckedChanged += OnPlotNegativeChanged;
 	}
 
 	private void OnPlotNegativeChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.PlotNegative = YFAvuVikjEUFzRBzeAbgnjcGytRQ.Checked;
+		chartSetting.PlotNegative = negativeCheckBox.Checked;
 		NotifySettingsChanged();
 	}
 
 	private void OnMaxScaleChanged(object sender, EventArgs e)
 	{
-		if (!oFevUQrxqIhcsPDbxYPFuxCVNocI)
+		if (!isUpdatingScale)
 		{
-			if (((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).Value <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).Value)
+			if (((ListControl)maxScaleComboBox).SelectedIndex > 0 && ((UnitOption)maxScaleComboBox.SelectedItem).Value <= ((UnitOption)minScaleComboBox.SelectedItem).Value)
 			{
-				oFevUQrxqIhcsPDbxYPFuxCVNocI = true;
-				udSuJHUADaGVxfXxVNEOKvhyxbBP.MaxScaleIndex = 0;
-				((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex = 0;
-				oFevUQrxqIhcsPDbxYPFuxCVNocI = false;
+				isUpdatingScale = true;
+				chartSetting.MaxScaleIndex = 0;
+				((ListControl)maxScaleComboBox).SelectedIndex = 0;
+				isUpdatingScale = false;
 			}
-			udSuJHUADaGVxfXxVNEOKvhyxbBP.MinScaleIndex = ((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex;
+			chartSetting.MinScaleIndex = ((ListControl)minScaleComboBox).SelectedIndex;
 			NotifySettingsChanged();
 		}
 	}
 
 	private void OnMinScaleChanged(object sender, EventArgs e)
 	{
-		if (!oFevUQrxqIhcsPDbxYPFuxCVNocI)
+		if (!isUpdatingScale)
 		{
-			if (((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).Value <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).Value)
+			if (((ListControl)minScaleComboBox).SelectedIndex > 0 && ((UnitOption)maxScaleComboBox.SelectedItem).Value <= ((UnitOption)minScaleComboBox.SelectedItem).Value)
 			{
-				oFevUQrxqIhcsPDbxYPFuxCVNocI = true;
-				udSuJHUADaGVxfXxVNEOKvhyxbBP.MinScaleIndex = 0;
-				((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex = 0;
-				oFevUQrxqIhcsPDbxYPFuxCVNocI = false;
+				isUpdatingScale = true;
+				chartSetting.MinScaleIndex = 0;
+				((ListControl)minScaleComboBox).SelectedIndex = 0;
+				isUpdatingScale = false;
 			}
-			udSuJHUADaGVxfXxVNEOKvhyxbBP.MaxScaleIndex = ((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex;
+			chartSetting.MaxScaleIndex = ((ListControl)maxScaleComboBox).SelectedIndex;
 			NotifySettingsChanged();
 		}
 	}
 
 	private void OnLineWidthChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.Width = (int)qVdNKnNwiSnpVRvjRMInNORAKxEh.Value;
+		chartSetting.Width = (int)widthNumericUpDown.Value;
 		NotifySettingsChanged();
 	}
 
 	private void OnLinLogChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.LinLogIndex = ((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt).SelectedIndex;
+		chartSetting.LinLogIndex = ((ListControl)logLinComboBox).SelectedIndex;
 		NotifySettingsChanged();
 	}
 
 	private void OnAxisSideChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.LeftRightIndex = ((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv).SelectedIndex;
+		chartSetting.LeftRightIndex = ((ListControl)leftRightComboBox).SelectedIndex;
 		NotifySettingsChanged();
 	}
 
@@ -213,56 +213,56 @@ public class TraceSettingsRow : UserControl
 	{
 		return new TraceData(Identity)
 		{
-			MaxScale = ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).Value,
-			MinScale = ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).Value,
-			AutoMaxScale = ((RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem.ToString() == "Auto") ? true : false),
-			AutoMinScale = ((spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem.ToString() == "Auto") ? true : false),
-			Color = ((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor,
-			LineWidth = (float)qVdNKnNwiSnpVRvjRMInNORAKxEh.Value,
-			DrawOnLeftAxis = ((MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "Left") ? true : false),
-			IsLogarithmic = ((LLGwUjRTfwdUZnnFcrMMABRQfJzt.SelectedItem.ToString() == "Log") ? true : false),
-			ShowGridLines = !(MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "None"),
-			PlotNegative = YFAvuVikjEUFzRBzeAbgnjcGytRQ.Checked
+			MaxScale = ((UnitOption)maxScaleComboBox.SelectedItem).Value,
+			MinScale = ((UnitOption)minScaleComboBox.SelectedItem).Value,
+			AutoMaxScale = ((maxScaleComboBox.SelectedItem.ToString() == "Auto") ? true : false),
+			AutoMinScale = ((minScaleComboBox.SelectedItem.ToString() == "Auto") ? true : false),
+			Color = ((Control)colorBox).BackColor,
+			LineWidth = (float)widthNumericUpDown.Value,
+			DrawOnLeftAxis = ((leftRightComboBox.SelectedItem.ToString() == "Left") ? true : false),
+			IsLogarithmic = ((logLinComboBox.SelectedItem.ToString() == "Log") ? true : false),
+			ShowGridLines = !(leftRightComboBox.SelectedItem.ToString() == "None"),
+			PlotNegative = negativeCheckBox.Checked
 		};
 	}
 
 	private void OnEnabledChanged(object sender, EventArgs e)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP.Enabled = DVHsLcahERuLGNlTOYGjqCKYklKJ.Checked;
+		chartSetting.Enabled = showCheckBox.Checked;
 		NotifySettingsChanged();
 	}
 
 	private void NotifySettingsChanged()
 	{
-		if (this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt != null)
+		if (this.settingsChangedHandlers != null)
 		{
-			this.m_goLDGhRGhJIhCEMxTxoHBghxxhTt(this, EventArgs.Empty);
+			this.settingsChangedHandlers(this, EventArgs.Empty);
 		}
 	}
 
 	public ChartSetting GetChartSetting()
 	{
-		return udSuJHUADaGVxfXxVNEOKvhyxbBP;
+		return chartSetting;
 	}
 
 	public void UpdateView(ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ_0)
 	{
-		udSuJHUADaGVxfXxVNEOKvhyxbBP = qfXMrWoookIQhOQpopYlASCBtTYQ_0;
+		chartSetting = qfXMrWoookIQhOQpopYlASCBtTYQ_0;
 		Identity = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity;
 		GroupId = qfXMrWoookIQhOQpopYlASCBtTYQ_0.GroupId;
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Enabled;
-		((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Color;
-		((ListControl)MXODfLIeXMxbTdeODWjUfZwAzsuv).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LeftRightIndex;
-		((ListControl)LLGwUjRTfwdUZnnFcrMMABRQfJzt).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LinLogIndex;
-		((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MaxScaleIndex;
-		((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MinScaleIndex;
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Value = ((decimal)qfXMrWoookIQhOQpopYlASCBtTYQ_0.Width);
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.PlotNegative;
-		((Control)zNApSNfRBzJELMOFIDRrffKnyCcD).Text = qfXMrWoookIQhOQpopYlASCBtTYQ_0.ShortCode;
-		if (string.IsNullOrEmpty(((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text))
+		showCheckBox.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Enabled;
+		((Control)colorBox).BackColor = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Color;
+		((ListControl)leftRightComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LeftRightIndex;
+		((ListControl)logLinComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LinLogIndex;
+		((ListControl)maxScaleComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MaxScaleIndex;
+		((ListControl)minScaleComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MinScaleIndex;
+		widthNumericUpDown.Value = ((decimal)qfXMrWoookIQhOQpopYlASCBtTYQ_0.Width);
+		negativeCheckBox.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.PlotNegative;
+		((Control)descriptionLabel).Text = qfXMrWoookIQhOQpopYlASCBtTYQ_0.ShortCode;
+		if (string.IsNullOrEmpty(((Control)valueLabel).Text))
 		{
-			((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = "0.000";
-			((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA).Text = string.Empty;
+			((Control)valueLabel).Text = "0.000";
+			((Control)unitLabel).Text = string.Empty;
 		}
 		UpdateControlVisibility();
 	}
@@ -271,17 +271,17 @@ public class TraceSettingsRow : UserControl
 	{
 		Identity = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity;
 		GroupId = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId;
-		udSuJHUADaGVxfXxVNEOKvhyxbBP = AppSettings.Charts.FindByIdentity(Identity);
-		if (udSuJHUADaGVxfXxVNEOKvhyxbBP == null)
+		chartSetting = AppSettings.Charts.FindByIdentity(Identity);
+		if (chartSetting == null)
 		{
-			udSuJHUADaGVxfXxVNEOKvhyxbBP = new ChartSetting(Identity);
-			udSuJHUADaGVxfXxVNEOKvhyxbBP.GroupId = GroupId;
-			udSuJHUADaGVxfXxVNEOKvhyxbBP.ShortCode = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
-			AppSettings.Charts.Add(udSuJHUADaGVxfXxVNEOKvhyxbBP);
+			chartSetting = new ChartSetting(Identity);
+			chartSetting.GroupId = GroupId;
+			chartSetting.ShortCode = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
+			AppSettings.Charts.Add(chartSetting);
 		}
-		((Control)zNApSNfRBzJELMOFIDRrffKnyCcD).Text = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
-		((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Unit, bool_1: true);
-		((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA).Text = string_;
+		((Control)descriptionLabel).Text = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
+		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Unit, bool_1: true);
+		((Control)unitLabel).Text = string_;
 		UpdateControlVisibility();
 	}
 
@@ -289,19 +289,19 @@ public class TraceSettingsRow : UserControl
 	{
 		if ((Identity == "Frequency"))
 		{
-			((Control)DVHsLcahERuLGNlTOYGjqCKYklKJ).Visible = false;
-			((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).Visible = false;
-			((Control)MXODfLIeXMxbTdeODWjUfZwAzsuv).Visible = false;
-			((Control)LLGwUjRTfwdUZnnFcrMMABRQfJzt).Visible = false;
-			((Control)RIkcagckyFcSrAqQGiNxooSxeyiV).Visible = false;
-			((Control)spdAfnsdmNDFEGDxckxHjTMeeqgsA).Visible = false;
-			((Control)qVdNKnNwiSnpVRvjRMInNORAKxEh).Visible = false;
-			((Control)FcrAKWEfsCkLwgKqgpdPPnGJqXVHB).Visible = true;
-			((Control)iDKpVCBuheSuSlBKIvOJxrtoaxLJ).Visible = true;
-			((Control)zdaoGmBhADZACWGHJijFyUBjhbhA).Visible = true;
-			((Control)TLVrTGLwslMAIlvsRqFyYSmKwRrV).Visible = true;
-			((Control)kMUdLnGGLnwcOSuPjsHOrBeTeyDbA).Visible = true;
-			((Control)vOXUgIvImKibVIbDhcNJbSoiDpab).Visible = true;
+			((Control)showCheckBox).Visible = false;
+			((Control)colorBox).Visible = false;
+			((Control)leftRightComboBox).Visible = false;
+			((Control)logLinComboBox).Visible = false;
+			((Control)maxScaleComboBox).Visible = false;
+			((Control)minScaleComboBox).Visible = false;
+			((Control)widthNumericUpDown).Visible = false;
+			((Control)indicatorLabel).Visible = true;
+			((Control)maxLabel).Visible = true;
+			((Control)minLabel).Visible = true;
+			((Control)plotLabel).Visible = true;
+			((Control)sizeLabel).Visible = true;
+			((Control)negativeLabel).Visible = true;
 		}
 	}
 
@@ -323,11 +323,11 @@ public class TraceSettingsRow : UserControl
 		ColorDialog colorDialog = new ColorDialog();
 		try
 		{
-			colorDialog.Color = ((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor;
+			colorDialog.Color = ((Control)colorBox).BackColor;
 			if (((CommonDialog)colorDialog).ShowDialog() == DialogResult.OK)
 			{
-				((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor = colorDialog.Color;
-				udSuJHUADaGVxfXxVNEOKvhyxbBP.Color = colorDialog.Color;
+				((Control)colorBox).BackColor = colorDialog.Color;
+				chartSetting.Color = colorDialog.Color;
 				NotifySettingsChanged();
 			}
 		}
@@ -342,189 +342,189 @@ public class TraceSettingsRow : UserControl
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = new Container();
-		zNApSNfRBzJELMOFIDRrffKnyCcD = new Label();
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH = new Label();
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA = new Label();
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU = new PictureBox();
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA = new ComboBox();
-		RIkcagckyFcSrAqQGiNxooSxeyiV = new ComboBox();
-		DVHsLcahERuLGNlTOYGjqCKYklKJ = new CheckBox();
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt = new ComboBox();
-		MXODfLIeXMxbTdeODWjUfZwAzsuv = new ComboBox();
-		qVdNKnNwiSnpVRvjRMInNORAKxEh = new NumericUpDown();
-		zdaoGmBhADZACWGHJijFyUBjhbhA = new Label();
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ = new Label();
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV = new Label();
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB = new Label();
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA = new Label();
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ = new CheckBox();
-		vOXUgIvImKibVIbDhcNJbSoiDpab = new Label();
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = new ToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
-		((ISupportInitialize)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BeginInit();
-		((ISupportInitialize)qVdNKnNwiSnpVRvjRMInNORAKxEh).BeginInit();
+		components = new Container();
+		descriptionLabel = new Label();
+		valueLabel = new Label();
+		unitLabel = new Label();
+		colorBox = new PictureBox();
+		minScaleComboBox = new ComboBox();
+		maxScaleComboBox = new ComboBox();
+		showCheckBox = new CheckBox();
+		logLinComboBox = new ComboBox();
+		leftRightComboBox = new ComboBox();
+		widthNumericUpDown = new NumericUpDown();
+		minLabel = new Label();
+		maxLabel = new Label();
+		plotLabel = new Label();
+		indicatorLabel = new Label();
+		sizeLabel = new Label();
+		negativeCheckBox = new CheckBox();
+		negativeLabel = new Label();
+		toolTip = new ToolTip(components);
+		((ISupportInitialize)colorBox).BeginInit();
+		((ISupportInitialize)widthNumericUpDown).BeginInit();
 		((Control)this).SuspendLayout();
-		zNApSNfRBzJELMOFIDRrffKnyCcD.Location = new Point(13, 3);
-		zNApSNfRBzJELMOFIDRrffKnyCcD.Name = "labelDesc";
-		zNApSNfRBzJELMOFIDRrffKnyCcD.Size = new Size(49, 23);
-		zNApSNfRBzJELMOFIDRrffKnyCcD.TabIndex = 0;
-		zNApSNfRBzJELMOFIDRrffKnyCcD.Text = "Value:";
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.Font = new Font("Consolas", 7.8f, FontStyle.Regular, GraphicsUnit.Point, 0);
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.Location = new Point(56, 4);
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.Name = "labelValue";
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.Size = new Size(79, 23);
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.TabIndex = 1;
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.Text = "-000.000";
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH.TextAlign = ContentAlignment.TopRight;
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA.Location = new Point(131, 4);
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA.Name = "labelUnit";
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA.Size = new Size(43, 23);
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA.TabIndex = 2;
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA.Text = "Unit";
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU.BackColor = Color.Maroon;
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU.Location = new Point(201, 5);
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU.Name = "pictureBoxColor";
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU.Size = new Size(16, 16);
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU.TabIndex = 3;
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU.TabStop = false;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(ccwNdEAUNYDqGbPJfijiBtAlpoJU, "Trace Color");
-		ccwNdEAUNYDqGbPJfijiBtAlpoJU.Click += OnColorClick;
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.DropDownStyle = ComboBoxStyle.DropDownList;
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.FlatStyle = FlatStyle.Flat;
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.FormattingEnabled = true;
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.Location = new Point(226, 1);
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.Name = "comboBoxMin";
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.Size = new Size(88, 24);
-		spdAfnsdmNDFEGDxckxHjTMeeqgsA.TabIndex = 4;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(spdAfnsdmNDFEGDxckxHjTMeeqgsA, "Minimum Scale");
-		RIkcagckyFcSrAqQGiNxooSxeyiV.DropDownStyle = ComboBoxStyle.DropDownList;
-		RIkcagckyFcSrAqQGiNxooSxeyiV.FlatStyle = FlatStyle.Flat;
-		RIkcagckyFcSrAqQGiNxooSxeyiV.FormattingEnabled = true;
-		RIkcagckyFcSrAqQGiNxooSxeyiV.Location = new Point(320, 1);
-		RIkcagckyFcSrAqQGiNxooSxeyiV.Name = "comboBoxMax";
-		RIkcagckyFcSrAqQGiNxooSxeyiV.Size = new Size(88, 24);
-		RIkcagckyFcSrAqQGiNxooSxeyiV.TabIndex = 5;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(RIkcagckyFcSrAqQGiNxooSxeyiV, "Maximum Scale");
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.FlatStyle = FlatStyle.Flat;
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.Location = new Point(178, 2);
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.Name = "checkBoxShow";
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.Size = new Size(21, 24);
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.TabIndex = 6;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(DVHsLcahERuLGNlTOYGjqCKYklKJ, "Plot trace.");
-		DVHsLcahERuLGNlTOYGjqCKYklKJ.UseVisualStyleBackColor = true;
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.DropDownStyle = ComboBoxStyle.DropDownList;
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.FlatStyle = FlatStyle.Flat;
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.FormattingEnabled = true;
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.Location = new Point(414, 1);
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.Name = "comboBoxLogLin";
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.Size = new Size(66, 24);
-		LLGwUjRTfwdUZnnFcrMMABRQfJzt.TabIndex = 7;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(LLGwUjRTfwdUZnnFcrMMABRQfJzt, "Linear or Logarithmic scale");
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.DropDownStyle = ComboBoxStyle.DropDownList;
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.FlatStyle = FlatStyle.Flat;
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.FormattingEnabled = true;
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.Location = new Point(486, 1);
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.Name = "comboBoxLeftRight";
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.Size = new Size(66, 24);
-		MXODfLIeXMxbTdeODWjUfZwAzsuv.TabIndex = 8;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(MXODfLIeXMxbTdeODWjUfZwAzsuv, "None: Value indicators on right side, no horizontal lines.\r\nLeft: Value indicator on left, plot horizontal lines.\r\nRight Value indicator on right, plot horizontal lines.");
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.BorderStyle = BorderStyle.FixedSingle;
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Location = new Point(558, 2);
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Maximum = new decimal(new int[4] { 9, 0, 0, 0 });
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Minimum = new decimal(new int[4] { 1, 0, 0, 0 });
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Name = "numericUpDownWidth";
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Size = new Size(35, 22);
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.TabIndex = 9;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(qVdNKnNwiSnpVRvjRMInNORAKxEh, "Trace width.");
-		qVdNKnNwiSnpVRvjRMInNORAKxEh.Value = new decimal(new int[4] { 1, 0, 0, 0 });
-		zdaoGmBhADZACWGHJijFyUBjhbhA.AutoSize = true;
-		zdaoGmBhADZACWGHJijFyUBjhbhA.Location = new Point(234, 4);
-		zdaoGmBhADZACWGHJijFyUBjhbhA.Name = "labelMin";
-		zdaoGmBhADZACWGHJijFyUBjhbhA.Size = new Size(34, 17);
-		zdaoGmBhADZACWGHJijFyUBjhbhA.TabIndex = 10;
-		zdaoGmBhADZACWGHJijFyUBjhbhA.Text = "Min:";
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(zdaoGmBhADZACWGHJijFyUBjhbhA, "Minimum Scale.");
-		zdaoGmBhADZACWGHJijFyUBjhbhA.Visible = false;
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ.AutoSize = true;
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ.Location = new Point(328, 4);
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ.Name = "labelMax";
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ.Size = new Size(37, 17);
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ.TabIndex = 11;
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ.Text = "Max:";
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(iDKpVCBuheSuSlBKIvOJxrtoaxLJ, "Maximum Scale.");
-		iDKpVCBuheSuSlBKIvOJxrtoaxLJ.Visible = false;
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV.AutoSize = true;
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV.Location = new Point(416, 4);
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV.Name = "labelPlot";
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV.Size = new Size(36, 17);
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV.TabIndex = 12;
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV.Text = "Plot:";
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(TLVrTGLwslMAIlvsRqFyYSmKwRrV, "Linear or Logarithmic scale.");
-		TLVrTGLwslMAIlvsRqFyYSmKwRrV.Visible = false;
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB.AutoSize = true;
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB.Location = new Point(486, 3);
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB.Name = "labelIndicator";
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB.Size = new Size(66, 17);
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB.TabIndex = 13;
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB.Text = "Indicator:";
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(FcrAKWEfsCkLwgKqgpdPPnGJqXVHB, "None: Value indicators on right side, no horizontal lines.\r\nLeft: Value indicator on left, plot horizontal lines.\r\nRight Value indicator on right, plot horizontal lines.");
-		FcrAKWEfsCkLwgKqgpdPPnGJqXVHB.Visible = false;
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA.AutoSize = true;
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA.Location = new Point(558, 4);
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA.Name = "labelSize";
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA.Size = new Size(39, 17);
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA.TabIndex = 14;
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA.Text = "Size:";
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(kMUdLnGGLnwcOSuPjsHOrBeTeyDbA, "Trace width.");
-		kMUdLnGGLnwcOSuPjsHOrBeTeyDbA.Visible = false;
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.FlatStyle = FlatStyle.Flat;
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.Location = new Point(608, 0);
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.Name = "checkBoxNeg";
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.Size = new Size(21, 24);
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.TabIndex = 15;
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(YFAvuVikjEUFzRBzeAbgnjcGytRQ, "Plot Negative Values. (only valid for linear scale, log scale will never plot negative values)");
-		YFAvuVikjEUFzRBzeAbgnjcGytRQ.UseVisualStyleBackColor = true;
-		vOXUgIvImKibVIbDhcNJbSoiDpab.AutoSize = true;
-		vOXUgIvImKibVIbDhcNJbSoiDpab.Location = new Point(602, 4);
-		vOXUgIvImKibVIbDhcNJbSoiDpab.Name = "labelNeg";
-		vOXUgIvImKibVIbDhcNJbSoiDpab.Size = new Size(38, 17);
-		vOXUgIvImKibVIbDhcNJbSoiDpab.TabIndex = 16;
-		vOXUgIvImKibVIbDhcNJbSoiDpab.Text = "Neg:";
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ.SetToolTip(vOXUgIvImKibVIbDhcNJbSoiDpab, "Plot Negative Values. (only valid for linear scale, log scale will never plot negative values)");
-		vOXUgIvImKibVIbDhcNJbSoiDpab.Visible = false;
+		descriptionLabel.Location = new Point(13, 3);
+		descriptionLabel.Name = "labelDesc";
+		descriptionLabel.Size = new Size(49, 23);
+		descriptionLabel.TabIndex = 0;
+		descriptionLabel.Text = "Value:";
+		valueLabel.Font = new Font("Consolas", 7.8f, FontStyle.Regular, GraphicsUnit.Point, 0);
+		valueLabel.Location = new Point(56, 4);
+		valueLabel.Name = "labelValue";
+		valueLabel.Size = new Size(79, 23);
+		valueLabel.TabIndex = 1;
+		valueLabel.Text = "-000.000";
+		valueLabel.TextAlign = ContentAlignment.TopRight;
+		unitLabel.Location = new Point(131, 4);
+		unitLabel.Name = "labelUnit";
+		unitLabel.Size = new Size(43, 23);
+		unitLabel.TabIndex = 2;
+		unitLabel.Text = "Unit";
+		colorBox.BackColor = Color.Maroon;
+		colorBox.Location = new Point(201, 5);
+		colorBox.Name = "pictureBoxColor";
+		colorBox.Size = new Size(16, 16);
+		colorBox.TabIndex = 3;
+		colorBox.TabStop = false;
+		toolTip.SetToolTip(colorBox, "Trace Color");
+		colorBox.Click += OnColorClick;
+		minScaleComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+		minScaleComboBox.FlatStyle = FlatStyle.Flat;
+		minScaleComboBox.FormattingEnabled = true;
+		minScaleComboBox.Location = new Point(226, 1);
+		minScaleComboBox.Name = "comboBoxMin";
+		minScaleComboBox.Size = new Size(88, 24);
+		minScaleComboBox.TabIndex = 4;
+		toolTip.SetToolTip(minScaleComboBox, "Minimum Scale");
+		maxScaleComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+		maxScaleComboBox.FlatStyle = FlatStyle.Flat;
+		maxScaleComboBox.FormattingEnabled = true;
+		maxScaleComboBox.Location = new Point(320, 1);
+		maxScaleComboBox.Name = "comboBoxMax";
+		maxScaleComboBox.Size = new Size(88, 24);
+		maxScaleComboBox.TabIndex = 5;
+		toolTip.SetToolTip(maxScaleComboBox, "Maximum Scale");
+		showCheckBox.FlatStyle = FlatStyle.Flat;
+		showCheckBox.Location = new Point(178, 2);
+		showCheckBox.Name = "checkBoxShow";
+		showCheckBox.Size = new Size(21, 24);
+		showCheckBox.TabIndex = 6;
+		toolTip.SetToolTip(showCheckBox, "Plot trace.");
+		showCheckBox.UseVisualStyleBackColor = true;
+		logLinComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+		logLinComboBox.FlatStyle = FlatStyle.Flat;
+		logLinComboBox.FormattingEnabled = true;
+		logLinComboBox.Location = new Point(414, 1);
+		logLinComboBox.Name = "comboBoxLogLin";
+		logLinComboBox.Size = new Size(66, 24);
+		logLinComboBox.TabIndex = 7;
+		toolTip.SetToolTip(logLinComboBox, "Linear or Logarithmic scale");
+		leftRightComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+		leftRightComboBox.FlatStyle = FlatStyle.Flat;
+		leftRightComboBox.FormattingEnabled = true;
+		leftRightComboBox.Location = new Point(486, 1);
+		leftRightComboBox.Name = "comboBoxLeftRight";
+		leftRightComboBox.Size = new Size(66, 24);
+		leftRightComboBox.TabIndex = 8;
+		toolTip.SetToolTip(leftRightComboBox, "None: Value indicators on right side, no horizontal lines.\r\nLeft: Value indicator on left, plot horizontal lines.\r\nRight Value indicator on right, plot horizontal lines.");
+		widthNumericUpDown.BorderStyle = BorderStyle.FixedSingle;
+		widthNumericUpDown.Location = new Point(558, 2);
+		widthNumericUpDown.Maximum = new decimal(new int[4] { 9, 0, 0, 0 });
+		widthNumericUpDown.Minimum = new decimal(new int[4] { 1, 0, 0, 0 });
+		widthNumericUpDown.Name = "numericUpDownWidth";
+		widthNumericUpDown.Size = new Size(35, 22);
+		widthNumericUpDown.TabIndex = 9;
+		toolTip.SetToolTip(widthNumericUpDown, "Trace width.");
+		widthNumericUpDown.Value = new decimal(new int[4] { 1, 0, 0, 0 });
+		minLabel.AutoSize = true;
+		minLabel.Location = new Point(234, 4);
+		minLabel.Name = "labelMin";
+		minLabel.Size = new Size(34, 17);
+		minLabel.TabIndex = 10;
+		minLabel.Text = "Min:";
+		toolTip.SetToolTip(minLabel, "Minimum Scale.");
+		minLabel.Visible = false;
+		maxLabel.AutoSize = true;
+		maxLabel.Location = new Point(328, 4);
+		maxLabel.Name = "labelMax";
+		maxLabel.Size = new Size(37, 17);
+		maxLabel.TabIndex = 11;
+		maxLabel.Text = "Max:";
+		toolTip.SetToolTip(maxLabel, "Maximum Scale.");
+		maxLabel.Visible = false;
+		plotLabel.AutoSize = true;
+		plotLabel.Location = new Point(416, 4);
+		plotLabel.Name = "labelPlot";
+		plotLabel.Size = new Size(36, 17);
+		plotLabel.TabIndex = 12;
+		plotLabel.Text = "Plot:";
+		toolTip.SetToolTip(plotLabel, "Linear or Logarithmic scale.");
+		plotLabel.Visible = false;
+		indicatorLabel.AutoSize = true;
+		indicatorLabel.Location = new Point(486, 3);
+		indicatorLabel.Name = "labelIndicator";
+		indicatorLabel.Size = new Size(66, 17);
+		indicatorLabel.TabIndex = 13;
+		indicatorLabel.Text = "Indicator:";
+		toolTip.SetToolTip(indicatorLabel, "None: Value indicators on right side, no horizontal lines.\r\nLeft: Value indicator on left, plot horizontal lines.\r\nRight Value indicator on right, plot horizontal lines.");
+		indicatorLabel.Visible = false;
+		sizeLabel.AutoSize = true;
+		sizeLabel.Location = new Point(558, 4);
+		sizeLabel.Name = "labelSize";
+		sizeLabel.Size = new Size(39, 17);
+		sizeLabel.TabIndex = 14;
+		sizeLabel.Text = "Size:";
+		toolTip.SetToolTip(sizeLabel, "Trace width.");
+		sizeLabel.Visible = false;
+		negativeCheckBox.FlatStyle = FlatStyle.Flat;
+		negativeCheckBox.Location = new Point(608, 0);
+		negativeCheckBox.Name = "checkBoxNeg";
+		negativeCheckBox.Size = new Size(21, 24);
+		negativeCheckBox.TabIndex = 15;
+		toolTip.SetToolTip(negativeCheckBox, "Plot Negative Values. (only valid for linear scale, log scale will never plot negative values)");
+		negativeCheckBox.UseVisualStyleBackColor = true;
+		negativeLabel.AutoSize = true;
+		negativeLabel.Location = new Point(602, 4);
+		negativeLabel.Name = "labelNeg";
+		negativeLabel.Size = new Size(38, 17);
+		negativeLabel.TabIndex = 16;
+		negativeLabel.Text = "Neg:";
+		toolTip.SetToolTip(negativeLabel, "Plot Negative Values. (only valid for linear scale, log scale will never plot negative values)");
+		negativeLabel.Visible = false;
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		BackColor = Color.White;
-		base.Controls.Add(vOXUgIvImKibVIbDhcNJbSoiDpab);
-		base.Controls.Add(YFAvuVikjEUFzRBzeAbgnjcGytRQ);
-		base.Controls.Add(kMUdLnGGLnwcOSuPjsHOrBeTeyDbA);
-		base.Controls.Add(FcrAKWEfsCkLwgKqgpdPPnGJqXVHB);
-		base.Controls.Add(TLVrTGLwslMAIlvsRqFyYSmKwRrV);
-		base.Controls.Add(iDKpVCBuheSuSlBKIvOJxrtoaxLJ);
-		base.Controls.Add(zdaoGmBhADZACWGHJijFyUBjhbhA);
-		base.Controls.Add(qVdNKnNwiSnpVRvjRMInNORAKxEh);
-		base.Controls.Add(MXODfLIeXMxbTdeODWjUfZwAzsuv);
-		base.Controls.Add(LLGwUjRTfwdUZnnFcrMMABRQfJzt);
-		base.Controls.Add(DVHsLcahERuLGNlTOYGjqCKYklKJ);
-		base.Controls.Add(RIkcagckyFcSrAqQGiNxooSxeyiV);
-		base.Controls.Add(spdAfnsdmNDFEGDxckxHjTMeeqgsA);
-		base.Controls.Add(ccwNdEAUNYDqGbPJfijiBtAlpoJU);
-		base.Controls.Add(FOdcmyhapMIGhIDQCoxfvGOSefEZA);
-		base.Controls.Add(ZzUCNUjLfqLAMIdXYuqSuedrAsgH);
-		base.Controls.Add(zNApSNfRBzJELMOFIDRrffKnyCcD);
+		base.Controls.Add(negativeLabel);
+		base.Controls.Add(negativeCheckBox);
+		base.Controls.Add(sizeLabel);
+		base.Controls.Add(indicatorLabel);
+		base.Controls.Add(plotLabel);
+		base.Controls.Add(maxLabel);
+		base.Controls.Add(minLabel);
+		base.Controls.Add(widthNumericUpDown);
+		base.Controls.Add(leftRightComboBox);
+		base.Controls.Add(logLinComboBox);
+		base.Controls.Add(showCheckBox);
+		base.Controls.Add(maxScaleComboBox);
+		base.Controls.Add(minScaleComboBox);
+		base.Controls.Add(colorBox);
+		base.Controls.Add(unitLabel);
+		base.Controls.Add(valueLabel);
+		base.Controls.Add(descriptionLabel);
 		base.Name = "DataItem";
 		base.Size = new Size(638, 25);
-		((ISupportInitialize)ccwNdEAUNYDqGbPJfijiBtAlpoJU).EndInit();
-		((ISupportInitialize)qVdNKnNwiSnpVRvjRMInNORAKxEh).EndInit();
+		((ISupportInitialize)colorBox).EndInit();
+		((ISupportInitialize)widthNumericUpDown).EndInit();
 		ResumeLayout(performLayout: false);
 		PerformLayout();
 	}

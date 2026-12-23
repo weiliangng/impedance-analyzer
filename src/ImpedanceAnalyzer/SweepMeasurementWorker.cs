@@ -7,7 +7,7 @@ using System.Threading;
 
 public class SweepMeasurementWorker
 {
-	public enum hSODxIsDeZerEKXyJkQkTUJRBTsT
+	public enum AcquisitionSpeed
 	{
 		Low,
 		Medium,
@@ -16,9 +16,9 @@ public class SweepMeasurementWorker
 
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class dPQgiIUeKJibcBEtAaFAuPNSpHXbb
+	private sealed class MeasurementItemPredicates
 	{
-		public static readonly dPQgiIUeKJibcBEtAaFAuPNSpHXbb _003C_003E9 = new dPQgiIUeKJibcBEtAaFAuPNSpHXbb();
+		public static readonly MeasurementItemPredicates _003C_003E9 = new MeasurementItemPredicates();
 
 		public static Func<DataItem, bool> _003C_003E9__32_0;
 
@@ -42,49 +42,49 @@ public class SweepMeasurementWorker
 		}
 	}
 
-	private double poJsSqyBlnAmNZjSPjMdxNvjBMbu;
+	private double shuntResistance;
 
-	private double WOqBBeatTdYMJDkzzybABnwGoQLAb;
+	private double startFrequency;
 
-	private double pOQkchYjyCkXBByjazBWWDYKskTh;
+	private double stopFrequency;
 
-	private double ukZnTBlpHahDNLHiANLqoqBklWEj = 1.0;
+	private double amplitude = 1.0;
 
-	private int VDtjmxhFDtuEjkOcapHOWHQZthAD;
+	private int sampleCount;
 
-	private bool GDAboUIpLQptoAZHUKiLZAvNldEoA;
+	private bool abortRequested;
 
-	private bool KGYBftdAKYaYCsEIQWJOZwZAswom;
+	private bool measurementRunning;
 
-	private Thread mVeuQeXZyhELTuUGIiitkGNTQUWy;
+	private Thread measurementThread;
 
-	private AnalogDiscoveryDevice xrjKLQQuBftEdGWZGIAiDpnOidABA;
+	private AnalogDiscoveryDevice device;
 
-	private int WYRjczePiuyJEBRvtQYlgYZsPRqp = 8192;
+	private int bufferSize = 8192;
 
-	private bool oqDSSVIiTWdllYLZzxIXDQLyjvHn;
+	private bool useCalibration;
 
-	private int viQdbVBoSeoOqyoXXpSFTmOmsqRVA;
+	private int shuntIndex;
 
-	private double GdnvEtEOfONOqLojyXDkERJSUQKe = 100.0;
+	private double lastImpedance = 100.0;
 
-	private bool YGMAVZouByYsGUAaLopNEERMFjLF;
+	private bool continuous;
 
-	private bool SyKuNLQMOyIVlkkjjBKJMqbcBZXhA;
+	private bool relayEnabled;
 
-	private bool UxvLxBEcAMUmRdrIurlhhRVFXZQF;
+	private bool isCalibration;
 
-	private hSODxIsDeZerEKXyJkQkTUJRBTsT EwChcAbuhbEChiQgwCtgXGIwFmOYA;
-
-	[CompilerGenerated]
-	private EventHandler m_xaauuQjgNuCbIlbPcZvnUPTIvHqs;
+	private AcquisitionSpeed speed;
 
 	[CompilerGenerated]
-	private EventHandler<MeasurementCompletedEventArgs> m_ByyRQiygBtVKCVgMkHlZzmKqAbap;
+	private EventHandler measurementFinishedHandlers;
 
-	public bool PAPXSYmUoEsXQrPLFLcQJEljPghg => KGYBftdAKYaYCsEIQWJOZwZAswom;
+	[CompilerGenerated]
+	private EventHandler<MeasurementCompletedEventArgs> measurementCompletedHandlers;
 
-	private bool MwzePkGqElZFAYMtqZpKptECYXoA
+	public bool IsRunning => measurementRunning;
+
+	private bool AbortRequested
 	{
 		get
 		{
@@ -92,7 +92,7 @@ public class SweepMeasurementWorker
 			try
 			{
 				Monitor.Enter(((object)this), ref bool_);
-				return GDAboUIpLQptoAZHUKiLZAvNldEoA;
+				return abortRequested;
 			}
 			finally
 			{
@@ -108,7 +108,7 @@ public class SweepMeasurementWorker
 			try
 			{
 				Monitor.Enter(((object)this), ref bool_);
-				GDAboUIpLQptoAZHUKiLZAvNldEoA = value;
+				abortRequested = value;
 			}
 			finally
 			{
@@ -120,88 +120,88 @@ public class SweepMeasurementWorker
 		}
 	}
 
-	public event EventHandler xaauuQjgNuCbIlbPcZvnUPTIvHqs
+	public event EventHandler MeasurementFinished
 	{
 		[CompilerGenerated]
 		add
 		{
-			EventHandler eventHandler = this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs;
+			EventHandler eventHandler = this.measurementFinishedHandlers;
 			EventHandler eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler value2 = (EventHandler)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.measurementFinishedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
 		[CompilerGenerated]
 		remove
 		{
-			EventHandler eventHandler = this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs;
+			EventHandler eventHandler = this.measurementFinishedHandlers;
 			EventHandler eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler value2 = (EventHandler)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.measurementFinishedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
 	}
 
-	public event EventHandler<MeasurementCompletedEventArgs> ByyRQiygBtVKCVgMkHlZzmKqAbap
+	public event EventHandler<MeasurementCompletedEventArgs> MeasurementCompleted
 	{
 		[CompilerGenerated]
 		add
 		{
-			EventHandler<MeasurementCompletedEventArgs> eventHandler = this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap;
+			EventHandler<MeasurementCompletedEventArgs> eventHandler = this.measurementCompletedHandlers;
 			EventHandler<MeasurementCompletedEventArgs> eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.measurementCompletedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
 		[CompilerGenerated]
 		remove
 		{
-			EventHandler<MeasurementCompletedEventArgs> eventHandler = this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap;
+			EventHandler<MeasurementCompletedEventArgs> eventHandler = this.measurementCompletedHandlers;
 			EventHandler<MeasurementCompletedEventArgs> eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.measurementCompletedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
 	}
 
-	internal SweepMeasurementWorker(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0, double double_0, double double_1, int int_0, double double_2, int int_1, bool bool_0, bool bool_1, bool bool_2, bool bool_3, hSODxIsDeZerEKXyJkQkTUJRBTsT hSODxIsDeZerEKXyJkQkTUJRBTsT_0)
+	internal SweepMeasurementWorker(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0, double double_0, double double_1, int int_0, double double_2, int int_1, bool bool_0, bool bool_1, bool bool_2, bool bool_3, AcquisitionSpeed hSODxIsDeZerEKXyJkQkTUJRBTsT_0)
 	{
-		xrjKLQQuBftEdGWZGIAiDpnOidABA = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
-		WOqBBeatTdYMJDkzzybABnwGoQLAb = double_0;
-		pOQkchYjyCkXBByjazBWWDYKskTh = double_1;
-		VDtjmxhFDtuEjkOcapHOWHQZthAD = int_0;
-		ukZnTBlpHahDNLHiANLqoqBklWEj = double_2;
-		viQdbVBoSeoOqyoXXpSFTmOmsqRVA = int_1;
-		oqDSSVIiTWdllYLZzxIXDQLyjvHn = bool_1;
-		SyKuNLQMOyIVlkkjjBKJMqbcBZXhA = bool_0;
-		YGMAVZouByYsGUAaLopNEERMFjLF = bool_3;
-		UxvLxBEcAMUmRdrIurlhhRVFXZQF = bool_2;
-		EwChcAbuhbEChiQgwCtgXGIwFmOYA = hSODxIsDeZerEKXyJkQkTUJRBTsT_0;
-		if (UxvLxBEcAMUmRdrIurlhhRVFXZQF)
+		device = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
+		startFrequency = double_0;
+		stopFrequency = double_1;
+		sampleCount = int_0;
+		amplitude = double_2;
+		shuntIndex = int_1;
+		useCalibration = bool_1;
+		relayEnabled = bool_0;
+		continuous = bool_3;
+		isCalibration = bool_2;
+		speed = hSODxIsDeZerEKXyJkQkTUJRBTsT_0;
+		if (isCalibration)
 		{
-			ukZnTBlpHahDNLHiANLqoqBklWEj = 2.4;
+			amplitude = 2.4;
 		}
 		else
 		{
-			ukZnTBlpHahDNLHiANLqoqBklWEj = 1.6;
+			amplitude = 1.6;
 		}
-		SyKuNLQMOyIVlkkjjBKJMqbcBZXhA = true;
+		relayEnabled = true;
 	}
 
 	public void StartMeasurement()
@@ -210,9 +210,9 @@ public class SweepMeasurementWorker
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (KGYBftdAKYaYCsEIQWJOZwZAswom)
+			if (measurementRunning)
 			{
-				MwzePkGqElZFAYMtqZpKptECYXoA = true;
+				AbortRequested = true;
 			}
 		}
 		finally
@@ -230,11 +230,11 @@ public class SweepMeasurementWorker
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (KGYBftdAKYaYCsEIQWJOZwZAswom)
+			if (measurementRunning)
 			{
 				throw new Exception("Measurement already running");
 			}
-			KGYBftdAKYaYCsEIQWJOZwZAswom = true;
+			measurementRunning = true;
 		}
 		finally
 		{
@@ -244,26 +244,26 @@ public class SweepMeasurementWorker
 			}
 		}
 		StatusBarHelper.SetStatusText("Preparing for measurement");
-		mVeuQeXZyhELTuUGIiitkGNTQUWy = new Thread(((ThreadStart)RunMeasurement));
-		mVeuQeXZyhELTuUGIiitkGNTQUWy.Name = "Measurement Worker";
-		mVeuQeXZyhELTuUGIiitkGNTQUWy.IsBackground = true;
-		mVeuQeXZyhELTuUGIiitkGNTQUWy.Start();
+		measurementThread = new Thread(((ThreadStart)RunMeasurement));
+		measurementThread.Name = "Measurement Worker";
+		measurementThread.IsBackground = true;
+		measurementThread.Start();
 	}
 
 	private void RunMeasurement()
 	{
 		try
 		{
-			double num = (Math.Log(pOQkchYjyCkXBByjazBWWDYKskTh) - Math.Log(WOqBBeatTdYMJDkzzybABnwGoQLAb)) / ((double)VDtjmxhFDtuEjkOcapHOWHQZthAD - 1.0);
-			double wOqBBeatTdYMJDkzzybABnwGoQLAb = WOqBBeatTdYMJDkzzybABnwGoQLAb;
-			double num2 = ukZnTBlpHahDNLHiANLqoqBklWEj;
-			MwzePkGqElZFAYMtqZpKptECYXoA = false;
-			double num3 = xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogOut(0, DwfAnalogOut.DwfFunction.Sine, WOqBBeatTdYMJDkzzybABnwGoQLAb, ukZnTBlpHahDNLHiANLqoqBklWEj, 0.0);
-			xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogIn(-1, 5.0, 0.0, 100000.0, WYRjczePiuyJEBRvtQYlgYZsPRqp, 0, 0.0);
-			xrjKLQQuBftEdGWZGIAiDpnOidABA.SetAnalogInRange(-1, 5.0);
+			double num = (Math.Log(stopFrequency) - Math.Log(startFrequency)) / ((double)sampleCount - 1.0);
+			double wOqBBeatTdYMJDkzzybABnwGoQLAb = startFrequency;
+			double num2 = amplitude;
+			AbortRequested = false;
+			double num3 = device.ConfigureAnalogOut(0, DwfAnalogOut.DwfFunction.Sine, startFrequency, amplitude, 0.0);
+			device.ConfigureAnalogIn(-1, 5.0, 0.0, 100000.0, bufferSize, 0, 0.0);
+			device.SetAnalogInRange(-1, 5.0);
 			do
 			{
-				for (int i = 0; (i < VDtjmxhFDtuEjkOcapHOWHQZthAD) & !MwzePkGqElZFAYMtqZpKptECYXoA; i++)
+				for (int i = 0; (i < sampleCount) & !AbortRequested; i++)
 				{
 					bool flag = false;
 					DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = null;
@@ -271,27 +271,27 @@ public class SweepMeasurementWorker
 					while (!flag)
 					{
 						flag = true;
-						xrjKLQQuBftEdGWZGIAiDpnOidABA.SetRelay(SyKuNLQMOyIVlkkjjBKJMqbcBZXhA);
+						device.SetRelay(relayEnabled);
 						if (!AppSettings.Main.UseActivePlugIn)
 						{
-							poJsSqyBlnAmNZjSPjMdxNvjBMbu = AppSettings.Main.PassiveShunt;
+							shuntResistance = AppSettings.Main.PassiveShunt;
 						}
 						else
 						{
-							xrjKLQQuBftEdGWZGIAiDpnOidABA.SetCalibrationGain(viQdbVBoSeoOqyoXXpSFTmOmsqRVA + 1);
-							poJsSqyBlnAmNZjSPjMdxNvjBMbu = MeasurementEngine.GetCalibrationGain(viQdbVBoSeoOqyoXXpSFTmOmsqRVA);
+							device.SetCalibrationGain(shuntIndex + 1);
+							shuntResistance = MeasurementEngine.GetCalibrationGain(shuntIndex);
 						}
-						wOqBBeatTdYMJDkzzybABnwGoQLAb = Math.Exp((Math.Log(WOqBBeatTdYMJDkzzybABnwGoQLAb) + num * (double)i));
-						num3 = xrjKLQQuBftEdGWZGIAiDpnOidABA.UpdateAnalogOut(0, num2, wOqBBeatTdYMJDkzzybABnwGoQLAb);
-						double double_ = GetMaxSampleRate(num3, EwChcAbuhbEChiQgwCtgXGIwFmOYA);
-						double num4 = xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogInFrequency(double_, WYRjczePiuyJEBRvtQYlgYZsPRqp, 0.0);
-						StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(num3, 3, 0, bool_0: true, "Hz", bool_1: true) + ", Shunt: " + UnitFormatter.FormatValue(poJsSqyBlnAmNZjSPjMdxNvjBMbu, 3, 0, bool_0: true, "\u03a9", bool_1: true)));
+						wOqBBeatTdYMJDkzzybABnwGoQLAb = Math.Exp((Math.Log(startFrequency) + num * (double)i));
+						num3 = device.UpdateAnalogOut(0, num2, wOqBBeatTdYMJDkzzybABnwGoQLAb);
+						double double_ = GetMaxSampleRate(num3, speed);
+						double num4 = device.ConfigureAnalogInFrequency(double_, bufferSize, 0.0);
+						StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(num3, 3, 0, bool_0: true, "Hz", bool_1: true) + ", Shunt: " + UnitFormatter.FormatValue(shuntResistance, 3, 0, bool_0: true, "\u03a9", bool_1: true)));
 						List<double[]> list = AcquireAveragedSamples(num3, num4);
 						tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = ComputeSeriesFromSamples(list[0], list[1], num4, num3);
 						double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak")).Value;
 						gQoBAKAlGtmXHlVWDfuCMdfPDJgyA *= AppInfo.Gain / 2.0;
 						double num5 = num2;
-						double num6 = ukZnTBlpHahDNLHiANLqoqBklWEj;
+						double num6 = amplitude;
 						if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA < num6 * 0.99)
 						{
 							num5 = ((!(gQoBAKAlGtmXHlVWDfuCMdfPDJgyA >= num6 * 0.75)) ? (num5 * 1.25) : (num5 * 1.05));
@@ -320,14 +320,14 @@ public class SweepMeasurementWorker
 								flag = false;
 							}
 						}
-						if (UxvLxBEcAMUmRdrIurlhhRVFXZQF || !AppSettings.Main.UseActivePlugIn)
+						if (isCalibration || !AppSettings.Main.UseActivePlugIn)
 						{
 							continue;
 						}
 						int num7 = 2;
 						double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Impedance")).Value;
 						_ = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "SeriesResistance")).Value;
-						GdnvEtEOfONOqLojyXDkERJSUQKe = gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2;
+						lastImpedance = gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2;
 						if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 >= AppSettings.Main.Shunt1Limit)
 						{
 							if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 < AppSettings.Main.Shunt2Limit)
@@ -339,31 +339,31 @@ public class SweepMeasurementWorker
 						{
 							num7 = 0;
 						}
-						if (viQdbVBoSeoOqyoXXpSFTmOmsqRVA != num7 && !flag2)
+						if (shuntIndex != num7 && !flag2)
 						{
-							viQdbVBoSeoOqyoXXpSFTmOmsqRVA = num7;
+							shuntIndex = num7;
 							flag = false;
 							flag2 = true;
 						}
 					}
-					if (this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap != null)
+					if (this.measurementCompletedHandlers != null)
 					{
-						this.m_ByyRQiygBtVKCVgMkHlZzmKqAbap(this, new MeasurementCompletedEventArgs(tuxmkENhMZAHmJEmfrIWkRcuOcGw2));
+						this.measurementCompletedHandlers(this, new MeasurementCompletedEventArgs(tuxmkENhMZAHmJEmfrIWkRcuOcGw2));
 					}
 				}
 			}
-			while (!MwzePkGqElZFAYMtqZpKptECYXoA & YGMAVZouByYsGUAaLopNEERMFjLF);
-			xrjKLQQuBftEdGWZGIAiDpnOidABA.DisableAnalogOut(-1);
+			while (!AbortRequested & continuous);
+			device.DisableAnalogOut(-1);
 		}
 		catch (Exception)
 		{
-			MwzePkGqElZFAYMtqZpKptECYXoA = true;
+			AbortRequested = true;
 		}
-		if (this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs != null)
+		if (this.measurementFinishedHandlers != null)
 		{
-			this.m_xaauuQjgNuCbIlbPcZvnUPTIvHqs(this, EventArgs.Empty);
+			this.measurementFinishedHandlers(this, EventArgs.Empty);
 		}
-		if (MwzePkGqElZFAYMtqZpKptECYXoA)
+		if (AbortRequested)
 		{
 			StatusBarHelper.SetStatusText("Measurement Aborted");
 		}
@@ -371,13 +371,13 @@ public class SweepMeasurementWorker
 		{
 			StatusBarHelper.SetStatusText("Measurement Complete");
 		}
-		KGYBftdAKYaYCsEIQWJOZwZAswom = false;
+		measurementRunning = false;
 	}
 
 	private List<double[]> AcquireAveragedSamples(double double_0, double double_1)
 	{
-		List<double[]> list = xrjKLQQuBftEdGWZGIAiDpnOidABA.ReadAnalogInSamples(WYRjczePiuyJEBRvtQYlgYZsPRqp, 2);
-		double[] array = new double[WYRjczePiuyJEBRvtQYlgYZsPRqp];
+		List<double[]> list = device.ReadAnalogInSamples(bufferSize, 2);
+		double[] array = new double[bufferSize];
 		((IEnumerable<double>)list[1]).Max();
 		((IEnumerable<double>)list[1]).Min();
 		double num = 1.0;
@@ -387,19 +387,19 @@ public class SweepMeasurementWorker
 			list2.Add(list);
 			for (int i = 1; (double)i < num; i++)
 			{
-				xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogInFrequency(double_1, WYRjczePiuyJEBRvtQYlgYZsPRqp, 0.0);
+				device.ConfigureAnalogInFrequency(double_1, bufferSize, 0.0);
 				Thread.Sleep(20);
-				list2.Add(xrjKLQQuBftEdGWZGIAiDpnOidABA.ReadAnalogInSamples(WYRjczePiuyJEBRvtQYlgYZsPRqp, 2));
+				list2.Add(device.ReadAnalogInSamples(bufferSize, 2));
 				Thread.Sleep(20);
 			}
 			for (int j = 0; (double)j < num; j++)
 			{
-				for (int k = 0; k < WYRjczePiuyJEBRvtQYlgYZsPRqp; k++)
+				for (int k = 0; k < bufferSize; k++)
 				{
 					array[k] += list2[j][1][k];
 				}
 			}
-			for (int l = 0; l < WYRjczePiuyJEBRvtQYlgYZsPRqp; l++)
+			for (int l = 0; l < bufferSize; l++)
 			{
 				array[l] /= num;
 			}
@@ -415,25 +415,25 @@ public class SweepMeasurementWorker
 		};
 	}
 
-	private double GetMaxSampleRate(double double_0, hSODxIsDeZerEKXyJkQkTUJRBTsT hSODxIsDeZerEKXyJkQkTUJRBTsT_0)
+	private double GetMaxSampleRate(double double_0, AcquisitionSpeed hSODxIsDeZerEKXyJkQkTUJRBTsT_0)
 	{
 		double num = hSODxIsDeZerEKXyJkQkTUJRBTsT_0 switch
 		{
-			hSODxIsDeZerEKXyJkQkTUJRBTsT.High => 16.0, 
-			hSODxIsDeZerEKXyJkQkTUJRBTsT.Medium => 32.0, 
+			AcquisitionSpeed.High => 16.0, 
+			AcquisitionSpeed.Medium => 32.0, 
 			_ => 64.0, 
 		};
 		if (double_0 < 10.0)
 		{
 			switch (hSODxIsDeZerEKXyJkQkTUJRBTsT_0)
 			{
-			case hSODxIsDeZerEKXyJkQkTUJRBTsT.Low:
+			case AcquisitionSpeed.Low:
 				num = 16.0;
 				break;
-			case hSODxIsDeZerEKXyJkQkTUJRBTsT.Medium:
+			case AcquisitionSpeed.Medium:
 				num = 8.0;
 				break;
-			case hSODxIsDeZerEKXyJkQkTUJRBTsT.High:
+			case AcquisitionSpeed.High:
 				num = 2.0;
 				break;
 			}
@@ -444,13 +444,13 @@ public class SweepMeasurementWorker
 			{
 				switch (hSODxIsDeZerEKXyJkQkTUJRBTsT_0)
 				{
-				case hSODxIsDeZerEKXyJkQkTUJRBTsT.Low:
+				case AcquisitionSpeed.Low:
 					num = 64.0;
 					break;
-				case hSODxIsDeZerEKXyJkQkTUJRBTsT.Medium:
+				case AcquisitionSpeed.Medium:
 					num = 32.0;
 					break;
-				case hSODxIsDeZerEKXyJkQkTUJRBTsT.High:
+				case AcquisitionSpeed.High:
 					num = 8.0;
 					break;
 				}
@@ -460,19 +460,19 @@ public class SweepMeasurementWorker
 		{
 			switch (hSODxIsDeZerEKXyJkQkTUJRBTsT_0)
 			{
-			case hSODxIsDeZerEKXyJkQkTUJRBTsT.Low:
+			case AcquisitionSpeed.Low:
 				num = 32.0;
 				break;
-			case hSODxIsDeZerEKXyJkQkTUJRBTsT.Medium:
+			case AcquisitionSpeed.Medium:
 				num = 16.0;
 				break;
-			case hSODxIsDeZerEKXyJkQkTUJRBTsT.High:
+			case AcquisitionSpeed.High:
 				num = 4.0;
 				break;
 			}
 		}
 		double num2;
-		for (num2 = (double)WYRjczePiuyJEBRvtQYlgYZsPRqp * double_0 / num; num2 > 100000000.0; num2 = (double)WYRjczePiuyJEBRvtQYlgYZsPRqp * double_0 / num)
+		for (num2 = (double)bufferSize * double_0 / num; num2 > 100000000.0; num2 = (double)bufferSize * double_0 / num)
 		{
 			num += 2.0;
 		}
@@ -514,13 +514,13 @@ public class SweepMeasurementWorker
 		double num6 = 0.0 - array4[1];
 		Complex complex = new Complex(num5, num6);
 		Complex complex2 = new Complex(num3, num4);
-		if (UxvLxBEcAMUmRdrIurlhhRVFXZQF || !AppSettings.Main.UsePhaseCompensation)
+		if (isCalibration || !AppSettings.Main.UsePhaseCompensation)
 		{
 			complex /= (Complex)AppInfo.Gain;
 		}
 		else
 		{
-			complex = Complex.FromPolarCoordinates(complex.Magnitude / AppInfo.Gain, complex.Phase - MeasurementEngine.GetPhaseCompensation(double_3, viQdbVBoSeoOqyoXXpSFTmOmsqRVA, GdnvEtEOfONOqLojyXDkERJSUQKe));
+			complex = Complex.FromPolarCoordinates(complex.Magnitude / AppInfo.Gain, complex.Phase - MeasurementEngine.GetPhaseCompensation(double_3, shuntIndex, lastImpedance));
 		}
 		double magnitude = complex2.Magnitude;
 		double magnitude2 = complex.Magnitude;
@@ -530,13 +530,13 @@ public class SweepMeasurementWorker
 		double double_6 = magnitude2 * (1.0 / Math.Sqrt(2.0));
 		Complex complex3 = complex2 - complex;
 		Complex complex4 = complex;
-		double num7 = poJsSqyBlnAmNZjSPjMdxNvjBMbu;
+		double num7 = shuntResistance;
 		Complex complex5 = complex3 / num7;
 		Complex complex6 = complex4 / complex5;
 		Complex value = complex6;
-		if (oqDSSVIiTWdllYLZzxIXDQLyjvHn)
+		if (useCalibration)
 		{
-			complex6 = MeasurementEngine.ApplyCalibration(double_3, complex6, viQdbVBoSeoOqyoXXpSFTmOmsqRVA, SyKuNLQMOyIVlkkjjBKJMqbcBZXhA);
+			complex6 = MeasurementEngine.ApplyCalibration(double_3, complex6, shuntIndex, relayEnabled);
 		}
 		double num8 = Math.PI * 2.0 * double_3;
 		Complex complex7 = 1 / complex6;

@@ -11,21 +11,21 @@ using System.Windows.Forms;
 public class FrequencyReadout : UserControl
 {
 	[CompilerGenerated]
-	private sealed class VJIfZVMrUAkvAGuDjEnrCAdFTaiF
+	private sealed class GroupIdMatcher
 	{
-		public int hhiuyeoFEzEeEEJXWdcglFRcprrd;
+		public int groupId;
 
-		public Func<DataItem, bool> IrgelABBUfxTVRjlxWzIFWsKWzQfA;
+		public Func<DataItem, bool> itemFilter;
 
 		internal bool MatchesGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == hhiuyeoFEzEeEEJXWdcglFRcprrd;
+			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == groupId;
 		}
 	}
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
-	private Label MaofikGfntnCFvkvZncVKYIDCzTbA;
+	private Label infoLabel;
 
 	public FrequencyReadout()
 	{
@@ -37,10 +37,10 @@ public class FrequencyReadout : UserControl
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.AppendLine(("Freq :" + UnitFormatter.FormatValue(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items[0].Frequency, 3, 8, bool_0: true, "Hz", bool_1: true)));
 		stringBuilder.AppendLine(" ");
-		int hhiuyeoFEzEeEEJXWdcglFRcprrd;
-		for (hhiuyeoFEzEeEEJXWdcglFRcprrd = 0; hhiuyeoFEzEeEEJXWdcglFRcprrd < 4; hhiuyeoFEzEeEEJXWdcglFRcprrd++)
+		int groupId;
+		for (groupId = 0; groupId < 4; groupId++)
 		{
-			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == hhiuyeoFEzEeEEJXWdcglFRcprrd).GetEnumerator();
+			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == groupId).GetEnumerator();
 			try
 			{
 				while (((IEnumerator)enumerator).MoveNext())
@@ -58,32 +58,32 @@ public class FrequencyReadout : UserControl
 			}
 			stringBuilder.AppendLine(" ");
 		}
-		((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Text = ((object)stringBuilder).ToString();
-		((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Refresh();
+		((Control)infoLabel).Text = ((object)stringBuilder).ToString();
+		((Control)infoLabel).Refresh();
 	}
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		MaofikGfntnCFvkvZncVKYIDCzTbA = new Label();
+		infoLabel = new Label();
 		((Control)this).SuspendLayout();
-		((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Location = new Point(12, 10);
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Name = "labelInfo";
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Size = new Size(230, 377);
-		MaofikGfntnCFvkvZncVKYIDCzTbA.TabIndex = 0;
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Text = "N/A";
+		((Control)infoLabel).Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
+		infoLabel.Location = new Point(12, 10);
+		infoLabel.Name = "labelInfo";
+		infoLabel.Size = new Size(230, 377);
+		infoLabel.TabIndex = 0;
+		infoLabel.Text = "N/A";
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
-		base.Controls.Add(MaofikGfntnCFvkvZncVKYIDCzTbA);
+		base.Controls.Add(infoLabel);
 		base.Name = "ParameterView";
 		base.Size = new Size(245, 387);
 		ResumeLayout(performLayout: false);

@@ -5,13 +5,13 @@ using System.Windows.Forms;
 
 internal class DeviceStatusView : UserControl
 {
-	private AnalogDiscoveryDevice xrjKLQQuBftEdGWZGIAiDpnOidABA;
+	private AnalogDiscoveryDevice device;
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
-	private Label MaofikGfntnCFvkvZncVKYIDCzTbA;
+	private Label statusLabel;
 
-	private Timer CAoDmEIGVlEgFDcEpcotoLNTKRZL;
+	private Timer statusTimer;
 
 	public DeviceStatusView()
 	{
@@ -20,48 +20,48 @@ internal class DeviceStatusView : UserControl
 
 	public void UpdateView(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0)
 	{
-		xrjKLQQuBftEdGWZGIAiDpnOidABA = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
-		CAoDmEIGVlEgFDcEpcotoLNTKRZL.Start();
+		device = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
+		statusTimer.Start();
 	}
 
 	private void OnStatusTimerTick(object sender, EventArgs e)
 	{
-		if (xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
+		if (device.IsDeviceConnected)
 		{
-			((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Text = "Device available";
+			((Control)statusLabel).Text = "Device available";
 		}
 		else
 		{
-			((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Text = "Device not available";
+			((Control)statusLabel).Text = "Device not available";
 		}
 	}
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = new Container();
-		MaofikGfntnCFvkvZncVKYIDCzTbA = new Label();
-		CAoDmEIGVlEgFDcEpcotoLNTKRZL = new Timer(IFZNpzLrrzrOgYPzIrCsfknISoCu);
+		components = new Container();
+		statusLabel = new Label();
+		statusTimer = new Timer(components);
 		((Control)this).SuspendLayout();
-		((Control)MaofikGfntnCFvkvZncVKYIDCzTbA).Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Location = new Point(12, 16);
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Name = "labelInfo";
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Size = new Size(202, 150);
-		MaofikGfntnCFvkvZncVKYIDCzTbA.TabIndex = 1;
-		MaofikGfntnCFvkvZncVKYIDCzTbA.Text = "Device not available";
-		CAoDmEIGVlEgFDcEpcotoLNTKRZL.Interval = 1000;
-		CAoDmEIGVlEgFDcEpcotoLNTKRZL.Tick += OnStatusTimerTick;
+		((Control)statusLabel).Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
+		statusLabel.Location = new Point(12, 16);
+		statusLabel.Name = "labelInfo";
+		statusLabel.Size = new Size(202, 150);
+		statusLabel.TabIndex = 1;
+		statusLabel.Text = "Device not available";
+		statusTimer.Interval = 1000;
+		statusTimer.Tick += OnStatusTimerTick;
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
-		base.Controls.Add(MaofikGfntnCFvkvZncVKYIDCzTbA);
+		base.Controls.Add(statusLabel);
 		base.Name = "DeviceInfo";
 		base.Size = new Size(183, 125);
 		ResumeLayout(performLayout: false);

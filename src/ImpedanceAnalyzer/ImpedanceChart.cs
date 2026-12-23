@@ -46,12 +46,12 @@ public class ImpedanceChart : UserControl
 	private DateTime lastMouseMoveTime = DateTime.Now;
 
 	[CompilerGenerated]
-	private EventHandler<MeasurementProgressEventArgs> m_cursorFrequencyChanged;
+	private EventHandler<MeasurementProgressEventArgs> cursorFrequencyChangedHandlers;
 
 	[CompilerGenerated]
 	private bool suppressCursorUpdates;
 
-	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
+	private IContainer components;
 
 	public bool SuppressCursorUpdates
 	{
@@ -72,26 +72,26 @@ public class ImpedanceChart : UserControl
 		[CompilerGenerated]
 		add
 		{
-			EventHandler<MeasurementProgressEventArgs> eventHandler = this.m_cursorFrequencyChanged;
+			EventHandler<MeasurementProgressEventArgs> eventHandler = this.cursorFrequencyChangedHandlers;
 			EventHandler<MeasurementProgressEventArgs> eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_cursorFrequencyChanged, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.cursorFrequencyChangedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
 		[CompilerGenerated]
 		remove
 		{
-			EventHandler<MeasurementProgressEventArgs> eventHandler = this.m_cursorFrequencyChanged;
+			EventHandler<MeasurementProgressEventArgs> eventHandler = this.cursorFrequencyChangedHandlers;
 			EventHandler<MeasurementProgressEventArgs> eventHandler2;
 			do
 			{
 				eventHandler2 = eventHandler;
 				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.m_cursorFrequencyChanged, value2, eventHandler2);
+				eventHandler = Interlocked.CompareExchange(ref this.cursorFrequencyChangedHandlers, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
 		}
@@ -359,9 +359,9 @@ public class ImpedanceChart : UserControl
 				double num2 = (Math.Log(maxFrequency) - Math.Log(minFrequency)) / (double)base.Width;
 				double_ = Math.Exp(Math.Log(minFrequency) + num2 * (double)e.X);
 			}
-			if (this.m_cursorFrequencyChanged != null)
+			if (this.cursorFrequencyChangedHandlers != null)
 			{
-				this.m_cursorFrequencyChanged(this, new MeasurementProgressEventArgs(double_));
+				this.cursorFrequencyChangedHandlers(this, new MeasurementProgressEventArgs(double_));
 			}
 			cursorX = e.X;
 			RenderGraph();
@@ -677,9 +677,9 @@ public class ImpedanceChart : UserControl
 
 	protected override void Dispose(bool disposing)
 	{
-		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
+		if (disposing && components != null)
 		{
-			((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu).Dispose();
+			((IDisposable)components).Dispose();
 		}
 		base.Dispose(disposing);
 	}
