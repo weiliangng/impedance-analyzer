@@ -1,0 +1,30 @@
+                             62.92
+
+
+
+
+                             Impedance Analyzer
+                                         Rev 2.2           45.19
+
+
+
+
+TheStuffMade.com
+                         1           6
+
+
+
+
+                   F-
+                   S-
+                   F+
+                   S+
+                                            WARNING
+
+
+
+
+                   GND
+                   GND
+                                           Discharge DUT
+

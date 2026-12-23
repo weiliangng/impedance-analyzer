@@ -1,0 +1,298 @@
+                                                                                                       Impedance Analyzer Plug-in Board for Analog Discovery
+                                                                                                                                                                                                                                       74HC4053                                                   74HC4053                                                     74HC4053
+
+                                        H1                                                                                          AD8039                                             AD8039                                           LOW                                                          HI                                                                HI
+                                                                                                         BAV99
+                                        MOUNT-PAD-ROUND3.2                                        V-               V+                                                                                                                                                                                                                          I+
+
+
+
+
+                                                                                                                                                                                                                                                                                                        9
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                       9
+                                        H2                                                               D9                                                                                                                                                                                                                                  10k
+                                                                                                                                                                                                                                                                                                                               S_HI                 W_MON
+
+
+
+
+                                                                                                                                                                                                                                         9
+                                                                                             1k                               3           IC2A                   1k             3            IC1A                                                                                              3                                                               3
+                                        MOUNT-PAD-ROUND3.2                   S-                                                                                                                                                                                                     W_OUT1                                                   R17
+                           GND                                                                                                                1                                                   1         A_OUT-               3                                                                                      4                                                         4        S_HI
+                                                                                             R4                                                              R10
+                                                                                                                              2                                                 2                                                                        4                                     5                                                               5
+                                                                                                                                                                                                                                 5                                                                                                           10k
+                                                                                                                                                                                                                                                                                               74HC4053SO16                                                    74HC4053SO16
+                                                                                                                                    R6                                                 R12                                       74HC4053SO16                                                        IC6G$4                                  R18                     IC3G$4
+                                                                                                                                                                                                                                       IC5G$4
+                                                                                                                                   3k                                               3k                                                                                                               MED                                                               MED
+                                                                                                                                                                                                                                                                                                                                               I+
+
+
+
+
+                                                                                                                                                                                                                                                                                                        10
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                       10
+                    W_MON                                                                                                                                                                                                                                                      I+
+
+
+
+
+                                                                                                                          R5
+
+
+
+
+                                                                                                                                                                            R11
+                                                                                                                    1k
+
+
+
+
+                                                                                                                                                                      1k
+     1+                                                                                                                                                                                                                                                                                                                                       1k
+
+
+
+
+                                                                                                                                                                                                                                         10
+     1-                                                                                                                                                                                                                                                                      68R                                             S_MED
+     2+           A_OUT+                                                                                                                                                          C16                                                                            S_LOW              W_OUT1     1                                             R19               1
+     2-           A_OUT-     GND                                                                                                                                                                                     W_OUT1      1                                           R15                                        15                                                        15       S_MED
+                                                                                                                                                                                                                                                         15                                    2                                                               2
+     GND
+                                                                                                                                                                                                                                 2                                                                                                            1k
+                                                                                                                        GND                                            GND              GND
+                                                  C7
+                                        10uF
+
+
+
+
+     GND                                                                                          BAV99                                                                                                                                                                      68R               74HC4053SO16                                                    74HC4053SO16
+     V+                                                    V+    GND                    V-                    V+                                                                                                                                                                                     IC6G$3                                  R20                     IC3G$3
+                                                           V-                                                                                                                                                                    74HC4053SO16
+     V-                                                                                       D11                                                                                                                                      IC5G$3                                R16
+     W1             W_OUT1                                                                   1k                                                                  1k                                                                                                                                  MED                                                               LOW
+     W2                                                                      S+                                               5           IC2B                                  5            IC1B
+                                                                                                                                                                                                            A_OUT+
+
+
+
+
+                                                                                                                                                                                                                                                                                                        11
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                       11
+                                                                                             R3                                               7                  R9                               7
+                                                  C4
+                                        10uF
+
+
+
+
+     GND
+
+
+
+
+                                                                                                                                                                                                                                         11
+     GND                                                         GND                                                          6                                                 6
+     T1                      GND                                                                                                                                                                                                                                                    W_OUT1 13                                                               13
+                                                                                                                                                                                                                                13                                                                                      14           S_MED                                        14       S_LOW
+     T2                                                                                                                             R1                                                 R7                                                                14                                  12                                                             12
+     0            ENABLE_AMP
+     1                                                                                                                             3k                                               3k                                          12
+                   LOW                                                                                                                                                                                                                                                                         74HC4053SO16                                                    74HC4053SO16
+     2                                                                                                                                                                                                                                                                                               IC6G$2                                                          IC3G$2
+   P$18    P$24                                                                                                                                                                                                                  74HC4053SO16
+           P$10                                                                                                                                                                                                                        IC5G$2
+   P$19            MED
+                                                                                                                                                                                       C15
+                                                                                                                         R2
+
+
+
+
+                                                                                                                                                                           R8
+           P$25
+                                                                                                                               1k
+
+
+
+
+                                                                                                                                                                                  1k
+   P$20
+   P$21    P$11    HI
+   P$22    P$26
+   P$23    P$12              I+                                                                                           GND                                               GND             GND
+   P$24    P$27
+                                  D10
+
+
+                                                   BAV99
+
+
+
+
+   P$25    P$13
+                                          BAV99
+
+
+
+
+   P$26    P$28
+           P$14                                                                         MSFW6                                                                                                                                     V+                                                         V+                                                           V+
+                                                            D3
+
+
+
+
+   P$27                                                                                                ST1-6
+   P$28    P$29
+   P$29    P$15                                                         S+              MSFW6                                                     V+                                         V+                               100nF                                                    100nF                                                        100nF
+                                                                                                       ST1-5
+                                                   BAV99
+
+
+
+
+                                                                                                                                                                                                                                              16
+
+
+
+
+                                                                                                                                                                                                                                                                                                             16
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                       16
+           P$30
+                                  D1
+
+
+
+
+                                                                                                                                                                                                                                                   VCC
+
+
+
+
+                                                                                                                                                                                                                                                                                                                  VCC
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                            VCC
+   P$30
+                                          BAV99
+
+
+
+
+                                                                                        MSFW6                            10nF 100nF                              10nF 100nF                                                    C19                                                       C22                                                          C2
+                                                                                                                     8
+
+
+
+
+                                                                                                                                                             8
+
+
+
+
+                                                                                                       ST1-4                                                                                                                             8                                                          8                                                              8
+                                                            D4
+
+
+
+
+                                                                                        MSFW6                                                                                                                                                   IC5G$1
+                                                                                                                                                                                                                                                     E                                                        IC6G$1
+                                                                                                                                                                                                                                                                                                                   E                                                     IC3G$1
+                                                                                                                                                                                                                                                                                                                                                                              E
+                                                                                  GND                  ST1-3               C1    C6                                C9 C10                                                                 GND                                                       GND                                                            GND
+
+
+
+
+                                                                                                                                                                                                                                                   VEE
+
+
+
+
+                                                                                                                                                                                                                                                                                                                  VEE
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                            VEE
+                                                                                                                         10nF 100nF                              10nF 100nF                                                 100nF                             IC5G$5                   100nF                                IC6G$5                                                IC3G$5
+                                                                                                                                                                                                                          GND                                          GND             GND                                            GND           GND                                      GND
+
+
+
+
+                                                                                                                                                                                                                                              7
+
+
+
+
+                                                                                                                                                                                                                                                                                                             7
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                       7
+                                                                                        MSFW6
+                                                   BAV99
+                                  D2
+
+
+
+
+                                                                                                       ST1-2                                           GND                                            GND
+                                          BAV99
+
+
+
+
+                                                                                                                     4
+
+
+
+
+                                                                                                                                                             4
+
+
+
+
+                                                                                                                              C3         C5                       C11       C12                                               C20                                                        C21
+                                                                        S-              MSFW6                                                                                                                                                                                                                                                                          V-
+                                                            D5
+
+
+
+
+                                                                  GND                                  ST1-1
+                                                                                                                                                  V-                                         V-                                   V-                                                         V-
+
+                                               GND
+
+
+
+
+31-May-19 18:22:50 f=0.70 \\nas1\Backup\Documents\eagle\ImpedanceAnalyzer2\input_amp_v2.2.sch (Sheet: 1/1)
+

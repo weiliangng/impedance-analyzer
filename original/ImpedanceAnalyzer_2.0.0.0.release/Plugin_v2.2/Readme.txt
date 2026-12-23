@@ -1,0 +1,1 @@
+Note: the values of C15 and C16 on the plugin board are 10pF ceramic capacitors.

@@ -1,0 +1,926 @@
+> FDwfDeviceOpen( idxDevice=-1 phdwf=ptr )
+< FDwfDeviceOpen => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=-1 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogIOChannelCount( hdwf=1 pnChannel=ptr )
+< FDwfAnalogIOChannelCount => 1
+> FDwfAnalogIOStatus( hdwf=1 )
+< FDwfAnalogIOStatus => 1
+> FDwfAnalogIOChannelName( hdwf=1 idxChannel=0 szName=str szLabel=str )
+< FDwfAnalogIOChannelName => 1 szName="Positive Supply" szLabel="V+"
+> FDwfAnalogIOChannelInfo( hdwf=1 idxChannel=0 pnNodes=ptr )
+< FDwfAnalogIOChannelInfo => 1
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=0 idxNode=0 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Enable" szNodeUnits=""
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=0 idxNode=1 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Voltage" szNodeUnits="V"
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=0 idxNode=2 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Current" szNodeUnits="A"
+> FDwfAnalogIOStatus( hdwf=1 )
+< FDwfAnalogIOStatus => 1
+> FDwfAnalogIOChannelName( hdwf=1 idxChannel=1 szName=str szLabel=str )
+< FDwfAnalogIOChannelName => 1 szName="Negative Supply" szLabel="V-"
+> FDwfAnalogIOChannelInfo( hdwf=1 idxChannel=1 pnNodes=ptr )
+< FDwfAnalogIOChannelInfo => 1
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=1 idxNode=0 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Enable" szNodeUnits=""
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=1 idxNode=1 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Voltage" szNodeUnits="V"
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=1 idxNode=2 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Current" szNodeUnits="A"
+> FDwfAnalogIOStatus( hdwf=1 )
+< FDwfAnalogIOStatus => 1
+> FDwfAnalogIOChannelName( hdwf=1 idxChannel=2 szName=str szLabel=str )
+< FDwfAnalogIOChannelName => 1 szName="USB Monitor" szLabel="USB"
+> FDwfAnalogIOChannelInfo( hdwf=1 idxChannel=2 pnNodes=ptr )
+< FDwfAnalogIOChannelInfo => 1
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=2 idxNode=0 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Voltage" szNodeUnits="V"
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=2 idxNode=1 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Current" szNodeUnits="A"
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=2 idxNode=2 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Temperature" szNodeUnits="C"
+> FDwfAnalogIOStatus( hdwf=1 )
+< FDwfAnalogIOStatus => 1
+> FDwfAnalogIOChannelName( hdwf=1 idxChannel=3 szName=str szLabel=str )
+< FDwfAnalogIOChannelName => 1 szName="Auxiliary Monitor" szLabel="Aux"
+> FDwfAnalogIOChannelInfo( hdwf=1 idxChannel=3 pnNodes=ptr )
+< FDwfAnalogIOChannelInfo => 1
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=3 idxNode=0 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Voltage" szNodeUnits="V"
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=3 idxNode=1 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Current" szNodeUnits="A"
+> FDwfAnalogIOStatus( hdwf=1 )
+< FDwfAnalogIOStatus => 1
+> FDwfAnalogIOChannelName( hdwf=1 idxChannel=4 szName=str szLabel=str )
+< FDwfAnalogIOChannelName => 1 szName="Power Supply" szLabel="V+-"
+> FDwfAnalogIOChannelInfo( hdwf=1 idxChannel=4 pnNodes=ptr )
+< FDwfAnalogIOChannelInfo => 1
+> FDwfAnalogIOChannelNodeName( hdwf=1 idxChannel=4 idxNode=0 szNodeName=str szNodeUnits=str )
+< FDwfAnalogIOChannelNodeName => 1 szNodeName="Limit" szNodeUnits=""
+> FDwfAnalogIOChannelNodeSet( hdwf=1 idxChannel=0 idxNode=0 value=5 )
+< FDwfAnalogIOChannelNodeSet => 1
+> FDwfAnalogIOChannelNodeSet( hdwf=1 idxChannel=0 idxNode=0 value=1 )
+< FDwfAnalogIOChannelNodeSet => 1
+> FDwfAnalogIOChannelNodeSet( hdwf=1 idxChannel=0 idxNode=1 value=5 )
+< FDwfAnalogIOChannelNodeSet => 1
+> FDwfAnalogIOChannelNodeSet( hdwf=1 idxChannel=0 idxNode=2 value=0.050000000000000003 )
+< FDwfAnalogIOChannelNodeSet => 1
+> FDwfAnalogIOChannelNodeSet( hdwf=1 idxChannel=1 idxNode=0 value=1 )
+< FDwfAnalogIOChannelNodeSet => 1
+> FDwfAnalogIOChannelNodeSet( hdwf=1 idxChannel=1 idxNode=1 value=-5 )
+< FDwfAnalogIOChannelNodeSet => 1
+> FDwfAnalogIOChannelNodeSet( hdwf=1 idxChannel=1 idxNode=2 value=0.050000000000000003 )
+< FDwfAnalogIOChannelNodeSet => 1
+> FDwfAnalogIOEnableSet( hdwf=1 fMasterEnable=1 )
+< FDwfAnalogIOEnableSet => 1
+> FDwfDigitalIOReset( hdwf=1 )
+< FDwfDigitalIOReset => 1
+> FDwfDigitalIOOutputEnableSet( hdwf=1 fsOutputEnable=15 )
+< FDwfDigitalIOOutputEnableSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=2 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutNodeEnableSet( hdwf=1 idxChannel=0 node=0 fMode=1 )
+< FDwfAnalogOutNodeEnableSet => 1
+> FDwfAnalogOutNodeFunctionSet( hdwf=1 idxChannel=0 node=0 func=1 )
+< FDwfAnalogOutNodeFunctionSet => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=90 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeOffsetSet( hdwf=1 idxChannel=0 node=0 vOffset=0 )
+< FDwfAnalogOutNodeOffsetSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogInChannelRangeSet( hdwf=1 idxChannel=-1 voltsRange=5 )
+< FDwfAnalogInChannelRangeSet => 1
+> FDwfAnalogInChannelOffsetSet( hdwf=1 idxChannel=-1 voltOffset=0 )
+< FDwfAnalogInChannelOffsetSet => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=100000 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInChannelRangeSet( hdwf=1 idxChannel=-1 voltsRange=5 )
+< FDwfAnalogInChannelRangeSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=3 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=9 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=90 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=184320.00104118796 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=9 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=90 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=184320.00104118796 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=142.13476219445442 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=145545.99681532526 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=224.46989582304565 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=229857.17301727625 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=354.49972514025023 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=363007.71376665903 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=559.8526014534325 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=573289.06324174674 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=884.16129301700323 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=905381.14309310913 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=1396.333945827922 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=714923.00314061774 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=2205.1954814921764 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=1129060.1321629116 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=3482.6103928241769 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=1783096.7903137207 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfDigitalIOOutputSet( hdwf=1 fsOutput=5 )
+< FDwfDigitalIOOutputSet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=0 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogOutNodeFrequencySet( hdwf=1 idxChannel=0 node=0 hzFrequency=5499.9999999999991 )
+< FDwfAnalogOutNodeFrequencySet => 1
+> FDwfAnalogOutNodeAmplitudeSet( hdwf=1 idxChannel=0 node=0 vAmplitude=1.6000000000000001 )
+< FDwfAnalogOutNodeAmplitudeSet => 1
+> FDwfAnalogOutNodeFrequencyGet( hdwf=1 idxChannel=0 node=0 phzFrequency=ptr )
+< FDwfAnalogOutNodeFrequencyGet => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=0 fStart=1 )
+< FDwfAnalogOutConfigure => 1
+> FDwfAnalogInFrequencySet( hdwf=1 hzFrequency=2815999.5873769126 )
+< FDwfAnalogInFrequencySet => 1
+> FDwfAnalogInBufferSizeSet( hdwf=1 nSize=8192 )
+< FDwfAnalogInBufferSizeSet => 1
+> FDwfAnalogInFrequencyGet( hdwf=1 phzFrequency=ptr )
+< FDwfAnalogInFrequencyGet => 1
+> FDwfAnalogInTriggerSourceSet( hdwf=1 trigsrc=2 )
+< FDwfAnalogInTriggerSourceSet => 1
+> FDwfAnalogInTriggerAutoTimeoutSet( hdwf=1 secTimeout=10 )
+< FDwfAnalogInTriggerAutoTimeoutSet => 1
+> FDwfAnalogInTriggerChannelSet( hdwf=1 idxChannel=0 )
+< FDwfAnalogInTriggerChannelSet => 1
+> FDwfAnalogInTriggerTypeSet( hdwf=1 trigtype=0 )
+< FDwfAnalogInTriggerTypeSet => 1
+> FDwfAnalogInTriggerLevelSet( hdwf=1 voltsLevel=0 )
+< FDwfAnalogInTriggerLevelSet => 1
+> FDwfAnalogInTriggerConditionSet( hdwf=1 trigcond=0 )
+< FDwfAnalogInTriggerConditionSet => 1
+> FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
+< FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
+< FDwfAnalogInStatusData => 1
+> FDwfAnalogOutConfigure( hdwf=1 idxChannel=-1 fStart=0 )
+< FDwfAnalogOutConfigure => 1

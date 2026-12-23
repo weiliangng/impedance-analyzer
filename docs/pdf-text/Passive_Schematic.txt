@@ -1,0 +1,18 @@
+Impedance Analyzer Passive Configuration
+      W1         100R
+                  R1
+     GND
+
+           GND
+                                   D.U.T
+
+      1+
+
+      1-
+                             GND
+           GND
+
+      2+
+
+      2-
+

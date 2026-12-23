@@ -1,0 +1,146 @@
+the stuff made
+a collection of projects
+
+
+
+
+Impedance Analyzer - Instructions
+                                    Home
+                                    Impeda
+(work in progress)                  Audio A
+                                    Youtube
+                                    Easy CN
+                                    YouTube
+
+
+
+
+Contents
+     Introduction
+
+     Calibration
+
+     Measurements
+
+     References
+Introduction:
+
+
+
+
+This solution transforms Analog Discovery into an impedance analyzer.
+
+While good results can be achieved, I cannot give any guarantees on the accuracy of this solution.
+
+This is not meant as a reference class instrument.
+
+Warning: Always make sure the DUT is fully discharged before connecting. Failing to do so can
+damage both the Impedance Analyzer board and the Analog Discovery unit.
+
+
+
+
+Calibration:
+Proper calibration is essential for good results.
+
+First you will need to calibrate the Analog Discovery unit itself, using the Waveforms software. This
+calibration is performed without the Impedance Analyzer attachment
+
+You will need a good multimeter, preferably 20k count or better with decent accuracy, plus some jumper
+wires
+
+Let the Analog Discovery warm up before you start.
+
+To start, open Device Manager and click the Calibrate button:
+Run the Wizard and follow instructions carefully:
+
+
+
+
+Check the calibration using Waveforms instruments, recalibrate if needed. It is important the 2 scope
+channels are closely matched
+
+When calibration looks good, close Waveforms, insert the Impedance Analyzer attachment and open the
+Impedance Analyzer software.
+
+Before starting this calibration, set the start and stop frequency plus the number of samples. This will be the
+frequency span calibrated, higher number of samples is slower, but also more accurate (between 200 and
+500 is reasonable):
+Click the Calibrate button and select Open/Short Calibration:
+
+
+
+
+A dialog will appear:
+Before clicking OK, you need to make sure the Kelvin clips/probes/fixture is configured open, meaning
+Force- and Sense- are shorted together and Force+ and Sense+ are together. I prefer using the pins of a
+couple of power resistors to get accurate contact points, it is important to have consistent
+calibration/measurement contact points for best results
+
+
+
+
+Click OK and wait for the open calibration to complete, it will do a scan of the frequency span for each of the
+3 shunts.
+
+Once complete, you will be prompted to prepare for shorted calibration:
+Again good results from using the pin of a power resistor, having the clip tips close together, but not
+touching and as close as possible to the contact point used during open calibration:
+
+
+
+
+The closed calibration will run the frequency span 3 times and calibration is complete.
+
+Make sure the "Calibration" box is checked to use the calibrated data during measurements.
+
+Calibration data is saved to disk and will be auto loaded at startup.
+
+Recalibrate as needed (always let the Analog Discovery warm up first)
+
+It is a good idea to recalibrate before a set of critical measurements.
+
+If you experience abnormal readings, recalibrate.
+
+Any changes in probes/fixture/wires will require recalibration.
+
+After software update, recalibrate (when updating Waveforms do the full recalibration).
+
+
+
+
+Measurements:
+Frequency and Samples:
+Frequency range and number of samples to measure across the range.
+
+Output Amplitude:
+This value is currently locked at maximum 200mVpp across D.U.T.
+S1 and S2:
+The device got 3 shunts, the values in S1 and S2 is the impedance at which shunt switching will happen. E.g.
+if S1 is set to 10 and S2 is set to 1000, then measurements with impedance below 10 ohm will be performed
+using the low shunt, between 10 ohm and 1k ohm will be on the mid shunt and above 1k ohm on the high
+shunt.
+I have been working on an algorithm to automate this, but for now it does require some manual fine tuning
+of these values for best results.
+The values S1: 10 and S2: 1000 is a good starting point, but for e.g. inductors values like S1: 1 and S2: 100000
+might work better.
+
+Phase Compensation:
+Experimental feature to improve compensation for the Analog Discovery roll off and phase change at high
+frequencies.
+
+Memory
+Work in progress, currently disabled, will be added in future versions.
+
+Single vs Continuous
+Single scan vs Continuous scan of the frequency range.
+
+Chart configuration
+
+
+
+
+References:
+     Agilent Impedance Measurement Handbook
+copyright © 2019 - the stuff made
+
