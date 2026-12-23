@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -57,70 +57,70 @@ public class MainForm : Form
 
 	public MainForm()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
-		smethod_0((Form)this, (EventHandler)KWMENbUNvIQKtupXBPxNqpGBvsVr);
-		smethod_1((Form)this, (EventHandler)WovxSXrZQITMQPoDtNSauXiRIhsx);
-		smethod_2((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA, AppInfo.yDKQvfvtIZHjjDAuRINObhpJdgKU());
-		StatusBarHelper.cmoAUCBYBfazFueqoXfUIhOaNJmgA(GzsCjClqmkUvUcDupPtlUocvsLoM);
-		StatusBarHelper.FfVFLDjKbRGFFARihdMKosJjoLFLb(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
+		InitializeComponent();
+		SubscribeLoad((Form)this, (EventHandler)OnDeviceStatusTimerTick);
+		SubscribeShown((Form)this, (EventHandler)OnAboutLabelClicked);
+		SetText((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA, AppInfo.GetVersionText());
+		StatusBarHelper.InitializeStatusLabel(GzsCjClqmkUvUcDupPtlUocvsLoM);
+		StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 		xrjKLQQuBftEdGWZGIAiDpnOidABA = new AnalogDiscoveryDevice();
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceConnected += tXdfMDciFvJZqCPuJIaHeUqCILON;
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceError += jwDwFlvdaXMDYvbwCxclcXxeEgOF;
+		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceConnected += OnDeviceConnected;
+		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceError += OnDeviceError;
 		iIESaOTTYonsxQyGulsSyHBVaLdI = new LcrModeView();
 		iIESaOTTYonsxQyGulsSyHBVaLdI.AttachDevice(xrjKLQQuBftEdGWZGIAiDpnOidABA);
-		smethod_4(smethod_3((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA), (Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
-		smethod_5((Control)iIESaOTTYonsxQyGulsSyHBVaLdI, DockStyle.Fill);
-		smethod_6((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
+		Add2(GetControls((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA), (Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
+		SetDock((Control)iIESaOTTYonsxQyGulsSyHBVaLdI, DockStyle.Fill);
+		Hide2((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
 		yiErITWlEdGbbELDSMiVWOgaAskFb = new ImpedanceModeView();
 		yiErITWlEdGbbELDSMiVWOgaAskFb.AttachDevice(xrjKLQQuBftEdGWZGIAiDpnOidABA);
-		smethod_4(smethod_3((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA), (Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
-		smethod_5((Control)yiErITWlEdGbbELDSMiVWOgaAskFb, DockStyle.Fill);
-		smethod_7((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
-		smethod_8((Form)this, (FormClosedEventHandler)FCamSqfNfMAuHnIZGTvxZgOzdIzN);
+		Add2(GetControls((Control)rXBeoBHFnJxcFnNdrCihtODifOrPA), (Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
+		SetDock((Control)yiErITWlEdGbbELDSMiVWOgaAskFb, DockStyle.Fill);
+		Show2((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
+		SubscribeFormClosed((Form)this, (FormClosedEventHandler)OnFormClosed);
 	}
 
-	private void WovxSXrZQITMQPoDtNSauXiRIhsx(object sender, EventArgs e)
+	private void OnAboutLabelClicked(object sender, EventArgs e)
 	{
 		AboutForm yDqSvGuQuYMgPWFaqerVCzKdypiKA = new AboutForm();
 		try
 		{
-			smethod_9((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, (IWin32Window)this);
+			ShowDialog2((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, (IWin32Window)this);
 		}
 		finally
 		{
 			if (yDqSvGuQuYMgPWFaqerVCzKdypiKA != null)
 			{
-				smethod_10((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA);
+				DisposeObject((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA);
 			}
 		}
 	}
 
-	private void jwDwFlvdaXMDYvbwCxclcXxeEgOF(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
+	private void OnDeviceError(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
 	{
-		StatusBarHelper.mjBFXaLPrpFqgRRvfLuzPOHaStij(smethod_11("Analog Discovery Disconnected: [", hSrbTokTtkkGIfgaoFRqqfSVnovz_0.ErrorMessage, "]"));
+		StatusBarHelper.SetStatusText(ConcatStrings("Analog Discovery Disconnected: [", hSrbTokTtkkGIfgaoFRqqfSVnovz_0.ErrorMessage, "]"));
 	}
 
-	private void tXdfMDciFvJZqCPuJIaHeUqCILON(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
+	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
 	{
-		StatusBarHelper.mjBFXaLPrpFqgRRvfLuzPOHaStij("Analog Discovery Connected");
+		StatusBarHelper.SetStatusText("Analog Discovery Connected");
 		xrjKLQQuBftEdGWZGIAiDpnOidABA.EnableDefaultPowerSupplies();
 		xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureDigitalOutputs(15u);
 		xrjKLQQuBftEdGWZGIAiDpnOidABA.SetDigitalOutputs(2u);
 	}
 
-	private void KWMENbUNvIQKtupXBPxNqpGBvsVr(object sender, EventArgs e)
+	private void OnDeviceStatusTimerTick(object sender, EventArgs e)
 	{
 		if (xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
 		{
-			StatusBarHelper.mjBFXaLPrpFqgRRvfLuzPOHaStij("Analog Discovery Ready");
+			StatusBarHelper.SetStatusText("Analog Discovery Ready");
 		}
 		else
 		{
-			StatusBarHelper.mjBFXaLPrpFqgRRvfLuzPOHaStij("Analog Discovery not available");
+			StatusBarHelper.SetStatusText("Analog Discovery not available");
 		}
 	}
 
-	private void FCamSqfNfMAuHnIZGTvxZgOzdIzN(object sender, FormClosedEventArgs e)
+	private void OnFormClosed(object sender, FormClosedEventArgs e)
 	{
 		if (xrjKLQQuBftEdGWZGIAiDpnOidABA != null)
 		{
@@ -128,121 +128,121 @@ public class MainForm : Form
 		}
 	}
 
-	private void AYYDUlOZRWfaCJLFCophAdqaYrQE(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		smethod_13(smethod_12(AppInfo.QgbDFILBpRmEKtzJgDmGqOcmIvkcA(), "Help"));
+		Start2(Combine2(AppInfo.GetYouTubeUrl(), "Help"));
 	}
 
-	private void gwuVvUfGJsKCwOIERvDVmygfkmiQ(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnAboutButtonClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
 		AboutForm yDqSvGuQuYMgPWFaqerVCzKdypiKA = new AboutForm();
 		try
 		{
-			smethod_14((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, bool_0: true);
-			smethod_9((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, (IWin32Window)this);
+			SetShowInTaskbar((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, bool_0: true);
+			ShowDialog2((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA, (IWin32Window)this);
 		}
 		finally
 		{
 			if (yDqSvGuQuYMgPWFaqerVCzKdypiKA != null)
 			{
-				smethod_10((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA);
+				DisposeObject((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA);
 			}
 		}
 	}
 
-	private void QZmjbSMorpvhpNtjqBrcSnlEDlofA(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnSettingsLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
 		SettingsForm sYfwsfXXyMrZRjhpVqZjMKmeBMGo2 = new SettingsForm();
 		try
 		{
-			smethod_14((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2, bool_0: true);
-			sYfwsfXXyMrZRjhpVqZjMKmeBMGo2.OkgXUhaRAjZwAsGLhWxICuwPySlC();
-			smethod_9((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2, (IWin32Window)this);
+			SetShowInTaskbar((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2, bool_0: true);
+			sYfwsfXXyMrZRjhpVqZjMKmeBMGo2.UpdateView();
+			ShowDialog2((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2, (IWin32Window)this);
 		}
 		finally
 		{
 			if (sYfwsfXXyMrZRjhpVqZjMKmeBMGo2 != null)
 			{
-				smethod_10((IDisposable)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2);
+				DisposeObject((IDisposable)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2);
 			}
 		}
 	}
 
-	private void TKGqubKgNkKtoIYePiSnyJxTbhXO(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnYouTubeLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		smethod_13(AppInfo.QgbDFILBpRmEKtzJgDmGqOcmIvkcA());
+		Start2(AppInfo.GetYouTubeUrl());
 	}
 
-	private void kqVFtKehEbjyxaEIHswlIQlAHqiE(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnModeSwitchLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
 		if (VFEqDKxEhgYEcuZRJHofNfNsMSOM)
 		{
-			abddEHDqvvYtkLkUBRvXDphKinGfA();
+			SwitchToImpedanceMode();
 		}
 		else
 		{
-			oaqIsLoWGGiBpjaaWdGACOwJmftxb();
+			SwitchToLcrMode();
 		}
 	}
 
-	private void abddEHDqvvYtkLkUBRvXDphKinGfA()
+	private void SwitchToImpedanceMode()
 	{
-		smethod_2((Control)ICnruAfMtaLisPAPSmkehzrscWdk, "Impedance Mode");
+		SetText((Control)ICnruAfMtaLisPAPSmkehzrscWdk, "Impedance Mode");
 		VFEqDKxEhgYEcuZRJHofNfNsMSOM = false;
-		smethod_6((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
+		Hide2((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
 		yiErITWlEdGbbELDSMiVWOgaAskFb.StartMeasurement();
-		smethod_7((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
+		Show2((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
 	}
 
-	private void oaqIsLoWGGiBpjaaWdGACOwJmftxb()
+	private void SwitchToLcrMode()
 	{
-		smethod_2((Control)ICnruAfMtaLisPAPSmkehzrscWdk, "LCR Mode");
+		SetText((Control)ICnruAfMtaLisPAPSmkehzrscWdk, "LCR Mode");
 		VFEqDKxEhgYEcuZRJHofNfNsMSOM = true;
-		smethod_6((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
+		Hide2((Control)iIESaOTTYonsxQyGulsSyHBVaLdI);
 		iIESaOTTYonsxQyGulsSyHBVaLdI.StartMeasurement();
-		smethod_7((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
+		Show2((Control)yiErITWlEdGbbELDSMiVWOgaAskFb);
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_10((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = smethod_15();
-		ComponentResourceManager componentResourceManager = smethod_17(smethod_16(typeof(MainForm).TypeHandle));
-		WkGtjmXTzioAcXVoHJjoDEYGkefk = smethod_18();
-		OedRwMmQhDXofqqEQHNwNEMRUVE = smethod_19();
-		GzsCjClqmkUvUcDupPtlUocvsLoM = smethod_20();
-		YSAHTyLIJbbrzgWRaznuOTbidpXDb = smethod_18();
-		EmnplPtdPNmnLoDaLHcLJHTUOGpJA = smethod_21();
-		pIZblxUPzWBWMWUVUUBULxdJzfDj = smethod_20();
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA = smethod_20();
-		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA = smethod_21();
-		XKmANrePdRbvYgSlnePtxCvHZRnA = smethod_19();
-		xnrIFWRwPTEhjOSpKbSUDfAsXic = smethod_20();
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf = smethod_19();
-		KkqzApBeMybHvaqjyuKmUJudxUzU = smethod_20();
-		eQHgtjcARVZBGDbYDPctxgGlwZCo = smethod_19();
-		pXItoeUciavjUEcASVesOEizLywD = smethod_20();
-		ICnruAfMtaLisPAPSmkehzrscWdk = smethod_19();
-		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = smethod_22(IFZNpzLrrzrOgYPzIrCsfknISoCu);
-		rXBeoBHFnJxcFnNdrCihtODifOrPA = smethod_18();
-		smethod_23((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk);
-		smethod_23((Control)YSAHTyLIJbbrzgWRaznuOTbidpXDb);
-		smethod_23((Control)EmnplPtdPNmnLoDaLHcLJHTUOGpJA);
-		smethod_23((Control)fYXCEaRIBuUnsoIuPoPiCjCYaGQaA);
-		smethod_24((Control)this);
-		smethod_25((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk, Color.SteelBlue);
-		smethod_26(WkGtjmXTzioAcXVoHJjoDEYGkefk, BorderStyle.FixedSingle);
-		smethod_4(smethod_3((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk), (Control)OedRwMmQhDXofqqEQHNwNEMRUVE);
-		smethod_4(smethod_3((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk), (Control)GzsCjClqmkUvUcDupPtlUocvsLoM);
-		smethod_5((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk, DockStyle.Bottom);
+		IFZNpzLrrzrOgYPzIrCsfknISoCu = CreateContainer();
+		ComponentResourceManager componentResourceManager = CreateComponentResourceManager(GetTypeFromHandle2(typeof(MainForm).TypeHandle));
+		WkGtjmXTzioAcXVoHJjoDEYGkefk = CreatePanel();
+		OedRwMmQhDXofqqEQHNwNEMRUVE = CreateLinkLabel();
+		GzsCjClqmkUvUcDupPtlUocvsLoM = CreateLabel();
+		YSAHTyLIJbbrzgWRaznuOTbidpXDb = CreatePanel();
+		EmnplPtdPNmnLoDaLHcLJHTUOGpJA = CreateFlowLayoutPanel();
+		pIZblxUPzWBWMWUVUUBULxdJzfDj = CreateLabel();
+		LKyGsfDwDYYrPeQShBLOyiDiefTEA = CreateLabel();
+		fYXCEaRIBuUnsoIuPoPiCjCYaGQaA = CreateFlowLayoutPanel();
+		XKmANrePdRbvYgSlnePtxCvHZRnA = CreateLinkLabel();
+		xnrIFWRwPTEhjOSpKbSUDfAsXic = CreateLabel();
+		BXvXeyulTpwfQEoKoZkzOBPQjTGf = CreateLinkLabel();
+		KkqzApBeMybHvaqjyuKmUJudxUzU = CreateLabel();
+		eQHgtjcARVZBGDbYDPctxgGlwZCo = CreateLinkLabel();
+		pXItoeUciavjUEcASVesOEizLywD = CreateLabel();
+		ICnruAfMtaLisPAPSmkehzrscWdk = CreateLinkLabel();
+		HqHGtdkkDHlHZvdBLniUWPvEdRiZ = CreateToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
+		rXBeoBHFnJxcFnNdrCihtODifOrPA = CreatePanel();
+		SuspendLayout2((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk);
+		SuspendLayout2((Control)YSAHTyLIJbbrzgWRaznuOTbidpXDb);
+		SuspendLayout2((Control)EmnplPtdPNmnLoDaLHcLJHTUOGpJA);
+		SuspendLayout2((Control)fYXCEaRIBuUnsoIuPoPiCjCYaGQaA);
+		SuspendLayout3((Control)this);
+		SetBackColor((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk, Color.SteelBlue);
+		SetBorderStyle(WkGtjmXTzioAcXVoHJjoDEYGkefk, BorderStyle.FixedSingle);
+		Add2(GetControls((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk), (Control)OedRwMmQhDXofqqEQHNwNEMRUVE);
+		Add2(GetControls((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk), (Control)GzsCjClqmkUvUcDupPtlUocvsLoM);
+		SetDock((Control)WkGtjmXTzioAcXVoHJjoDEYGkefk, DockStyle.Bottom);
 		WkGtjmXTzioAcXVoHJjoDEYGkefk.Location = new Point(0, 638);
 		WkGtjmXTzioAcXVoHJjoDEYGkefk.Name = "panelStatus";
 		WkGtjmXTzioAcXVoHJjoDEYGkefk.Size = new Size(1195, 28);
@@ -264,7 +264,7 @@ public class MainForm : Form
 		OedRwMmQhDXofqqEQHNwNEMRUVE.TabStop = true;
 		OedRwMmQhDXofqqEQHNwNEMRUVE.Text = "TheStuffMade";
 		OedRwMmQhDXofqqEQHNwNEMRUVE.TextAlign = ContentAlignment.MiddleCenter;
-		OedRwMmQhDXofqqEQHNwNEMRUVE.LinkClicked += TKGqubKgNkKtoIYePiSnyJxTbhXO;
+		OedRwMmQhDXofqqEQHNwNEMRUVE.LinkClicked += OnYouTubeLinkClicked;
 		GzsCjClqmkUvUcDupPtlUocvsLoM.AutoSize = true;
 		GzsCjClqmkUvUcDupPtlUocvsLoM.ForeColor = Color.White;
 		GzsCjClqmkUvUcDupPtlUocvsLoM.Location = new Point(5, 4);
@@ -338,7 +338,7 @@ public class MainForm : Form
 		XKmANrePdRbvYgSlnePtxCvHZRnA.TabIndex = 10;
 		XKmANrePdRbvYgSlnePtxCvHZRnA.TabStop = true;
 		XKmANrePdRbvYgSlnePtxCvHZRnA.Text = "about";
-		XKmANrePdRbvYgSlnePtxCvHZRnA.LinkClicked += gwuVvUfGJsKCwOIERvDVmygfkmiQ;
+		XKmANrePdRbvYgSlnePtxCvHZRnA.LinkClicked += OnAboutButtonClicked;
 		xnrIFWRwPTEhjOSpKbSUDfAsXic.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 		xnrIFWRwPTEhjOSpKbSUDfAsXic.AutoSize = true;
 		xnrIFWRwPTEhjOSpKbSUDfAsXic.Font = new Font("Microsoft Sans Serif", 12f);
@@ -367,7 +367,7 @@ public class MainForm : Form
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabIndex = 18;
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabStop = true;
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Text = "help";
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkClicked += AYYDUlOZRWfaCJLFCophAdqaYrQE;
+		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkClicked += OnLinkClicked;
 		KkqzApBeMybHvaqjyuKmUJudxUzU.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 		KkqzApBeMybHvaqjyuKmUJudxUzU.AutoSize = true;
 		KkqzApBeMybHvaqjyuKmUJudxUzU.Font = new Font("Microsoft Sans Serif", 12f);
@@ -395,7 +395,7 @@ public class MainForm : Form
 		eQHgtjcARVZBGDbYDPctxgGlwZCo.TabIndex = 22;
 		eQHgtjcARVZBGDbYDPctxgGlwZCo.TabStop = true;
 		eQHgtjcARVZBGDbYDPctxgGlwZCo.Text = "settings";
-		eQHgtjcARVZBGDbYDPctxgGlwZCo.LinkClicked += QZmjbSMorpvhpNtjqBrcSnlEDlofA;
+		eQHgtjcARVZBGDbYDPctxgGlwZCo.LinkClicked += OnSettingsLinkClicked;
 		pXItoeUciavjUEcASVesOEizLywD.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 		pXItoeUciavjUEcASVesOEizLywD.AutoSize = true;
 		pXItoeUciavjUEcASVesOEizLywD.Font = new Font("Microsoft Sans Serif", 12f);
@@ -423,7 +423,7 @@ public class MainForm : Form
 		ICnruAfMtaLisPAPSmkehzrscWdk.TabIndex = 24;
 		ICnruAfMtaLisPAPSmkehzrscWdk.TabStop = true;
 		ICnruAfMtaLisPAPSmkehzrscWdk.Text = "LCR mode";
-		ICnruAfMtaLisPAPSmkehzrscWdk.LinkClicked += kqVFtKehEbjyxaEIHswlIQlAHqiE;
+		ICnruAfMtaLisPAPSmkehzrscWdk.LinkClicked += OnModeSwitchLinkClicked;
 		rXBeoBHFnJxcFnNdrCihtODifOrPA.Dock = DockStyle.Fill;
 		rXBeoBHFnJxcFnNdrCihtODifOrPA.Location = new Point(0, 33);
 		rXBeoBHFnJxcFnNdrCihtODifOrPA.Name = "panelScreen";
@@ -451,137 +451,137 @@ public class MainForm : Form
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static void smethod_0(Form form_0, EventHandler eventHandler_0)
+	internal static void SubscribeLoad(Form form_0, EventHandler eventHandler_0)
 	{
 		form_0.Load += eventHandler_0;
 	}
 
-	internal static void smethod_1(Form form_0, EventHandler eventHandler_0)
+	internal static void SubscribeShown(Form form_0, EventHandler eventHandler_0)
 	{
 		form_0.Shown += eventHandler_0;
 	}
 
-	internal static void smethod_2(Control control_0, string string_0)
+	internal static void SetText(Control control_0, string string_0)
 	{
 		control_0.Text = string_0;
 	}
 
-	internal static Control.ControlCollection smethod_3(Control control_0)
+	internal static Control.ControlCollection GetControls(Control control_0)
 	{
 		return control_0.Controls;
 	}
 
-	internal static void smethod_4(Control.ControlCollection controlCollection_0, Control control_0)
+	internal static void Add2(Control.ControlCollection controlCollection_0, Control control_0)
 	{
 		controlCollection_0.Add(control_0);
 	}
 
-	internal static void smethod_5(Control control_0, DockStyle dockStyle_0)
+	internal static void SetDock(Control control_0, DockStyle dockStyle_0)
 	{
 		control_0.Dock = dockStyle_0;
 	}
 
-	internal static void smethod_6(Control control_0)
+	internal static void Hide2(Control control_0)
 	{
 		control_0.Hide();
 	}
 
-	internal static void smethod_7(Control control_0)
+	internal static void Show2(Control control_0)
 	{
 		control_0.Show();
 	}
 
-	internal static void smethod_8(Form form_0, FormClosedEventHandler formClosedEventHandler_0)
+	internal static void SubscribeFormClosed(Form form_0, FormClosedEventHandler formClosedEventHandler_0)
 	{
 		form_0.FormClosed += formClosedEventHandler_0;
 	}
 
-	internal static DialogResult smethod_9(Form form_0, IWin32Window iwin32Window_0)
+	internal static DialogResult ShowDialog2(Form form_0, IWin32Window iwin32Window_0)
 	{
 		return form_0.ShowDialog(iwin32Window_0);
 	}
 
-	internal static void smethod_10(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static string smethod_11(string string_0, string string_1, string string_2)
+	internal static string ConcatStrings(string string_0, string string_1, string string_2)
 	{
 		return string_0 + string_1 + string_2;
 	}
 
-	internal static string smethod_12(string string_0, string string_1)
+	internal static string Combine2(string string_0, string string_1)
 	{
 		return Path.Combine(string_0, string_1);
 	}
 
-	internal static Process smethod_13(string string_0)
+	internal static Process Start2(string string_0)
 	{
 		return Process.Start(string_0);
 	}
 
-	internal static void smethod_14(Form form_0, bool bool_0)
+	internal static void SetShowInTaskbar(Form form_0, bool bool_0)
 	{
 		form_0.ShowInTaskbar = bool_0;
 	}
 
-	internal static Container smethod_15()
+	internal static Container CreateContainer()
 	{
 		return new Container();
 	}
 
-	internal static Type smethod_16(RuntimeTypeHandle runtimeTypeHandle_0)
+	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
 	{
 		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
 	}
 
-	internal static ComponentResourceManager smethod_17(Type type_0)
+	internal static ComponentResourceManager CreateComponentResourceManager(Type type_0)
 	{
 		return new ComponentResourceManager(type_0);
 	}
 
-	internal static Panel smethod_18()
+	internal static Panel CreatePanel()
 	{
 		return new Panel();
 	}
 
-	internal static LinkLabel smethod_19()
+	internal static LinkLabel CreateLinkLabel()
 	{
 		return new LinkLabel();
 	}
 
-	internal static Label smethod_20()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static FlowLayoutPanel smethod_21()
+	internal static FlowLayoutPanel CreateFlowLayoutPanel()
 	{
 		return new FlowLayoutPanel();
 	}
 
-	internal static ToolTip smethod_22(IContainer icontainer_0)
+	internal static ToolTip CreateToolTip(IContainer icontainer_0)
 	{
 		return new ToolTip(icontainer_0);
 	}
 
-	internal static void smethod_23(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_24(Control control_0)
+	internal static void SuspendLayout3(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_25(Control control_0, Color color_0)
+	internal static void SetBackColor(Control control_0, Color color_0)
 	{
 		control_0.BackColor = color_0;
 	}
 
-	internal static void smethod_26(Panel panel_0, BorderStyle borderStyle_0)
+	internal static void SetBorderStyle(Panel panel_0, BorderStyle borderStyle_0)
 	{
 		panel_0.BorderStyle = borderStyle_0;
 	}

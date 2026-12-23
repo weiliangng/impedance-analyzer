@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -148,7 +148,7 @@ class DiffHarness
 
         // ---- AppInfo effective gain/version ----
         Type appInfo = T("phFcGGfWIYOwZoaPJIFQSFJVnyxoA", "AppInfo");
-        Out("appinfo.Version", Invoke(M(appInfo, "yDKQvfvtIZHjjDAuRINObhpJdgKU", "yDKQvfvtIZHjjDAuRINObhpJdgKU", Type.EmptyTypes), null));
+        Out("appinfo.Version", Invoke(M(appInfo, "yDKQvfvtIZHjjDAuRINObhpJdgKU", "GetVersionText", Type.EmptyTypes), null));
         PropertyInfo gainProp = appInfo.GetProperty(rebuilt ? "Gain" : "xEzHSqiSHNflMrJhMnzhtBUouKnoA", BindingFlags.Public | BindingFlags.Static);
         Out("appinfo.Gain", gainProp.GetValue(null, null));
 
@@ -206,8 +206,8 @@ class DiffHarness
 
         // ---- UnitFormatter ----
         Type uf = T("MBJstmXrYPXxwwHGYlLstAqYBtv", "UnitFormatter");
-        MethodInfo fmt = M(uf, "CCYxfiQNNdfrowXOkyWBZWAfAyGu", "CCYxfiQNNdfrowXOkyWBZWAfAyGu", new Type[] { typeof(double), typeof(int), typeof(int), typeof(bool), typeof(string), typeof(bool) });
-        MethodInfo parse = M(uf, "SSUBwFdISHXwydOpwFZwBXhxNTTL", "SSUBwFdISHXwydOpwFZwBXhxNTTL", new Type[] { typeof(string), typeof(double).MakeByRefType() });
+        MethodInfo fmt = M(uf, "CCYxfiQNNdfrowXOkyWBZWAfAyGu", "FormatValue", new Type[] { typeof(double), typeof(int), typeof(int), typeof(bool), typeof(string), typeof(bool) });
+        MethodInfo parse = M(uf, "SSUBwFdISHXwydOpwFZwBXhxNTTL", "TryParseFrequency", new Type[] { typeof(string), typeof(double).MakeByRefType() });
         double[] fmtVals = new double[] { 0, 1, 1.5, 999, 1000, 1234.5678, 1e6, 2.5e9, 1e-3, 1e-4, 2e-6, 5e-9, 3e-12, -4.2e3, 0.2000000001, double.NaN, double.PositiveInfinity };
         for (int i = 0; i < fmtVals.Length; i++)
         {
@@ -223,27 +223,27 @@ class DiffHarness
             Out("parse.ok[" + i + "]", ok);
             OutD("parse.val[" + i + "]", (double)pa[1]);
         }
-        object[] opts = (object[])Invoke(M(uf, "HoQuAXikgCorsrLYIxiLcSvMwAwL", "HoQuAXikgCorsrLYIxiLcSvMwAwL", Type.EmptyTypes), null);
+        object[] opts = (object[])Invoke(M(uf, "HoQuAXikgCorsrLYIxiLcSvMwAwL", "GetFrequencyUnits", Type.EmptyTypes), null);
         Out("units.count", opts.Length);
         Out("units.first.ToString", opts[0].ToString());
         Type uo = T("gUYvSizAvgXLpsujXfOFDQpIeOGDA", "UnitOption");
         object uoObj = Activator.CreateInstance(uo, new object[] { "100.000 Hz", 100.0 });
         Out("unitoption.ToString", uoObj.ToString());
-        Out("unitoption.display", Invoke(M(uo, "LBuCKYCLCKnEdIdOOeyfHUcVvQxMA", "LBuCKYCLCKnEdIdOOeyfHUcVvQxMA", Type.EmptyTypes), uoObj));
+        Out("unitoption.display", Invoke(M(uo, "LBuCKYCLCKnEdIdOOeyfHUcVvQxMA", "GetDisplayText", Type.EmptyTypes), uoObj));
 
         // ---- SweepMath / Fft path ----
         Type sm = T("tKherAanICOQQLmwCHtAusgCAJrcb", "SweepMath");
-        double[] sine = (double[])Invoke(M(sm, "aqRPsVGHkwWecQtqACPKFNoyftAkA", "aqRPsVGHkwWecQtqACPKFNoyftAkA", new Type[] { typeof(int), typeof(double), typeof(double), typeof(int) }), null, new object[] { 256, 1.25, 7.0, 64 });
+        double[] sine = (double[])Invoke(M(sm, "aqRPsVGHkwWecQtqACPKFNoyftAkA", "GenerateSinusoid", new Type[] { typeof(int), typeof(double), typeof(double), typeof(int) }), null, new object[] { 256, 1.25, 7.0, 64 });
         OutD("sweep.sine.sum", Sum(sine));
         OutD("sweep.sine[100]", sine[100]);
-        double[] win = (double[])Invoke(M(sm, "oiaIMDdALAoZXQSaUjWBffdMMFeh", "oiaIMDdALAoZXQSaUjWBffdMMFeh", new Type[] { typeof(double[]) }), null, new object[] { sine });
+        double[] win = (double[])Invoke(M(sm, "oiaIMDdALAoZXQSaUjWBffdMMFeh", "ApplyHannWindow", new Type[] { typeof(double[]) }), null, new object[] { sine });
         OutD("sweep.win.sum", Sum(win));
         OutD("sweep.win[100]", win[100]);
-        double[] spec = (double[])Invoke(M(sm, "OjmPgFigztzVdHFaiPcbSGvqsuHd", "OjmPgFigztzVdHFaiPcbSGvqsuHd", new Type[] { typeof(double[]), typeof(bool) }), null, new object[] { sine, true });
+        double[] spec = (double[])Invoke(M(sm, "OjmPgFigztzVdHFaiPcbSGvqsuHd", "ComputeSpectrum", new Type[] { typeof(double[]), typeof(bool) }), null, new object[] { sine, true });
         Out("sweep.spec.Length", spec.Length);
         for (int i = 0; i < spec.Length; i++) if (i < 8 || i > spec.Length - 4) OutD("sweep.spec[" + i + "]", spec[i]);
         double[] noise = new double[] { 1.0, -0.5, 2.0, -1.0, 0.25, -0.25, 3.0, -2.0 };
-        OutD("sweep.rms", (double)Invoke(M(sm, "ZtiqnmlWvJEkkDvwdmJnBPwwkuOo", "ZtiqnmlWvJEkkDvwdmJnBPwwkuOo", new Type[] { typeof(double[]) }), null, new object[] { noise }));
+        OutD("sweep.rms", (double)Invoke(M(sm, "ZtiqnmlWvJEkkDvwdmJnBPwwkuOo", "ComputeNoiseMetric", new Type[] { typeof(double[]) }), null, new object[] { noise }));
 
         File.WriteAllText(Path.Combine(workDir, "results.txt"), sb.ToString());
     }

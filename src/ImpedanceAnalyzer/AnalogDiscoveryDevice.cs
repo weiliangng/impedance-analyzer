@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -74,7 +74,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	private int VGbgAMOENGFXLNmTJYnbGnUyULQo = -1;
 
-	private System.Windows.Forms.Timer glzJYFHFBmGTXwHkEZuOVBpsaFCP = smethod_2();
+	private System.Windows.Forms.Timer glzJYFHFBmGTXwHkEZuOVBpsaFCP = CreateTimer();
 
 	[CompilerGenerated]
 	private EventHandler<DeviceErrorEventArgs> m_YwttieFAwERGQlMAGuhzCNcGIjYd;
@@ -106,7 +106,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<DeviceErrorEventArgs> value2 = (EventHandler<DeviceErrorEventArgs>)smethod_0((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<DeviceErrorEventArgs> value2 = (EventHandler<DeviceErrorEventArgs>)Combine2((Delegate)eventHandler2, (Delegate)value);
 				eventHandler = Interlocked.CompareExchange(ref this.m_YwttieFAwERGQlMAGuhzCNcGIjYd, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -119,7 +119,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<DeviceErrorEventArgs> value2 = (EventHandler<DeviceErrorEventArgs>)smethod_1((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<DeviceErrorEventArgs> value2 = (EventHandler<DeviceErrorEventArgs>)Remove2((Delegate)eventHandler2, (Delegate)value);
 				eventHandler = Interlocked.CompareExchange(ref this.m_YwttieFAwERGQlMAGuhzCNcGIjYd, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -136,7 +136,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<DeviceConnectedEventArgs> value2 = (EventHandler<DeviceConnectedEventArgs>)smethod_0((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<DeviceConnectedEventArgs> value2 = (EventHandler<DeviceConnectedEventArgs>)Combine2((Delegate)eventHandler2, (Delegate)value);
 				eventHandler = Interlocked.CompareExchange(ref this.m_bGcOivObHOIDphcjFZdCBYkCHjowA, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -149,7 +149,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler<DeviceConnectedEventArgs> value2 = (EventHandler<DeviceConnectedEventArgs>)smethod_1((Delegate)eventHandler2, (Delegate)value);
+				EventHandler<DeviceConnectedEventArgs> value2 = (EventHandler<DeviceConnectedEventArgs>)Remove2((Delegate)eventHandler2, (Delegate)value);
 				eventHandler = Interlocked.CompareExchange(ref this.m_bGcOivObHOIDphcjFZdCBYkCHjowA, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -159,27 +159,27 @@ internal class AnalogDiscoveryDevice : IDisposable
 	public AnalogDiscoveryDevice(int int_0 = -1)
 	{
 		VGbgAMOENGFXLNmTJYnbGnUyULQo = int_0;
-		smethod_3(glzJYFHFBmGTXwHkEZuOVBpsaFCP, 1000);
-		smethod_4(glzJYFHFBmGTXwHkEZuOVBpsaFCP, (EventHandler)LOmbOouXSpBPfQkCabciJRngeLai);
-		smethod_5(glzJYFHFBmGTXwHkEZuOVBpsaFCP);
+		SetInterval(glzJYFHFBmGTXwHkEZuOVBpsaFCP, 1000);
+		SubscribeTick(glzJYFHFBmGTXwHkEZuOVBpsaFCP, (EventHandler)OnDevicePollTimerTick);
+		Start2(glzJYFHFBmGTXwHkEZuOVBpsaFCP);
 	}
 
-	private bool BdsbVOGsUOhuKvzDpgCrdABVhNGcb()
+	private bool TryOpenDevice()
 	{
 		if (!DwfDevice.FDwfDeviceOpen(VGbgAMOENGFXLNmTJYnbGnUyULQo, ref xGYwrEexKLlMgHNzqWghDyuxRsOJ))
 		{
 			return false;
 		}
 		DisableAnalogOut(-1);
-		KSybODhJqzDgyNyDlOmKUIhGAPmz();
+		QueryAndMapChannelNodes();
 		return true;
 	}
 
-	private void LOmbOouXSpBPfQkCabciJRngeLai(object sender, EventArgs e)
+	private void OnDevicePollTimerTick(object sender, EventArgs e)
 	{
 		if (!YtCNghXxnHXtGVGqzcOJhDwOcTFKA)
 		{
-			YtCNghXxnHXtGVGqzcOJhDwOcTFKA = BdsbVOGsUOhuKvzDpgCrdABVhNGcb();
+			YtCNghXxnHXtGVGqzcOJhDwOcTFKA = TryOpenDevice();
 			if (YtCNghXxnHXtGVGqzcOJhDwOcTFKA && this.m_bGcOivObHOIDphcjFZdCBYkCHjowA != null)
 			{
 				this.m_bGcOivObHOIDphcjFZdCBYkCHjowA(this, new DeviceConnectedEventArgs());
@@ -187,7 +187,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		}
 	}
 
-	public void zIOIUyhoxehbTxMHwYZhbIgRbevs(bool bool_0)
+	public void SetRelay(bool bool_0)
 	{
 		if (bool_0)
 		{
@@ -197,7 +197,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		{
 			CHUVASUYyrrgVRpGtwxvrKTYylVF = 0;
 		}
-		uint uint_ = (uint)CHUVASUYyrrgVRpGtwxvrKTYylVF + (uint)smethod_6(2.0, (double)viQdbVBoSeoOqyoXXpSFTmOmsqRVA);
+		uint uint_ = (uint)CHUVASUYyrrgVRpGtwxvrKTYylVF + (uint)Pow2(2.0, (double)viQdbVBoSeoOqyoXXpSFTmOmsqRVA);
 		SetDigitalOutputs(uint_);
 	}
 
@@ -206,14 +206,14 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			DwfAnalogIn.FDwfAnalogInChannelRangeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, double_0);
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -221,7 +221,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 	public void SetCalibrationGain(int int_0)
 	{
 		viQdbVBoSeoOqyoXXpSFTmOmsqRVA = int_0;
-		uint uint_ = (uint)CHUVASUYyrrgVRpGtwxvrKTYylVF + (uint)smethod_6(2.0, (double)viQdbVBoSeoOqyoXXpSFTmOmsqRVA);
+		uint uint_ = (uint)CHUVASUYyrrgVRpGtwxvrKTYylVF + (uint)Pow2(2.0, (double)viQdbVBoSeoOqyoXXpSFTmOmsqRVA);
 		SetDigitalOutputs(uint_);
 	}
 
@@ -236,42 +236,42 @@ internal class AnalogDiscoveryDevice : IDisposable
 		DwfDigitalIo.FDwfDigitalIOOutputSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, uint_0);
 	}
 
-	private void pwaaorKpqBEmYPghviZywtbAmpk(out bool bool_0, out double double_0, out double double_1)
+	private void GetPowerSupplyStatus(out bool bool_0, out double double_0, out double double_1)
 	{
 		bool_0 = false;
 		double_0 = 0.0;
 		double_1 = 0.0;
 		if (!DwfAnalogIo.FDwfAnalogIOEnableGet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, ref bool_0))
 		{
-			vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("RetrievePowerSupplyStatus");
+			ThrowDeviceError("RetrievePowerSupplyStatus");
 		}
 		if (!DwfAnalogIo.FDwfAnalogIOStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ))
 		{
-			vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("RetrievePowerSupplyStatus");
+			ThrowDeviceError("RetrievePowerSupplyStatus");
 		}
 		if (!DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ, QgpOgLVDozOGTJefyWEfXGpCEKIq, iigtqqDzIteuGzjCVdffWefMXXav, ref double_0))
 		{
-			vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("RetrievePowerSupplyStatus");
+			ThrowDeviceError("RetrievePowerSupplyStatus");
 		}
 		if (!DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ, QgpOgLVDozOGTJefyWEfXGpCEKIq, nTrZEZyLhQFUCUvRhvDvuhRcIXdM, ref double_1))
 		{
-			vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("RetrievePowerSupplyStatus");
+			ThrowDeviceError("RetrievePowerSupplyStatus");
 		}
 	}
 
-	private void vlLnkHqFKfGhXGYjwOgsKdLpgVEtA(string string_0)
+	private void ThrowDeviceError(string string_0)
 	{
-		StringBuilder stringBuilder = smethod_9();
+		StringBuilder stringBuilder = CreateStringBuilder();
 		DwfDevice.FDwfGetLastErrorMsg(stringBuilder);
 		if (YtCNghXxnHXtGVGqzcOJhDwOcTFKA)
 		{
 			YtCNghXxnHXtGVGqzcOJhDwOcTFKA = false;
 			if (this.m_YwttieFAwERGQlMAGuhzCNcGIjYd != null)
 			{
-				this.m_YwttieFAwERGQlMAGuhzCNcGIjYd(this, new DeviceErrorEventArgs(smethod_12(string_0, ": ", smethod_11(smethod_10((object)stringBuilder), new char[2] { '\r', '\n' }))));
+				this.m_YwttieFAwERGQlMAGuhzCNcGIjYd(this, new DeviceErrorEventArgs(ConcatStrings(string_0, ": ", TrimEnd2(ToString2((object)stringBuilder), new char[2] { '\r', '\n' }))));
 			}
 		}
-		throw new AnalogDiscoveryException(smethod_13("Please make sure Analog Discovery is connected ", smethod_11(smethod_10((object)stringBuilder), new char[2] { '\r', '\n' })));
+		throw new AnalogDiscoveryException(ConcatStrings2("Please make sure Analog Discovery is connected ", TrimEnd2(ToString2((object)stringBuilder), new char[2] { '\r', '\n' })));
 	}
 
 	public void EnableDefaultPowerSupplies()
@@ -284,15 +284,15 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_3 = false;
 		try
 		{
-			smethod_7((object)this, ref bool_3);
+			Enter2((object)this, ref bool_3);
 			if (!DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, uTzKHWjOqRdKwedbprCYVwlLYKVb, QLavxsvPpRaxgnXZJoagPJkdTHwJ, 5.0))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("EnablePowerSupply");
+				ThrowDeviceError("EnablePowerSupply");
 			}
-			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, uTzKHWjOqRdKwedbprCYVwlLYKVb, QLavxsvPpRaxgnXZJoagPJkdTHwJ, smethod_14(bool_0));
+			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, uTzKHWjOqRdKwedbprCYVwlLYKVb, QLavxsvPpRaxgnXZJoagPJkdTHwJ, ToDouble2(bool_0));
 			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, uTzKHWjOqRdKwedbprCYVwlLYKVb, mxselHBGTHorxgvCcDioTDzNJUitA, double_0);
 			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, uTzKHWjOqRdKwedbprCYVwlLYKVb, VVUBVlhqLSTRQNhUFqfJtoHcAbdOA, double_1);
-			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, vCAEsbHCcJHuEBIFJPHcakhjIhnMc, UuBdmpvgUCYhVsNHLqJHJzcJAVhn, smethod_14(bool_1));
+			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, vCAEsbHCcJHuEBIFJPHcakhjIhnMc, UuBdmpvgUCYhVsNHLqJHJzcJAVhn, ToDouble2(bool_1));
 			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, vCAEsbHCcJHuEBIFJPHcakhjIhnMc, QeZjCcHOmGKFQConJYxSPwUwJlwHb, double_2);
 			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, vCAEsbHCcJHuEBIFJPHcakhjIhnMc, PSbzzWkkqKCpobHxPcVFLQIErETJ, double_3);
 			DwfAnalogIo.FDwfAnalogIOEnableSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, bool_2);
@@ -301,7 +301,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		{
 			if (bool_3)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -311,33 +311,33 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			if (!DwfAnalogIo.FDwfAnalogIOEnableSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, bool_0: false))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("DisablePowerSupply");
+				ThrowDeviceError("DisablePowerSupply");
 			}
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
 
-	private void XShENbRYPjbQbLFduovPBqFlMfmn(out double double_0, out double double_1, out double double_2)
+	private void GetDeviceStatus(out double double_0, out double double_1, out double double_2)
 	{
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			double_0 = 0.0;
 			double_1 = 0.0;
 			double_2 = 0.0;
 			if (!DwfAnalogIo.FDwfAnalogIOStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("RetrieveDeviceStatus");
+				ThrowDeviceError("RetrieveDeviceStatus");
 			}
 			DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ, CYUNQmsVjSwxqbwAROWlcmtTNmWt, mRIPBUKuelsSQHdeSmEXRPtbWJmC, ref double_0);
 			DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ, CYUNQmsVjSwxqbwAROWlcmtTNmWt, qNKYdDofEAfDBiAmRLJCDIIaNSLcb, ref double_1);
@@ -347,7 +347,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -357,10 +357,10 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			if (!DwfAnalogIn.FDwfAnalogInChannelRangeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, double_0))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("PrepareAcquisition");
+				ThrowDeviceError("PrepareAcquisition");
 			}
 			DwfAnalogIn.FDwfAnalogInChannelOffsetSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, double_1);
 			DwfAnalogIn.FDwfAnalogInFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, double_2);
@@ -371,13 +371,13 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogIn.FDwfAnalogInTriggerTypeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.yXBeGTuEXtQVXPqraxRSlGBJuRWR.Edge);
 			DwfAnalogIn.FDwfAnalogInTriggerLevelSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, double_3);
 			DwfAnalogIn.FDwfAnalogInTriggerConditionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.dGrGMcbIUChyGnHqBnXysMNcEdnq.RisingPositive);
-			smethod_15(2000);
+			Sleep2(2000);
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 		VyqclmXwUbXGTEGAXfscdLoKBfcpA = false;
@@ -393,10 +393,10 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			if (!DwfAnalogIn.FDwfAnalogInFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, double_0))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("UpdateAcquisition");
+				ThrowDeviceError("UpdateAcquisition");
 			}
 			DwfAnalogIn.FDwfAnalogInBufferSizeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0);
 			double double_2 = 0.0;
@@ -407,14 +407,14 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogIn.FDwfAnalogInTriggerTypeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.yXBeGTuEXtQVXPqraxRSlGBJuRWR.Edge);
 			DwfAnalogIn.FDwfAnalogInTriggerLevelSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, double_1);
 			DwfAnalogIn.FDwfAnalogInTriggerConditionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.dGrGMcbIUChyGnHqBnXysMNcEdnq.RisingPositive);
-			smethod_15(20);
+			Sleep2(20);
 			return double_2;
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -425,16 +425,16 @@ internal class AnalogDiscoveryDevice : IDisposable
 		{
 			if (int_0 <= 0 || int_0 > 16384)
 			{
-				throw smethod_16("bufferSize");
+				throw CreateArgumentException("bufferSize");
 			}
 			bool bool_ = false;
 			try
 			{
-				smethod_7((object)this, ref bool_);
+				Enter2((object)this, ref bool_);
 				List<double[]> list = new List<double[]>();
 				if (!DwfAnalogIn.FDwfAnalogInConfigure(xGYwrEexKLlMgHNzqWghDyuxRsOJ, bool_0: true, bool_1: true))
 				{
-					vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("StartAcquisition");
+					ThrowDeviceError("StartAcquisition");
 				}
 				DwfAnalogIn.bSQXkokPInMadItsfuafPruhaFrM bSQXkokPInMadItsfuafPruhaFrM_ = DwfAnalogIn.bSQXkokPInMadItsfuafPruhaFrM.Wait;
 				do
@@ -454,11 +454,11 @@ internal class AnalogDiscoveryDevice : IDisposable
 			{
 				if (bool_)
 				{
-					smethod_8((object)this);
+					Exit2((object)this);
 				}
 			}
 		}
-		throw smethod_16("channels");
+		throw CreateArgumentException("channels");
 	}
 
 	public double ConfigureAnalogOut(int int_0, DwfAnalogOut.hoaTTbbgDOyfwwFECqiPxDhVdcax hoaTTbbgDOyfwwFECqiPxDhVdcax_0, double double_0, double double_1, double double_2)
@@ -466,10 +466,10 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			if (!DwfAnalogOut.FDwfAnalogOutNodeEnableSet_1(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, bool_0: true))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("SetAnalogOutSimple");
+				ThrowDeviceError("SetAnalogOutSimple");
 			}
 			DwfAnalogOut.FDwfAnalogOutNodeFunctionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, hoaTTbbgDOyfwwFECqiPxDhVdcax_0);
 			DwfAnalogOut.FDwfAnalogOutNodeFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_0);
@@ -483,7 +483,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -493,24 +493,24 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			if (!DwfAnalogOut.FDwfAnalogOutConfigure(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, bool_0: false))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("UpdateAnalogOutSimple");
+				ThrowDeviceError("UpdateAnalogOutSimple");
 			}
 			DwfAnalogOut.FDwfAnalogOutNodeFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_1);
 			DwfAnalogOut.FDwfAnalogOutNodeAmplitudeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_0);
 			double double_2 = 0.0;
 			DwfAnalogOut.FDwfAnalogOutNodeFrequencyGet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, ref double_2);
 			DwfAnalogOut.FDwfAnalogOutConfigure(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, bool_0: true);
-			smethod_15(20);
+			Sleep2(20);
 			return double_2;
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -520,17 +520,17 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			if (!DwfAnalogOut.FDwfAnalogOutConfigure(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, bool_0: true))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("EnableAnalogOut");
+				ThrowDeviceError("EnableAnalogOut");
 			}
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -540,17 +540,17 @@ internal class AnalogDiscoveryDevice : IDisposable
 		bool bool_ = false;
 		try
 		{
-			smethod_7((object)this, ref bool_);
+			Enter2((object)this, ref bool_);
 			if (!DwfAnalogOut.FDwfAnalogOutConfigure(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, bool_0: false))
 			{
-				vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("DisableAnalogOut");
+				ThrowDeviceError("DisableAnalogOut");
 			}
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_8((object)this);
+				Exit2((object)this);
 			}
 		}
 	}
@@ -568,8 +568,8 @@ internal class AnalogDiscoveryDevice : IDisposable
 		array = new double[int_1];
 		if (int_2 > 1)
 		{
-			smethod_17((IEnumerable<double>)list[1]);
-			smethod_18((IEnumerable<double>)list[1]);
+			Max2((IEnumerable<double>)list[1]);
+			Min2((IEnumerable<double>)list[1]);
 		}
 		if (int_2 > 1)
 		{
@@ -578,9 +578,9 @@ internal class AnalogDiscoveryDevice : IDisposable
 			for (int i = 1; i < int_2; i++)
 			{
 				ConfigureAnalogInFrequency(double_0, int_1, 0.0);
-				smethod_15(20);
+				Sleep2(20);
 				list2.Add(ReadAnalogInSamples(int_1, int_0));
-				smethod_15(20);
+				Sleep2(20);
 			}
 			for (int j = 0; j < int_2; j++)
 			{
@@ -631,37 +631,37 @@ internal class AnalogDiscoveryDevice : IDisposable
 		return num2;
 	}
 
-	private void KSybODhJqzDgyNyDlOmKUIhGAPmz()
+	private void QueryAndMapChannelNodes()
 	{
 		int int_ = 0;
 		if (!DwfAnalogIo.FDwfAnalogIOChannelCount(xGYwrEexKLlMgHNzqWghDyuxRsOJ, ref int_))
 		{
-			vlLnkHqFKfGhXGYjwOgsKdLpgVEtA("QueryAndMapChannelNodes");
+			ThrowDeviceError("QueryAndMapChannelNodes");
 		}
 		for (int i = 0; i < int_; i++)
 		{
 			DwfAnalogIo.FDwfAnalogIOStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ);
 			int int_2 = 0;
-			StringBuilder stringBuilder_ = smethod_9();
-			StringBuilder stringBuilder = smethod_9();
+			StringBuilder stringBuilder_ = CreateStringBuilder();
+			StringBuilder stringBuilder = CreateStringBuilder();
 			DwfAnalogIo.FDwfAnalogIOChannelName(xGYwrEexKLlMgHNzqWghDyuxRsOJ, i, stringBuilder_, stringBuilder);
 			DwfAnalogIo.FDwfAnalogIOChannelInfo(xGYwrEexKLlMgHNzqWghDyuxRsOJ, i, ref int_2);
-			string string_ = smethod_10((object)stringBuilder);
-			if (!smethod_19(string_, "SYS"))
+			string string_ = ToString2((object)stringBuilder);
+			if (!StringEquals(string_, "SYS"))
 			{
-				if (!smethod_19(string_, "USB"))
+				if (!StringEquals(string_, "USB"))
 				{
-					if (smethod_19(string_, "V+"))
+					if (StringEquals(string_, "V+"))
 					{
 						uTzKHWjOqRdKwedbprCYVwlLYKVb = i;
 					}
-					else if (!smethod_19(string_, "V-"))
+					else if (!StringEquals(string_, "V-"))
 					{
-						if (smethod_19(string_, "V+-"))
+						if (StringEquals(string_, "V+-"))
 						{
 							QgpOgLVDozOGTJefyWEfXGpCEKIq = i;
 						}
-						else if (smethod_19(string_, "Aux"))
+						else if (StringEquals(string_, "Aux"))
 						{
 							QgpOgLVDozOGTJefyWEfXGpCEKIq = i;
 						}
@@ -682,8 +682,8 @@ internal class AnalogDiscoveryDevice : IDisposable
 			}
 			for (int j = 0; j < int_2; j++)
 			{
-				StringBuilder stringBuilder2 = smethod_9();
-				StringBuilder stringBuilder_2 = smethod_9();
+				StringBuilder stringBuilder2 = CreateStringBuilder();
+				StringBuilder stringBuilder_2 = CreateStringBuilder();
 				DwfAnalogIo.FDwfAnalogIOChannelNodeName(xGYwrEexKLlMgHNzqWghDyuxRsOJ, i, j, stringBuilder2, stringBuilder_2);
 				if (i != CYUNQmsVjSwxqbwAROWlcmtTNmWt)
 				{
@@ -695,9 +695,9 @@ internal class AnalogDiscoveryDevice : IDisposable
 							{
 								continue;
 							}
-							if (!smethod_19(smethod_10((object)stringBuilder2), "Voltage"))
+							if (!StringEquals(ToString2((object)stringBuilder2), "Voltage"))
 							{
-								if (smethod_19(smethod_10((object)stringBuilder2), "Current"))
+								if (StringEquals(ToString2((object)stringBuilder2), "Current"))
 								{
 									nTrZEZyLhQFUCUvRhvDvuhRcIXdM = j;
 								}
@@ -707,13 +707,13 @@ internal class AnalogDiscoveryDevice : IDisposable
 								iigtqqDzIteuGzjCVdffWefMXXav = j;
 							}
 						}
-						else if (smethod_19(smethod_10((object)stringBuilder2), "Enable"))
+						else if (StringEquals(ToString2((object)stringBuilder2), "Enable"))
 						{
 							UuBdmpvgUCYhVsNHLqJHJzcJAVhn = j;
 						}
-						else if (!smethod_19(smethod_10((object)stringBuilder2), "Current"))
+						else if (!StringEquals(ToString2((object)stringBuilder2), "Current"))
 						{
-							if (smethod_19(smethod_10((object)stringBuilder2), "Voltage"))
+							if (StringEquals(ToString2((object)stringBuilder2), "Voltage"))
 							{
 								QeZjCcHOmGKFQConJYxSPwUwJlwHb = j;
 							}
@@ -723,24 +723,24 @@ internal class AnalogDiscoveryDevice : IDisposable
 							PSbzzWkkqKCpobHxPcVFLQIErETJ = j;
 						}
 					}
-					else if (smethod_19(smethod_10((object)stringBuilder2), "Enable"))
+					else if (StringEquals(ToString2((object)stringBuilder2), "Enable"))
 					{
 						QLavxsvPpRaxgnXZJoagPJkdTHwJ = j;
 					}
-					else if (smethod_19(smethod_10((object)stringBuilder2), "Current"))
+					else if (StringEquals(ToString2((object)stringBuilder2), "Current"))
 					{
 						VVUBVlhqLSTRQNhUFqfJtoHcAbdOA = j;
 					}
-					else if (smethod_19(smethod_10((object)stringBuilder2), "Voltage"))
+					else if (StringEquals(ToString2((object)stringBuilder2), "Voltage"))
 					{
 						mxselHBGTHorxgvCcDioTDzNJUitA = j;
 					}
 				}
-				else if (!smethod_19(smethod_10((object)stringBuilder2), "Voltage"))
+				else if (!StringEquals(ToString2((object)stringBuilder2), "Voltage"))
 				{
-					if (!smethod_19(smethod_10((object)stringBuilder2), "Current"))
+					if (!StringEquals(ToString2((object)stringBuilder2), "Current"))
 					{
-						if (smethod_19(smethod_10((object)stringBuilder2), "Temperature"))
+						if (StringEquals(ToString2((object)stringBuilder2), "Temperature"))
 						{
 							LrZialfPIlBZAYmvVVTZiUhpmAaB = j;
 						}
@@ -758,102 +758,102 @@ internal class AnalogDiscoveryDevice : IDisposable
 		}
 	}
 
-	internal static Delegate smethod_0(Delegate delegate_0, Delegate delegate_1)
+	internal static Delegate Combine2(Delegate delegate_0, Delegate delegate_1)
 	{
 		return Delegate.Combine(delegate_0, delegate_1);
 	}
 
-	internal static Delegate smethod_1(Delegate delegate_0, Delegate delegate_1)
+	internal static Delegate Remove2(Delegate delegate_0, Delegate delegate_1)
 	{
 		return Delegate.Remove(delegate_0, delegate_1);
 	}
 
-	internal static System.Windows.Forms.Timer smethod_2()
+	internal static System.Windows.Forms.Timer CreateTimer()
 	{
 		return new System.Windows.Forms.Timer();
 	}
 
-	internal static void smethod_3(System.Windows.Forms.Timer timer_0, int int_0)
+	internal static void SetInterval(System.Windows.Forms.Timer timer_0, int int_0)
 	{
 		timer_0.Interval = int_0;
 	}
 
-	internal static void smethod_4(System.Windows.Forms.Timer timer_0, EventHandler eventHandler_0)
+	internal static void SubscribeTick(System.Windows.Forms.Timer timer_0, EventHandler eventHandler_0)
 	{
 		timer_0.Tick += eventHandler_0;
 	}
 
-	internal static void smethod_5(System.Windows.Forms.Timer timer_0)
+	internal static void Start2(System.Windows.Forms.Timer timer_0)
 	{
 		timer_0.Start();
 	}
 
-	internal static double smethod_6(double double_0, double double_1)
+	internal static double Pow2(double double_0, double double_1)
 	{
 		return Math.Pow(double_0, double_1);
 	}
 
-	internal static void smethod_7(object object_0, ref bool bool_0)
+	internal static void Enter2(object object_0, ref bool bool_0)
 	{
 		Monitor.Enter(object_0, ref bool_0);
 	}
 
-	internal static void smethod_8(object object_0)
+	internal static void Exit2(object object_0)
 	{
 		Monitor.Exit(object_0);
 	}
 
-	internal static StringBuilder smethod_9()
+	internal static StringBuilder CreateStringBuilder()
 	{
 		return new StringBuilder();
 	}
 
-	internal static string smethod_10(object object_0)
+	internal static string ToString2(object object_0)
 	{
 		return object_0.ToString();
 	}
 
-	internal static string smethod_11(string string_0, char[] char_0)
+	internal static string TrimEnd2(string string_0, char[] char_0)
 	{
 		return string_0.TrimEnd(char_0);
 	}
 
-	internal static string smethod_12(string string_0, string string_1, string string_2)
+	internal static string ConcatStrings(string string_0, string string_1, string string_2)
 	{
 		return string_0 + string_1 + string_2;
 	}
 
-	internal static string smethod_13(string string_0, string string_1)
+	internal static string ConcatStrings2(string string_0, string string_1)
 	{
 		return string_0 + string_1;
 	}
 
-	internal static double smethod_14(bool bool_0)
+	internal static double ToDouble2(bool bool_0)
 	{
 		return Convert.ToDouble(bool_0);
 	}
 
-	internal static void smethod_15(int int_0)
+	internal static void Sleep2(int int_0)
 	{
 		Thread.Sleep(int_0);
 	}
 
-	internal static ArgumentException smethod_16(string string_0)
+	internal static ArgumentException CreateArgumentException(string string_0)
 	{
 		return new ArgumentException(string_0);
 	}
 
-	internal static double smethod_17(IEnumerable<double> ienumerable_0)
+	internal static double Max2(IEnumerable<double> ienumerable_0)
 	{
 		return ienumerable_0.Max();
 	}
 
-	internal static double smethod_18(IEnumerable<double> ienumerable_0)
+	internal static double Min2(IEnumerable<double> ienumerable_0)
 	{
 		return ienumerable_0.Min();
 	}
 
-	internal static bool smethod_19(string string_0, string string_1)
+	internal static bool StringEquals(string string_0, string string_1)
 	{
 		return string_0 == string_1;
 	}

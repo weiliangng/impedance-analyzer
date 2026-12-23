@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Runtime.CompilerServices;
 
 [SettingsKeyAttribute(Key = "ChartSetting")]
@@ -204,16 +204,16 @@ public class ChartSetting : SettingsItemBase
 
 	public ChartSetting()
 	{
-		jKwURlLiCOBaagRlKpyvifHEHckib();
+		ResetDefaults();
 	}
 
 	public ChartSetting(string string_0)
 	{
 		Identity = string_0;
-		jKwURlLiCOBaagRlKpyvifHEHckib();
+		ResetDefaults();
 	}
 
-	private void jKwURlLiCOBaagRlKpyvifHEHckib()
+	private void ResetDefaults()
 	{
 		Color = Color.LightGray;
 		GroupId = 0;

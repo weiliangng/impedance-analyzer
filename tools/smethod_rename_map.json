@@ -1,0 +1,643 @@
+{
+  "AboutForm.cs": {
+    "AboutForm": {
+      "smethod_0": "ConcatStrings",
+      "smethod_1": "SetText",
+      "smethod_10": "CreateLinkLabel",
+      "smethod_11": "CreateSaveFileDialog",
+      "smethod_12": "BeginInit2",
+      "smethod_13": "SuspendLayout2",
+      "smethod_14": "SetAnchor",
+      "smethod_2": "Start2",
+      "smethod_3": "SetDialogResult",
+      "smethod_4": "DisposeObject",
+      "smethod_5": "GetTypeFromHandle2",
+      "smethod_6": "CreateComponentResourceManager",
+      "smethod_7": "CreateLabel",
+      "smethod_8": "CreatePictureBox",
+      "smethod_9": "CreateButton"
+    }
+  },
+  "AboutResources.cs": {
+    "AboutResources": {
+      "smethod_0": "GetTypeFromHandle2",
+      "smethod_1": "GetAssembly",
+      "smethod_2": "CreateResourceManager",
+      "smethod_3": "GetString2"
+    }
+  },
+  "AnalogDiscoveryDevice.cs": {
+    "AnalogDiscoveryDevice": {
+      "smethod_0": "Combine2",
+      "smethod_1": "Remove2",
+      "smethod_10": "ToString2",
+      "smethod_11": "TrimEnd2",
+      "smethod_12": "ConcatStrings",
+      "smethod_13": "ConcatStrings2",
+      "smethod_14": "ToDouble2",
+      "smethod_15": "Sleep2",
+      "smethod_16": "CreateArgumentException",
+      "smethod_17": "Max2",
+      "smethod_18": "Min2",
+      "smethod_19": "StringEquals",
+      "smethod_2": "CreateTimer",
+      "smethod_3": "SetInterval",
+      "smethod_4": "SubscribeTick",
+      "smethod_5": "Start2",
+      "smethod_6": "Pow2",
+      "smethod_7": "Enter2",
+      "smethod_8": "Exit2",
+      "smethod_9": "CreateStringBuilder"
+    }
+  },
+  "AppConfigFile.cs": {
+    "AppConfigFile": {
+      "smethod_0": "RefreshSection2",
+      "smethod_1": "GetAppSettings",
+      "smethod_10": "MoveNext2",
+      "smethod_11": "DisposeObject",
+      "smethod_12": "Save2",
+      "smethod_13": "RemoveChild2",
+      "smethod_14": "CreateException",
+      "smethod_15": "CreateXmlDocument",
+      "smethod_16": "Load2",
+      "smethod_17": "IsNullOrEmpty2",
+      "smethod_18": "GetEntryAssembly2",
+      "smethod_19": "GetLocation",
+      "smethod_2": "GetAllKeys",
+      "smethod_20": "ConcatStrings",
+      "smethod_3": "GetNamedValue",
+      "smethod_4": "SelectSingleNode2",
+      "smethod_5": "CreateInvalidOperationException",
+      "smethod_6": "Format2",
+      "smethod_7": "SetAttribute2",
+      "smethod_8": "CreateElement2",
+      "smethod_9": "AppendChild2"
+    }
+  },
+  "AppImages.cs": {
+    "AppImages": {
+      "smethod_0": "GetTypeFromHandle2",
+      "smethod_1": "GetAssembly",
+      "smethod_2": "CreateResourceManager",
+      "smethod_3": "GetObject2",
+      "smethod_4": "GetString2"
+    }
+  },
+  "AppInfo.cs": {
+    "AppInfo": {
+      "smethod_0": "GetValue2",
+      "smethod_1": "ToInt322",
+      "smethod_2": "ShowDialog2",
+      "smethod_3": "DisposeObject"
+    }
+  },
+  "CalibrationData.cs": {
+    "CalibrationData": {
+      "smethod_0": "GetCurrentDirectory",
+      "smethod_1": "Combine2",
+      "smethod_10": "Deserialize2",
+      "smethod_2": "Exists2",
+      "smethod_3": "Delete2",
+      "smethod_4": "CreateBinaryFormatter",
+      "smethod_5": "CreateFileStream",
+      "smethod_6": "Seek2",
+      "smethod_7": "Serialize2",
+      "smethod_8": "Flush2",
+      "smethod_9": "DisposeObject"
+    }
+  },
+  "CalibrationModeForm.cs": {
+    "CalibrationModeForm": {
+      "smethod_0": "SetDialogResult",
+      "smethod_1": "DisposeObject",
+      "smethod_2": "CreateButton",
+      "smethod_3": "CreateLabel",
+      "smethod_4": "CreatePanel",
+      "smethod_5": "SuspendLayout2",
+      "smethod_6": "SuspendLayout3",
+      "smethod_7": "SetBackColor",
+      "smethod_8": "SetFlatStyle"
+    }
+  },
+  "ChartSettingList.cs": {
+    "guMPBSjtviFEzaVQRanmMAFesGNO": {
+      "smethod_0": "StringEquals"
+    }
+  },
+  "DataItemList.cs": {
+    "DataItemList": {
+      "smethod_0": "Combine2",
+      "smethod_1": "Remove2",
+      "smethod_10": "SetBackColor",
+      "smethod_11": "SuspendLayout2",
+      "smethod_2": "MoveNext2",
+      "smethod_3": "DisposeObject",
+      "smethod_4": "SetWidth",
+      "smethod_5": "GetHeight",
+      "smethod_6": "GetTop",
+      "smethod_7": "GetControls",
+      "smethod_8": "Add2",
+      "smethod_9": "SetTop"
+    },
+    "EUJJIcVzlBWNEgwxKjebECWadBfM": {
+      "smethod_0": "StringEquals"
+    },
+    "gFIFMBjsLflDCcXvcheMsQWWVVhOc": {
+      "smethod_0": "StringEquals2"
+    }
+  },
+  "DeviceStatusView.cs": {
+    "DeviceStatusView": {
+      "smethod_0": "Start2",
+      "smethod_1": "SetText",
+      "smethod_2": "DisposeObject",
+      "smethod_3": "CreateContainer",
+      "smethod_4": "CreateLabel",
+      "smethod_5": "CreateTimer",
+      "smethod_6": "SuspendLayout2",
+      "smethod_7": "SetAnchor"
+    }
+  },
+  "ErrorDialogForm.cs": {
+    "ErrorDialogForm": {
+      "smethod_0": "SetText",
+      "smethod_1": "Start2",
+      "smethod_10": "BeginInit2",
+      "smethod_11": "SuspendLayout2",
+      "smethod_12": "SuspendLayout3",
+      "smethod_2": "DisposeObject",
+      "smethod_3": "GetTypeFromHandle2",
+      "smethod_4": "CreateComponentResourceManager",
+      "smethod_5": "CreatePictureBox",
+      "smethod_6": "CreatePanel",
+      "smethod_7": "CreateLinkLabel",
+      "smethod_8": "CreateButton",
+      "smethod_9": "CreateLabel"
+    }
+  },
+  "Fft.cs": {
+    "Fft": {
+      "smethod_0": "Log2",
+      "smethod_1": "Cos2",
+      "smethod_2": "Sin2"
+    }
+  },
+  "FrequencyReadout.cs": {
+    "FrequencyReadout": {
+      "smethod_0": "CreateStringBuilder",
+      "smethod_1": "ConcatStrings",
+      "smethod_10": "CreateLabel",
+      "smethod_11": "SuspendLayout2",
+      "smethod_12": "SetAnchor",
+      "smethod_2": "AppendLine2",
+      "smethod_3": "PadRight2",
+      "smethod_4": "ConcatStrings2",
+      "smethod_5": "MoveNext2",
+      "smethod_6": "DisposeObject",
+      "smethod_7": "ToString2",
+      "smethod_8": "SetText",
+      "smethod_9": "Refresh2"
+    }
+  },
+  "ImpedanceChart.cs": {
+    "ImpedanceChart": {
+      "smethod_0": "CreateBitmap",
+      "smethod_1": "CreateObject",
+      "smethod_10": "Enter2",
+      "smethod_11": "FromImage2",
+      "smethod_12": "SetSmoothingMode",
+      "smethod_13": "Clear2",
+      "smethod_14": "Abs2",
+      "smethod_15": "Min2",
+      "smethod_16": "Max2",
+      "smethod_17": "MoveNext2",
+      "smethod_18": "DisposeObject",
+      "smethod_19": "FromHwnd2",
+      "smethod_2": "SubscribeResize",
+      "smethod_20": "DrawImageUnscaled2",
+      "smethod_21": "CreatePen",
+      "smethod_22": "SetWidth",
+      "smethod_23": "DrawLine2",
+      "smethod_24": "CreateSolidBrush",
+      "smethod_25": "GetFont",
+      "smethod_26": "MeasureString2",
+      "smethod_27": "DrawLine3",
+      "smethod_28": "DisposeObject2",
+      "smethod_29": "Exit2",
+      "smethod_3": "SubscribeSizeChanged",
+      "smethod_30": "SuspendLayout2",
+      "smethod_4": "SubscribeMouseMove",
+      "smethod_5": "Combine2",
+      "smethod_6": "Remove2",
+      "smethod_7": "GetWidth",
+      "smethod_8": "Log102",
+      "smethod_9": "GetHeight"
+    }
+  },
+  "ImpedanceModeView.cs": {
+    "ImpedanceModeView": {
+      "smethod_0": "SetWidth",
+      "smethod_1": "SetChecked",
+      "smethod_10": "GetItems",
+      "smethod_11": "Clear2",
+      "smethod_12": "Add2",
+      "smethod_13": "SetSelectedIndex",
+      "smethod_14": "AddRange2",
+      "smethod_15": "Enter2",
+      "smethod_16": "Exit2",
+      "smethod_17": "GetSelectedIndex",
+      "smethod_18": "GetSelectedItem",
+      "smethod_19": "GetChecked",
+      "smethod_2": "GetText",
+      "smethod_20": "GetChecked2",
+      "smethod_21": "Show2",
+      "smethod_22": "ShowDialog2",
+      "smethod_23": "Show3",
+      "smethod_24": "DisposeObject",
+      "smethod_25": "GetWidth",
+      "smethod_26": "CreateSaveFileDialog",
+      "smethod_27": "SetDefaultExt",
+      "smethod_28": "SetFileName",
+      "smethod_29": "SetTitle",
+      "smethod_3": "GetCheckState",
+      "smethod_30": "SetOverwritePrompt",
+      "smethod_31": "ShowDialog3",
+      "smethod_32": "GetFileName",
+      "smethod_33": "Exists2",
+      "smethod_34": "Delete2",
+      "smethod_35": "CreateText2",
+      "smethod_36": "UrlEncode2",
+      "smethod_37": "ConcatStrings",
+      "smethod_38": "WriteLine2",
+      "smethod_39": "Join2",
+      "smethod_4": "SetCheckState",
+      "smethod_40": "Flush2",
+      "smethod_41": "CreateOpenFileDialog",
+      "smethod_42": "OpenText2",
+      "smethod_43": "ReadLine2",
+      "smethod_44": "StartsWith2",
+      "smethod_45": "Substring2",
+      "smethod_46": "UrlDecode2",
+      "smethod_47": "GetFileNameWithoutExtension2",
+      "smethod_48": "Split2",
+      "smethod_49": "ToDouble2",
+      "smethod_5": "SetToolTip2",
+      "smethod_50": "GetEndOfStream",
+      "smethod_51": "StringEquals2",
+      "smethod_52": "CreateContainer",
+      "smethod_53": "CreateButton",
+      "smethod_54": "CreateLabel",
+      "smethod_55": "CreateGroupBox",
+      "smethod_56": "CreateRadioButton",
+      "smethod_57": "CreateComboBox",
+      "smethod_58": "CreateTextBox",
+      "smethod_59": "CreateCheckBox",
+      "smethod_6": "SetEnabled",
+      "smethod_60": "CreatePanel",
+      "smethod_61": "CreateTabControl",
+      "smethod_62": "CreateTabPage",
+      "smethod_63": "CreateToolTip",
+      "smethod_64": "SuspendLayout2",
+      "smethod_65": "SuspendLayout3",
+      "smethod_66": "SetBackColor",
+      "smethod_67": "GetFlatAppearance",
+      "smethod_68": "SetBorderColor",
+      "smethod_69": "SetMouseOverBackColor",
+      "smethod_7": "Invoke2",
+      "smethod_70": "SetFlatStyle",
+      "smethod_71": "CreateFont",
+      "smethod_72": "SetFont",
+      "smethod_73": "ShowDialog4",
+      "smethod_8": "SetText",
+      "smethod_9": "SetChecked2"
+    },
+    "gkFeZYLsPZzgxXHrOJYtOYlOeqCG": {
+      "smethod_0": "StringEquals"
+    }
+  },
+  "LcrDataGrid.cs": {
+    "LcrDataGrid": {
+      "smethod_0": "SubscribeResize",
+      "smethod_1": "GetWidth",
+      "smethod_2": "DisposeObject",
+      "smethod_3": "SuspendLayout2"
+    }
+  },
+  "LcrMeasurementWorker.cs": {
+    "LcrMeasurementWorker": {
+      "smethod_0": "Combine2",
+      "smethod_1": "Remove2",
+      "smethod_10": "Max2",
+      "smethod_11": "Min2",
+      "smethod_12": "Sleep2",
+      "smethod_13": "Cos2",
+      "smethod_14": "Sin2",
+      "smethod_15": "Abs2",
+      "smethod_2": "Enter2",
+      "smethod_3": "Exit2",
+      "smethod_4": "CreateException",
+      "smethod_5": "CreateThread",
+      "smethod_6": "SetName",
+      "smethod_7": "SetIsBackground",
+      "smethod_8": "Start2",
+      "smethod_9": "ConcatStrings"
+    },
+    "onOHHNVGcenAceDUWqdCbFXKSdgt": {
+      "smethod_0": "StringEquals"
+    }
+  },
+  "LcrModeView.cs": {
+    "LcrModeView": {
+      "smethod_0": "SetEnabled",
+      "smethod_1": "GetItems",
+      "smethod_10": "DisposeObject",
+      "smethod_11": "CreateLabel",
+      "smethod_12": "CreateComboBox",
+      "smethod_13": "CreateButton",
+      "smethod_14": "SuspendLayout2",
+      "smethod_15": "SetAutoSize",
+      "smethod_2": "Clear2",
+      "smethod_3": "AddRange2",
+      "smethod_4": "SetSelectedIndex",
+      "smethod_5": "SubscribeSelectedValueChanged",
+      "smethod_6": "Invoke2",
+      "smethod_7": "GetText",
+      "smethod_8": "SetText",
+      "smethod_9": "Show2"
+    }
+  },
+  "MainForm.cs": {
+    "MainForm": {
+      "smethod_0": "SubscribeLoad",
+      "smethod_1": "SubscribeShown",
+      "smethod_10": "DisposeObject",
+      "smethod_11": "ConcatStrings",
+      "smethod_12": "Combine2",
+      "smethod_13": "Start2",
+      "smethod_14": "SetShowInTaskbar",
+      "smethod_15": "CreateContainer",
+      "smethod_16": "GetTypeFromHandle2",
+      "smethod_17": "CreateComponentResourceManager",
+      "smethod_18": "CreatePanel",
+      "smethod_19": "CreateLinkLabel",
+      "smethod_2": "SetText",
+      "smethod_20": "CreateLabel",
+      "smethod_21": "CreateFlowLayoutPanel",
+      "smethod_22": "CreateToolTip",
+      "smethod_23": "SuspendLayout2",
+      "smethod_24": "SuspendLayout3",
+      "smethod_25": "SetBackColor",
+      "smethod_26": "SetBorderStyle",
+      "smethod_3": "GetControls",
+      "smethod_4": "Add2",
+      "smethod_5": "SetDock",
+      "smethod_6": "Hide2",
+      "smethod_7": "Show2",
+      "smethod_8": "SubscribeFormClosed",
+      "smethod_9": "ShowDialog2"
+    }
+  },
+  "MeasurementEngine.cs": {
+    "GNUiiVgnZCgxVzaoNhjhOzQjAmFm": {
+      "smethod_0": "StringEquals"
+    },
+    "MeasurementEngine": {
+      "smethod_1": "CreateBinaryFormatter",
+      "smethod_2": "GetCurrentDirectory",
+      "smethod_3": "Combine2",
+      "smethod_4": "CreateFileStream",
+      "smethod_5": "Seek2",
+      "smethod_6": "Serialize2",
+      "smethod_7": "Flush2",
+      "smethod_8": "DisposeObject"
+    }
+  },
+  "ParameterReadout.cs": {
+    "ParameterReadout": {
+      "smethod_0": "SetText",
+      "smethod_1": "DisposeObject",
+      "smethod_2": "CreateLabel",
+      "smethod_3": "SuspendLayout2",
+      "smethod_4": "CreateFont",
+      "smethod_5": "SetFont"
+    }
+  },
+  "Program.cs": {
+    "Program": {
+      "smethod_0": "ConcatStrings",
+      "smethod_1": "Show2",
+      "smethod_2": "Exit2",
+      "smethod_3": "GetExceptionObject",
+      "smethod_4": "GetMessage"
+    }
+  },
+  "ReferenceResistorForm.cs": {
+    "ReferenceResistorForm": {
+      "smethod_0": "GetText",
+      "smethod_1": "SetDialogResult",
+      "smethod_10": "GetControls",
+      "smethod_11": "Add2",
+      "smethod_12": "SetDock",
+      "smethod_2": "DisposeObject",
+      "smethod_3": "CreatePanel",
+      "smethod_4": "CreateButton",
+      "smethod_5": "CreateLabel",
+      "smethod_6": "CreateTextBox",
+      "smethod_7": "SuspendLayout2",
+      "smethod_8": "SuspendLayout3",
+      "smethod_9": "SetBackColor"
+    }
+  },
+  "ScopeView.cs": {
+    "ScopeView": {
+      "smethod_0": "CreateBitmap",
+      "smethod_1": "CreateObject",
+      "smethod_10": "GetHeight",
+      "smethod_11": "DisposeObject2",
+      "smethod_12": "Exit2",
+      "smethod_13": "FromImage2",
+      "smethod_14": "CreatePen",
+      "smethod_15": "CreateSolidBrush",
+      "smethod_16": "DrawLine2",
+      "smethod_17": "GetFont",
+      "smethod_18": "MeasureString2",
+      "smethod_19": "SuspendLayout2",
+      "smethod_2": "SubscribeResize",
+      "smethod_3": "SubscribeSizeChanged",
+      "smethod_4": "FromHwnd2",
+      "smethod_5": "Clear2",
+      "smethod_6": "DisposeObject",
+      "smethod_7": "DrawImageUnscaled2",
+      "smethod_8": "Enter2",
+      "smethod_9": "GetWidth"
+    }
+  },
+  "SettingsForm.cs": {
+    "SettingsForm": {
+      "smethod_0": "GetText",
+      "smethod_1": "GetChecked",
+      "smethod_10": "SuspendLayout3",
+      "smethod_11": "SetAutoSize",
+      "smethod_12": "SetChecked",
+      "smethod_2": "Show2",
+      "smethod_3": "DisposeObject",
+      "smethod_4": "CreateRadioButton",
+      "smethod_5": "CreateLabel",
+      "smethod_6": "CreateTextBox",
+      "smethod_7": "CreatePanel",
+      "smethod_8": "CreateButton",
+      "smethod_9": "SuspendLayout2"
+    }
+  },
+  "SettingsItemBase.cs": {
+    "MxaILqwHelaDYkGgqPtMWvDgnKGu": {
+      "smethod_0": "GetCanRead",
+      "smethod_1": "GetName"
+    },
+    "SettingsItemBase": {
+      "smethod_0": "GetPropertyType",
+      "smethod_1": "GetTypeFromHandle2",
+      "smethod_10": "GetType2",
+      "smethod_11": "GetProperties2",
+      "smethod_12": "GetCustomAttributes2",
+      "smethod_13": "StringEquals2",
+      "smethod_14": "GetCustomAttribute2",
+      "smethod_2": "StringEquals",
+      "smethod_3": "GetValue2",
+      "smethod_4": "ToString2",
+      "smethod_5": "ToHtml2",
+      "smethod_6": "ConcatStrings",
+      "smethod_7": "CreateInvalidOperationException",
+      "smethod_8": "SetValue2",
+      "smethod_9": "FromHtml2"
+    }
+  },
+  "StatusBarHelper.cs": {
+    "DEKSZBrIqyPWoiOJYIzYhdkVrSrJ": {
+      "smethod_0": "ConcatStrings",
+      "smethod_1": "SetText"
+    },
+    "StatusBarHelper": {
+      "smethod_0": "ConcatStrings2",
+      "smethod_1": "Concat2",
+      "smethod_2": "GetIsHandleCreated",
+      "smethod_3": "Invoke2"
+    }
+  },
+  "SweepMath.cs": {
+    "SweepMath": {
+      "smethod_0": "Sin2",
+      "smethod_1": "Cos2",
+      "smethod_2": "Average2",
+      "smethod_3": "Pow2",
+      "smethod_4": "Sqrt2"
+    }
+  },
+  "SweepMeasurementWorker.cs": {
+    "SweepMeasurementWorker": {
+      "smethod_0": "Combine2",
+      "smethod_1": "Remove2",
+      "smethod_10": "Exp2",
+      "smethod_11": "ConcatStrings",
+      "smethod_12": "Max2",
+      "smethod_13": "Min2",
+      "smethod_14": "Sleep2",
+      "smethod_15": "Cos2",
+      "smethod_16": "Sin2",
+      "smethod_17": "Abs2",
+      "smethod_2": "Enter2",
+      "smethod_3": "Exit2",
+      "smethod_4": "CreateException",
+      "smethod_5": "CreateThread",
+      "smethod_6": "SetName",
+      "smethod_7": "SetIsBackground",
+      "smethod_8": "Start2",
+      "smethod_9": "Log2"
+    },
+    "dPQgiIUeKJibcBEtAaFAuPNSpHXbb": {
+      "smethod_0": "StringEquals"
+    }
+  },
+  "ThemedCheckBox.cs": {
+    "ThemedCheckBox": {
+      "smethod_0": "GetCheckState",
+      "smethod_1": "SetCheckState",
+      "smethod_10": "CreateFont",
+      "smethod_11": "SetFont",
+      "smethod_12": "SetForeColor",
+      "smethod_2": "SuspendLayout2",
+      "smethod_3": "SetAppearance",
+      "smethod_4": "SetAutoCheck",
+      "smethod_5": "SetBackColor",
+      "smethod_6": "GetFlatAppearance",
+      "smethod_7": "SetBorderSize",
+      "smethod_8": "SetCheckedBackColor",
+      "smethod_9": "SetFlatStyle"
+    }
+  },
+  "TraceData.cs": {
+    "TraceData": {
+      "smethod_0": "Min2",
+      "smethod_1": "Max2",
+      "smethod_2": "MoveNext2",
+      "smethod_3": "DisposeObject",
+      "smethod_4": "StringEquals"
+    }
+  },
+  "TraceSettingsRow.cs": {
+    "TraceSettingsRow": {
+      "smethod_0": "GetItems",
+      "smethod_1": "AddRange2",
+      "smethod_10": "ToString2",
+      "smethod_11": "StringEquals",
+      "smethod_12": "GetBackColor",
+      "smethod_13": "SetChecked",
+      "smethod_14": "SetBackColor",
+      "smethod_15": "SetValue",
+      "smethod_16": "SetText",
+      "smethod_17": "GetText",
+      "smethod_18": "IsNullOrEmpty2",
+      "smethod_19": "SetVisible",
+      "smethod_2": "SetSelectedIndex",
+      "smethod_20": "CreateColorDialog",
+      "smethod_21": "SetColor",
+      "smethod_22": "ShowDialog2",
+      "smethod_23": "GetColor",
+      "smethod_24": "DisposeObject",
+      "smethod_25": "CreateContainer",
+      "smethod_26": "CreateLabel",
+      "smethod_27": "CreatePictureBox",
+      "smethod_28": "CreateComboBox",
+      "smethod_29": "CreateCheckBox",
+      "smethod_3": "Add2",
+      "smethod_30": "CreateNumericUpDown",
+      "smethod_31": "CreateToolTip",
+      "smethod_32": "BeginInit2",
+      "smethod_33": "SuspendLayout2",
+      "smethod_4": "GetChecked",
+      "smethod_5": "GetSelectedIndex",
+      "smethod_6": "GetSelectedItem",
+      "smethod_7": "GetValue",
+      "smethod_8": "Combine2",
+      "smethod_9": "Remove2"
+    }
+  },
+  "UnitFormatter.cs": {
+    "UnitFormatter": {
+      "smethod_0": "GetLength",
+      "smethod_1": "GetCharAt",
+      "smethod_2": "Substring2",
+      "smethod_3": "ConcatStrings",
+      "smethod_4": "Round2",
+      "smethod_5": "Abs2",
+      "smethod_6": "CreateString",
+      "smethod_7": "ConcatStrings2"
+    }
+  },
+  "UnitSymbols.cs": {
+    "QxGbZTfmXrnCmwHlQuhaIVLwjGiI": {
+      "smethod_0": "StringEquals"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.CompilerServices;
@@ -41,46 +41,46 @@ public class ReferenceResistorForm : Form
 
 	public ReferenceResistorForm()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 	}
 
-	public void OkgXUhaRAjZwAsGLhWxICuwPySlC(double double_0)
+	public void UpdateView(double double_0)
 	{
 		DKgspzDjKZwBVJhoQekJilQknOHPA.Text = double_0.ToString("0.0");
 	}
 
-	private void xbPGdwRfBtKacAqWRPEAkzdogBAC(object sender, EventArgs e)
+	private void OnOkClick(object sender, EventArgs e)
 	{
-		if (double.TryParse(smethod_0((Control)DKgspzDjKZwBVJhoQekJilQknOHPA), out var result))
+		if (double.TryParse(GetText((Control)DKgspzDjKZwBVJhoQekJilQknOHPA), out var result))
 		{
 			GQoBAKAlGtmXHlVWDfuCMdfPDJgyA = result;
-			smethod_1((Form)this, DialogResult.OK);
+			SetDialogResult((Form)this, DialogResult.OK);
 		}
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_2((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = smethod_3();
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = smethod_4();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = smethod_5();
-		XcwoPKQtnwObCBuHqCWgfYmCAEUM = smethod_5();
-		DKgspzDjKZwBVJhoQekJilQknOHPA = smethod_6();
-		EefEenfBPMZFlqMraozVuLzYxPpF = smethod_5();
-		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = smethod_5();
-		smethod_7((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		smethod_8((Control)this);
-		smethod_9((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs, Color.FromArgb(224, 224, 224));
-		smethod_11(smethod_10((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs), (Control)XbwbtNIVAjlQYAQtfFtsNdzIXLrm);
-		smethod_12((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs, DockStyle.Bottom);
+		JNZfOUbtvVuRQKuKZOMBXpsOspFs = CreatePanel();
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = CreateButton();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
+		XcwoPKQtnwObCBuHqCWgfYmCAEUM = CreateLabel();
+		DKgspzDjKZwBVJhoQekJilQknOHPA = CreateTextBox();
+		EefEenfBPMZFlqMraozVuLzYxPpF = CreateLabel();
+		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = CreateLabel();
+		SuspendLayout2((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
+		SuspendLayout3((Control)this);
+		SetBackColor((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs, Color.FromArgb(224, 224, 224));
+		Add2(GetControls((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs), (Control)XbwbtNIVAjlQYAQtfFtsNdzIXLrm);
+		SetDock((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs, DockStyle.Bottom);
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Location = new Point(0, 140);
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Margin = new Padding(2, 2, 2, 2);
 		JNZfOUbtvVuRQKuKZOMBXpsOspFs.Name = "panel1";
@@ -98,7 +98,7 @@ public class ReferenceResistorForm : Form
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.TabIndex = 1;
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Text = "OK";
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.UseVisualStyleBackColor = false;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Click += xbPGdwRfBtKacAqWRPEAkzdogBAC;
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Click += OnOkClick;
 		hynTgjagoXrizrkJvqgPyaNCwOAu.AutoSize = true;
 		hynTgjagoXrizrkJvqgPyaNCwOAu.Font = new Font("Microsoft Sans Serif", 10.2f, FontStyle.Regular, GraphicsUnit.Point, 0);
 		hynTgjagoXrizrkJvqgPyaNCwOAu.Location = new Point(18, 20);
@@ -158,67 +158,67 @@ public class ReferenceResistorForm : Form
 		PerformLayout();
 	}
 
-	internal static string smethod_0(Control control_0)
+	internal static string GetText(Control control_0)
 	{
 		return control_0.Text;
 	}
 
-	internal static void smethod_1(Form form_0, DialogResult dialogResult_0)
+	internal static void SetDialogResult(Form form_0, DialogResult dialogResult_0)
 	{
 		form_0.DialogResult = dialogResult_0;
 	}
 
-	internal static void smethod_2(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static Panel smethod_3()
+	internal static Panel CreatePanel()
 	{
 		return new Panel();
 	}
 
-	internal static Button smethod_4()
+	internal static Button CreateButton()
 	{
 		return new Button();
 	}
 
-	internal static Label smethod_5()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static TextBox smethod_6()
+	internal static TextBox CreateTextBox()
 	{
 		return new TextBox();
 	}
 
-	internal static void smethod_7(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_8(Control control_0)
+	internal static void SuspendLayout3(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_9(Control control_0, Color color_0)
+	internal static void SetBackColor(Control control_0, Color color_0)
 	{
 		control_0.BackColor = color_0;
 	}
 
-	internal static Control.ControlCollection smethod_10(Control control_0)
+	internal static Control.ControlCollection GetControls(Control control_0)
 	{
 		return control_0.Controls;
 	}
 
-	internal static void smethod_11(Control.ControlCollection controlCollection_0, Control control_0)
+	internal static void Add2(Control.ControlCollection controlCollection_0, Control control_0)
 	{
 		controlCollection_0.Add(control_0);
 	}
 
-	internal static void smethod_12(Control control_0, DockStyle dockStyle_0)
+	internal static void SetDock(Control control_0, DockStyle dockStyle_0)
 	{
 		control_0.Dock = dockStyle_0;
 	}

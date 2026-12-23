@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,12 +15,12 @@ public class DataItemList : UserControl
 	{
 		public ChartSetting udSuJHUADaGVxfXxVNEOKvhyxbBP;
 
-		internal bool UItZMWGKOggTbRNiffhPCmmizaMK(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
+		internal bool MatchesSelectedTrace(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
 		{
-			return smethod_0(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, udSuJHUADaGVxfXxVNEOKvhyxbBP.Identity);
+			return StringEquals(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, udSuJHUADaGVxfXxVNEOKvhyxbBP.Identity);
 		}
 
-		internal static bool smethod_0(string string_0, string string_1)
+		internal static bool StringEquals(string string_0, string string_1)
 		{
 			return string_0 == string_1;
 		}
@@ -33,7 +33,7 @@ public class DataItemList : UserControl
 
 		public Func<DataItem, bool> IrgelABBUfxTVRjlxWzIFWsKWzQfA;
 
-		internal bool pMAgiHbsALFPFdbOCnGDEifmKKac(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool MatchesGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		}
@@ -47,7 +47,7 @@ public class DataItemList : UserControl
 
 		public static Func<TraceSettingsRow, bool> _003C_003E9__6_0;
 
-		internal bool UDmOdrliDIugokYaeDNLNzGKJuOC(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
+		internal bool IsTraceEnabled(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
 		{
 			return xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.YSwBKlBHhhUFUVCIdjbCILTCAWMZb;
 		}
@@ -58,12 +58,12 @@ public class DataItemList : UserControl
 	{
 		public DataItem hWeDLlQrdStGKsEXdyjCfatLIlsM;
 
-		internal bool CevjftwNmMCxGQVEIeTNlZlQOFLq(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
+		internal bool MatchesConfiguredTrace(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
 		{
-			return smethod_0(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, hWeDLlQrdStGKsEXdyjCfatLIlsM.Identity);
+			return StringEquals2(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, hWeDLlQrdStGKsEXdyjCfatLIlsM.Identity);
 		}
 
-		internal static bool smethod_0(string string_0, string string_1)
+		internal static bool StringEquals2(string string_0, string string_1)
 		{
 			return string_0 == string_1;
 		}
@@ -86,7 +86,7 @@ public class DataItemList : UserControl
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)smethod_0((Delegate)eventHandler2, (Delegate)value);
+				EventHandler value2 = (EventHandler)Combine2((Delegate)eventHandler2, (Delegate)value);
 				eventHandler = Interlocked.CompareExchange(ref this.m_xKdhBQksyhaVvWMOblXSADANePah, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -99,7 +99,7 @@ public class DataItemList : UserControl
 			do
 			{
 				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)smethod_1((Delegate)eventHandler2, (Delegate)value);
+				EventHandler value2 = (EventHandler)Remove2((Delegate)eventHandler2, (Delegate)value);
 				eventHandler = Interlocked.CompareExchange(ref this.m_xKdhBQksyhaVvWMOblXSADANePah, value2, eventHandler2);
 			}
 			while ((object)eventHandler != eventHandler2);
@@ -108,19 +108,19 @@ public class DataItemList : UserControl
 
 	public DataItemList()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 		foreach (ChartSetting udSuJHUADaGVxfXxVNEOKvhyxbBP in AppSettings.Charts)
 		{
-			TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = XKrIsEAGxoXqhdAlETxHgLGVuRSb.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => EUJJIcVzlBWNEgwxKjebECWadBfM.smethod_0(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, udSuJHUADaGVxfXxVNEOKvhyxbBP.Identity)).SingleOrDefault();
+			TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = XKrIsEAGxoXqhdAlETxHgLGVuRSb.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => EUJJIcVzlBWNEgwxKjebECWadBfM.StringEquals(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, udSuJHUADaGVxfXxVNEOKvhyxbBP.Identity)).SingleOrDefault();
 			if (xsDuzwWqgaXbqquGoSnJqtCBlVsC == null)
 			{
-				xsDuzwWqgaXbqquGoSnJqtCBlVsC = pvduUGjtdsbGjOwqlnoYVAMinAbn();
+				xsDuzwWqgaXbqquGoSnJqtCBlVsC = CreateTraceRow();
 			}
-			xsDuzwWqgaXbqquGoSnJqtCBlVsC.OkgXUhaRAjZwAsGLhWxICuwPySlC(udSuJHUADaGVxfXxVNEOKvhyxbBP);
+			xsDuzwWqgaXbqquGoSnJqtCBlVsC.UpdateView(udSuJHUADaGVxfXxVNEOKvhyxbBP);
 		}
 	}
 
-	public void OkgXUhaRAjZwAsGLhWxICuwPySlC(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
 		int hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		for (hhiuyeoFEzEeEEJXWdcglFRcprrd = 0; hhiuyeoFEzEeEEJXWdcglFRcprrd < 4; hhiuyeoFEzEeEEJXWdcglFRcprrd++)
@@ -128,32 +128,32 @@ public class DataItemList : UserControl
 			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd).GetEnumerator();
 			try
 			{
-				while (smethod_2((IEnumerator)enumerator))
+				while (MoveNext2((IEnumerator)enumerator))
 				{
 					DataItem current = enumerator.Current;
-					zzJkFlPSQLtFNTfhFZNrjiPMAAvt(current);
+					UpdateOrAddItem(current);
 				}
 			}
 			finally
 			{
 				if (enumerator != null)
 				{
-					smethod_3((IDisposable)enumerator);
+					DisposeObject((IDisposable)enumerator);
 				}
 			}
 		}
 	}
 
-	public List<TraceData> CHESIeLrhMBhUMMsAwVsliMeGPlK()
+	public List<TraceData> GetEnabledTraceDataList()
 	{
 		List<TraceData> list = new List<TraceData>();
 		IEnumerator<TraceSettingsRow> enumerator = XKrIsEAGxoXqhdAlETxHgLGVuRSb.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.YSwBKlBHhhUFUVCIdjbCILTCAWMZb).GetEnumerator();
 		try
 		{
-			while (smethod_2((IEnumerator)enumerator))
+			while (MoveNext2((IEnumerator)enumerator))
 			{
 				TraceSettingsRow current = enumerator.Current;
-				list.Add(current.sOmOCBNxmZhxtcCexyDJPIdMWSPq());
+				list.Add(current.CreateTraceData());
 			}
 			return list;
 		}
@@ -161,67 +161,67 @@ public class DataItemList : UserControl
 		{
 			if (enumerator != null)
 			{
-				smethod_3((IDisposable)enumerator);
+				DisposeObject((IDisposable)enumerator);
 			}
 		}
 	}
 
-	public void nVdCxcGriPdtykTXPlDukmmeqxWbb()
+	public void CollapseTraceRows()
 	{
 		foreach (TraceSettingsRow item in XKrIsEAGxoXqhdAlETxHgLGVuRSb)
 		{
-			smethod_4((Control)item, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom);
+			SetWidth((Control)item, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom);
 		}
 	}
 
-	public void swuBBklGEJMlTFLbYYzXiGbPHolg()
+	public void ExpandTraceRows()
 	{
 		foreach (TraceSettingsRow item in XKrIsEAGxoXqhdAlETxHgLGVuRSb)
 		{
-			smethod_4((Control)item, TraceSettingsRow.XFgLAHOJbBCnBjAnHzItwLYqtzed);
+			SetWidth((Control)item, TraceSettingsRow.XFgLAHOJbBCnBjAnHzItwLYqtzed);
 		}
 	}
 
-	private void zzJkFlPSQLtFNTfhFZNrjiPMAAvt(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	private void UpdateOrAddItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
-		TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = XKrIsEAGxoXqhdAlETxHgLGVuRSb.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => gFIFMBjsLflDCcXvcheMsQWWVVhOc.smethod_0(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity)).SingleOrDefault();
+		TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = XKrIsEAGxoXqhdAlETxHgLGVuRSb.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => gFIFMBjsLflDCcXvcheMsQWWVVhOc.StringEquals2(xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity)).SingleOrDefault();
 		if (xsDuzwWqgaXbqquGoSnJqtCBlVsC == null)
 		{
-			xsDuzwWqgaXbqquGoSnJqtCBlVsC = pvduUGjtdsbGjOwqlnoYVAMinAbn();
+			xsDuzwWqgaXbqquGoSnJqtCBlVsC = CreateTraceRow();
 		}
-		xsDuzwWqgaXbqquGoSnJqtCBlVsC.OkgXUhaRAjZwAsGLhWxICuwPySlC(aaSxhnEtShaKErJkhuzEQsgTyVOe_0);
+		xsDuzwWqgaXbqquGoSnJqtCBlVsC.UpdateView(aaSxhnEtShaKErJkhuzEQsgTyVOe_0);
 	}
 
-	private TraceSettingsRow pvduUGjtdsbGjOwqlnoYVAMinAbn()
+	private TraceSettingsRow CreateTraceRow()
 	{
 		TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = new TraceSettingsRow();
 		int int_ = 5;
 		if (XKrIsEAGxoXqhdAlETxHgLGVuRSb.Count > 0)
 		{
-			int_ = smethod_5((Control)XKrIsEAGxoXqhdAlETxHgLGVuRSb[XKrIsEAGxoXqhdAlETxHgLGVuRSb.Count - 1]) + smethod_6((Control)XKrIsEAGxoXqhdAlETxHgLGVuRSb[XKrIsEAGxoXqhdAlETxHgLGVuRSb.Count - 1]);
+			int_ = GetHeight((Control)XKrIsEAGxoXqhdAlETxHgLGVuRSb[XKrIsEAGxoXqhdAlETxHgLGVuRSb.Count - 1]) + GetTop((Control)XKrIsEAGxoXqhdAlETxHgLGVuRSb[XKrIsEAGxoXqhdAlETxHgLGVuRSb.Count - 1]);
 		}
 		XKrIsEAGxoXqhdAlETxHgLGVuRSb.Add(xsDuzwWqgaXbqquGoSnJqtCBlVsC);
-		smethod_8(smethod_7((Control)this), (Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC);
-		xsDuzwWqgaXbqquGoSnJqtCBlVsC.goLDGhRGhJIhCEMxTxoHBghxxhTt += OKNGpNvenekpbyBKDMQAuZvGzVud;
-		smethod_9((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC, int_);
-		smethod_4((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom);
+		Add2(GetControls((Control)this), (Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC);
+		xsDuzwWqgaXbqquGoSnJqtCBlVsC.goLDGhRGhJIhCEMxTxoHBghxxhTt += OnTraceRowIdentityChanged;
+		SetTop((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC, int_);
+		SetWidth((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom);
 		if (XKrIsEAGxoXqhdAlETxHgLGVuRSb.Count % 2 == 1)
 		{
-			smethod_10((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC, Color.Lavender);
+			SetBackColor((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC, Color.Lavender);
 		}
 		return xsDuzwWqgaXbqquGoSnJqtCBlVsC;
 	}
 
-	private void OKNGpNvenekpbyBKDMQAuZvGzVud(object sender, EventArgs e)
+	private void OnTraceRowIdentityChanged(object sender, EventArgs e)
 	{
 		TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = sender as TraceSettingsRow;
-		ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ = xsDuzwWqgaXbqquGoSnJqtCBlVsC.RiXsoYUtClGzsoRrPUesCaEkPUTe();
+		ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ = xsDuzwWqgaXbqquGoSnJqtCBlVsC.GetChartSetting();
 		List<string> list = UnitSymbols.GetRelatedIdentities(qfXMrWoookIQhOQpopYlASCBtTYQ.Identity);
 		foreach (TraceSettingsRow item in XKrIsEAGxoXqhdAlETxHgLGVuRSb)
 		{
 			if (item != xsDuzwWqgaXbqquGoSnJqtCBlVsC)
 			{
-				ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ2 = item.RiXsoYUtClGzsoRrPUesCaEkPUTe();
+				ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ2 = item.GetChartSetting();
 				if (list.Contains(qfXMrWoookIQhOQpopYlASCBtTYQ2.Identity))
 				{
 					qfXMrWoookIQhOQpopYlASCBtTYQ2.LeftRightIndex = qfXMrWoookIQhOQpopYlASCBtTYQ.LeftRightIndex;
@@ -229,7 +229,7 @@ public class DataItemList : UserControl
 					qfXMrWoookIQhOQpopYlASCBtTYQ2.MaxScaleIndex = qfXMrWoookIQhOQpopYlASCBtTYQ.MaxScaleIndex;
 					qfXMrWoookIQhOQpopYlASCBtTYQ2.MinScaleIndex = qfXMrWoookIQhOQpopYlASCBtTYQ.MinScaleIndex;
 					qfXMrWoookIQhOQpopYlASCBtTYQ2.PlotNegative = qfXMrWoookIQhOQpopYlASCBtTYQ.PlotNegative;
-					item.OkgXUhaRAjZwAsGLhWxICuwPySlC(qfXMrWoookIQhOQpopYlASCBtTYQ2);
+					item.UpdateView(qfXMrWoookIQhOQpopYlASCBtTYQ2);
 				}
 			}
 		}
@@ -239,87 +239,87 @@ public class DataItemList : UserControl
 		}
 	}
 
-	private void EuafQXAlNznPPftIaRUohBmxMMwD(object sender, EventArgs e)
+	private void OnFormLoad(object sender, EventArgs e)
 	{
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_3((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		smethod_11((Control)this);
+		SuspendLayout2((Control)this);
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		AutoScroll = true;
 		base.Name = "DataItemList";
 		base.Size = new Size(620, 353);
-		base.Load += EuafQXAlNznPPftIaRUohBmxMMwD;
+		base.Load += OnFormLoad;
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static Delegate smethod_0(Delegate delegate_0, Delegate delegate_1)
+	internal static Delegate Combine2(Delegate delegate_0, Delegate delegate_1)
 	{
 		return Delegate.Combine(delegate_0, delegate_1);
 	}
 
-	internal static Delegate smethod_1(Delegate delegate_0, Delegate delegate_1)
+	internal static Delegate Remove2(Delegate delegate_0, Delegate delegate_1)
 	{
 		return Delegate.Remove(delegate_0, delegate_1);
 	}
 
-	internal static bool smethod_2(IEnumerator ienumerator_0)
+	internal static bool MoveNext2(IEnumerator ienumerator_0)
 	{
 		return ienumerator_0.MoveNext();
 	}
 
-	internal static void smethod_3(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static void smethod_4(Control control_0, int int_0)
+	internal static void SetWidth(Control control_0, int int_0)
 	{
 		control_0.Width = int_0;
 	}
 
-	internal static int smethod_5(Control control_0)
+	internal static int GetHeight(Control control_0)
 	{
 		return control_0.Height;
 	}
 
-	internal static int smethod_6(Control control_0)
+	internal static int GetTop(Control control_0)
 	{
 		return control_0.Top;
 	}
 
-	internal static ControlCollection smethod_7(Control control_0)
+	internal static ControlCollection GetControls(Control control_0)
 	{
 		return control_0.Controls;
 	}
 
-	internal static void smethod_8(ControlCollection controlCollection_0, Control control_0)
+	internal static void Add2(ControlCollection controlCollection_0, Control control_0)
 	{
 		controlCollection_0.Add(control_0);
 	}
 
-	internal static void smethod_9(Control control_0, int int_0)
+	internal static void SetTop(Control control_0, int int_0)
 	{
 		control_0.Top = int_0;
 	}
 
-	internal static void smethod_10(Control control_0, Color color_0)
+	internal static void SetBackColor(Control control_0, Color color_0)
 	{
 		control_0.BackColor = color_0;
 	}
 
-	internal static void smethod_11(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}

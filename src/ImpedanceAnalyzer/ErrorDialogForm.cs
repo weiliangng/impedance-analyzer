@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -24,46 +24,46 @@ public class ErrorDialogForm : Form
 	{
 		set
 		{
-			smethod_0((Control)WtSZlXgmEcmeEBYIZrLjETrFhZcS, value);
+			SetText((Control)WtSZlXgmEcmeEBYIZrLjETrFhZcS, value);
 		}
 	}
 
 	public ErrorDialogForm()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 	}
 
-	private void AYYDUlOZRWfaCJLFCophAdqaYrQE(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		smethod_1(AppInfo.QgbDFILBpRmEKtzJgDmGqOcmIvkcA());
+		Start2(AppInfo.GetYouTubeUrl());
 	}
 
-	private void kYJzYhKfnYQbvDHuUmCYKOhIDkXFA(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnSecondLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		smethod_1(AppInfo.QgbDFILBpRmEKtzJgDmGqOcmIvkcA());
+		Start2(AppInfo.GetYouTubeUrl());
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_2((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		ComponentResourceManager componentResourceManager = smethod_4(smethod_3(typeof(ErrorDialogForm).TypeHandle));
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA = smethod_5();
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = smethod_6();
-		WClCYWQRSrYtwruZPiMyYNfafSkB = smethod_7();
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf = smethod_7();
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = smethod_8();
-		WtSZlXgmEcmeEBYIZrLjETrFhZcS = smethod_9();
-		smethod_10((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA);
-		smethod_11((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		smethod_12((Control)this);
+		ComponentResourceManager componentResourceManager = CreateComponentResourceManager(GetTypeFromHandle2(typeof(ErrorDialogForm).TypeHandle));
+		eZmccyCSZUaxeidNKuMWWnMlsOKaA = CreatePictureBox();
+		JNZfOUbtvVuRQKuKZOMBXpsOspFs = CreatePanel();
+		WClCYWQRSrYtwruZPiMyYNfafSkB = CreateLinkLabel();
+		BXvXeyulTpwfQEoKoZkzOBPQjTGf = CreateLinkLabel();
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = CreateButton();
+		WtSZlXgmEcmeEBYIZrLjETrFhZcS = CreateLabel();
+		BeginInit2((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA);
+		SuspendLayout2((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
+		SuspendLayout3((Control)this);
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Location = new Point(17, 25);
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Name = "pictureBox1";
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Size = new Size(65, 63);
@@ -89,7 +89,7 @@ public class ErrorDialogForm : Form
 		WClCYWQRSrYtwruZPiMyYNfafSkB.TabIndex = 21;
 		WClCYWQRSrYtwruZPiMyYNfafSkB.TabStop = true;
 		WClCYWQRSrYtwruZPiMyYNfafSkB.Text = "Report Bug";
-		WClCYWQRSrYtwruZPiMyYNfafSkB.LinkClicked += kYJzYhKfnYQbvDHuUmCYKOhIDkXFA;
+		WClCYWQRSrYtwruZPiMyYNfafSkB.LinkClicked += OnSecondLinkClicked;
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.AutoSize = true;
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -100,7 +100,7 @@ public class ErrorDialogForm : Form
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabIndex = 20;
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.TabStop = true;
 		BXvXeyulTpwfQEoKoZkzOBPQjTGf.Text = "View Help";
-		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkClicked += AYYDUlOZRWfaCJLFCophAdqaYrQE;
+		BXvXeyulTpwfQEoKoZkzOBPQjTGf.LinkClicked += OnLinkClicked;
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.BackColor = Color.FromArgb(13, 119, 182);
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.DialogResult = DialogResult.OK;
@@ -135,67 +135,67 @@ public class ErrorDialogForm : Form
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static void smethod_0(Control control_0, string string_0)
+	internal static void SetText(Control control_0, string string_0)
 	{
 		control_0.Text = string_0;
 	}
 
-	internal static Process smethod_1(string string_0)
+	internal static Process Start2(string string_0)
 	{
 		return Process.Start(string_0);
 	}
 
-	internal static void smethod_2(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static Type smethod_3(RuntimeTypeHandle runtimeTypeHandle_0)
+	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
 	{
 		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
 	}
 
-	internal static ComponentResourceManager smethod_4(Type type_0)
+	internal static ComponentResourceManager CreateComponentResourceManager(Type type_0)
 	{
 		return new ComponentResourceManager(type_0);
 	}
 
-	internal static PictureBox smethod_5()
+	internal static PictureBox CreatePictureBox()
 	{
 		return new PictureBox();
 	}
 
-	internal static Panel smethod_6()
+	internal static Panel CreatePanel()
 	{
 		return new Panel();
 	}
 
-	internal static LinkLabel smethod_7()
+	internal static LinkLabel CreateLinkLabel()
 	{
 		return new LinkLabel();
 	}
 
-	internal static Button smethod_8()
+	internal static Button CreateButton()
 	{
 		return new Button();
 	}
 
-	internal static Label smethod_9()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static void smethod_10(ISupportInitialize isupportInitialize_0)
+	internal static void BeginInit2(ISupportInitialize isupportInitialize_0)
 	{
 		isupportInitialize_0.BeginInit();
 	}
 
-	internal static void smethod_11(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_12(Control control_0)
+	internal static void SuspendLayout3(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}

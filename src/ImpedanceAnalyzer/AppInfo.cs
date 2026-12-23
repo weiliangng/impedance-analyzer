@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -18,60 +18,60 @@ internal static class AppInfo
 		}
 	}
 
-	public static double rGnErbaFubfLRwcAwkwCJWHCjrfFA()
+	public static double GetDpiScale()
 	{
 		int num = 0;
-		num = (int)smethod_0("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", (object)0);
+		num = (int)GetValue2("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", (object)0);
 		if (num == 0)
 		{
-			num = smethod_1((string)smethod_0("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", (object)"96"));
+			num = ToInt322((string)GetValue2("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", (object)"96"));
 		}
 		return (double)(float)num / 96.0;
 	}
 
-	public static void IohetgvminjWrikWqDnbucFZYDYQ(string string_0, IWin32Window iwin32Window_0)
+	public static void ShowErrorDialog(string string_0, IWin32Window iwin32Window_0)
 	{
 		ErrorDialogForm pCZSdLkBuvAZNiNypoPUJQIzeVyP = new ErrorDialogForm();
 		try
 		{
 			pCZSdLkBuvAZNiNypoPUJQIzeVyP.GsRDOGtnbwEhApTjhcBsChRRNIWm = string_0;
-			smethod_2((Form)pCZSdLkBuvAZNiNypoPUJQIzeVyP, iwin32Window_0);
+			ShowDialog2((Form)pCZSdLkBuvAZNiNypoPUJQIzeVyP, iwin32Window_0);
 		}
 		finally
 		{
 			if (pCZSdLkBuvAZNiNypoPUJQIzeVyP != null)
 			{
-				smethod_3((IDisposable)pCZSdLkBuvAZNiNypoPUJQIzeVyP);
+				DisposeObject((IDisposable)pCZSdLkBuvAZNiNypoPUJQIzeVyP);
 			}
 		}
 	}
 
-	public static string yDKQvfvtIZHjjDAuRINObhpJdgKU()
+	public static string GetVersionText()
 	{
 		return MQgPAoMEvnrYtmvaTpQtAyAcUdmr;
 	}
 
-	public static string QgbDFILBpRmEKtzJgDmGqOcmIvkcA()
+	public static string GetYouTubeUrl()
 	{
 		return "https://www.youtube.com/user/TheStuffMade";
 	}
 
-	internal static object smethod_0(string string_0, string string_1, object object_0)
+	internal static object GetValue2(string string_0, string string_1, object object_0)
 	{
 		return Registry.GetValue(string_0, string_1, object_0);
 	}
 
-	internal static int smethod_1(string string_0)
+	internal static int ToInt322(string string_0)
 	{
 		return Convert.ToInt32(string_0);
 	}
 
-	internal static DialogResult smethod_2(Form form_0, IWin32Window iwin32Window_0)
+	internal static DialogResult ShowDialog2(Form form_0, IWin32Window iwin32Window_0)
 	{
 		return form_0.ShowDialog(iwin32Window_0);
 	}
 
-	internal static void smethod_3(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}

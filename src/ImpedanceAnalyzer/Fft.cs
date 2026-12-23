@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -26,12 +26,12 @@ public static class Fft
 
 		public static Func<Complex, double> _003C_003E9__3_1;
 
-		internal double MBnGrAGrkVQZtfaKFSvejoDxjmYz(Complex complex_0)
+		internal double GetRealPart(Complex complex_0)
 		{
 			return complex_0.Real;
 		}
 
-		internal double QheZGGaQJuDdfBKWdlBKxkBRdoEDb(Complex complex_0)
+		internal double GetImaginaryPart(Complex complex_0)
 		{
 			return complex_0.Imaginary;
 		}
@@ -43,13 +43,13 @@ public static class Fft
 
 	internal static iydNIPRxQOjGiLcrwgJwdNreAbxzA[] JndfIMHkgozKnjJVNpNXpbOZHAlJA;
 
-	public static Complex[] tKuRKKxuLKriLHqlkjUiipUgKOBeb(Complex[] complex_0)
+	public static Complex[] Transform(Complex[] complex_0)
 	{
 		Complex[] array = new Complex[complex_0.Length];
-		LqqAFpPmCvbgPeTnxjztuAvZLoWIb((uint)complex_0.Length);
+		InitializeTables((uint)complex_0.Length);
 		double[] array2 = complex_0.Select((Complex complex) => complex.Real).ToArray();
 		double[] array3 = complex_0.Select((Complex complex) => complex.Imaginary).ToArray();
-		yNGywxgWlhAZaPRESpGAKFGGTJDv(array2, array3);
+		ComputeFft(array2, array3);
 		for (int num = 0; num < array2.Length; num++)
 		{
 			array[num] = new Complex(array2[num], array3[num]);
@@ -57,9 +57,9 @@ public static class Fft
 		return array;
 	}
 
-	internal static void LqqAFpPmCvbgPeTnxjztuAvZLoWIb(uint uint_0)
+	internal static void InitializeTables(uint uint_0)
 	{
-		yciqRXskAYDJgtocsJUoRGomFIpw = (uint)smethod_0((double)uint_0, 2.0);
+		yciqRXskAYDJgtocsJUoRGomFIpw = (uint)Log2((double)uint_0, 2.0);
 		bdaiYjiVlmjauidyDZfTNOCfRMwwB = (uint)(1 << (int)yciqRXskAYDJgtocsJUoRGomFIpw);
 		JndfIMHkgozKnjJVNpNXpbOZHAlJA = new iydNIPRxQOjGiLcrwgJwdNreAbxzA[bdaiYjiVlmjauidyDZfTNOCfRMwwB];
 		for (uint num = 0u; num < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num++)
@@ -72,11 +72,11 @@ public static class Fft
 		}
 		for (uint num3 = 0u; num3 < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num3++)
 		{
-			JndfIMHkgozKnjJVNpNXpbOZHAlJA[num3].zDLqFRYnRyghLrlpnjQQyBHqyQay = vDUcAPKakPQqAtngpOdMCOBhFqHPb(num3, yciqRXskAYDJgtocsJUoRGomFIpw);
+			JndfIMHkgozKnjJVNpNXpbOZHAlJA[num3].zDLqFRYnRyghLrlpnjQQyBHqyQay = ReverseBits(num3, yciqRXskAYDJgtocsJUoRGomFIpw);
 		}
 	}
 
-	internal static void yNGywxgWlhAZaPRESpGAKFGGTJDv(double[] double_0, double[] double_1, bool bool_0 = false)
+	internal static void ComputeFft(double[] double_0, double[] double_1, bool bool_0 = false)
 	{
 		uint num = bdaiYjiVlmjauidyDZfTNOCfRMwwB >> 1;
 		uint num2 = bdaiYjiVlmjauidyDZfTNOCfRMwwB >> 1;
@@ -99,8 +99,8 @@ public static class Fft
 			{
 				num8 *= -1.0;
 			}
-			double num9 = smethod_1(num8);
-			double num10 = smethod_2(num8);
+			double num9 = Cos2(num8);
+			double num10 = Sin2(num8);
 			for (uint num11 = 0u; num11 < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num11 += num3)
 			{
 				iydNIPRxQOjGiLcrwgJwdNreAbxzA iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = JndfIMHkgozKnjJVNpNXpbOZHAlJA[num11];
@@ -139,7 +139,7 @@ public static class Fft
 		}
 	}
 
-	internal static uint vDUcAPKakPQqAtngpOdMCOBhFqHPb(uint uint_0, uint uint_1)
+	internal static uint ReverseBits(uint uint_0, uint uint_1)
 	{
 		uint num = 0u;
 		for (uint num2 = 0u; num2 < uint_1; num2++)
@@ -151,17 +151,17 @@ public static class Fft
 		return num;
 	}
 
-	internal static double smethod_0(double double_0, double double_1)
+	internal static double Log2(double double_0, double double_1)
 	{
 		return Math.Log(double_0, double_1);
 	}
 
-	internal static double smethod_1(double double_0)
+	internal static double Cos2(double double_0)
 	{
 		return Math.Cos(double_0);
 	}
 
-	internal static double smethod_2(double double_0)
+	internal static double Sin2(double double_0)
 	{
 		return Math.Sin(double_0);
 	}

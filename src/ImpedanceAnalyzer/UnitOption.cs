@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 
 public class UnitOption
 {
@@ -42,7 +42,7 @@ public class UnitOption
 		CiQdGfaQNQEuvXTBVLsUijMYrskUA = string_0;
 	}
 
-	public virtual string LBuCKYCLCKnEdIdOOeyfHUcVvQxMA()
+	public virtual string GetDisplayText()
 	{
 		return CiQdGfaQNQEuvXTBVLsUijMYrskUA;
 	}

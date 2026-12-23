@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
@@ -102,101 +102,101 @@ public class CalibrationData
 
 	private CalibrationData()
 	{
-		LqqAFpPmCvbgPeTnxjztuAvZLoWIb();
+		ResetCalibration();
 		gGrsxeUtjgcURfuFgwyFdeHpyrii[0] = AppSettings.Main.Shunt0;
 		gGrsxeUtjgcURfuFgwyFdeHpyrii[1] = AppSettings.Main.Shunt1;
 		gGrsxeUtjgcURfuFgwyFdeHpyrii[2] = AppSettings.Main.Shunt2;
 	}
 
-	public void xCAmkZbFSvMJUGHZqieSrsslhESv()
+	public void DeleteCalibrationFiles()
 	{
-		string string_ = smethod_1(smethod_0(), "CalFreq.dat");
-		if (smethod_2(string_))
+		string string_ = Combine2(GetCurrentDirectory(), "CalFreq.dat");
+		if (Exists2(string_))
 		{
-			smethod_3(string_);
+			Delete2(string_);
 		}
-		string_ = smethod_1(smethod_0(), "CalOpen.dat");
-		if (smethod_2(string_))
+		string_ = Combine2(GetCurrentDirectory(), "CalOpen.dat");
+		if (Exists2(string_))
 		{
-			smethod_3(string_);
+			Delete2(string_);
 		}
-		string_ = smethod_1(smethod_0(), "CalClosed.dat");
-		if (smethod_2(string_))
+		string_ = Combine2(GetCurrentDirectory(), "CalClosed.dat");
+		if (Exists2(string_))
 		{
-			smethod_3(string_);
+			Delete2(string_);
 		}
-		string_ = smethod_1(smethod_0(), "CalRef.dat");
-		if (smethod_2(string_))
+		string_ = Combine2(GetCurrentDirectory(), "CalRef.dat");
+		if (Exists2(string_))
 		{
-			smethod_3(string_);
+			Delete2(string_);
 		}
-		string_ = smethod_1(smethod_0(), "CalAmp.dat");
-		if (smethod_2(string_))
+		string_ = Combine2(GetCurrentDirectory(), "CalAmp.dat");
+		if (Exists2(string_))
 		{
-			smethod_3(string_);
+			Delete2(string_);
 		}
-		LqqAFpPmCvbgPeTnxjztuAvZLoWIb();
+		ResetCalibration();
 	}
 
-	public void TtyfDqgaeDDOmKZXTVqpvFAESiwzA()
+	public void SaveCalibrationFiles()
 	{
-		BinaryFormatter binaryFormatter_ = smethod_4();
-		FileStream fileStream = smethod_5(smethod_1(smethod_0(), "CalFreq.dat"), FileMode.OpenOrCreate);
+		BinaryFormatter binaryFormatter_ = CreateBinaryFormatter();
+		FileStream fileStream = CreateFileStream(Combine2(GetCurrentDirectory(), "CalFreq.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			smethod_6((Stream)fileStream, 0L, SeekOrigin.Begin);
-			smethod_7(binaryFormatter_, (Stream)fileStream, (object)aHObJCevTxesdCNKgZOLKlsmpYtub);
-			smethod_8((Stream)fileStream);
+			Seek2((Stream)fileStream, 0L, SeekOrigin.Begin);
+			Serialize2(binaryFormatter_, (Stream)fileStream, (object)aHObJCevTxesdCNKgZOLKlsmpYtub);
+			Flush2((Stream)fileStream);
 		}
 		finally
 		{
 			if (fileStream != null)
 			{
-				smethod_9((IDisposable)fileStream);
+				DisposeObject((IDisposable)fileStream);
 			}
 		}
-		FileStream fileStream2 = smethod_5(smethod_1(smethod_0(), "CalOpen.dat"), FileMode.OpenOrCreate);
+		FileStream fileStream2 = CreateFileStream(Combine2(GetCurrentDirectory(), "CalOpen.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			smethod_6((Stream)fileStream2, 0L, SeekOrigin.Begin);
-			smethod_7(binaryFormatter_, (Stream)fileStream2, (object)xLkqloKlXSfVEevGmBTovckBBUeyA);
-			smethod_8((Stream)fileStream2);
+			Seek2((Stream)fileStream2, 0L, SeekOrigin.Begin);
+			Serialize2(binaryFormatter_, (Stream)fileStream2, (object)xLkqloKlXSfVEevGmBTovckBBUeyA);
+			Flush2((Stream)fileStream2);
 		}
 		finally
 		{
 			if (fileStream2 != null)
 			{
-				smethod_9((IDisposable)fileStream2);
+				DisposeObject((IDisposable)fileStream2);
 			}
 		}
-		FileStream fileStream3 = smethod_5(smethod_1(smethod_0(), "CalClosed.dat"), FileMode.OpenOrCreate);
+		FileStream fileStream3 = CreateFileStream(Combine2(GetCurrentDirectory(), "CalClosed.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			smethod_6((Stream)fileStream3, 0L, SeekOrigin.Begin);
-			smethod_7(binaryFormatter_, (Stream)fileStream3, (object)QmjenBapJIYwFFNFookEZxgxnJJL);
-			smethod_8((Stream)fileStream3);
+			Seek2((Stream)fileStream3, 0L, SeekOrigin.Begin);
+			Serialize2(binaryFormatter_, (Stream)fileStream3, (object)QmjenBapJIYwFFNFookEZxgxnJJL);
+			Flush2((Stream)fileStream3);
 		}
 		finally
 		{
 			if (fileStream3 != null)
 			{
-				smethod_9((IDisposable)fileStream3);
+				DisposeObject((IDisposable)fileStream3);
 			}
 		}
 		if (WfIxHmJvdcVCcMRJRxxxMysWKWeO != null)
 		{
-			FileStream fileStream4 = smethod_5(smethod_1(smethod_0(), "CalRef.dat"), FileMode.OpenOrCreate);
+			FileStream fileStream4 = CreateFileStream(Combine2(GetCurrentDirectory(), "CalRef.dat"), FileMode.OpenOrCreate);
 			try
 			{
-				smethod_6((Stream)fileStream4, 0L, SeekOrigin.Begin);
-				smethod_7(binaryFormatter_, (Stream)fileStream4, (object)WfIxHmJvdcVCcMRJRxxxMysWKWeO);
-				smethod_8((Stream)fileStream4);
+				Seek2((Stream)fileStream4, 0L, SeekOrigin.Begin);
+				Serialize2(binaryFormatter_, (Stream)fileStream4, (object)WfIxHmJvdcVCcMRJRxxxMysWKWeO);
+				Flush2((Stream)fileStream4);
 			}
 			finally
 			{
 				if (fileStream4 != null)
 				{
-					smethod_9((IDisposable)fileStream4);
+					DisposeObject((IDisposable)fileStream4);
 				}
 			}
 		}
@@ -204,101 +204,101 @@ public class CalibrationData
 		{
 			return;
 		}
-		FileStream fileStream5 = smethod_5(smethod_1(smethod_0(), "CalAmp.dat"), FileMode.OpenOrCreate);
+		FileStream fileStream5 = CreateFileStream(Combine2(GetCurrentDirectory(), "CalAmp.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			smethod_6((Stream)fileStream5, 0L, SeekOrigin.Begin);
-			smethod_7(binaryFormatter_, (Stream)fileStream5, (object)WoyLXwkycuPFPilDiVUjHrYskuFp);
-			smethod_8((Stream)fileStream5);
+			Seek2((Stream)fileStream5, 0L, SeekOrigin.Begin);
+			Serialize2(binaryFormatter_, (Stream)fileStream5, (object)WoyLXwkycuPFPilDiVUjHrYskuFp);
+			Flush2((Stream)fileStream5);
 		}
 		finally
 		{
 			if (fileStream5 != null)
 			{
-				smethod_9((IDisposable)fileStream5);
+				DisposeObject((IDisposable)fileStream5);
 			}
 		}
 	}
 
-	public static CalibrationData xTJMVOTTjOcIeMTIqujFRoQGyJyb()
+	public static CalibrationData LoadCalibrationFiles()
 	{
 		CalibrationData hLhOPDkfoqhifhUcZirFByjLAxZiA2 = new CalibrationData();
 		try
 		{
-			BinaryFormatter binaryFormatter_ = smethod_4();
-			string string_ = smethod_1(smethod_0(), "CalFreq.dat");
-			FileStream fileStream = smethod_5(string_, FileMode.Open);
+			BinaryFormatter binaryFormatter_ = CreateBinaryFormatter();
+			string string_ = Combine2(GetCurrentDirectory(), "CalFreq.dat");
+			FileStream fileStream = CreateFileStream(string_, FileMode.Open);
 			try
 			{
-				smethod_6((Stream)fileStream, 0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.aHObJCevTxesdCNKgZOLKlsmpYtub = (double[])smethod_10(binaryFormatter_, (Stream)fileStream);
+				Seek2((Stream)fileStream, 0L, SeekOrigin.Begin);
+				hLhOPDkfoqhifhUcZirFByjLAxZiA2.aHObJCevTxesdCNKgZOLKlsmpYtub = (double[])Deserialize2(binaryFormatter_, (Stream)fileStream);
 			}
 			finally
 			{
 				if (fileStream != null)
 				{
-					smethod_9((IDisposable)fileStream);
+					DisposeObject((IDisposable)fileStream);
 				}
 			}
-			string_ = smethod_1(smethod_0(), "CalOpen.dat");
-			FileStream fileStream2 = smethod_5(string_, FileMode.Open);
+			string_ = Combine2(GetCurrentDirectory(), "CalOpen.dat");
+			FileStream fileStream2 = CreateFileStream(string_, FileMode.Open);
 			try
 			{
-				smethod_6((Stream)fileStream2, 0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.xLkqloKlXSfVEevGmBTovckBBUeyA = (List<Complex[]>)smethod_10(binaryFormatter_, (Stream)fileStream2);
+				Seek2((Stream)fileStream2, 0L, SeekOrigin.Begin);
+				hLhOPDkfoqhifhUcZirFByjLAxZiA2.xLkqloKlXSfVEevGmBTovckBBUeyA = (List<Complex[]>)Deserialize2(binaryFormatter_, (Stream)fileStream2);
 			}
 			finally
 			{
 				if (fileStream2 != null)
 				{
-					smethod_9((IDisposable)fileStream2);
+					DisposeObject((IDisposable)fileStream2);
 				}
 			}
-			string_ = smethod_1(smethod_0(), "CalClosed.dat");
-			FileStream fileStream3 = smethod_5(string_, FileMode.Open);
+			string_ = Combine2(GetCurrentDirectory(), "CalClosed.dat");
+			FileStream fileStream3 = CreateFileStream(string_, FileMode.Open);
 			try
 			{
-				smethod_6((Stream)fileStream3, 0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.QmjenBapJIYwFFNFookEZxgxnJJL = (List<Complex[]>)smethod_10(binaryFormatter_, (Stream)fileStream3);
+				Seek2((Stream)fileStream3, 0L, SeekOrigin.Begin);
+				hLhOPDkfoqhifhUcZirFByjLAxZiA2.QmjenBapJIYwFFNFookEZxgxnJJL = (List<Complex[]>)Deserialize2(binaryFormatter_, (Stream)fileStream3);
 			}
 			finally
 			{
 				if (fileStream3 != null)
 				{
-					smethod_9((IDisposable)fileStream3);
+					DisposeObject((IDisposable)fileStream3);
 				}
 			}
-			string_ = smethod_1(smethod_0(), "CalRef.dat");
-			if (smethod_2(string_))
+			string_ = Combine2(GetCurrentDirectory(), "CalRef.dat");
+			if (Exists2(string_))
 			{
-				FileStream fileStream4 = smethod_5(string_, FileMode.Open);
+				FileStream fileStream4 = CreateFileStream(string_, FileMode.Open);
 				try
 				{
-					smethod_6((Stream)fileStream4, 0L, SeekOrigin.Begin);
-					hLhOPDkfoqhifhUcZirFByjLAxZiA2.WfIxHmJvdcVCcMRJRxxxMysWKWeO = (List<Complex[]>)smethod_10(binaryFormatter_, (Stream)fileStream4);
+					Seek2((Stream)fileStream4, 0L, SeekOrigin.Begin);
+					hLhOPDkfoqhifhUcZirFByjLAxZiA2.WfIxHmJvdcVCcMRJRxxxMysWKWeO = (List<Complex[]>)Deserialize2(binaryFormatter_, (Stream)fileStream4);
 				}
 				finally
 				{
 					if (fileStream4 != null)
 					{
-						smethod_9((IDisposable)fileStream4);
+						DisposeObject((IDisposable)fileStream4);
 					}
 				}
 			}
-			string_ = smethod_1(smethod_0(), "CalAmp.dat");
-			if (smethod_2(string_))
+			string_ = Combine2(GetCurrentDirectory(), "CalAmp.dat");
+			if (Exists2(string_))
 			{
-				FileStream fileStream5 = smethod_5(string_, FileMode.Open);
+				FileStream fileStream5 = CreateFileStream(string_, FileMode.Open);
 				try
 				{
-					smethod_6((Stream)fileStream5, 0L, SeekOrigin.Begin);
-					hLhOPDkfoqhifhUcZirFByjLAxZiA2.WoyLXwkycuPFPilDiVUjHrYskuFp = (Complex[])smethod_10(binaryFormatter_, (Stream)fileStream5);
+					Seek2((Stream)fileStream5, 0L, SeekOrigin.Begin);
+					hLhOPDkfoqhifhUcZirFByjLAxZiA2.WoyLXwkycuPFPilDiVUjHrYskuFp = (Complex[])Deserialize2(binaryFormatter_, (Stream)fileStream5);
 				}
 				finally
 				{
 					if (fileStream5 != null)
 					{
-						smethod_9((IDisposable)fileStream5);
+						DisposeObject((IDisposable)fileStream5);
 					}
 				}
 			}
@@ -310,7 +310,7 @@ public class CalibrationData
 		}
 	}
 
-	private void LqqAFpPmCvbgPeTnxjztuAvZLoWIb()
+	private void ResetCalibration()
 	{
 		aHObJCevTxesdCNKgZOLKlsmpYtub = null;
 		WoyLXwkycuPFPilDiVUjHrYskuFp = null;
@@ -325,57 +325,57 @@ public class CalibrationData
 		}
 	}
 
-	internal static string smethod_0()
+	internal static string GetCurrentDirectory()
 	{
 		return Environment.CurrentDirectory;
 	}
 
-	internal static string smethod_1(string string_0, string string_1)
+	internal static string Combine2(string string_0, string string_1)
 	{
 		return Path.Combine(string_0, string_1);
 	}
 
-	internal static bool smethod_2(string string_0)
+	internal static bool Exists2(string string_0)
 	{
 		return File.Exists(string_0);
 	}
 
-	internal static void smethod_3(string string_0)
+	internal static void Delete2(string string_0)
 	{
 		File.Delete(string_0);
 	}
 
-	internal static BinaryFormatter smethod_4()
+	internal static BinaryFormatter CreateBinaryFormatter()
 	{
 		return new BinaryFormatter();
 	}
 
-	internal static FileStream smethod_5(string string_0, FileMode fileMode_0)
+	internal static FileStream CreateFileStream(string string_0, FileMode fileMode_0)
 	{
 		return new FileStream(string_0, fileMode_0);
 	}
 
-	internal static long smethod_6(Stream stream_0, long long_0, SeekOrigin seekOrigin_0)
+	internal static long Seek2(Stream stream_0, long long_0, SeekOrigin seekOrigin_0)
 	{
 		return stream_0.Seek(long_0, seekOrigin_0);
 	}
 
-	internal static void smethod_7(BinaryFormatter binaryFormatter_0, Stream stream_0, object object_0)
+	internal static void Serialize2(BinaryFormatter binaryFormatter_0, Stream stream_0, object object_0)
 	{
 		binaryFormatter_0.Serialize(stream_0, object_0);
 	}
 
-	internal static void smethod_8(Stream stream_0)
+	internal static void Flush2(Stream stream_0)
 	{
 		stream_0.Flush();
 	}
 
-	internal static void smethod_9(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static object smethod_10(BinaryFormatter binaryFormatter_0, Stream stream_0)
+	internal static object Deserialize2(BinaryFormatter binaryFormatter_0, Stream stream_0)
 	{
 		return binaryFormatter_0.Deserialize(stream_0);
 	}

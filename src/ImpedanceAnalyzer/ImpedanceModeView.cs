@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -20,11 +20,11 @@ public class ImpedanceModeView : UserControl
 
 		public List<TraceData> arrgjzHYOWhVCSxnziiOBdzBHyQp;
 
-		internal void HzqDAPdPgcaAOedrBeBxHJVHLzfsE()
+		internal void UpdateChartsAndReadouts()
 		{
-			JZUATUErCBxOOgPEFxzXBrotBwuT.yfMBtqObbHvSvUFvyFTmhEHvnqLXA.dRPISlaiEPCcLJNmORtgQVypQXroA(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series.aHObJCevTxesdCNKgZOLKlsmpYtub);
-			JZUATUErCBxOOgPEFxzXBrotBwuT.yfMBtqObbHvSvUFvyFTmhEHvnqLXA.foNuKkDdNNUERIAXmvvqVrAWePYx(arrgjzHYOWhVCSxnziiOBdzBHyQp);
-			JZUATUErCBxOOgPEFxzXBrotBwuT.nlJaTuKOZzrXBtSJBjilwBaGMeumA.OkgXUhaRAjZwAsGLhWxICuwPySlC(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series);
+			JZUATUErCBxOOgPEFxzXBrotBwuT.yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetCursorPosition(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series.aHObJCevTxesdCNKgZOLKlsmpYtub);
+			JZUATUErCBxOOgPEFxzXBrotBwuT.yfMBtqObbHvSvUFvyFTmhEHvnqLXA.UpdateTraces(arrgjzHYOWhVCSxnziiOBdzBHyQp);
+			JZUATUErCBxOOgPEFxzXBrotBwuT.nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series);
 		}
 	}
 
@@ -33,7 +33,7 @@ public class ImpedanceModeView : UserControl
 	{
 		public DataSeries pZHfEDcFDAIqnZpOriDXdwEFVnJT;
 
-		internal bool RBsrLTsblfWdxBTGmUVzZUDhQiyp(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+		internal bool SeriesMatchesSelectedFrequency(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
 			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub == pZHfEDcFDAIqnZpOriDXdwEFVnJT.aHObJCevTxesdCNKgZOLKlsmpYtub;
 		}
@@ -59,42 +59,42 @@ public class ImpedanceModeView : UserControl
 
 		public static Func<DataItem, bool> _003C_003E9__55_0;
 
-		internal bool OufTGqVWkoVutdAQTGzQbRMJOnBRA(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool HasNonNegativeGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0;
 		}
 
-		internal string fTVoMGTXKOqpdJnGHfmAawZqlFXvA(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal string GetItemIdentity(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity;
 		}
 
-		internal bool LgfecAiUnZRwjBohygDCSXqxZflfA(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool IsGroupVisible(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0;
 		}
 
-		internal double xEvgxzWjsoPvmDZEOhfyaXqcZXRF(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal double GetItemValue(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 		}
 
-		internal double SmPQNXLqLnrhqXNDldlyDgVsKOjIb(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+		internal double GetSeriesFrequency(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
 			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub;
 		}
 
-		internal double diGIZmJtMFrMFYJKpHRjajyitJjV(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+		internal double GetSeriesFrequencyForChart(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
 			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub;
 		}
 
-		internal bool eMjNktFCJLwpNdTRdiuoqmDLxQTt(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool IsFrequencyItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "Frequency");
+			return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "Frequency");
 		}
 
-		internal static bool smethod_0(string string_0, string string_1)
+		internal static bool StringEquals(string string_0, string string_1)
 		{
 			return string_0 == string_1;
 		}
@@ -242,62 +242,62 @@ public class ImpedanceModeView : UserControl
 
 	public ImpedanceModeView()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 		for (int i = 0; i < 8; i++)
 		{
 			dAVcXdFlyCNUZzjIEMmUXCZIrQpNA.Add(new List<DataSeries>());
 			abOOpDsRkYbESyfjTFNDBsuqktycb.Add(string.Empty);
 		}
-		smethod_0((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom + 22);
-		nlJaTuKOZzrXBtSJBjilwBaGMeumA.xKdhBQksyhaVvWMOblXSADANePah += vIPEkTeUssSbAcrCfzsxKWWimjPN;
-		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.ExSdRBDLEJksicwMLGkxUFCsFtaVA += RcAlhOYWWvhSYZMKQDfQohXdROrV;
+		SetWidth((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom + 22);
+		nlJaTuKOZzrXBtSJBjilwBaGMeumA.xKdhBQksyhaVvWMOblXSADANePah += OnOptionsChanged;
+		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.ExSdRBDLEJksicwMLGkxUFCsFtaVA += OnMeasurementProgress;
 		NlNlSSBBdJttYZoTFVrxNuQYWrxe = new List<TraceData>();
-		kAKGWvJoaHCOOGbSJpBSvHWqUNZt();
-		smethod_1(sVspHOAuCABbEGFflszjpoWtfKsG, AppSettings.Main.UsePhaseCompensation);
-		smethod_1(phfmCijpnphVnfOPhMaxgKAyUAkt, AppSettings.Main.UseCalibration);
+		PopulateAmplitudeOptions();
+		SetChecked(sVspHOAuCABbEGFflszjpoWtfKsG, AppSettings.Main.UsePhaseCompensation);
+		SetChecked(phfmCijpnphVnfOPhMaxgKAyUAkt, AppSettings.Main.UseCalibration);
 		TrCrvDfsVaRpGDgBgbJKdRmTioLm.Text = AppSettings.Main.Shunt1Limit.ToString("0.0");
 		cRIboupUpvJfsdGBHlcLTGzacqAi.Text = AppSettings.Main.Shunt2Limit.ToString("0.0");
-		XQTuiEMcFfKbWulGPigyTYFhUpVP.TextChanged += PUhACBhfKohKXeLHhibXoMdaFgJqc;
-		mybxqrthEpuDxoxwpCxnjDlNiOvaA.TextChanged += PUhACBhfKohKXeLHhibXoMdaFgJqc;
-		goMATErYXbdddcdsFeeGMmnCnKwt.TextChanged += lPozFaoRxfCFpXpqKmAzxKgtEHnl;
-		qnibluFNNRwUSJJqwuKhznBpEpSe.TextChanged += lPozFaoRxfCFpXpqKmAzxKgtEHnl;
-		MNjAbwSDHwwAGfXcUlcvdXKStlmj.TextChanged += tnxyZBHtKWuCOnaBfEnbdwBVSKjw;
-		jUMXOsDgTqSmHrOCPQrBrwxALwoN.SelectedIndexChanged += GDzexWOwCrerrnWZumiVVPATKPHL;
-		riSaBalyaIUNLRNniNbfKbUzKPYo.TextChanged += uYFoXanjTBiTCITFMMLSxVKRfMdh;
+		XQTuiEMcFfKbWulGPigyTYFhUpVP.TextChanged += OnFrequencyInputChanged;
+		mybxqrthEpuDxoxwpCxnjDlNiOvaA.TextChanged += OnFrequencyInputChanged;
+		goMATErYXbdddcdsFeeGMmnCnKwt.TextChanged += OnFrequencyTextChanged;
+		qnibluFNNRwUSJJqwuKhznBpEpSe.TextChanged += OnFrequencyTextChanged;
+		MNjAbwSDHwwAGfXcUlcvdXKStlmj.TextChanged += OnSamplesChanged;
+		jUMXOsDgTqSmHrOCPQrBrwxALwoN.SelectedIndexChanged += OnSpeedChanged;
+		riSaBalyaIUNLRNniNbfKbUzKPYo.TextChanged += OnDescriptionTextChanged;
 		foreach (ThemedCheckBox item in YAbPGcKMEtwkqdNqnAMJiYZIvIjP)
 		{
-			item.CheckStateChanged += fnfmwsmLifrcXZcXBzkavpwJFBzh;
+			item.CheckStateChanged += OnMemoryCheckBoxChanged;
 		}
 	}
 
-	private void uYFoXanjTBiTCITFMMLSxVKRfMdh(object sender, EventArgs e)
+	private void OnDescriptionTextChanged(object sender, EventArgs e)
 	{
-		abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA] = smethod_2((Control)riSaBalyaIUNLRNniNbfKbUzKPYo);
+		abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA] = GetText((Control)riSaBalyaIUNLRNniNbfKbUzKPYo);
 	}
 
-	private void fnfmwsmLifrcXZcXBzkavpwJFBzh(object sender, EventArgs e)
+	private void OnMemoryCheckBoxChanged(object sender, EventArgs e)
 	{
 		if (!(sender is ThemedCheckBox xBRIXtIPckPCCLPHrkMwwYmkAUC))
 		{
 			return;
 		}
-		if (smethod_3((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC) != CheckState.Checked || bRsqtWJQZcdJexKDAfLcICzyEYtHA == xBRIXtIPckPCCLPHrkMwwYmkAUC.Index)
+		if (GetCheckState((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC) != CheckState.Checked || bRsqtWJQZcdJexKDAfLcICzyEYtHA == xBRIXtIPckPCCLPHrkMwwYmkAUC.Index)
 		{
-			if (smethod_3((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC) == CheckState.Indeterminate && dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[xBRIXtIPckPCCLPHrkMwwYmkAUC.Index].Count == 0)
+			if (GetCheckState((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC) == CheckState.Indeterminate && dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[xBRIXtIPckPCCLPHrkMwwYmkAUC.Index].Count == 0)
 			{
-				smethod_4((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC, CheckState.Checked);
+				SetCheckState((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC, CheckState.Checked);
 				return;
 			}
 		}
 		else
 		{
-			smethod_4((CheckBox)YAbPGcKMEtwkqdNqnAMJiYZIvIjP.Where((ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0) => xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == bRsqtWJQZcdJexKDAfLcICzyEYtHA).Single(), CheckState.Unchecked);
+			SetCheckState((CheckBox)YAbPGcKMEtwkqdNqnAMJiYZIvIjP.Where((ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0) => xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == bRsqtWJQZcdJexKDAfLcICzyEYtHA).Single(), CheckState.Unchecked);
 			bRsqtWJQZcdJexKDAfLcICzyEYtHA = xBRIXtIPckPCCLPHrkMwwYmkAUC.Index;
 		}
 		bool flag = false;
 		foreach (ThemedCheckBox item in YAbPGcKMEtwkqdNqnAMJiYZIvIjP)
 		{
-			if (smethod_3((CheckBox)item) == CheckState.Checked)
+			if (GetCheckState((CheckBox)item) == CheckState.Checked)
 			{
 				flag = true;
 				break;
@@ -305,64 +305,64 @@ public class ImpedanceModeView : UserControl
 		}
 		if (!flag)
 		{
-			smethod_4((CheckBox)YAbPGcKMEtwkqdNqnAMJiYZIvIjP.Where((ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0) => xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == bRsqtWJQZcdJexKDAfLcICzyEYtHA).Single(), CheckState.Checked);
+			SetCheckState((CheckBox)YAbPGcKMEtwkqdNqnAMJiYZIvIjP.Where((ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0) => xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == bRsqtWJQZcdJexKDAfLcICzyEYtHA).Single(), CheckState.Checked);
 		}
 		foreach (ThemedCheckBox item2 in YAbPGcKMEtwkqdNqnAMJiYZIvIjP)
 		{
-			switch (smethod_3((CheckBox)item2))
+			switch (GetCheckState((CheckBox)item2))
 			{
 			case CheckState.Unchecked:
 				if (dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[item2.Index].Count != 0)
 				{
-					smethod_5(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Hidden results");
+					SetToolTip2(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Hidden results");
 				}
 				else
 				{
-					smethod_5(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Empty memory");
+					SetToolTip2(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Empty memory");
 				}
 				break;
 			case CheckState.Checked:
-				smethod_5(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Active memory");
+				SetToolTip2(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Active memory");
 				break;
 			case CheckState.Indeterminate:
-				smethod_5(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Display for comparison");
+				SetToolTip2(bRLiDAWppDTvGKNmUDTBoRPYgqxJ, (Control)item2, "Display for comparison");
 				break;
 			}
 		}
-		foNuKkDdNNUERIAXmvvqVrAWePYx();
+		UpdateTraces();
 	}
 
 	internal void AttachDevice(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0)
 	{
 		xrjKLQQuBftEdGWZGIAiDpnOidABA = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceConnected += tXdfMDciFvJZqCPuJIaHeUqCILON;
-		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceError += jwDwFlvdaXMDYvbwCxclcXxeEgOF;
-		xIFNvUamwvpWPwYqHqcfSqKUoHob.OkgXUhaRAjZwAsGLhWxICuwPySlC(xrjKLQQuBftEdGWZGIAiDpnOidABA);
+		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceConnected += OnDeviceConnected;
+		xrjKLQQuBftEdGWZGIAiDpnOidABA.DeviceError += OnDeviceError;
+		xIFNvUamwvpWPwYqHqcfSqKUoHob.UpdateView(xrjKLQQuBftEdGWZGIAiDpnOidABA);
 		if (!xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
 		{
-			smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
-			smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
-			smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
+			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
+			SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
+			SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
 		}
 	}
 
-	private void jwDwFlvdaXMDYvbwCxclcXxeEgOF(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
+	private void OnDeviceError(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
 	{
-		smethod_7((Control)this, (Delegate)(Action)delegate
+		Invoke2((Control)this, (Delegate)(Action)delegate
 		{
-			smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
-			smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
-			smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
+			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
+			SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
+			SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
 		});
 	}
 
-	private void tXdfMDciFvJZqCPuJIaHeUqCILON(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
+	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
 	{
-		smethod_7((Control)this, (Delegate)(Action)delegate
+		Invoke2((Control)this, (Delegate)(Action)delegate
 		{
-			smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-			smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-			smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+			SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+			SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
 		});
 	}
 
@@ -374,35 +374,35 @@ public class ImpedanceModeView : UserControl
 		}
 	}
 
-	private void GDzexWOwCrerrnWZumiVVPATKPHL(object sender, EventArgs e)
+	private void OnSpeedChanged(object sender, EventArgs e)
 	{
-		AppSettings.Main.Speed = (int)ykpDcqZOFcgKHgNDYMowObyTxHPF();
+		AppSettings.Main.Speed = (int)GetSelectedSpeed();
 		AppSettings.SaveToConfig();
 	}
 
-	private void tnxyZBHtKWuCOnaBfEnbdwBVSKjw(object sender, EventArgs e)
+	private void OnSamplesChanged(object sender, EventArgs e)
 	{
-		AppSettings.Main.Samples = UrqBdTdmORIBcClMGGUgVuPnCrtcB();
+		AppSettings.Main.Samples = GetSamplesInput();
 		AppSettings.SaveToConfig();
 	}
 
-	private void vIPEkTeUssSbAcrCfzsxKWWimjPN(object sender, EventArgs e)
+	private void OnOptionsChanged(object sender, EventArgs e)
 	{
 		AppSettings.SaveToConfig();
-		foNuKkDdNNUERIAXmvvqVrAWePYx();
+		UpdateTraces();
 	}
 
-	private List<TraceData> bBnpBUGQyehemoaKEugpVdopatpP()
+	private List<TraceData> BuildComparisonTraces()
 	{
 		double num = 1.2;
 		List<TraceData> list = new List<TraceData>();
 		foreach (ThemedCheckBox item in YAbPGcKMEtwkqdNqnAMJiYZIvIjP)
 		{
-			if (smethod_3((CheckBox)item) != CheckState.Indeterminate)
+			if (GetCheckState((CheckBox)item) != CheckState.Indeterminate)
 			{
 				continue;
 			}
-			List<TraceData> list2 = nlJaTuKOZzrXBtSJBjilwBaGMeumA.CHESIeLrhMBhUMMsAwVsliMeGPlK();
+			List<TraceData> list2 = nlJaTuKOZzrXBtSJBjilwBaGMeumA.GetEnabledTraceDataList();
 			foreach (TraceData item2 in list2)
 			{
 				byte red = (byte)(((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.R * num > 255.0) ? 255.0 : ((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.R * num));
@@ -415,7 +415,7 @@ public class ImpedanceModeView : UserControl
 				item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe = Color.FromArgb(red, green, blue);
 				foreach (DataSeries item3 in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[item.Index])
 				{
-					item2.xDfcAQWXXUdNbTlITDhkjYkimPZh(item3);
+					item2.AddDataPoint(item3);
 				}
 			}
 			list.AddRange(list2);
@@ -423,95 +423,95 @@ public class ImpedanceModeView : UserControl
 		return list;
 	}
 
-	private void foNuKkDdNNUERIAXmvvqVrAWePYx()
+	private void UpdateTraces()
 	{
 		NlNlSSBBdJttYZoTFVrxNuQYWrxe.Clear();
-		NlNlSSBBdJttYZoTFVrxNuQYWrxe.AddRange(bBnpBUGQyehemoaKEugpVdopatpP());
-		List<TraceData> list = nlJaTuKOZzrXBtSJBjilwBaGMeumA.CHESIeLrhMBhUMMsAwVsliMeGPlK();
+		NlNlSSBBdJttYZoTFVrxNuQYWrxe.AddRange(BuildComparisonTraces());
+		List<TraceData> list = nlJaTuKOZzrXBtSJBjilwBaGMeumA.GetEnabledTraceDataList();
 		foreach (TraceData item in list)
 		{
 			foreach (DataSeries item2 in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA])
 			{
-				item.xDfcAQWXXUdNbTlITDhkjYkimPZh(item2);
+				item.AddDataPoint(item2);
 			}
 		}
 		NlNlSSBBdJttYZoTFVrxNuQYWrxe.AddRange(list);
-		smethod_8((Control)riSaBalyaIUNLRNniNbfKbUzKPYo, abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA]);
-		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.foNuKkDdNNUERIAXmvvqVrAWePYx(NlNlSSBBdJttYZoTFVrxNuQYWrxe);
+		SetText((Control)riSaBalyaIUNLRNniNbfKbUzKPYo, abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA]);
+		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.UpdateTraces(NlNlSSBBdJttYZoTFVrxNuQYWrxe);
 	}
 
-	private void lPozFaoRxfCFpXpqKmAzxKgtEHnl(object sender, EventArgs e)
+	private void OnFrequencyTextChanged(object sender, EventArgs e)
 	{
-		smethod_9(hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: true);
+		SetChecked2(hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: true);
 	}
 
-	private void PUhACBhfKohKXeLHhibXoMdaFgJqc(object sender, EventArgs e)
+	private void OnFrequencyInputChanged(object sender, EventArgs e)
 	{
 		double double_ = 0.0;
-		if (wUJXHllLZSBAWVOzrheTvkbbXYUQ(out double_))
+		if (TryGetStartFrequency(out double_))
 		{
 			AppSettings.Main.StartFrequency = double_;
 		}
-		if (jGyKyTXTDpnciHGelmoSNafLJQVP(out double_))
+		if (TryGetStopFrequency(out double_))
 		{
 			AppSettings.Main.StopFrequency = double_;
 		}
 		AppSettings.SaveToConfig();
-		smethod_9(TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: true);
+		SetChecked2(TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: true);
 	}
 
-	private void kAKGWvJoaHCOOGbSJpBSvHWqUNZt()
+	private void PopulateAmplitudeOptions()
 	{
-		smethod_11(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("10 mVpp", 0.005));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("20 mVpp", 0.01));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("50 mVpp", 0.025));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("100 mVpp", 0.05));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("200 mVpp", 0.1));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("500 mVpp", 0.25));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("1 Vpp", 0.5));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("2 Vpp", 1.0));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("2.5 Vpp", 1.25));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("3 Vpp", 1.5));
-		smethod_12(smethod_10(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("4 Vpp", 2.0));
-		smethod_13((ListControl)gIfeRigCWImUrMWLYVdfgwvSQeGkA, AppSettings.Main.MaxAmplitudeIndex);
-		smethod_11(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj));
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)10);
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)20);
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)50);
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)100);
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)200);
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)300);
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)500);
-		smethod_12(smethod_10(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)1000);
-		smethod_13((ListControl)MNjAbwSDHwwAGfXcUlcvdXKStlmj, 4);
-		smethod_11(smethod_10(XQTuiEMcFfKbWulGPigyTYFhUpVP));
-		ComboBox.ObjectCollection objectCollection_ = smethod_10(XQTuiEMcFfKbWulGPigyTYFhUpVP);
-		object[] object_ = UnitFormatter.HoQuAXikgCorsrLYIxiLcSvMwAwL();
-		smethod_14(objectCollection_, object_);
-		smethod_13((ListControl)XQTuiEMcFfKbWulGPigyTYFhUpVP, 6);
-		smethod_11(smethod_10(mybxqrthEpuDxoxwpCxnjDlNiOvaA));
-		ComboBox.ObjectCollection objectCollection_2 = smethod_10(mybxqrthEpuDxoxwpCxnjDlNiOvaA);
-		object_ = UnitFormatter.HoQuAXikgCorsrLYIxiLcSvMwAwL();
-		smethod_14(objectCollection_2, object_);
-		smethod_13((ListControl)mybxqrthEpuDxoxwpCxnjDlNiOvaA, 20);
-		smethod_11(smethod_10(qnibluFNNRwUSJJqwuKhznBpEpSe));
-		ComboBox.ObjectCollection objectCollection_3 = smethod_10(qnibluFNNRwUSJJqwuKhznBpEpSe);
-		object_ = UnitFormatter.HoQuAXikgCorsrLYIxiLcSvMwAwL();
-		smethod_14(objectCollection_3, object_);
-		smethod_13((ListControl)qnibluFNNRwUSJJqwuKhznBpEpSe, 15);
-		smethod_11(smethod_10(goMATErYXbdddcdsFeeGMmnCnKwt));
-		ComboBox.ObjectCollection objectCollection_4 = smethod_10(goMATErYXbdddcdsFeeGMmnCnKwt);
-		object_ = UnitFormatter.HoQuAXikgCorsrLYIxiLcSvMwAwL();
-		smethod_14(objectCollection_4, object_);
-		smethod_13((ListControl)goMATErYXbdddcdsFeeGMmnCnKwt, 15);
-		smethod_8((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(AppSettings.Main.StartFrequency, 3, 0, bool_0: true, "Hz", bool_1: true));
-		smethod_8((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(AppSettings.Main.StopFrequency, 3, 0, bool_0: true, "Hz", bool_1: true));
+		Clear2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("10 mVpp", 0.005));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("20 mVpp", 0.01));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("50 mVpp", 0.025));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("100 mVpp", 0.05));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("200 mVpp", 0.1));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("500 mVpp", 0.25));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("1 Vpp", 0.5));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("2 Vpp", 1.0));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("2.5 Vpp", 1.25));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("3 Vpp", 1.5));
+		Add2(GetItems(gIfeRigCWImUrMWLYVdfgwvSQeGkA), (object)new UnitOption("4 Vpp", 2.0));
+		SetSelectedIndex((ListControl)gIfeRigCWImUrMWLYVdfgwvSQeGkA, AppSettings.Main.MaxAmplitudeIndex);
+		Clear2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj));
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)10);
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)20);
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)50);
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)100);
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)200);
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)300);
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)500);
+		Add2(GetItems(MNjAbwSDHwwAGfXcUlcvdXKStlmj), (object)1000);
+		SetSelectedIndex((ListControl)MNjAbwSDHwwAGfXcUlcvdXKStlmj, 4);
+		Clear2(GetItems(XQTuiEMcFfKbWulGPigyTYFhUpVP));
+		ComboBox.ObjectCollection objectCollection_ = GetItems(XQTuiEMcFfKbWulGPigyTYFhUpVP);
+		object[] object_ = UnitFormatter.GetFrequencyUnits();
+		AddRange2(objectCollection_, object_);
+		SetSelectedIndex((ListControl)XQTuiEMcFfKbWulGPigyTYFhUpVP, 6);
+		Clear2(GetItems(mybxqrthEpuDxoxwpCxnjDlNiOvaA));
+		ComboBox.ObjectCollection objectCollection_2 = GetItems(mybxqrthEpuDxoxwpCxnjDlNiOvaA);
+		object_ = UnitFormatter.GetFrequencyUnits();
+		AddRange2(objectCollection_2, object_);
+		SetSelectedIndex((ListControl)mybxqrthEpuDxoxwpCxnjDlNiOvaA, 20);
+		Clear2(GetItems(qnibluFNNRwUSJJqwuKhznBpEpSe));
+		ComboBox.ObjectCollection objectCollection_3 = GetItems(qnibluFNNRwUSJJqwuKhznBpEpSe);
+		object_ = UnitFormatter.GetFrequencyUnits();
+		AddRange2(objectCollection_3, object_);
+		SetSelectedIndex((ListControl)qnibluFNNRwUSJJqwuKhznBpEpSe, 15);
+		Clear2(GetItems(goMATErYXbdddcdsFeeGMmnCnKwt));
+		ComboBox.ObjectCollection objectCollection_4 = GetItems(goMATErYXbdddcdsFeeGMmnCnKwt);
+		object_ = UnitFormatter.GetFrequencyUnits();
+		AddRange2(objectCollection_4, object_);
+		SetSelectedIndex((ListControl)goMATErYXbdddcdsFeeGMmnCnKwt, 15);
+		SetText((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, UnitFormatter.FormatValue(AppSettings.Main.StartFrequency, 3, 0, bool_0: true, "Hz", bool_1: true));
+		SetText((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, UnitFormatter.FormatValue(AppSettings.Main.StopFrequency, 3, 0, bool_0: true, "Hz", bool_1: true));
 		MNjAbwSDHwwAGfXcUlcvdXKStlmj.Text = AppSettings.Main.Samples.ToString();
 		jUMXOsDgTqSmHrOCPQrBrwxALwoN.SelectedIndex = AppSettings.Main.Speed;
 	}
 
-	private void RcAlhOYWWvhSYZMKQDfQohXdROrV(object object_0, MeasurementProgressEventArgs njISvSQjmYOmlLRjOwzCxzBAbNcy_0)
+	private void OnMeasurementProgress(object object_0, MeasurementProgressEventArgs njISvSQjmYOmlLRjOwzCxzBAbNcy_0)
 	{
 		if ((znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg) || dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA] == null)
 		{
@@ -521,12 +521,12 @@ public class ImpedanceModeView : UserControl
 		bool bool_ = false;
 		try
 		{
-			smethod_15((object)object_1, ref bool_);
+			Enter2((object)object_1, ref bool_);
 			for (int i = 1; i < dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Count; i++)
 			{
 				if (dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i - 1].GioAdmJAeFCNAotEhreuklqzFFTk[0].aHObJCevTxesdCNKgZOLKlsmpYtub <= njISvSQjmYOmlLRjOwzCxzBAbNcy_0.aHObJCevTxesdCNKgZOLKlsmpYtub && !(dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i].GioAdmJAeFCNAotEhreuklqzFFTk[0].aHObJCevTxesdCNKgZOLKlsmpYtub < njISvSQjmYOmlLRjOwzCxzBAbNcy_0.aHObJCevTxesdCNKgZOLKlsmpYtub))
 				{
-					nlJaTuKOZzrXBtSJBjilwBaGMeumA.OkgXUhaRAjZwAsGLhWxICuwPySlC(dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i]);
+					nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i]);
 					break;
 				}
 			}
@@ -535,14 +535,14 @@ public class ImpedanceModeView : UserControl
 		{
 			if (bool_)
 			{
-				smethod_16((object)object_1);
+				Exit2((object)object_1);
 			}
 		}
 	}
 
-	private SweepMeasurementWorker.hSODxIsDeZerEKXyJkQkTUJRBTsT ykpDcqZOFcgKHgNDYMowObyTxHPF()
+	private SweepMeasurementWorker.hSODxIsDeZerEKXyJkQkTUJRBTsT GetSelectedSpeed()
 	{
-		return smethod_17((ListControl)jUMXOsDgTqSmHrOCPQrBrwxALwoN) switch
+		return GetSelectedIndex((ListControl)jUMXOsDgTqSmHrOCPQrBrwxALwoN) switch
 		{
 			0 => SweepMeasurementWorker.hSODxIsDeZerEKXyJkQkTUJRBTsT.Low, 
 			1 => SweepMeasurementWorker.hSODxIsDeZerEKXyJkQkTUJRBTsT.Medium, 
@@ -551,33 +551,33 @@ public class ImpedanceModeView : UserControl
 		};
 	}
 
-	private double LMwLMfkUOpeNjvGfGbSFOTbFhiCCA()
+	private double GetSelectedAmplitude()
 	{
-		return ((UnitOption)smethod_18(gIfeRigCWImUrMWLYVdfgwvSQeGkA)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+		return ((UnitOption)GetSelectedItem(gIfeRigCWImUrMWLYVdfgwvSQeGkA)).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 	}
 
-	private int UrqBdTdmORIBcClMGGUgVuPnCrtcB()
+	private int GetSamplesInput()
 	{
-		return int.Parse(smethod_2((Control)MNjAbwSDHwwAGfXcUlcvdXKStlmj));
+		return int.Parse(GetText((Control)MNjAbwSDHwwAGfXcUlcvdXKStlmj));
 	}
 
-	private bool wUJXHllLZSBAWVOzrheTvkbbXYUQ(out double double_0)
+	private bool TryGetStartFrequency(out double double_0)
 	{
 		double_0 = 0.0;
-		if (smethod_19(TRUojkFNrEeNYIxlBFQWcqtWIPdCb))
+		if (GetChecked(TRUojkFNrEeNYIxlBFQWcqtWIPdCb))
 		{
-			if (!UnitFormatter.SSUBwFdISHXwydOpwFZwBXhxNTTL(smethod_2((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP), out double_0))
+			if (!UnitFormatter.TryParseFrequency(GetText((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP), out double_0))
 			{
 				return false;
 			}
 		}
 		else
 		{
-			if (!UnitFormatter.SSUBwFdISHXwydOpwFZwBXhxNTTL(smethod_2((Control)qnibluFNNRwUSJJqwuKhznBpEpSe), out var double_1))
+			if (!UnitFormatter.TryParseFrequency(GetText((Control)qnibluFNNRwUSJJqwuKhznBpEpSe), out var double_1))
 			{
 				return false;
 			}
-			if (!UnitFormatter.SSUBwFdISHXwydOpwFZwBXhxNTTL(smethod_2((Control)goMATErYXbdddcdsFeeGMmnCnKwt), out var double_2))
+			if (!UnitFormatter.TryParseFrequency(GetText((Control)goMATErYXbdddcdsFeeGMmnCnKwt), out var double_2))
 			{
 				return false;
 			}
@@ -586,23 +586,23 @@ public class ImpedanceModeView : UserControl
 		return true;
 	}
 
-	private bool jGyKyTXTDpnciHGelmoSNafLJQVP(out double double_0)
+	private bool TryGetStopFrequency(out double double_0)
 	{
 		double_0 = 0.0;
-		if (smethod_19(TRUojkFNrEeNYIxlBFQWcqtWIPdCb))
+		if (GetChecked(TRUojkFNrEeNYIxlBFQWcqtWIPdCb))
 		{
-			if (!UnitFormatter.SSUBwFdISHXwydOpwFZwBXhxNTTL(smethod_2((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA), out double_0))
+			if (!UnitFormatter.TryParseFrequency(GetText((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA), out double_0))
 			{
 				return false;
 			}
 		}
 		else
 		{
-			if (!UnitFormatter.SSUBwFdISHXwydOpwFZwBXhxNTTL(smethod_2((Control)qnibluFNNRwUSJJqwuKhznBpEpSe), out var double_1))
+			if (!UnitFormatter.TryParseFrequency(GetText((Control)qnibluFNNRwUSJJqwuKhznBpEpSe), out var double_1))
 			{
 				return false;
 			}
-			if (!UnitFormatter.SSUBwFdISHXwydOpwFZwBXhxNTTL(smethod_2((Control)goMATErYXbdddcdsFeeGMmnCnKwt), out var double_2))
+			if (!UnitFormatter.TryParseFrequency(GetText((Control)goMATErYXbdddcdsFeeGMmnCnKwt), out var double_2))
 			{
 				return false;
 			}
@@ -611,7 +611,7 @@ public class ImpedanceModeView : UserControl
 		return true;
 	}
 
-	private void XsltxoYIJKHgYjnHhlztRkpvBojT(object sender, EventArgs e)
+	private void OnStartStopClick(object sender, EventArgs e)
 	{
 		if (znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg)
 		{
@@ -621,109 +621,109 @@ public class ImpedanceModeView : UserControl
 			}
 			return;
 		}
-		bool bool_ = smethod_20(phfmCijpnphVnfOPhMaxgKAyUAkt);
-		if (!pqYaiJYoyqzJrZqozhUINlFflBKu(bool_, bool_1: false, bool_2: false))
+		bool bool_ = GetChecked2(phfmCijpnphVnfOPhMaxgKAyUAkt);
+		if (!ValidateAndApplyFrequencyInputs(bool_, bool_1: false, bool_2: false))
 		{
-			smethod_21("Invalid frequency settings", "Impedance Analyzer");
+			Show2("Invalid frequency settings", "Impedance Analyzer");
 			return;
 		}
-		smethod_8((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Stop");
-		smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
-		smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
+		SetText((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Stop");
+		SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
+		SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
 	}
 
-	private void ZxmeOKSnIZAwjcGUivZGLLasgYsgb()
+	private void DisableControlsDuringMeasurement()
 	{
-		smethod_6((Control)TrCrvDfsVaRpGDgBgbJKdRmTioLm, bool_0: false);
-		smethod_6((Control)cRIboupUpvJfsdGBHlcLTGzacqAi, bool_0: false);
-		smethod_6((Control)qnibluFNNRwUSJJqwuKhznBpEpSe, bool_0: false);
-		smethod_6((Control)MNjAbwSDHwwAGfXcUlcvdXKStlmj, bool_0: false);
-		smethod_6((Control)goMATErYXbdddcdsFeeGMmnCnKwt, bool_0: false);
-		smethod_6((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, bool_0: false);
-		smethod_6((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, bool_0: false);
-		smethod_6((Control)phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: false);
-		smethod_6((Control)hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: false);
-		smethod_6((Control)TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: false);
-		smethod_6((Control)sVspHOAuCABbEGFflszjpoWtfKsG, bool_0: false);
-		smethod_6((Control)jUMXOsDgTqSmHrOCPQrBrwxALwoN, bool_0: false);
-		smethod_6((Control)msysgNkPEmzvpcfSupPgdPKJCxjhA, bool_0: false);
-		smethod_6((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, bool_0: false);
-		smethod_6((Control)caFKQgEijIfiSJDwaWZIbsYeHHAe, bool_0: false);
+		SetEnabled((Control)TrCrvDfsVaRpGDgBgbJKdRmTioLm, bool_0: false);
+		SetEnabled((Control)cRIboupUpvJfsdGBHlcLTGzacqAi, bool_0: false);
+		SetEnabled((Control)qnibluFNNRwUSJJqwuKhznBpEpSe, bool_0: false);
+		SetEnabled((Control)MNjAbwSDHwwAGfXcUlcvdXKStlmj, bool_0: false);
+		SetEnabled((Control)goMATErYXbdddcdsFeeGMmnCnKwt, bool_0: false);
+		SetEnabled((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, bool_0: false);
+		SetEnabled((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, bool_0: false);
+		SetEnabled((Control)phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: false);
+		SetEnabled((Control)hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: false);
+		SetEnabled((Control)TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: false);
+		SetEnabled((Control)sVspHOAuCABbEGFflszjpoWtfKsG, bool_0: false);
+		SetEnabled((Control)jUMXOsDgTqSmHrOCPQrBrwxALwoN, bool_0: false);
+		SetEnabled((Control)msysgNkPEmzvpcfSupPgdPKJCxjhA, bool_0: false);
+		SetEnabled((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, bool_0: false);
+		SetEnabled((Control)caFKQgEijIfiSJDwaWZIbsYeHHAe, bool_0: false);
 		foreach (ThemedCheckBox item in YAbPGcKMEtwkqdNqnAMJiYZIvIjP)
 		{
-			smethod_6((Control)item, bool_0: false);
+			SetEnabled((Control)item, bool_0: false);
 		}
 	}
 
-	private void GsnFIIdBsmiJrWPtSEWafwNuTJvl()
+	private void EnableControls()
 	{
-		smethod_6((Control)TrCrvDfsVaRpGDgBgbJKdRmTioLm, bool_0: true);
-		smethod_6((Control)cRIboupUpvJfsdGBHlcLTGzacqAi, bool_0: true);
-		smethod_6((Control)qnibluFNNRwUSJJqwuKhznBpEpSe, bool_0: true);
-		smethod_6((Control)MNjAbwSDHwwAGfXcUlcvdXKStlmj, bool_0: true);
-		smethod_6((Control)goMATErYXbdddcdsFeeGMmnCnKwt, bool_0: true);
-		smethod_6((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, bool_0: true);
-		smethod_6((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, bool_0: true);
-		smethod_6((Control)phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: true);
-		smethod_6((Control)hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: true);
-		smethod_6((Control)TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: true);
-		smethod_6((Control)sVspHOAuCABbEGFflszjpoWtfKsG, bool_0: true);
-		smethod_6((Control)jUMXOsDgTqSmHrOCPQrBrwxALwoN, bool_0: true);
-		smethod_6((Control)msysgNkPEmzvpcfSupPgdPKJCxjhA, bool_0: true);
-		smethod_6((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, bool_0: true);
-		smethod_6((Control)caFKQgEijIfiSJDwaWZIbsYeHHAe, bool_0: true);
+		SetEnabled((Control)TrCrvDfsVaRpGDgBgbJKdRmTioLm, bool_0: true);
+		SetEnabled((Control)cRIboupUpvJfsdGBHlcLTGzacqAi, bool_0: true);
+		SetEnabled((Control)qnibluFNNRwUSJJqwuKhznBpEpSe, bool_0: true);
+		SetEnabled((Control)MNjAbwSDHwwAGfXcUlcvdXKStlmj, bool_0: true);
+		SetEnabled((Control)goMATErYXbdddcdsFeeGMmnCnKwt, bool_0: true);
+		SetEnabled((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, bool_0: true);
+		SetEnabled((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, bool_0: true);
+		SetEnabled((Control)phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: true);
+		SetEnabled((Control)hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: true);
+		SetEnabled((Control)TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: true);
+		SetEnabled((Control)sVspHOAuCABbEGFflszjpoWtfKsG, bool_0: true);
+		SetEnabled((Control)jUMXOsDgTqSmHrOCPQrBrwxALwoN, bool_0: true);
+		SetEnabled((Control)msysgNkPEmzvpcfSupPgdPKJCxjhA, bool_0: true);
+		SetEnabled((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, bool_0: true);
+		SetEnabled((Control)caFKQgEijIfiSJDwaWZIbsYeHHAe, bool_0: true);
 		foreach (ThemedCheckBox item in YAbPGcKMEtwkqdNqnAMJiYZIvIjP)
 		{
-			smethod_6((Control)item, bool_0: true);
+			SetEnabled((Control)item, bool_0: true);
 		}
 	}
 
-	private bool pqYaiJYoyqzJrZqozhUINlFflBKu(bool bool_0, bool bool_1, bool bool_2)
+	private bool ValidateAndApplyFrequencyInputs(bool bool_0, bool bool_1, bool bool_2)
 	{
 		bool flag = true;
-		int num = UrqBdTdmORIBcClMGGUgVuPnCrtcB();
-		double double_ = LMwLMfkUOpeNjvGfGbSFOTbFhiCCA();
-		if (!wUJXHllLZSBAWVOzrheTvkbbXYUQ(out var double_2))
+		int num = GetSamplesInput();
+		double double_ = GetSelectedAmplitude();
+		if (!TryGetStartFrequency(out var double_2))
 		{
 			flag = false;
 		}
-		if (!jGyKyTXTDpnciHGelmoSNafLJQVP(out var double_3))
+		if (!TryGetStopFrequency(out var double_3))
 		{
 			flag = false;
 		}
 		if (flag && !(double_2 >= double_3 || double_2 < 1.0 || double_3 > 20000000.0))
 		{
-			if (smethod_19(TRUojkFNrEeNYIxlBFQWcqtWIPdCb))
+			if (GetChecked(TRUojkFNrEeNYIxlBFQWcqtWIPdCb))
 			{
-				smethod_8((Control)qnibluFNNRwUSJJqwuKhznBpEpSe, UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu((double_3 - double_2) / 2.0 + double_2, 3, 0, bool_0: true, "Hz", bool_1: true));
-				smethod_8((Control)goMATErYXbdddcdsFeeGMmnCnKwt, UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(double_3 - double_2, 3, 0, bool_0: true, "Hz", bool_1: true));
-				smethod_9(TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: true);
+				SetText((Control)qnibluFNNRwUSJJqwuKhznBpEpSe, UnitFormatter.FormatValue((double_3 - double_2) / 2.0 + double_2, 3, 0, bool_0: true, "Hz", bool_1: true));
+				SetText((Control)goMATErYXbdddcdsFeeGMmnCnKwt, UnitFormatter.FormatValue(double_3 - double_2, 3, 0, bool_0: true, "Hz", bool_1: true));
+				SetChecked2(TRUojkFNrEeNYIxlBFQWcqtWIPdCb, bool_0: true);
 			}
 			else
 			{
-				smethod_8((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(double_2, 3, 0, bool_0: true, "Hz", bool_1: true));
-				smethod_8((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(double_3, 3, 0, bool_0: true, "Hz", bool_1: true));
-				smethod_9(hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: true);
+				SetText((Control)XQTuiEMcFfKbWulGPigyTYFhUpVP, UnitFormatter.FormatValue(double_2, 3, 0, bool_0: true, "Hz", bool_1: true));
+				SetText((Control)mybxqrthEpuDxoxwpCxnjDlNiOvaA, UnitFormatter.FormatValue(double_3, 3, 0, bool_0: true, "Hz", bool_1: true));
+				SetChecked2(hQNjXMLzOsDzFRhrtcDyIOzznrqu, bool_0: true);
 			}
-			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.jKwURlLiCOBaagRlKpyvifHEHckib(double_2, double_3, bool_0: true);
+			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetAxisRange(double_2, double_3, bool_0: true);
 			List<DataSeries> object_ = dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA];
 			bool bool_3 = false;
 			try
 			{
-				smethod_15((object)object_, ref bool_3);
+				Enter2((object)object_, ref bool_3);
 				dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA] = new List<DataSeries>();
 			}
 			finally
 			{
 				if (bool_3)
 				{
-					smethod_16((object)object_);
+					Exit2((object)object_);
 				}
 			}
 			NlNlSSBBdJttYZoTFVrxNuQYWrxe.Clear();
-			NlNlSSBBdJttYZoTFVrxNuQYWrxe.AddRange(bBnpBUGQyehemoaKEugpVdopatpP());
+			NlNlSSBBdJttYZoTFVrxNuQYWrxe.AddRange(BuildComparisonTraces());
 			jJNQQPNxUAdglhWlVSwpGlrwCNPW.Clear();
-			jJNQQPNxUAdglhWlVSwpGlrwCNPW.AddRange(nlJaTuKOZzrXBtSJBjilwBaGMeumA.CHESIeLrhMBhUMMsAwVsliMeGPlK());
+			jJNQQPNxUAdglhWlVSwpGlrwCNPW.AddRange(nlJaTuKOZzrXBtSJBjilwBaGMeumA.GetEnabledTraceDataList());
 			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.JqZIRWxazbJuCraUxihRsnmwThKA = true;
 			if (double_2 != double_3 && num > 1)
 			{
@@ -738,21 +738,21 @@ public class ImpedanceModeView : UserControl
 					double_3 = 20000000.0;
 				}
 			}
-			znwbhFrLzHCqUeMHLnLMljdIztOIA = new SweepMeasurementWorker(xrjKLQQuBftEdGWZGIAiDpnOidABA, double_2, double_3, num, double_, viQdbVBoSeoOqyoXXpSFTmOmsqRVA, bool_0: true, bool_0, bool_2, bool_1, ykpDcqZOFcgKHgNDYMowObyTxHPF());
-			znwbhFrLzHCqUeMHLnLMljdIztOIA.xaauuQjgNuCbIlbPcZvnUPTIvHqs += LvOcKOgpATUPmiSfKIsRaeQUsbdRA;
-			znwbhFrLzHCqUeMHLnLMljdIztOIA.ByyRQiygBtVKCVgMkHlZzmKqAbap += rMGfdMGvmUqiqqEblvlJPdBOQTEGb;
+			znwbhFrLzHCqUeMHLnLMljdIztOIA = new SweepMeasurementWorker(xrjKLQQuBftEdGWZGIAiDpnOidABA, double_2, double_3, num, double_, viQdbVBoSeoOqyoXXpSFTmOmsqRVA, bool_0: true, bool_0, bool_2, bool_1, GetSelectedSpeed());
+			znwbhFrLzHCqUeMHLnLMljdIztOIA.xaauuQjgNuCbIlbPcZvnUPTIvHqs += OnBackgroundMeasurementFinished;
+			znwbhFrLzHCqUeMHLnLMljdIztOIA.ByyRQiygBtVKCVgMkHlZzmKqAbap += OnMeasurementCompleted;
 			znwbhFrLzHCqUeMHLnLMljdIztOIA.StopMeasurement();
-			ZxmeOKSnIZAwjcGUivZGLLasgYsgb();
+			DisableControlsDuringMeasurement();
 			return true;
 		}
 		return false;
 	}
 
-	private void rMGfdMGvmUqiqqEblvlJPdBOQTEGb(object object_0, MeasurementCompletedEventArgs ytDSRLKBKLuNwRvxxiOxTQpOARyh_0)
+	private void OnMeasurementCompleted(object object_0, MeasurementCompletedEventArgs ytDSRLKBKLuNwRvxxiOxTQpOARyh_0)
 	{
 		foreach (TraceData item in jJNQQPNxUAdglhWlVSwpGlrwCNPW)
 		{
-			item.xDfcAQWXXUdNbTlITDhkjYkimPZh(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+			item.AddDataPoint(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
 		}
 		List<TraceData> arrgjzHYOWhVCSxnziiOBdzBHyQp = new List<TraceData>();
 		arrgjzHYOWhVCSxnziiOBdzBHyQp.AddRange(NlNlSSBBdJttYZoTFVrxNuQYWrxe);
@@ -761,25 +761,25 @@ public class ImpedanceModeView : UserControl
 		bool bool_ = false;
 		try
 		{
-			smethod_15((object)object_1, ref bool_);
-			grVaqxchAPfIoUDEUebMajSihYpzA(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
-			smethod_7((Control)this, (Delegate)(Action)delegate
+			Enter2((object)object_1, ref bool_);
+			AddOrReplaceSeries(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+			Invoke2((Control)this, (Delegate)(Action)delegate
 			{
-				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.dRPISlaiEPCcLJNmORtgQVypQXroA(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series.aHObJCevTxesdCNKgZOLKlsmpYtub);
-				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.foNuKkDdNNUERIAXmvvqVrAWePYx(arrgjzHYOWhVCSxnziiOBdzBHyQp);
-				nlJaTuKOZzrXBtSJBjilwBaGMeumA.OkgXUhaRAjZwAsGLhWxICuwPySlC(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetCursorPosition(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series.aHObJCevTxesdCNKgZOLKlsmpYtub);
+				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.UpdateTraces(arrgjzHYOWhVCSxnziiOBdzBHyQp);
+				nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
 			});
 		}
 		finally
 		{
 			if (bool_)
 			{
-				smethod_16((object)object_1);
+				Exit2((object)object_1);
 			}
 		}
 	}
 
-	private void grVaqxchAPfIoUDEUebMajSihYpzA(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	private void AddOrReplaceSeries(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
 		DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].FirstOrDefault((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw3) => tuxmkENhMZAHmJEmfrIWkRcuOcGw3.aHObJCevTxesdCNKgZOLKlsmpYtub == tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub);
 		if (tuxmkENhMZAHmJEmfrIWkRcuOcGw2 == null)
@@ -792,9 +792,9 @@ public class ImpedanceModeView : UserControl
 		}
 	}
 
-	private void LvOcKOgpATUPmiSfKIsRaeQUsbdRA(object sender, EventArgs e)
+	private void OnBackgroundMeasurementFinished(object sender, EventArgs e)
 	{
-		smethod_7((Control)this, (Delegate)(Action)delegate
+		Invoke2((Control)this, (Delegate)(Action)delegate
 		{
 			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.JqZIRWxazbJuCraUxihRsnmwThKA = false;
 		});
@@ -807,17 +807,17 @@ public class ImpedanceModeView : UserControl
 				{
 					if (lEqLRoHxZzNZtIykWGHTWSblBtIA != MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Open || viQdbVBoSeoOqyoXXpSFTmOmsqRVA != 0)
 					{
-						smethod_7((Control)this, (Delegate)(Action)delegate
+						Invoke2((Control)this, (Delegate)(Action)delegate
 						{
 							if (((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShort) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)) | ((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShortRef) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)))
 							{
 								MeasurementEngine.SaveCalibration();
 								double double_ = 0.0;
-								wUJXHllLZSBAWVOzrheTvkbbXYUQ(out double_);
+								TryGetStartFrequency(out double_);
 								AppSettings.Main.CalibrationStart = double_;
-								jGyKyTXTDpnciHGelmoSNafLJQVP(out double_);
+								TryGetStopFrequency(out double_);
 								AppSettings.Main.CalibrationEnd = double_;
-								StatusBarHelper.FfVFLDjKbRGFFARihdMKosJjoLFLb(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
+								StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 								if (AppSettings.Main.UseActivePlugIn)
 								{
 									viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 2;
@@ -829,25 +829,25 @@ public class ImpedanceModeView : UserControl
 								lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.None;
 								HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.None;
 								jbHbRyMONsxFSDCFjKLXaEYbtPrg = false;
-								smethod_8((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
-								smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-								smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-								smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
-								GsnFIIdBsmiJrWPtSEWafwNuTJvl();
-								smethod_1(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: true);
+								SetText((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
+								SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+								SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+								SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+								EnableControls();
+								SetChecked(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: true);
 								AppSettings.Main.UseCalibration = true;
 								AppSettings.SaveToConfig();
-								smethod_23((IWin32Window)this, "Calibration complete", "Impedance Analyzer");
+								Show3((IWin32Window)this, "Calibration complete", "Impedance Analyzer");
 								dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Clear();
-								foNuKkDdNNUERIAXmvvqVrAWePYx();
+								UpdateTraces();
 							}
 							else
 							{
 								ReferenceResistorForm kyXKixqyFgCfQrHYGJpjJCoJvDZt = new ReferenceResistorForm();
 								try
 								{
-									kyXKixqyFgCfQrHYGJpjJCoJvDZt.OkgXUhaRAjZwAsGLhWxICuwPySlC(AppSettings.Main.Reference);
-									if (smethod_73((Form)kyXKixqyFgCfQrHYGJpjJCoJvDZt, (IWin32Window)this) == DialogResult.OK)
+									kyXKixqyFgCfQrHYGJpjJCoJvDZt.UpdateView(AppSettings.Main.Reference);
+									if (ShowDialog4((Form)kyXKixqyFgCfQrHYGJpjJCoJvDZt, (IWin32Window)this) == DialogResult.OK)
 									{
 										AppSettings.Main.Reference = kyXKixqyFgCfQrHYGJpjJCoJvDZt.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 									}
@@ -856,7 +856,7 @@ public class ImpedanceModeView : UserControl
 								{
 									if (kyXKixqyFgCfQrHYGJpjJCoJvDZt != null)
 									{
-										smethod_24((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt);
+										DisposeObject((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt);
 									}
 								}
 								lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref;
@@ -868,14 +868,14 @@ public class ImpedanceModeView : UserControl
 								{
 									viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
 								}
-								pqYaiJYoyqzJrZqozhUINlFflBKu(bool_0: false, bool_1: false, bool_2: true);
+								ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
 							}
 						});
 						return;
 					}
-					smethod_7((Control)this, (Delegate)(Action)delegate
+					Invoke2((Control)this, (Delegate)(Action)delegate
 					{
-						smethod_23((IWin32Window)this, "Prepare for Shorted Probes Calibration", "Impedance Analyzer");
+						Show3((IWin32Window)this, "Prepare for Shorted Probes Calibration", "Impedance Analyzer");
 						lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short;
 						if (!AppSettings.Main.UseActivePlugIn)
 						{
@@ -885,15 +885,15 @@ public class ImpedanceModeView : UserControl
 						{
 							viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 2;
 						}
-						pqYaiJYoyqzJrZqozhUINlFflBKu(bool_0: false, bool_1: false, bool_2: true);
+						ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
 					});
 				}
 				else
 				{
-					smethod_7((Control)this, (Delegate)(Action)delegate
+					Invoke2((Control)this, (Delegate)(Action)delegate
 					{
 						viQdbVBoSeoOqyoXXpSFTmOmsqRVA--;
-						pqYaiJYoyqzJrZqozhUINlFflBKu(bool_0: false, bool_1: false, bool_2: true);
+						ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
 					});
 				}
 			}
@@ -913,39 +913,39 @@ public class ImpedanceModeView : UserControl
 				AppSettings.Main.CalibrationStart = double.NaN;
 				AppSettings.Main.CalibrationEnd = double.NaN;
 				AppSettings.SaveToConfig();
-				StatusBarHelper.FfVFLDjKbRGFFARihdMKosJjoLFLb(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
-				smethod_7((Control)this, (Delegate)(Action)delegate
+				StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
+				Invoke2((Control)this, (Delegate)(Action)delegate
 				{
-					smethod_8((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
-					smethod_23((IWin32Window)this, "Calibration aborted", "Impedance Analyzer");
+					SetText((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
+					Show3((IWin32Window)this, "Calibration aborted", "Impedance Analyzer");
 					jbHbRyMONsxFSDCFjKLXaEYbtPrg = false;
 					CWLlAQurtnTyZbDqUddSOpJTgCJdA = false;
-					smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-					smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-					smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
-					GsnFIIdBsmiJrWPtSEWafwNuTJvl();
-					smethod_1(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: false);
+					SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+					SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+					SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+					EnableControls();
+					SetChecked(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: false);
 					dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Clear();
-					foNuKkDdNNUERIAXmvvqVrAWePYx();
+					UpdateTraces();
 				});
 			}
 			return;
 		}
-		smethod_7((Control)this, (Delegate)(Action)delegate
+		Invoke2((Control)this, (Delegate)(Action)delegate
 		{
-			smethod_8((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Single");
-			smethod_8((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, "Continuous");
+			SetText((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Single");
+			SetText((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, "Continuous");
 			if (xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
 			{
-				smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-				smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-				smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+				SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+				SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+				SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
 			}
-			GsnFIIdBsmiJrWPtSEWafwNuTJvl();
+			EnableControls();
 		});
 	}
 
-	private void tElQLuhXigUPvTnMKNnijWoyqXVp(object sender, EventArgs e)
+	private void OnCalibrateClick(object sender, EventArgs e)
 	{
 		if (jbHbRyMONsxFSDCFjKLXaEYbtPrg)
 		{
@@ -959,14 +959,14 @@ public class ImpedanceModeView : UserControl
 		CalibrationModeForm ilaYOYwjTgwvqwGsaONgllyOMSah2 = new CalibrationModeForm();
 		try
 		{
-			if (smethod_22((Form)ilaYOYwjTgwvqwGsaONgllyOMSah2) == DialogResult.OK)
+			if (ShowDialog2((Form)ilaYOYwjTgwvqwGsaONgllyOMSah2) == DialogResult.OK)
 			{
-				smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-				smethod_8((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Cancel");
-				smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
-				smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
-				smethod_1(sVspHOAuCABbEGFflszjpoWtfKsG, bool_0: false);
-				AppSettings.Main.UsePhaseCompensation = smethod_20(sVspHOAuCABbEGFflszjpoWtfKsG);
+				SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+				SetText((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Cancel");
+				SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
+				SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
+				SetChecked(sVspHOAuCABbEGFflszjpoWtfKsG, bool_0: false);
+				AppSettings.Main.UsePhaseCompensation = GetChecked2(sVspHOAuCABbEGFflszjpoWtfKsG);
 				if (!AppSettings.Main.UseActivePlugIn)
 				{
 					viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
@@ -979,22 +979,22 @@ public class ImpedanceModeView : UserControl
 				CWLlAQurtnTyZbDqUddSOpJTgCJdA = false;
 				lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Open;
 				HlUuUxPFBTfjLjOWlHihkGDhgXdj = (ilaYOYwjTgwvqwGsaONgllyOMSah2.alvMZOXaCcEahkYSDErRQEEEGVSSA ? MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShort : MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShortRef);
-				smethod_23((IWin32Window)this, "Prepare for Open Probes Calibration", "Impedance Analyzer");
-				if (pqYaiJYoyqzJrZqozhUINlFflBKu(bool_0: false, bool_1: false, bool_2: true))
+				Show3((IWin32Window)this, "Prepare for Open Probes Calibration", "Impedance Analyzer");
+				if (ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true))
 				{
 					MeasurementEngine.LoadCalibration();
 					AppSettings.Main.CalibrationStart = double.NaN;
 					AppSettings.Main.CalibrationEnd = double.NaN;
 					AppSettings.SaveToConfig();
-					StatusBarHelper.FfVFLDjKbRGFFARihdMKosJjoLFLb(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
+					StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 				}
 				else
 				{
-					smethod_23((IWin32Window)this, "Invalid frequency settings, calibration aborted", "Impedance Analyzer");
+					Show3((IWin32Window)this, "Invalid frequency settings, calibration aborted", "Impedance Analyzer");
 					jbHbRyMONsxFSDCFjKLXaEYbtPrg = false;
-					smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-					smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-					smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+					SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+					SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+					SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
 				}
 			}
 		}
@@ -1002,46 +1002,46 @@ public class ImpedanceModeView : UserControl
 		{
 			if (ilaYOYwjTgwvqwGsaONgllyOMSah2 != null)
 			{
-				smethod_24((IDisposable)ilaYOYwjTgwvqwGsaONgllyOMSah2);
+				DisposeObject((IDisposable)ilaYOYwjTgwvqwGsaONgllyOMSah2);
 			}
 		}
 	}
 
-	private void ZRAmpPimzOxItTNTMPIEvTelIQi(object sender, EventArgs e)
+	private void OnToggleTracePanelClick(object sender, EventArgs e)
 	{
-		if (smethod_25((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW) > TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom + 22)
+		if (GetWidth((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW) > TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom + 22)
 		{
-			smethod_0((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom + 22);
-			smethod_8((Control)nmVKZFIXdWXLRiKfjMkjMIRZzkNj, "<<<<");
-			nlJaTuKOZzrXBtSJBjilwBaGMeumA.nVdCxcGriPdtykTXPlDukmmeqxWbb();
+			SetWidth((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW, TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom + 22);
+			SetText((Control)nmVKZFIXdWXLRiKfjMkjMIRZzkNj, "<<<<");
+			nlJaTuKOZzrXBtSJBjilwBaGMeumA.CollapseTraceRows();
 		}
 		else
 		{
-			smethod_0((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW, TraceSettingsRow.XFgLAHOJbBCnBjAnHzItwLYqtzed + 22);
-			smethod_8((Control)nmVKZFIXdWXLRiKfjMkjMIRZzkNj, ">>>>");
-			nlJaTuKOZzrXBtSJBjilwBaGMeumA.swuBBklGEJMlTFLbYYzXiGbPHolg();
+			SetWidth((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW, TraceSettingsRow.XFgLAHOJbBCnBjAnHzItwLYqtzed + 22);
+			SetText((Control)nmVKZFIXdWXLRiKfjMkjMIRZzkNj, ">>>>");
+			nlJaTuKOZzrXBtSJBjilwBaGMeumA.ExpandTraceRows();
 		}
 	}
 
-	private void ETOCwJcdkZzQeBiMHNlnygfNcXzjA(object sender, EventArgs e)
+	private void OnPhaseCompensationChanged(object sender, EventArgs e)
 	{
-		AppSettings.Main.UsePhaseCompensation = smethod_20(sVspHOAuCABbEGFflszjpoWtfKsG);
+		AppSettings.Main.UsePhaseCompensation = GetChecked2(sVspHOAuCABbEGFflszjpoWtfKsG);
 		AppSettings.SaveToConfig();
 	}
 
-	private void OMaSuYuGNOKvDLCnOIghBMYyiNTDb(object sender, EventArgs e)
+	private void OnUseCalibrationChanged(object sender, EventArgs e)
 	{
-		AppSettings.Main.UseCalibration = smethod_20(phfmCijpnphVnfOPhMaxgKAyUAkt);
+		AppSettings.Main.UseCalibration = GetChecked2(phfmCijpnphVnfOPhMaxgKAyUAkt);
 		AppSettings.SaveToConfig();
 	}
 
-	private void XjvexhdGOlAeCUuUjoWCKcWrHScWA(object sender, EventArgs e)
+	private void OnAmplitudeChanged(object sender, EventArgs e)
 	{
-		AppSettings.Main.MaxAmplitudeIndex = smethod_17((ListControl)gIfeRigCWImUrMWLYVdfgwvSQeGkA);
+		AppSettings.Main.MaxAmplitudeIndex = GetSelectedIndex((ListControl)gIfeRigCWImUrMWLYVdfgwvSQeGkA);
 		AppSettings.SaveToConfig();
 	}
 
-	private void IiwqVFvmucMaUDcrNqxZtUvmmgul(object sender, EventArgs e)
+	private void OnContinuousClick(object sender, EventArgs e)
 	{
 		if (znwbhFrLzHCqUeMHLnLMljdIztOIA != null && znwbhFrLzHCqUeMHLnLMljdIztOIA.PAPXSYmUoEsXQrPLFLcQJEljPghg)
 		{
@@ -1051,57 +1051,57 @@ public class ImpedanceModeView : UserControl
 			}
 			return;
 		}
-		bool bool_ = smethod_20(phfmCijpnphVnfOPhMaxgKAyUAkt);
-		if (pqYaiJYoyqzJrZqozhUINlFflBKu(bool_, bool_1: true, bool_2: false))
+		bool bool_ = GetChecked2(phfmCijpnphVnfOPhMaxgKAyUAkt);
+		if (ValidateAndApplyFrequencyInputs(bool_, bool_1: true, bool_2: false))
 		{
-			smethod_8((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, "Stop");
-			smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
-			smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
+			SetText((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, "Stop");
+			SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
+			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
 		}
 		else
 		{
-			smethod_21("Invalid frequency settings", "Impedance Analyzer");
+			Show2("Invalid frequency settings", "Impedance Analyzer");
 		}
 	}
 
-	private void AajYvFhllUehHadnVGNzAOwwFlNgb(object sender, EventArgs e)
+	private void OnShunt1LimitChanged(object sender, EventArgs e)
 	{
 		double result = 0.0;
-		if (double.TryParse(smethod_2((Control)TrCrvDfsVaRpGDgBgbJKdRmTioLm), out result))
+		if (double.TryParse(GetText((Control)TrCrvDfsVaRpGDgBgbJKdRmTioLm), out result))
 		{
 			AppSettings.Main.Shunt1Limit = result;
 			AppSettings.SaveToConfig();
 		}
 	}
 
-	private void qzwiLgHgVLBFVbOBBfGPfvTpfSTd(object sender, EventArgs e)
+	private void OnShunt2LimitChanged(object sender, EventArgs e)
 	{
 		double result = 0.0;
-		if (double.TryParse(smethod_2((Control)cRIboupUpvJfsdGBHlcLTGzacqAi), out result))
+		if (double.TryParse(GetText((Control)cRIboupUpvJfsdGBHlcLTGzacqAi), out result))
 		{
 			AppSettings.Main.Shunt2Limit = result;
 			AppSettings.SaveToConfig();
 		}
 	}
 
-	private void vRsLonQEZpnJRDrBWMLeRGVIDbtj(object sender, EventArgs e)
+	private void OnExportCsvClick(object sender, EventArgs e)
 	{
 		if (dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA] != null && dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Count != 0)
 		{
-			SaveFileDialog saveFileDialog = smethod_26();
+			SaveFileDialog saveFileDialog = CreateSaveFileDialog();
 			try
 			{
-				smethod_27((FileDialog)saveFileDialog, "csv");
-				smethod_28((FileDialog)saveFileDialog, "impedance");
-				smethod_29((FileDialog)saveFileDialog, "Export data to CSV");
-				smethod_30(saveFileDialog, bool_0: true);
-				if (smethod_31((CommonDialog)saveFileDialog, (IWin32Window)this) == DialogResult.OK)
+				SetDefaultExt((FileDialog)saveFileDialog, "csv");
+				SetFileName((FileDialog)saveFileDialog, "impedance");
+				SetTitle((FileDialog)saveFileDialog, "Export data to CSV");
+				SetOverwritePrompt(saveFileDialog, bool_0: true);
+				if (ShowDialog3((CommonDialog)saveFileDialog, (IWin32Window)this) == DialogResult.OK)
 				{
-					if (smethod_33(smethod_32((FileDialog)saveFileDialog)))
+					if (Exists2(GetFileName((FileDialog)saveFileDialog)))
 					{
-						smethod_34(smethod_32((FileDialog)saveFileDialog));
+						Delete2(GetFileName((FileDialog)saveFileDialog));
 					}
-					pRzLNGQkEMGjvWAczqeNCETMSphs(smethod_32((FileDialog)saveFileDialog));
+					ExportCsv(GetFileName((FileDialog)saveFileDialog));
 				}
 				return;
 			}
@@ -1109,103 +1109,103 @@ public class ImpedanceModeView : UserControl
 			{
 				if (saveFileDialog != null)
 				{
-					smethod_24((IDisposable)saveFileDialog);
+					DisposeObject((IDisposable)saveFileDialog);
 				}
 			}
 		}
-		smethod_21("Nothing to export", "Impedance Analyzer");
+		Show2("Nothing to export", "Impedance Analyzer");
 	}
 
-	private void pRzLNGQkEMGjvWAczqeNCETMSphs(string string_0)
+	private void ExportCsv(string string_0)
 	{
 		if (dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA] == null || dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Count == 0)
 		{
 			return;
 		}
-		StreamWriter streamWriter = smethod_35(string_0);
+		StreamWriter streamWriter = CreateText2(string_0);
 		try
 		{
-			string string_1 = smethod_37("Description:", smethod_36(abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA]));
-			smethod_38((TextWriter)streamWriter, string_1);
+			string string_1 = ConcatStrings("Description:", UrlEncode2(abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA]));
+			WriteLine2((TextWriter)streamWriter, string_1);
 			string[] string_2 = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][0].GioAdmJAeFCNAotEhreuklqzFFTk
 				where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0
 				select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity).ToArray();
-			string string_3 = smethod_39(",", string_2);
-			smethod_38((TextWriter)streamWriter, string_3);
+			string string_3 = Join2(",", string_2);
+			WriteLine2((TextWriter)streamWriter, string_3);
 			foreach (DataSeries item in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA])
 			{
 				double[] values = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in item.GioAdmJAeFCNAotEhreuklqzFFTk
 					where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0
 					select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA).ToArray();
 				string string_4 = string.Join(",", values);
-				smethod_38((TextWriter)streamWriter, string_4);
+				WriteLine2((TextWriter)streamWriter, string_4);
 			}
-			smethod_40((TextWriter)streamWriter);
+			Flush2((TextWriter)streamWriter);
 		}
 		finally
 		{
 			if (streamWriter != null)
 			{
-				smethod_24((IDisposable)streamWriter);
+				DisposeObject((IDisposable)streamWriter);
 			}
 		}
 	}
 
-	private void mjASaztcLztgozLlMjNPXnMMAds(object sender, EventArgs e)
+	private void OnImportCsvClick(object sender, EventArgs e)
 	{
-		OpenFileDialog openFileDialog = smethod_41();
+		OpenFileDialog openFileDialog = CreateOpenFileDialog();
 		try
 		{
-			smethod_27((FileDialog)openFileDialog, "csv");
-			smethod_29((FileDialog)openFileDialog, "Import CSV");
-			if (smethod_31((CommonDialog)openFileDialog, (IWin32Window)this) == DialogResult.OK)
+			SetDefaultExt((FileDialog)openFileDialog, "csv");
+			SetTitle((FileDialog)openFileDialog, "Import CSV");
+			if (ShowDialog3((CommonDialog)openFileDialog, (IWin32Window)this) == DialogResult.OK)
 			{
 				string string_;
-				List<DataSeries> list = BdZbGNQRmeezPbjXrwgrilQtoWlsA(smethod_32((FileDialog)openFileDialog), out string_);
+				List<DataSeries> list = ImportCsv(GetFileName((FileDialog)openFileDialog), out string_);
 				dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA] = list;
 				abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA] = string_;
-				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.jKwURlLiCOBaagRlKpyvifHEHckib(list.Min((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub) * 1.111111, list.Max((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub) * 0.9090909, bool_0: true);
-				smethod_8((Control)riSaBalyaIUNLRNniNbfKbUzKPYo, string_);
-				nlJaTuKOZzrXBtSJBjilwBaGMeumA.OkgXUhaRAjZwAsGLhWxICuwPySlC(list[0]);
-				foNuKkDdNNUERIAXmvvqVrAWePYx();
+				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetAxisRange(list.Min((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub) * 1.111111, list.Max((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub) * 0.9090909, bool_0: true);
+				SetText((Control)riSaBalyaIUNLRNniNbfKbUzKPYo, string_);
+				nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(list[0]);
+				UpdateTraces();
 			}
 		}
 		finally
 		{
 			if (openFileDialog != null)
 			{
-				smethod_24((IDisposable)openFileDialog);
+				DisposeObject((IDisposable)openFileDialog);
 			}
 		}
 	}
 
-	private List<DataSeries> BdZbGNQRmeezPbjXrwgrilQtoWlsA(string string_0, out string string_1)
+	private List<DataSeries> ImportCsv(string string_0, out string string_1)
 	{
 		List<DataSeries> list = new List<DataSeries>();
-		StreamReader streamReader = smethod_42(string_0);
+		StreamReader streamReader = OpenText2(string_0);
 		try
 		{
-			string string_2 = smethod_43((TextReader)streamReader);
-			if (!smethod_44(string_2, "Description:"))
+			string string_2 = ReadLine2((TextReader)streamReader);
+			if (!StartsWith2(string_2, "Description:"))
 			{
-				string_1 = smethod_47(string_0);
+				string_1 = GetFileNameWithoutExtension2(string_0);
 			}
 			else
 			{
-				string_1 = smethod_46(smethod_45(string_2, 12));
-				string_2 = smethod_43((TextReader)streamReader);
+				string_1 = UrlDecode2(Substring2(string_2, 12));
+				string_2 = ReadLine2((TextReader)streamReader);
 			}
-			List<string> list2 = smethod_48(string_2, new char[1] { ',' }).ToList();
-			while (!smethod_50(streamReader))
+			List<string> list2 = Split2(string_2, new char[1] { ',' }).ToList();
+			while (!GetEndOfStream(streamReader))
 			{
 				DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = new DataSeries();
-				string_2 = smethod_43((TextReader)streamReader);
-				List<string> list3 = smethod_48(string_2, new char[1] { ',' }).ToList();
+				string_2 = ReadLine2((TextReader)streamReader);
+				List<string> list3 = Split2(string_2, new char[1] { ',' }).ToList();
 				for (int i = 0; i < list3.Count; i++)
 				{
-					tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(OCBakRbXFrCLORXXSeeCCajabggd(list2[i], 0.0, smethod_49(list3[i])));
+					tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(CreateDataItemByIdentity(list2[i], 0.0, ToDouble2(list3[i])));
 				}
-				tuxmkENhMZAHmJEmfrIWkRcuOcGw2.aHObJCevTxesdCNKgZOLKlsmpYtub = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => gkFeZYLsPZzgxXHrOJYtOYlOeqCG.smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "Frequency")).FirstOrDefault().GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+				tuxmkENhMZAHmJEmfrIWkRcuOcGw2.aHObJCevTxesdCNKgZOLKlsmpYtub = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => gkFeZYLsPZzgxXHrOJYtOYlOeqCG.StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "Frequency")).FirstOrDefault().GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 				foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk)
 				{
 					item.aHObJCevTxesdCNKgZOLKlsmpYtub = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.aHObJCevTxesdCNKgZOLKlsmpYtub;
@@ -1218,173 +1218,173 @@ public class ImpedanceModeView : UserControl
 		{
 			if (streamReader != null)
 			{
-				smethod_24((IDisposable)streamReader);
+				DisposeObject((IDisposable)streamReader);
 			}
 		}
 	}
 
-	private DataItem OCBakRbXFrCLORXXSeeCCajabggd(string string_0, double double_0, double double_1)
+	private DataItem CreateDataItemByIdentity(string string_0, double double_0, double double_1)
 	{
-		switch (StringHash.puBDSNCztWWWeLiXaiuwQJyAnNoab(string_0))
+		switch (StringHash.ComputeFnv1aHash(string_0))
 		{
 		case 1614811524u:
-			if (smethod_51(string_0, "SeriesInductance"))
+			if (StringEquals2(string_0, "SeriesInductance"))
 			{
 				return new DataItem(double_0, double_1, "SeriesInductance", "H", "Ls", 1);
 			}
 			break;
 		case 1304009052u:
-			if (smethod_51(string_0, "RefVoltagePeakPeak"))
+			if (StringEquals2(string_0, "RefVoltagePeakPeak"))
 			{
 				return new DataItem(double_0, double_1, "RefVoltagePeakPeak", "Vpp", "Ref", 3);
 			}
 			break;
 		case 1235862979u:
-			if (smethod_51(string_0, "ParallelResistance"))
+			if (StringEquals2(string_0, "ParallelResistance"))
 			{
 				return new DataItem(double_0, double_1, "ParallelResistance", "\u03a9", "Rp", 2);
 			}
 			break;
 		case 2069990259u:
-			if (smethod_51(string_0, "Impedance"))
+			if (StringEquals2(string_0, "Impedance"))
 			{
 				return new DataItem(double_0, double_1, "Impedance", "\u03a9", "|Z|", 0);
 			}
 			break;
 		case 1699492114u:
-			if (smethod_51(string_0, "RefReal"))
+			if (StringEquals2(string_0, "RefReal"))
 			{
 				return new DataItem(double_0, double_1, "RefReal", string.Empty, "RefReal", 4);
 			}
 			break;
 		case 2129231573u:
-			if (smethod_51(string_0, "SeriesResistance"))
+			if (StringEquals2(string_0, "SeriesResistance"))
 			{
 				return new DataItem(double_0, double_1, "SeriesResistance", "\u03a9", "Rs", 1);
 			}
 			break;
 		case 2136279596u:
-			if (smethod_51(string_0, "DutVoltagePeakPeak"))
+			if (StringEquals2(string_0, "DutVoltagePeakPeak"))
 			{
 				return new DataItem(double_0, double_1, "DutVoltagePeakPeak", "Vpp", "Dut", 3);
 			}
 			break;
 		case 244786350u:
-			if (smethod_51(string_0, "SeriesCapacitance"))
+			if (StringEquals2(string_0, "SeriesCapacitance"))
 			{
 				return new DataItem(double_0, double_1, "SeriesCapacitance", "F", "Cs", 1);
 			}
 			break;
 		case 350577679u:
-			if (smethod_51(string_0, "ImpedanceReal"))
+			if (StringEquals2(string_0, "ImpedanceReal"))
 			{
 				return new DataItem(double_0, double_1, "ImpedanceReal", string.Empty, "Zreal", 4);
 			}
 			break;
 		case 377317314u:
-			if (smethod_51(string_0, "dutReal"))
+			if (StringEquals2(string_0, "dutReal"))
 			{
 				return new DataItem(double_0, double_1, "dutReal", string.Empty, "DutReal", 4);
 			}
 			break;
 		case 671649908u:
-			if (smethod_51(string_0, "ImpedanceImaginary"))
+			if (StringEquals2(string_0, "ImpedanceImaginary"))
 			{
 				return new DataItem(double_0, double_1, "ImpedanceImaginary", string.Empty, "Z imag", 4);
 			}
 			break;
 		case 897923501u:
-			if (smethod_51(string_0, "QSeriesInductance"))
+			if (StringEquals2(string_0, "QSeriesInductance"))
 			{
 				return new DataItem(double_0, double_1, "QSeriesInductance", string.Empty, "Q", 1);
 			}
 			break;
 		case 1088273046u:
-			if (smethod_51(string_0, "CurrentPeakPeak"))
+			if (StringEquals2(string_0, "CurrentPeakPeak"))
 			{
 				return new DataItem(double_0, double_1, "CurrentPeakPeak", "App", "I", 3);
 			}
 			break;
 		case 3979438145u:
-			if (smethod_51(string_0, "DissipationFactor"))
+			if (StringEquals2(string_0, "DissipationFactor"))
 			{
 				return new DataItem(double_0, double_1, "DissipationFactor", string.Empty, "D", 1);
 			}
 			break;
 		case 4144213611u:
-			if (smethod_51(string_0, "RefImaginary"))
+			if (StringEquals2(string_0, "RefImaginary"))
 			{
 				return new DataItem(double_0, double_1, "RefImaginary", string.Empty, "RefImag", 4);
 			}
 			break;
 		case 3911679940u:
-			if (smethod_51(string_0, "ImpedanceNoCal"))
+			if (StringEquals2(string_0, "ImpedanceNoCal"))
 			{
 				return new DataItem(double_0, double_1, "ImpedanceNoCal", "\u03a9", "|Z|", -1);
 			}
 			break;
 		case 3769533881u:
-			if (smethod_51(string_0, "ParallelConductance"))
+			if (StringEquals2(string_0, "ParallelConductance"))
 			{
 				return new DataItem(double_0, double_1, "ParallelConductance", "S", "Gp", 2);
 			}
 			break;
 		case 3060057350u:
-			if (smethod_51(string_0, "ParallelInductance"))
+			if (StringEquals2(string_0, "ParallelInductance"))
 			{
 				return new DataItem(double_0, double_1, "ParallelInductance", "H", "Lp", 2);
 			}
 			break;
 		case 3732249883u:
-			if (smethod_51(string_0, "Shunt"))
+			if (StringEquals2(string_0, "Shunt"))
 			{
 				return new DataItem(double_0, double_1, "Shunt", "\u03a9", "Shunt", 3);
 			}
 			break;
 		case 3231412406u:
-			if (smethod_51(string_0, "DutVoltageRms"))
+			if (StringEquals2(string_0, "DutVoltageRms"))
 			{
 				return new DataItem(double_0, double_1, "DutVoltageRms", "Vrms", "Dut", 3);
 			}
 			break;
 		case 2560383444u:
-			if (smethod_51(string_0, "ParallelSusceptance"))
+			if (StringEquals2(string_0, "ParallelSusceptance"))
 			{
 				return new DataItem(double_0, double_1, "ParallelSusceptance", "S", "Bp", 2);
 			}
 			break;
 		case 2833102444u:
-			if (smethod_51(string_0, "ParallelCapacitance"))
+			if (StringEquals2(string_0, "ParallelCapacitance"))
 			{
 				return new DataItem(double_0, double_1, "ParallelCapacitance", "F", "Cp", 2);
 			}
 			break;
 		case 3003893531u:
-			if (smethod_51(string_0, "dutImaginary"))
+			if (StringEquals2(string_0, "dutImaginary"))
 			{
 				return new DataItem(double_0, double_1, "dutImaginary", string.Empty, "DutImag", 4);
 			}
 			break;
 		case 2918522264u:
-			if (smethod_51(string_0, "Phase"))
+			if (StringEquals2(string_0, "Phase"))
 			{
 				return new DataItem(double_0, double_1, "Phase", "\u00b0", "Phase", 0);
 			}
 			break;
 		case 2491134086u:
-			if (smethod_51(string_0, "RefVoltageRms"))
+			if (StringEquals2(string_0, "RefVoltageRms"))
 			{
 				return new DataItem(double_0, double_1, "RefVoltageRms", "Vrms", "Ref", 3);
 			}
 			break;
 		case 2535283928u:
-			if (smethod_51(string_0, "SeriesReactance"))
+			if (StringEquals2(string_0, "SeriesReactance"))
 			{
 				return new DataItem(double_0, double_1, "SeriesReactance", "\u03a9", "Xs", 1);
 			}
 			break;
 		case 2375157409u:
-			if (smethod_51(string_0, "Frequency"))
+			if (StringEquals2(string_0, "Frequency"))
 			{
 				return new DataItem(double_0, double_1, "Frequency", "Hz", "Freq", 0);
 			}
@@ -1393,7 +1393,7 @@ public class ImpedanceModeView : UserControl
 		return new DataItem(double_0, double_1, string_0, string_0, string_0, 6);
 	}
 
-	private void cwbNjIZcgrFAQDrDdGexDIjEkvyZA(object sender, EventArgs e)
+	private void OnClearAllClick(object sender, EventArgs e)
 	{
 		foreach (List<DataSeries> item in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA)
 		{
@@ -1405,65 +1405,65 @@ public class ImpedanceModeView : UserControl
 		}
 		foreach (ThemedCheckBox item2 in YAbPGcKMEtwkqdNqnAMJiYZIvIjP)
 		{
-			if (smethod_3((CheckBox)item2) == CheckState.Indeterminate)
+			if (GetCheckState((CheckBox)item2) == CheckState.Indeterminate)
 			{
-				smethod_4((CheckBox)item2, CheckState.Unchecked);
+				SetCheckState((CheckBox)item2, CheckState.Unchecked);
 			}
 		}
-		foNuKkDdNNUERIAXmvvqVrAWePYx();
+		UpdateTraces();
 	}
 
-	private void vchHXqbVdlmamAfPdnUOzRhRDNoUb(object sender, EventArgs e)
+	private void OnFormLoadEmpty(object sender, EventArgs e)
 	{
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_24((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		IFZNpzLrrzrOgYPzIrCsfknISoCu = smethod_52();
-		fzJomdlBDxBRyAbgGpTmitoDVpCeA = smethod_53();
-		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = smethod_54();
-		EefEenfBPMZFlqMraozVuLzYxPpF = smethod_54();
-		XcwoPKQtnwObCBuHqCWgfYmCAEUM = smethod_54();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = smethod_54();
-		vWnEgDZltXaHgpyERHVOFpldieVC = smethod_55();
-		hQNjXMLzOsDzFRhrtcDyIOzznrqu = smethod_56();
-		TRUojkFNrEeNYIxlBFQWcqtWIPdCb = smethod_56();
-		mybxqrthEpuDxoxwpCxnjDlNiOvaA = smethod_57();
-		qnibluFNNRwUSJJqwuKhznBpEpSe = smethod_57();
-		goMATErYXbdddcdsFeeGMmnCnKwt = smethod_57();
-		XQTuiEMcFfKbWulGPigyTYFhUpVP = smethod_57();
-		vJRTvGUFXodeGGoiRpMWUaZpBOLvA = smethod_55();
-		IfwRXVmktiFvlHBhuxpHvZRjjJQQ = smethod_54();
-		gIfeRigCWImUrMWLYVdfgwvSQeGkA = smethod_57();
-		oAwNNJtdjcClRqVtuNyEbbIgtjCO = smethod_54();
-		JcjgwtPbCKULmXNkOaiabzMSXPDQ = smethod_53();
-		colWeUfLDkMQMkqhHwbYcRQdSIBi = smethod_53();
-		FUFBAwzyKqgLYtUEDScQSPYObpYt = smethod_53();
-		UowbvSABJwEkOVKXFypDxYVjeoPsA = smethod_54();
-		TrCrvDfsVaRpGDgBgbJKdRmTioLm = smethod_58();
-		XObRSXaelgbxxGPFrbriNMRrHLgab = smethod_55();
-		YvSqXHvgLVmmIUBpSSCoaCUNcHFeA = smethod_54();
-		EObhRdUENRKuMIHTBSLbONzzNqzc = smethod_54();
-		jUMXOsDgTqSmHrOCPQrBrwxALwoN = smethod_57();
-		cRIboupUpvJfsdGBHlcLTGzacqAi = smethod_58();
-		WTJLuxmszdzOVwnDpLteiPXIVwAC = smethod_54();
-		wZFEtrkRijMsJFQlqHyabZcKqOyIA = smethod_54();
-		sVspHOAuCABbEGFflszjpoWtfKsG = smethod_59();
-		phfmCijpnphVnfOPhMaxgKAyUAkt = smethod_59();
-		NzKeKnvlbiMdynvpmQKqdRDQlLzo = smethod_54();
-		MNjAbwSDHwwAGfXcUlcvdXKStlmj = smethod_57();
-		sAEXVpZMMZDhJcMFmsrprqtpbrIM = smethod_60();
-		msysgNkPEmzvpcfSupPgdPKJCxjhA = smethod_53();
-		caFKQgEijIfiSJDwaWZIbsYeHHAe = smethod_53();
+		IFZNpzLrrzrOgYPzIrCsfknISoCu = CreateContainer();
+		fzJomdlBDxBRyAbgGpTmitoDVpCeA = CreateButton();
+		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = CreateLabel();
+		EefEenfBPMZFlqMraozVuLzYxPpF = CreateLabel();
+		XcwoPKQtnwObCBuHqCWgfYmCAEUM = CreateLabel();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
+		vWnEgDZltXaHgpyERHVOFpldieVC = CreateGroupBox();
+		hQNjXMLzOsDzFRhrtcDyIOzznrqu = CreateRadioButton();
+		TRUojkFNrEeNYIxlBFQWcqtWIPdCb = CreateRadioButton();
+		mybxqrthEpuDxoxwpCxnjDlNiOvaA = CreateComboBox();
+		qnibluFNNRwUSJJqwuKhznBpEpSe = CreateComboBox();
+		goMATErYXbdddcdsFeeGMmnCnKwt = CreateComboBox();
+		XQTuiEMcFfKbWulGPigyTYFhUpVP = CreateComboBox();
+		vJRTvGUFXodeGGoiRpMWUaZpBOLvA = CreateGroupBox();
+		IfwRXVmktiFvlHBhuxpHvZRjjJQQ = CreateLabel();
+		gIfeRigCWImUrMWLYVdfgwvSQeGkA = CreateComboBox();
+		oAwNNJtdjcClRqVtuNyEbbIgtjCO = CreateLabel();
+		JcjgwtPbCKULmXNkOaiabzMSXPDQ = CreateButton();
+		colWeUfLDkMQMkqhHwbYcRQdSIBi = CreateButton();
+		FUFBAwzyKqgLYtUEDScQSPYObpYt = CreateButton();
+		UowbvSABJwEkOVKXFypDxYVjeoPsA = CreateLabel();
+		TrCrvDfsVaRpGDgBgbJKdRmTioLm = CreateTextBox();
+		XObRSXaelgbxxGPFrbriNMRrHLgab = CreateGroupBox();
+		YvSqXHvgLVmmIUBpSSCoaCUNcHFeA = CreateLabel();
+		EObhRdUENRKuMIHTBSLbONzzNqzc = CreateLabel();
+		jUMXOsDgTqSmHrOCPQrBrwxALwoN = CreateComboBox();
+		cRIboupUpvJfsdGBHlcLTGzacqAi = CreateTextBox();
+		WTJLuxmszdzOVwnDpLteiPXIVwAC = CreateLabel();
+		wZFEtrkRijMsJFQlqHyabZcKqOyIA = CreateLabel();
+		sVspHOAuCABbEGFflszjpoWtfKsG = CreateCheckBox();
+		phfmCijpnphVnfOPhMaxgKAyUAkt = CreateCheckBox();
+		NzKeKnvlbiMdynvpmQKqdRDQlLzo = CreateLabel();
+		MNjAbwSDHwwAGfXcUlcvdXKStlmj = CreateComboBox();
+		sAEXVpZMMZDhJcMFmsrprqtpbrIM = CreatePanel();
+		msysgNkPEmzvpcfSupPgdPKJCxjhA = CreateButton();
+		caFKQgEijIfiSJDwaWZIbsYeHHAe = CreateButton();
 		WNFakCvRWNqGETLFBAOwCbZNJypDA = new ThemedCheckBox();
 		hYCazoAYdtqzEdBkUQQhLrXmMlrab = new ThemedCheckBox();
 		vuMIZNbDFRWhtHMFmeBLcFPyVmeV = new ThemedCheckBox();
@@ -1472,31 +1472,31 @@ public class ImpedanceModeView : UserControl
 		iTJmrJwOYCxBlCPAjSKqyoxXtMSm = new ThemedCheckBox();
 		vOtEdCIeUxpzHAJSmhtVXsvEZzVGA = new ThemedCheckBox();
 		okSzGLEbxzGrRGsIdSovKmkIVUYtA = new ThemedCheckBox();
-		yAzdNRdEAvocmvHfdMLKZRodkzNW = smethod_60();
+		yAzdNRdEAvocmvHfdMLKZRodkzNW = CreatePanel();
 		nlJaTuKOZzrXBtSJBjilwBaGMeumA = new DataItemList();
-		KreaiyWFQvxxCuBpBRgadFPHXMbh = smethod_61();
-		IVRNksekZwDYvhYLhPBfNDftiFnYA = smethod_62();
-		riSaBalyaIUNLRNniNbfKbUzKPYo = smethod_58();
-		SgROWMsQegmUCIIPZenudQbUWzADA = smethod_62();
+		KreaiyWFQvxxCuBpBRgadFPHXMbh = CreateTabControl();
+		IVRNksekZwDYvhYLhPBfNDftiFnYA = CreateTabPage();
+		riSaBalyaIUNLRNniNbfKbUzKPYo = CreateTextBox();
+		SgROWMsQegmUCIIPZenudQbUWzADA = CreateTabPage();
 		xIFNvUamwvpWPwYqHqcfSqKUoHob = new DeviceStatusView();
-		dRpyPkDcWgbXURXtUgGATuTrqpGp = smethod_60();
-		nmVKZFIXdWXLRiKfjMkjMIRZzkNj = smethod_53();
-		bRLiDAWppDTvGKNmUDTBoRPYgqxJ = smethod_63(IFZNpzLrrzrOgYPzIrCsfknISoCu);
+		dRpyPkDcWgbXURXtUgGATuTrqpGp = CreatePanel();
+		nmVKZFIXdWXLRiKfjMkjMIRZzkNj = CreateButton();
+		bRLiDAWppDTvGKNmUDTBoRPYgqxJ = CreateToolTip(IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA = new ImpedanceChart();
-		smethod_64((Control)vWnEgDZltXaHgpyERHVOFpldieVC);
-		smethod_64((Control)vJRTvGUFXodeGGoiRpMWUaZpBOLvA);
-		smethod_64((Control)XObRSXaelgbxxGPFrbriNMRrHLgab);
-		smethod_64((Control)sAEXVpZMMZDhJcMFmsrprqtpbrIM);
-		smethod_64((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW);
-		smethod_64((Control)KreaiyWFQvxxCuBpBRgadFPHXMbh);
-		smethod_64((Control)IVRNksekZwDYvhYLhPBfNDftiFnYA);
-		smethod_64((Control)SgROWMsQegmUCIIPZenudQbUWzADA);
-		smethod_65((Control)this);
-		smethod_66((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, Color.White);
-		smethod_68(smethod_67((ButtonBase)fzJomdlBDxBRyAbgGpTmitoDVpCeA), Color.Black);
-		smethod_69(smethod_67((ButtonBase)fzJomdlBDxBRyAbgGpTmitoDVpCeA), Color.FromArgb(224, 224, 224));
-		smethod_70((ButtonBase)fzJomdlBDxBRyAbgGpTmitoDVpCeA, FlatStyle.Flat);
-		smethod_72((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, smethod_71("Microsoft Sans Serif", 8.25f));
+		SuspendLayout2((Control)vWnEgDZltXaHgpyERHVOFpldieVC);
+		SuspendLayout2((Control)vJRTvGUFXodeGGoiRpMWUaZpBOLvA);
+		SuspendLayout2((Control)XObRSXaelgbxxGPFrbriNMRrHLgab);
+		SuspendLayout2((Control)sAEXVpZMMZDhJcMFmsrprqtpbrIM);
+		SuspendLayout2((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW);
+		SuspendLayout2((Control)KreaiyWFQvxxCuBpBRgadFPHXMbh);
+		SuspendLayout2((Control)IVRNksekZwDYvhYLhPBfNDftiFnYA);
+		SuspendLayout2((Control)SgROWMsQegmUCIIPZenudQbUWzADA);
+		SuspendLayout3((Control)this);
+		SetBackColor((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, Color.White);
+		SetBorderColor(GetFlatAppearance((ButtonBase)fzJomdlBDxBRyAbgGpTmitoDVpCeA), Color.Black);
+		SetMouseOverBackColor(GetFlatAppearance((ButtonBase)fzJomdlBDxBRyAbgGpTmitoDVpCeA), Color.FromArgb(224, 224, 224));
+		SetFlatStyle((ButtonBase)fzJomdlBDxBRyAbgGpTmitoDVpCeA, FlatStyle.Flat);
+		SetFont((Control)fzJomdlBDxBRyAbgGpTmitoDVpCeA, CreateFont("Microsoft Sans Serif", 8.25f));
 		fzJomdlBDxBRyAbgGpTmitoDVpCeA.Location = new Point(507, 86);
 		fzJomdlBDxBRyAbgGpTmitoDVpCeA.Margin = new Padding(3, 2, 3, 2);
 		fzJomdlBDxBRyAbgGpTmitoDVpCeA.Name = "buttonExport";
@@ -1505,7 +1505,7 @@ public class ImpedanceModeView : UserControl
 		fzJomdlBDxBRyAbgGpTmitoDVpCeA.Text = "Export";
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(fzJomdlBDxBRyAbgGpTmitoDVpCeA, "Export active memory to CSV");
 		fzJomdlBDxBRyAbgGpTmitoDVpCeA.UseVisualStyleBackColor = false;
-		fzJomdlBDxBRyAbgGpTmitoDVpCeA.Click += vRsLonQEZpnJRDrBWMLeRGVIDbtj;
+		fzJomdlBDxBRyAbgGpTmitoDVpCeA.Click += OnExportCsvClick;
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.AutoSize = true;
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Location = new Point(231, 49);
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Name = "label4";
@@ -1636,7 +1636,7 @@ public class ImpedanceModeView : UserControl
 		JcjgwtPbCKULmXNkOaiabzMSXPDQ.TabIndex = 31;
 		JcjgwtPbCKULmXNkOaiabzMSXPDQ.Text = "Calibrate";
 		JcjgwtPbCKULmXNkOaiabzMSXPDQ.UseVisualStyleBackColor = true;
-		JcjgwtPbCKULmXNkOaiabzMSXPDQ.Click += tElQLuhXigUPvTnMKNnijWoyqXVp;
+		JcjgwtPbCKULmXNkOaiabzMSXPDQ.Click += OnCalibrateClick;
 		colWeUfLDkMQMkqhHwbYcRQdSIBi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 		colWeUfLDkMQMkqhHwbYcRQdSIBi.FlatStyle = FlatStyle.Flat;
 		colWeUfLDkMQMkqhHwbYcRQdSIBi.Location = new Point(909, 2);
@@ -1647,7 +1647,7 @@ public class ImpedanceModeView : UserControl
 		colWeUfLDkMQMkqhHwbYcRQdSIBi.Text = "Single";
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(colWeUfLDkMQMkqhHwbYcRQdSIBi, "Perform single acquisition for frequency span");
 		colWeUfLDkMQMkqhHwbYcRQdSIBi.UseVisualStyleBackColor = true;
-		colWeUfLDkMQMkqhHwbYcRQdSIBi.Click += XsltxoYIJKHgYjnHhlztRkpvBojT;
+		colWeUfLDkMQMkqhHwbYcRQdSIBi.Click += OnStartStopClick;
 		FUFBAwzyKqgLYtUEDScQSPYObpYt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 		FUFBAwzyKqgLYtUEDScQSPYObpYt.FlatStyle = FlatStyle.Flat;
 		FUFBAwzyKqgLYtUEDScQSPYObpYt.Location = new Point(909, 42);
@@ -1657,7 +1657,7 @@ public class ImpedanceModeView : UserControl
 		FUFBAwzyKqgLYtUEDScQSPYObpYt.TabIndex = 41;
 		FUFBAwzyKqgLYtUEDScQSPYObpYt.Text = "Continuous";
 		FUFBAwzyKqgLYtUEDScQSPYObpYt.UseVisualStyleBackColor = true;
-		FUFBAwzyKqgLYtUEDScQSPYObpYt.Click += IiwqVFvmucMaUDcrNqxZtUvmmgul;
+		FUFBAwzyKqgLYtUEDScQSPYObpYt.Click += OnContinuousClick;
 		UowbvSABJwEkOVKXFypDxYVjeoPsA.AutoSize = true;
 		UowbvSABJwEkOVKXFypDxYVjeoPsA.Location = new Point(9, 47);
 		UowbvSABJwEkOVKXFypDxYVjeoPsA.Name = "label14";
@@ -1670,7 +1670,7 @@ public class ImpedanceModeView : UserControl
 		TrCrvDfsVaRpGDgBgbJKdRmTioLm.Size = new Size(59, 22);
 		TrCrvDfsVaRpGDgBgbJKdRmTioLm.TabIndex = 24;
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(TrCrvDfsVaRpGDgBgbJKdRmTioLm, "Use smallest shunt below this impedance");
-		TrCrvDfsVaRpGDgBgbJKdRmTioLm.TextChanged += AajYvFhllUehHadnVGNzAOwwFlNgb;
+		TrCrvDfsVaRpGDgBgbJKdRmTioLm.TextChanged += OnShunt1LimitChanged;
 		XObRSXaelgbxxGPFrbriNMRrHLgab.Controls.Add(YvSqXHvgLVmmIUBpSSCoaCUNcHFeA);
 		XObRSXaelgbxxGPFrbriNMRrHLgab.Controls.Add(EObhRdUENRKuMIHTBSLbONzzNqzc);
 		XObRSXaelgbxxGPFrbriNMRrHLgab.Controls.Add(UowbvSABJwEkOVKXFypDxYVjeoPsA);
@@ -1723,7 +1723,7 @@ public class ImpedanceModeView : UserControl
 		cRIboupUpvJfsdGBHlcLTGzacqAi.Size = new Size(59, 22);
 		cRIboupUpvJfsdGBHlcLTGzacqAi.TabIndex = 25;
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(cRIboupUpvJfsdGBHlcLTGzacqAi, "Use largest shunt above this value");
-		cRIboupUpvJfsdGBHlcLTGzacqAi.TextChanged += qzwiLgHgVLBFVbOBBfGPfvTpfSTd;
+		cRIboupUpvJfsdGBHlcLTGzacqAi.TextChanged += OnShunt2LimitChanged;
 		WTJLuxmszdzOVwnDpLteiPXIVwAC.AutoSize = true;
 		WTJLuxmszdzOVwnDpLteiPXIVwAC.Location = new Point(185, 47);
 		WTJLuxmszdzOVwnDpLteiPXIVwAC.Name = "label8";
@@ -1746,7 +1746,7 @@ public class ImpedanceModeView : UserControl
 		sVspHOAuCABbEGFflszjpoWtfKsG.Text = "Phase Comp";
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(sVspHOAuCABbEGFflszjpoWtfKsG, "Use phase compensation, this is only relevant when using Open/Short calibration data.\r\n");
 		sVspHOAuCABbEGFflszjpoWtfKsG.UseVisualStyleBackColor = true;
-		sVspHOAuCABbEGFflszjpoWtfKsG.CheckedChanged += ETOCwJcdkZzQeBiMHNlnygfNcXzjA;
+		sVspHOAuCABbEGFflszjpoWtfKsG.CheckedChanged += OnPhaseCompensationChanged;
 		phfmCijpnphVnfOPhMaxgKAyUAkt.AutoSize = true;
 		phfmCijpnphVnfOPhMaxgKAyUAkt.Checked = true;
 		phfmCijpnphVnfOPhMaxgKAyUAkt.CheckState = CheckState.Checked;
@@ -1759,7 +1759,7 @@ public class ImpedanceModeView : UserControl
 		phfmCijpnphVnfOPhMaxgKAyUAkt.Text = "Calibration";
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(phfmCijpnphVnfOPhMaxgKAyUAkt, "Use callibration data for measurement");
 		phfmCijpnphVnfOPhMaxgKAyUAkt.UseVisualStyleBackColor = true;
-		phfmCijpnphVnfOPhMaxgKAyUAkt.CheckedChanged += OMaSuYuGNOKvDLCnOIghBMYyiNTDb;
+		phfmCijpnphVnfOPhMaxgKAyUAkt.CheckedChanged += OnUseCalibrationChanged;
 		NzKeKnvlbiMdynvpmQKqdRDQlLzo.AutoSize = true;
 		NzKeKnvlbiMdynvpmQKqdRDQlLzo.Location = new Point(9, 22);
 		NzKeKnvlbiMdynvpmQKqdRDQlLzo.Name = "label7";
@@ -1810,7 +1810,7 @@ public class ImpedanceModeView : UserControl
 		msysgNkPEmzvpcfSupPgdPKJCxjhA.Text = "Clear";
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(msysgNkPEmzvpcfSupPgdPKJCxjhA, "Clear all memory slots");
 		msysgNkPEmzvpcfSupPgdPKJCxjhA.UseVisualStyleBackColor = true;
-		msysgNkPEmzvpcfSupPgdPKJCxjhA.Click += cwbNjIZcgrFAQDrDdGexDIjEkvyZA;
+		msysgNkPEmzvpcfSupPgdPKJCxjhA.Click += OnClearAllClick;
 		caFKQgEijIfiSJDwaWZIbsYeHHAe.FlatAppearance.BorderColor = Color.Black;
 		caFKQgEijIfiSJDwaWZIbsYeHHAe.FlatAppearance.MouseOverBackColor = Color.FromArgb(224, 224, 224);
 		caFKQgEijIfiSJDwaWZIbsYeHHAe.FlatStyle = FlatStyle.Flat;
@@ -1823,7 +1823,7 @@ public class ImpedanceModeView : UserControl
 		caFKQgEijIfiSJDwaWZIbsYeHHAe.Text = "Import";
 		bRLiDAWppDTvGKNmUDTBoRPYgqxJ.SetToolTip(caFKQgEijIfiSJDwaWZIbsYeHHAe, "Import CSV file into active memory");
 		caFKQgEijIfiSJDwaWZIbsYeHHAe.UseVisualStyleBackColor = true;
-		caFKQgEijIfiSJDwaWZIbsYeHHAe.Click += mjASaztcLztgozLlMjNPXnMMAds;
+		caFKQgEijIfiSJDwaWZIbsYeHHAe.Click += OnImportCsvClick;
 		WNFakCvRWNqGETLFBAOwCbZNJypDA.Appearance = Appearance.Button;
 		WNFakCvRWNqGETLFBAOwCbZNJypDA.AutoCheck = false;
 		WNFakCvRWNqGETLFBAOwCbZNJypDA.BackColor = Color.SteelBlue;
@@ -2048,7 +2048,7 @@ public class ImpedanceModeView : UserControl
 		xIFNvUamwvpWPwYqHqcfSqKUoHob.Name = "deviceInfo1";
 		xIFNvUamwvpWPwYqHqcfSqKUoHob.Size = new Size(173, 94);
 		xIFNvUamwvpWPwYqHqcfSqKUoHob.TabIndex = 11;
-		xIFNvUamwvpWPwYqHqcfSqKUoHob.Load += vchHXqbVdlmamAfPdnUOzRhRDNoUb;
+		xIFNvUamwvpWPwYqHqcfSqKUoHob.Load += OnFormLoadEmpty;
 		dRpyPkDcWgbXURXtUgGATuTrqpGp.BackColor = Color.Black;
 		dRpyPkDcWgbXURXtUgGATuTrqpGp.Dock = DockStyle.Bottom;
 		dRpyPkDcWgbXURXtUgGATuTrqpGp.Location = new Point(0, 435);
@@ -2067,7 +2067,7 @@ public class ImpedanceModeView : UserControl
 		nmVKZFIXdWXLRiKfjMkjMIRZzkNj.TabIndex = 46;
 		nmVKZFIXdWXLRiKfjMkjMIRZzkNj.Text = "<<<<";
 		nmVKZFIXdWXLRiKfjMkjMIRZzkNj.UseVisualStyleBackColor = false;
-		nmVKZFIXdWXLRiKfjMkjMIRZzkNj.Click += ZRAmpPimzOxItTNTMPIEvTelIQi;
+		nmVKZFIXdWXLRiKfjMkjMIRZzkNj.Click += OnToggleTracePanelClick;
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.BorderStyle = BorderStyle.FixedSingle;
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.Dock = DockStyle.Fill;
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.Font = new Font("Microsoft Sans Serif", 10.2f);
@@ -2104,66 +2104,66 @@ public class ImpedanceModeView : UserControl
 	}
 
 	[CompilerGenerated]
-	private bool cyeMZUCunAwWREhTXMSTlFIoaXVs(ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0)
+	private bool IsActiveMemorySlot(ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0)
 	{
 		return xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == bRsqtWJQZcdJexKDAfLcICzyEYtHA;
 	}
 
 	[CompilerGenerated]
-	private bool HfuqhtrNowOBexxIzrucaUAXvgYl(ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0)
+	private bool IsActiveMemorySlot2(ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0)
 	{
 		return xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == bRsqtWJQZcdJexKDAfLcICzyEYtHA;
 	}
 
 	[CompilerGenerated]
-	private void vVbgcLiumENEMcHLQgLpXNIPAtZQA()
+	private void DisableStartButtons()
 	{
-		smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
-		smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
-		smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
+		SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: false);
+		SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: false);
+		SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: false);
 	}
 
 	[CompilerGenerated]
-	private void sFbMnBaFhxKFZyBlSpnpxrkVimjD()
+	private void EnableStartButtons()
 	{
-		smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-		smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-		smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+		SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+		SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+		SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
 	}
 
 	[CompilerGenerated]
-	private void fLSsYaMjmGKeDWBwqBrLEjFADYpGb()
+	private void StopChartUpdates()
 	{
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.JqZIRWxazbJuCraUxihRsnmwThKA = false;
 	}
 
 	[CompilerGenerated]
-	private void nxOrvPduMUIfvRpwlDNrBwcljxSL()
+	private void HandleCalibrationAborted()
 	{
-		smethod_8((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
-		smethod_23((IWin32Window)this, "Calibration aborted", "Impedance Analyzer");
+		SetText((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
+		Show3((IWin32Window)this, "Calibration aborted", "Impedance Analyzer");
 		jbHbRyMONsxFSDCFjKLXaEYbtPrg = false;
 		CWLlAQurtnTyZbDqUddSOpJTgCJdA = false;
-		smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-		smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-		smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
-		GsnFIIdBsmiJrWPtSEWafwNuTJvl();
-		smethod_1(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: false);
+		SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+		SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+		SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+		EnableControls();
+		SetChecked(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: false);
 		dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Clear();
-		foNuKkDdNNUERIAXmvvqVrAWePYx();
+		UpdateTraces();
 	}
 
 	[CompilerGenerated]
-	private void EERfxDGokgBevSrRwEANYmCVOWXdb()
+	private void AdvanceCalibrationShunt()
 	{
 		viQdbVBoSeoOqyoXXpSFTmOmsqRVA--;
-		pqYaiJYoyqzJrZqozhUINlFflBKu(bool_0: false, bool_1: false, bool_2: true);
+		ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
 	}
 
 	[CompilerGenerated]
-	private void paSExtsCDGfFKiNhkWkZEuHfnNX()
+	private void PrepareShortCalibration()
 	{
-		smethod_23((IWin32Window)this, "Prepare for Shorted Probes Calibration", "Impedance Analyzer");
+		Show3((IWin32Window)this, "Prepare for Shorted Probes Calibration", "Impedance Analyzer");
 		lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short;
 		if (!AppSettings.Main.UseActivePlugIn)
 		{
@@ -2173,21 +2173,21 @@ public class ImpedanceModeView : UserControl
 		{
 			viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 2;
 		}
-		pqYaiJYoyqzJrZqozhUINlFflBKu(bool_0: false, bool_1: false, bool_2: true);
+		ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
 	}
 
 	[CompilerGenerated]
-	private void RMkvUdRZvwbcPEfErHPeqKhyMaRQ()
+	private void HandleCalibrationStageComplete()
 	{
 		if (((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShort) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)) | ((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShortRef) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)))
 		{
 			MeasurementEngine.SaveCalibration();
 			double double_ = 0.0;
-			wUJXHllLZSBAWVOzrheTvkbbXYUQ(out double_);
+			TryGetStartFrequency(out double_);
 			AppSettings.Main.CalibrationStart = double_;
-			jGyKyTXTDpnciHGelmoSNafLJQVP(out double_);
+			TryGetStopFrequency(out double_);
 			AppSettings.Main.CalibrationEnd = double_;
-			StatusBarHelper.FfVFLDjKbRGFFARihdMKosJjoLFLb(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
+			StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 			if (AppSettings.Main.UseActivePlugIn)
 			{
 				viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 2;
@@ -2199,24 +2199,24 @@ public class ImpedanceModeView : UserControl
 			lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.None;
 			HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.None;
 			jbHbRyMONsxFSDCFjKLXaEYbtPrg = false;
-			smethod_8((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
-			smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-			smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-			smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
-			GsnFIIdBsmiJrWPtSEWafwNuTJvl();
-			smethod_1(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: true);
+			SetText((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, "Calibrate");
+			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+			SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+			SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+			EnableControls();
+			SetChecked(phfmCijpnphVnfOPhMaxgKAyUAkt, bool_0: true);
 			AppSettings.Main.UseCalibration = true;
 			AppSettings.SaveToConfig();
-			smethod_23((IWin32Window)this, "Calibration complete", "Impedance Analyzer");
+			Show3((IWin32Window)this, "Calibration complete", "Impedance Analyzer");
 			dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Clear();
-			foNuKkDdNNUERIAXmvvqVrAWePYx();
+			UpdateTraces();
 			return;
 		}
 		ReferenceResistorForm kyXKixqyFgCfQrHYGJpjJCoJvDZt = new ReferenceResistorForm();
 		try
 		{
-			kyXKixqyFgCfQrHYGJpjJCoJvDZt.OkgXUhaRAjZwAsGLhWxICuwPySlC(AppSettings.Main.Reference);
-			if (smethod_73((Form)kyXKixqyFgCfQrHYGJpjJCoJvDZt, (IWin32Window)this) == DialogResult.OK)
+			kyXKixqyFgCfQrHYGJpjJCoJvDZt.UpdateView(AppSettings.Main.Reference);
+			if (ShowDialog4((Form)kyXKixqyFgCfQrHYGJpjJCoJvDZt, (IWin32Window)this) == DialogResult.OK)
 			{
 				AppSettings.Main.Reference = kyXKixqyFgCfQrHYGJpjJCoJvDZt.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 			}
@@ -2225,7 +2225,7 @@ public class ImpedanceModeView : UserControl
 		{
 			if (kyXKixqyFgCfQrHYGJpjJCoJvDZt != null)
 			{
-				smethod_24((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt);
+				DisposeObject((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt);
 			}
 		}
 		lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref;
@@ -2237,389 +2237,389 @@ public class ImpedanceModeView : UserControl
 		{
 			viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
 		}
-		pqYaiJYoyqzJrZqozhUINlFflBKu(bool_0: false, bool_1: false, bool_2: true);
+		ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
 	}
 
 	[CompilerGenerated]
-	private void ZTTCeWpLSZRRkZFZMnUkhAjTivSg()
+	private void ResetButtonStateOnConnect()
 	{
-		smethod_8((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Single");
-		smethod_8((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, "Continuous");
+		SetText((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, "Single");
+		SetText((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, "Continuous");
 		if (xrjKLQQuBftEdGWZGIAiDpnOidABA.QGhkwnKipLaVfMopEobeEaduQuTu)
 		{
-			smethod_6((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
-			smethod_6((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
-			smethod_6((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
+			SetEnabled((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi, bool_0: true);
+			SetEnabled((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ, bool_0: true);
+			SetEnabled((Control)FUFBAwzyKqgLYtUEDScQSPYObpYt, bool_0: true);
 		}
-		GsnFIIdBsmiJrWPtSEWafwNuTJvl();
+		EnableControls();
 	}
 
-	internal static void smethod_0(Control control_0, int int_0)
+	internal static void SetWidth(Control control_0, int int_0)
 	{
 		control_0.Width = int_0;
 	}
 
-	internal static void smethod_1(CheckBox checkBox_0, bool bool_0)
+	internal static void SetChecked(CheckBox checkBox_0, bool bool_0)
 	{
 		checkBox_0.Checked = bool_0;
 	}
 
-	internal static string smethod_2(Control control_0)
+	internal static string GetText(Control control_0)
 	{
 		return control_0.Text;
 	}
 
-	internal static CheckState smethod_3(CheckBox checkBox_0)
+	internal static CheckState GetCheckState(CheckBox checkBox_0)
 	{
 		return checkBox_0.CheckState;
 	}
 
-	internal static void smethod_4(CheckBox checkBox_0, CheckState checkState_0)
+	internal static void SetCheckState(CheckBox checkBox_0, CheckState checkState_0)
 	{
 		checkBox_0.CheckState = checkState_0;
 	}
 
-	internal static void smethod_5(ToolTip toolTip_0, Control control_0, string string_0)
+	internal static void SetToolTip2(ToolTip toolTip_0, Control control_0, string string_0)
 	{
 		toolTip_0.SetToolTip(control_0, string_0);
 	}
 
-	internal static void smethod_6(Control control_0, bool bool_0)
+	internal static void SetEnabled(Control control_0, bool bool_0)
 	{
 		control_0.Enabled = bool_0;
 	}
 
-	internal static object smethod_7(Control control_0, Delegate delegate_0)
+	internal static object Invoke2(Control control_0, Delegate delegate_0)
 	{
 		return control_0.Invoke(delegate_0);
 	}
 
-	internal static void smethod_8(Control control_0, string string_0)
+	internal static void SetText(Control control_0, string string_0)
 	{
 		control_0.Text = string_0;
 	}
 
-	internal static void smethod_9(RadioButton radioButton_0, bool bool_0)
+	internal static void SetChecked2(RadioButton radioButton_0, bool bool_0)
 	{
 		radioButton_0.Checked = bool_0;
 	}
 
-	internal static ComboBox.ObjectCollection smethod_10(ComboBox comboBox_0)
+	internal static ComboBox.ObjectCollection GetItems(ComboBox comboBox_0)
 	{
 		return comboBox_0.Items;
 	}
 
-	internal static void smethod_11(ComboBox.ObjectCollection objectCollection_0)
+	internal static void Clear2(ComboBox.ObjectCollection objectCollection_0)
 	{
 		objectCollection_0.Clear();
 	}
 
-	internal static int smethod_12(ComboBox.ObjectCollection objectCollection_0, object object_0)
+	internal static int Add2(ComboBox.ObjectCollection objectCollection_0, object object_0)
 	{
 		return objectCollection_0.Add(object_0);
 	}
 
-	internal static void smethod_13(ListControl listControl_0, int int_0)
+	internal static void SetSelectedIndex(ListControl listControl_0, int int_0)
 	{
 		listControl_0.SelectedIndex = int_0;
 	}
 
-	internal static void smethod_14(ComboBox.ObjectCollection objectCollection_0, object[] object_0)
+	internal static void AddRange2(ComboBox.ObjectCollection objectCollection_0, object[] object_0)
 	{
 		objectCollection_0.AddRange(object_0);
 	}
 
-	internal static void smethod_15(object object_0, ref bool bool_0)
+	internal static void Enter2(object object_0, ref bool bool_0)
 	{
 		Monitor.Enter(object_0, ref bool_0);
 	}
 
-	internal static void smethod_16(object object_0)
+	internal static void Exit2(object object_0)
 	{
 		Monitor.Exit(object_0);
 	}
 
-	internal static int smethod_17(ListControl listControl_0)
+	internal static int GetSelectedIndex(ListControl listControl_0)
 	{
 		return listControl_0.SelectedIndex;
 	}
 
-	internal static object smethod_18(ComboBox comboBox_0)
+	internal static object GetSelectedItem(ComboBox comboBox_0)
 	{
 		return comboBox_0.SelectedItem;
 	}
 
-	internal static bool smethod_19(RadioButton radioButton_0)
+	internal static bool GetChecked(RadioButton radioButton_0)
 	{
 		return radioButton_0.Checked;
 	}
 
-	internal static bool smethod_20(CheckBox checkBox_0)
+	internal static bool GetChecked2(CheckBox checkBox_0)
 	{
 		return checkBox_0.Checked;
 	}
 
-	internal static DialogResult smethod_21(string string_0, string string_1)
+	internal static DialogResult Show2(string string_0, string string_1)
 	{
 		return MessageBox.Show(string_0, string_1);
 	}
 
-	internal static DialogResult smethod_22(Form form_0)
+	internal static DialogResult ShowDialog2(Form form_0)
 	{
 		return form_0.ShowDialog();
 	}
 
-	internal static DialogResult smethod_23(IWin32Window iwin32Window_0, string string_0, string string_1)
+	internal static DialogResult Show3(IWin32Window iwin32Window_0, string string_0, string string_1)
 	{
 		return MessageBox.Show(iwin32Window_0, string_0, string_1);
 	}
 
-	internal static void smethod_24(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static int smethod_25(Control control_0)
+	internal static int GetWidth(Control control_0)
 	{
 		return control_0.Width;
 	}
 
-	internal static SaveFileDialog smethod_26()
+	internal static SaveFileDialog CreateSaveFileDialog()
 	{
 		return new SaveFileDialog();
 	}
 
-	internal static void smethod_27(FileDialog fileDialog_0, string string_0)
+	internal static void SetDefaultExt(FileDialog fileDialog_0, string string_0)
 	{
 		fileDialog_0.DefaultExt = string_0;
 	}
 
-	internal static void smethod_28(FileDialog fileDialog_0, string string_0)
+	internal static void SetFileName(FileDialog fileDialog_0, string string_0)
 	{
 		fileDialog_0.FileName = string_0;
 	}
 
-	internal static void smethod_29(FileDialog fileDialog_0, string string_0)
+	internal static void SetTitle(FileDialog fileDialog_0, string string_0)
 	{
 		fileDialog_0.Title = string_0;
 	}
 
-	internal static void smethod_30(SaveFileDialog saveFileDialog_0, bool bool_0)
+	internal static void SetOverwritePrompt(SaveFileDialog saveFileDialog_0, bool bool_0)
 	{
 		saveFileDialog_0.OverwritePrompt = bool_0;
 	}
 
-	internal static DialogResult smethod_31(CommonDialog commonDialog_0, IWin32Window iwin32Window_0)
+	internal static DialogResult ShowDialog3(CommonDialog commonDialog_0, IWin32Window iwin32Window_0)
 	{
 		return commonDialog_0.ShowDialog(iwin32Window_0);
 	}
 
-	internal static string smethod_32(FileDialog fileDialog_0)
+	internal static string GetFileName(FileDialog fileDialog_0)
 	{
 		return fileDialog_0.FileName;
 	}
 
-	internal static bool smethod_33(string string_0)
+	internal static bool Exists2(string string_0)
 	{
 		return File.Exists(string_0);
 	}
 
-	internal static void smethod_34(string string_0)
+	internal static void Delete2(string string_0)
 	{
 		File.Delete(string_0);
 	}
 
-	internal static StreamWriter smethod_35(string string_0)
+	internal static StreamWriter CreateText2(string string_0)
 	{
 		return File.CreateText(string_0);
 	}
 
-	internal static string smethod_36(string string_0)
+	internal static string UrlEncode2(string string_0)
 	{
 		return HttpUtility.UrlEncode(string_0);
 	}
 
-	internal static string smethod_37(string string_0, string string_1)
+	internal static string ConcatStrings(string string_0, string string_1)
 	{
 		return string_0 + string_1;
 	}
 
-	internal static void smethod_38(TextWriter textWriter_0, string string_0)
+	internal static void WriteLine2(TextWriter textWriter_0, string string_0)
 	{
 		textWriter_0.WriteLine(string_0);
 	}
 
-	internal static string smethod_39(string string_0, string[] string_1)
+	internal static string Join2(string string_0, string[] string_1)
 	{
 		return string.Join(string_0, string_1);
 	}
 
-	internal static void smethod_40(TextWriter textWriter_0)
+	internal static void Flush2(TextWriter textWriter_0)
 	{
 		textWriter_0.Flush();
 	}
 
-	internal static OpenFileDialog smethod_41()
+	internal static OpenFileDialog CreateOpenFileDialog()
 	{
 		return new OpenFileDialog();
 	}
 
-	internal static StreamReader smethod_42(string string_0)
+	internal static StreamReader OpenText2(string string_0)
 	{
 		return File.OpenText(string_0);
 	}
 
-	internal static string smethod_43(TextReader textReader_0)
+	internal static string ReadLine2(TextReader textReader_0)
 	{
 		return textReader_0.ReadLine();
 	}
 
-	internal static bool smethod_44(string string_0, string string_1)
+	internal static bool StartsWith2(string string_0, string string_1)
 	{
 		return string_0.StartsWith(string_1);
 	}
 
-	internal static string smethod_45(string string_0, int int_0)
+	internal static string Substring2(string string_0, int int_0)
 	{
 		return string_0.Substring(int_0);
 	}
 
-	internal static string smethod_46(string string_0)
+	internal static string UrlDecode2(string string_0)
 	{
 		return HttpUtility.UrlDecode(string_0);
 	}
 
-	internal static string smethod_47(string string_0)
+	internal static string GetFileNameWithoutExtension2(string string_0)
 	{
 		return Path.GetFileNameWithoutExtension(string_0);
 	}
 
-	internal static string[] smethod_48(string string_0, char[] char_0)
+	internal static string[] Split2(string string_0, char[] char_0)
 	{
 		return string_0.Split(char_0);
 	}
 
-	internal static double smethod_49(string string_0)
+	internal static double ToDouble2(string string_0)
 	{
 		return Convert.ToDouble(string_0);
 	}
 
-	internal static bool smethod_50(StreamReader streamReader_0)
+	internal static bool GetEndOfStream(StreamReader streamReader_0)
 	{
 		return streamReader_0.EndOfStream;
 	}
 
-	internal static bool smethod_51(string string_0, string string_1)
+	internal static bool StringEquals2(string string_0, string string_1)
 	{
 		return string_0 == string_1;
 	}
 
-	internal static Container smethod_52()
+	internal static Container CreateContainer()
 	{
 		return new Container();
 	}
 
-	internal static Button smethod_53()
+	internal static Button CreateButton()
 	{
 		return new Button();
 	}
 
-	internal static Label smethod_54()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static GroupBox smethod_55()
+	internal static GroupBox CreateGroupBox()
 	{
 		return new GroupBox();
 	}
 
-	internal static RadioButton smethod_56()
+	internal static RadioButton CreateRadioButton()
 	{
 		return new RadioButton();
 	}
 
-	internal static ComboBox smethod_57()
+	internal static ComboBox CreateComboBox()
 	{
 		return new ComboBox();
 	}
 
-	internal static TextBox smethod_58()
+	internal static TextBox CreateTextBox()
 	{
 		return new TextBox();
 	}
 
-	internal static CheckBox smethod_59()
+	internal static CheckBox CreateCheckBox()
 	{
 		return new CheckBox();
 	}
 
-	internal static Panel smethod_60()
+	internal static Panel CreatePanel()
 	{
 		return new Panel();
 	}
 
-	internal static TabControl smethod_61()
+	internal static TabControl CreateTabControl()
 	{
 		return new TabControl();
 	}
 
-	internal static TabPage smethod_62()
+	internal static TabPage CreateTabPage()
 	{
 		return new TabPage();
 	}
 
-	internal static ToolTip smethod_63(IContainer icontainer_0)
+	internal static ToolTip CreateToolTip(IContainer icontainer_0)
 	{
 		return new ToolTip(icontainer_0);
 	}
 
-	internal static void smethod_64(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_65(Control control_0)
+	internal static void SuspendLayout3(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_66(Control control_0, Color color_0)
+	internal static void SetBackColor(Control control_0, Color color_0)
 	{
 		control_0.BackColor = color_0;
 	}
 
-	internal static FlatButtonAppearance smethod_67(ButtonBase buttonBase_0)
+	internal static FlatButtonAppearance GetFlatAppearance(ButtonBase buttonBase_0)
 	{
 		return buttonBase_0.FlatAppearance;
 	}
 
-	internal static void smethod_68(FlatButtonAppearance flatButtonAppearance_0, Color color_0)
+	internal static void SetBorderColor(FlatButtonAppearance flatButtonAppearance_0, Color color_0)
 	{
 		flatButtonAppearance_0.BorderColor = color_0;
 	}
 
-	internal static void smethod_69(FlatButtonAppearance flatButtonAppearance_0, Color color_0)
+	internal static void SetMouseOverBackColor(FlatButtonAppearance flatButtonAppearance_0, Color color_0)
 	{
 		flatButtonAppearance_0.MouseOverBackColor = color_0;
 	}
 
-	internal static void smethod_70(ButtonBase buttonBase_0, FlatStyle flatStyle_0)
+	internal static void SetFlatStyle(ButtonBase buttonBase_0, FlatStyle flatStyle_0)
 	{
 		buttonBase_0.FlatStyle = flatStyle_0;
 	}
 
-	internal static Font smethod_71(string string_0, float float_0)
+	internal static Font CreateFont(string string_0, float float_0)
 	{
 		return new Font(string_0, float_0);
 	}
 
-	internal static void smethod_72(Control control_0, Font font_0)
+	internal static void SetFont(Control control_0, Font font_0)
 	{
 		control_0.Font = font_0;
 	}
 
-	internal static DialogResult smethod_73(Form form_0, IWin32Window iwin32Window_0)
+	internal static DialogResult ShowDialog4(Form form_0, IWin32Window iwin32Window_0)
 	{
 		return form_0.ShowDialog(iwin32Window_0);
 	}

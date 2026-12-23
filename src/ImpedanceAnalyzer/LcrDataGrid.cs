@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -16,7 +16,7 @@ public class LcrDataGrid : UserControl
 
 		public static Func<DataItem, bool> _003C_003E9__9_0;
 
-		internal bool tkNpEdYZdLmQXLHcDZlJlWOfyovB(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool IsLcrParameter(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ < 4);
 		}
@@ -32,20 +32,20 @@ public class LcrDataGrid : UserControl
 
 	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
 
-	private int hEdZQAQLKHfVzdtUdnagFHvfKvSu => smethod_1((Control)this) / 3;
+	private int hEdZQAQLKHfVzdtUdnagFHvfKvSu => GetWidth((Control)this) / 3;
 
 	public LcrDataGrid()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
-		smethod_0((Control)this, (EventHandler)yjGgeCPUUdJqDUPPcOnJmNtrgdLm);
+		InitializeComponent();
+		SubscribeResize((Control)this, (EventHandler)OnResize);
 	}
 
-	private void yjGgeCPUUdJqDUPPcOnJmNtrgdLm(object sender, EventArgs e)
+	private void OnResize(object sender, EventArgs e)
 	{
-		MJYWgOIEhLeWvZDtXPgJNMMiiAHA();
+		LayoutReadouts();
 	}
 
-	private void MJYWgOIEhLeWvZDtXPgJNMMiiAHA()
+	private void LayoutReadouts()
 	{
 		int num = 0;
 		foreach (ParameterReadout value in pDgtnsrifXjEWhfwWMGVlStNCSDoA.Values)
@@ -60,14 +60,14 @@ public class LcrDataGrid : UserControl
 		}
 	}
 
-	public void OkgXUhaRAjZwAsGLhWxICuwPySlC(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
 		foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ < 4)))
 		{
 			if (!pDgtnsrifXjEWhfwWMGVlStNCSDoA.ContainsKey(item.Identity))
 			{
 				ParameterReadout osxksaSZVmJGcDdtUIoIcEohhlyQ = new ParameterReadout();
-				osxksaSZVmJGcDdtUIoIcEohhlyQ.OkgXUhaRAjZwAsGLhWxICuwPySlC(item);
+				osxksaSZVmJGcDdtUIoIcEohhlyQ.UpdateView(item);
 				Point point = default(Point);
 				point.Y = pDgtnsrifXjEWhfwWMGVlStNCSDoA.Count / 3;
 				point.X = pDgtnsrifXjEWhfwWMGVlStNCSDoA.Count - point.Y * 3;
@@ -86,24 +86,24 @@ public class LcrDataGrid : UserControl
 			}
 			else
 			{
-				pDgtnsrifXjEWhfwWMGVlStNCSDoA[item.Identity].OkgXUhaRAjZwAsGLhWxICuwPySlC(item);
+				pDgtnsrifXjEWhfwWMGVlStNCSDoA[item.Identity].UpdateView(item);
 			}
-			MJYWgOIEhLeWvZDtXPgJNMMiiAHA();
+			LayoutReadouts();
 		}
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_2((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		smethod_3((Control)this);
+		SuspendLayout2((Control)this);
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		base.Name = "LcrDataGrid";
@@ -111,22 +111,22 @@ public class LcrDataGrid : UserControl
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static void smethod_0(Control control_0, EventHandler eventHandler_0)
+	internal static void SubscribeResize(Control control_0, EventHandler eventHandler_0)
 	{
 		control_0.Resize += eventHandler_0;
 	}
 
-	internal static int smethod_1(Control control_0)
+	internal static int GetWidth(Control control_0)
 	{
 		return control_0.Width;
 	}
 
-	internal static void smethod_2(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static void smethod_3(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}

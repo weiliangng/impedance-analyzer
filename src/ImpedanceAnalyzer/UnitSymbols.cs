@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -10,12 +10,12 @@ internal static class UnitSymbols
 	{
 		public string gSHmcUhvWgDnneZfFczYDDgcEaEJ;
 
-		internal bool iEPYwIdouelxnEnLWMSmGJGSynsS(KeyValuePair<string, string> keyValuePair_0)
+		internal bool MatchesUnitSymbol(KeyValuePair<string, string> keyValuePair_0)
 		{
-			return smethod_0(keyValuePair_0.Value, gSHmcUhvWgDnneZfFczYDDgcEaEJ);
+			return StringEquals(keyValuePair_0.Value, gSHmcUhvWgDnneZfFczYDDgcEaEJ);
 		}
 
-		internal static bool smethod_0(string string_0, string string_1)
+		internal static bool StringEquals(string string_0, string string_1)
 		{
 			return string_0 == string_1;
 		}
@@ -29,7 +29,7 @@ internal static class UnitSymbols
 
 		public static Func<KeyValuePair<string, string>, string> _003C_003E9__2_1;
 
-		internal string SpOSlxkijJIDskymAmOJcvxSPGHQ(KeyValuePair<string, string> keyValuePair_0)
+		internal string GetUnitName(KeyValuePair<string, string> keyValuePair_0)
 		{
 			return keyValuePair_0.Key;
 		}
@@ -67,7 +67,7 @@ internal static class UnitSymbols
 	{
 		string gSHmcUhvWgDnneZfFczYDDgcEaEJ = Symbols[string_0];
 		return (from keyValuePair_0 in Symbols
-			where QxGbZTfmXrnCmwHlQuhaIVLwjGiI.smethod_0(keyValuePair_0.Value, gSHmcUhvWgDnneZfFczYDDgcEaEJ)
+			where QxGbZTfmXrnCmwHlQuhaIVLwjGiI.StringEquals(keyValuePair_0.Value, gSHmcUhvWgDnneZfFczYDDgcEaEJ)
 			select keyValuePair_0.Key).ToList();
 	}
 }

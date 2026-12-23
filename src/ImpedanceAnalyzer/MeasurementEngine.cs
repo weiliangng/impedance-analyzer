@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -47,52 +47,52 @@ public static class MeasurementEngine
 
 		public static Func<DataItem, double> _003C_003E9__15_5;
 
-		internal IEnumerable<DataItem> XVQgenMgMFjdniOhXeNbsIluyMvKA(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+		internal IEnumerable<DataItem> GetCalibrationImpedanceItems(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal"));
+			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal"));
 		}
 
-		internal bool DfSDClMIBnMikeaNvFJZetuLDSDO(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool IsCalibrationImpedanceReal(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal");
+			return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal");
 		}
 
-		internal double tDgHiVChwtbCZFfliuTXHiajWsLfc(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal double GetItemFrequency(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aHObJCevTxesdCNKgZOLKlsmpYtub;
 		}
 
-		internal IEnumerable<DataItem> LbuFifykjSehlzbBMnaGyDHkaFMi(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+		internal IEnumerable<DataItem> GetCalibrationImpedanceRealItems(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal"));
+			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal"));
 		}
 
-		internal bool WJqtVwgarNtLjnosXgnaErqJCzIfA(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool IsCalibrationImpedanceReal2(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal");
+			return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal");
 		}
 
-		internal double LJMOPvbgUrZmfKYAybSCapkzPiBl(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
-		}
-
-		internal IEnumerable<DataItem> YYppIEBJaoatGBKEijBpolbhPjwBA(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
-		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceImaginary"));
-		}
-
-		internal bool KrLHzHPRnPdWhhdQefLvKEqaHqUFb(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceImaginary");
-		}
-
-		internal double oQTmIJcvotWKHVzFqgUYYyuuRpWm(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal double GetCalibrationRealValue(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
 		}
 
-		internal static bool smethod_0(string string_0, string string_1)
+		internal IEnumerable<DataItem> GetCalibrationImpedanceImaginaryItems(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+		{
+			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceImaginary"));
+		}
+
+		internal bool IsCalibrationImpedanceImaginary(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		{
+			return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceImaginary");
+		}
+
+		internal double GetCalibrationImaginaryValue(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		{
+			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+		}
+
+		internal static bool StringEquals(string string_0, string string_1)
 		{
 			return string_0 == string_1;
 		}
@@ -120,7 +120,7 @@ public static class MeasurementEngine
 	{
 		jDpsdMawTWOgDxPZbHJkxuaBbwtE = new double[4] { 0.0, 1.0, 3.5, 100.0 };
 		fgwIxyhWTrJnaRjuakMRGvOPrSwv = new double[4] { 0.0, 0.2, 0.4, 0.5 };
-		kFftajmniBgLaDhEgBFOTluhgpRfb = CalibrationData.xTJMVOTTjOcIeMTIqujFRoQGyJyb();
+		kFftajmniBgLaDhEgBFOTluhgpRfb = CalibrationData.LoadCalibrationFiles();
 	}
 
 	public static double GetCalibrationGain(int int_0)
@@ -135,10 +135,10 @@ public static class MeasurementEngine
 
 	public static void LoadCalibration()
 	{
-		kFftajmniBgLaDhEgBFOTluhgpRfb.xCAmkZbFSvMJUGHZqieSrsslhESv();
+		kFftajmniBgLaDhEgBFOTluhgpRfb.DeleteCalibrationFiles();
 	}
 
-	internal static List<Complex> yKtsdTtFbJSFWGVjlgTwCOyaPGwX(List<Complex> list_0, int int_0)
+	internal static List<Complex> SmoothImpedancePass(List<Complex> list_0, int int_0)
 	{
 		List<Complex> list = new List<Complex>();
 		for (int i = 0; i < list_0.Count; i++)
@@ -157,33 +157,33 @@ public static class MeasurementEngine
 		return list;
 	}
 
-	internal static List<Complex> BYbwydprupiIwoktaGhxHXNkMMkc(List<Complex> list_0)
+	internal static List<Complex> SmoothImpedanceFourPasses(List<Complex> list_0)
 	{
-		return yKtsdTtFbJSFWGVjlgTwCOyaPGwX(yKtsdTtFbJSFWGVjlgTwCOyaPGwX(yKtsdTtFbJSFWGVjlgTwCOyaPGwX(yKtsdTtFbJSFWGVjlgTwCOyaPGwX(list_0, 10), 100), 10000), 500000);
+		return SmoothImpedancePass(SmoothImpedancePass(SmoothImpedancePass(SmoothImpedancePass(list_0, 10), 100), 10000), 500000);
 	}
 
-	internal static List<Complex> kyahUKgmWtFfdJDThPBOxxjYspmf(List<Complex> list_0)
+	internal static List<Complex> SmoothImpedanceEightPasses(List<Complex> list_0)
 	{
-		return BYbwydprupiIwoktaGhxHXNkMMkc(BYbwydprupiIwoktaGhxHXNkMMkc(list_0));
+		return SmoothImpedanceFourPasses(SmoothImpedanceFourPasses(list_0));
 	}
 
-	internal static List<Complex> wxkdlkjaCAmdqMYErngwPxKAANqOA(List<Complex> list_0)
+	internal static List<Complex> SmoothImpedanceSixteenPasses(List<Complex> list_0)
 	{
-		return kyahUKgmWtFfdJDThPBOxxjYspmf(kyahUKgmWtFfdJDThPBOxxjYspmf(list_0));
+		return SmoothImpedanceEightPasses(SmoothImpedanceEightPasses(list_0));
 	}
 
 	public static void SaveCalibration()
 	{
-		kFftajmniBgLaDhEgBFOTluhgpRfb.TtyfDqgaeDDOmKZXTVqpvFAESiwzA();
+		kFftajmniBgLaDhEgBFOTluhgpRfb.SaveCalibrationFiles();
 	}
 
 	public static void BuildCalibrationData(List<DataSeries> list_0, IBGMxvEZvtkwsKIWsqIJvhyohtbx ibgmxvEZvtkwsKIWsqIJvhyohtbx_0, int int_0)
 	{
-		kFftajmniBgLaDhEgBFOTluhgpRfb.aHObJCevTxesdCNKgZOLKlsmpYtub = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in list_0.SelectMany((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => GNUiiVgnZCgxVzaoNhjhOzQjAmFm.smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal")))
+		kFftajmniBgLaDhEgBFOTluhgpRfb.aHObJCevTxesdCNKgZOLKlsmpYtub = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in list_0.SelectMany((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => GNUiiVgnZCgxVzaoNhjhOzQjAmFm.StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal")))
 			select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aHObJCevTxesdCNKgZOLKlsmpYtub).ToArray();
-		double[] array = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in list_0.SelectMany((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => GNUiiVgnZCgxVzaoNhjhOzQjAmFm.smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal")))
+		double[] array = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in list_0.SelectMany((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => GNUiiVgnZCgxVzaoNhjhOzQjAmFm.StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceReal")))
 			select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA).ToArray();
-		double[] array2 = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in list_0.SelectMany((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => GNUiiVgnZCgxVzaoNhjhOzQjAmFm.smethod_0(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceImaginary")))
+		double[] array2 = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in list_0.SelectMany((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => GNUiiVgnZCgxVzaoNhjhOzQjAmFm.StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, "ImpedanceImaginary")))
 			select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA).ToArray();
 		switch (ibgmxvEZvtkwsKIWsqIJvhyohtbx_0)
 		{
@@ -194,7 +194,7 @@ public static class MeasurementEngine
 			{
 				kFftajmniBgLaDhEgBFOTluhgpRfb.WfIxHmJvdcVCcMRJRxxxMysWKWeO[int_0][num3] = new Complex(array[num3], array2[num3]);
 			}
-			kFftajmniBgLaDhEgBFOTluhgpRfb.WfIxHmJvdcVCcMRJRxxxMysWKWeO[int_0] = wxkdlkjaCAmdqMYErngwPxKAANqOA(new List<Complex>(kFftajmniBgLaDhEgBFOTluhgpRfb.WfIxHmJvdcVCcMRJRxxxMysWKWeO[int_0])).ToArray();
+			kFftajmniBgLaDhEgBFOTluhgpRfb.WfIxHmJvdcVCcMRJRxxxMysWKWeO[int_0] = SmoothImpedanceSixteenPasses(new List<Complex>(kFftajmniBgLaDhEgBFOTluhgpRfb.WfIxHmJvdcVCcMRJRxxxMysWKWeO[int_0])).ToArray();
 			break;
 		}
 		case IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short:
@@ -204,7 +204,7 @@ public static class MeasurementEngine
 			{
 				kFftajmniBgLaDhEgBFOTluhgpRfb.QmjenBapJIYwFFNFookEZxgxnJJL[int_0][num2] = new Complex(array[num2], array2[num2]);
 			}
-			kFftajmniBgLaDhEgBFOTluhgpRfb.QmjenBapJIYwFFNFookEZxgxnJJL[int_0] = wxkdlkjaCAmdqMYErngwPxKAANqOA(new List<Complex>(kFftajmniBgLaDhEgBFOTluhgpRfb.QmjenBapJIYwFFNFookEZxgxnJJL[int_0])).ToArray();
+			kFftajmniBgLaDhEgBFOTluhgpRfb.QmjenBapJIYwFFNFookEZxgxnJJL[int_0] = SmoothImpedanceSixteenPasses(new List<Complex>(kFftajmniBgLaDhEgBFOTluhgpRfb.QmjenBapJIYwFFNFookEZxgxnJJL[int_0])).ToArray();
 			break;
 		}
 		case IBGMxvEZvtkwsKIWsqIJvhyohtbx.Open:
@@ -214,37 +214,37 @@ public static class MeasurementEngine
 			{
 				kFftajmniBgLaDhEgBFOTluhgpRfb.xLkqloKlXSfVEevGmBTovckBBUeyA[int_0][num] = new Complex(array[num], array2[num]);
 			}
-			kFftajmniBgLaDhEgBFOTluhgpRfb.xLkqloKlXSfVEevGmBTovckBBUeyA[int_0] = wxkdlkjaCAmdqMYErngwPxKAANqOA(new List<Complex>(kFftajmniBgLaDhEgBFOTluhgpRfb.xLkqloKlXSfVEevGmBTovckBBUeyA[int_0])).ToArray();
+			kFftajmniBgLaDhEgBFOTluhgpRfb.xLkqloKlXSfVEevGmBTovckBBUeyA[int_0] = SmoothImpedanceSixteenPasses(new List<Complex>(kFftajmniBgLaDhEgBFOTluhgpRfb.xLkqloKlXSfVEevGmBTovckBBUeyA[int_0])).ToArray();
 			break;
 		}
 		}
 	}
 
-	internal static void ypypDvIDhlnDygfuOHUUZYukSeYJ(double[] double_0, string string_0)
+	internal static void SaveCalibrationArray(double[] double_0, string string_0)
 	{
-		BinaryFormatter binaryFormatter_ = smethod_1();
-		FileStream fileStream = smethod_4(smethod_3(smethod_2(), string_0), FileMode.OpenOrCreate);
+		BinaryFormatter binaryFormatter_ = CreateBinaryFormatter();
+		FileStream fileStream = CreateFileStream(Combine2(GetCurrentDirectory(), string_0), FileMode.OpenOrCreate);
 		try
 		{
-			smethod_5((Stream)fileStream, 0L, SeekOrigin.Begin);
-			smethod_6(binaryFormatter_, (Stream)fileStream, (object)double_0);
-			smethod_7((Stream)fileStream);
+			Seek2((Stream)fileStream, 0L, SeekOrigin.Begin);
+			Serialize2(binaryFormatter_, (Stream)fileStream, (object)double_0);
+			Flush2((Stream)fileStream);
 		}
 		finally
 		{
 			if (fileStream != null)
 			{
-				smethod_8((IDisposable)fileStream);
+				DisposeObject((IDisposable)fileStream);
 			}
 		}
 	}
 
-	internal static double nEbZDxRdDHKKADClvjiPEBZKBzK(double double_0)
+	internal static double DegreesToRadians(double double_0)
 	{
 		return double_0 * (Math.PI / 180.0);
 	}
 
-	internal static double hCdDGybBJyVhgaCzxhCZskHmQxeeA(double double_0)
+	internal static double InterpolatePhaseCompensationWeight(double double_0)
 	{
 		int i;
 		for (i = 0; i < jDpsdMawTWOgDxPZbHJkxuaBbwtE.Length - 1 && !(double_0 <= jDpsdMawTWOgDxPZbHJkxuaBbwtE[i]); i++)
@@ -267,7 +267,7 @@ public static class MeasurementEngine
 		if (int_0 <= 0 && double_0 >= 10000.0)
 		{
 			int i = 0;
-			double num = hCdDGybBJyVhgaCzxhCZskHmQxeeA(double_1);
+			double num = InterpolatePhaseCompensationWeight(double_1);
 			if (double_0 < 100000.0)
 			{
 				num *= double_0 / 100000.0;
@@ -282,9 +282,9 @@ public static class MeasurementEngine
 			if (i < PhaseCompensationTables.FFgONVYzPLCkDYHAtXTszhnvNJGe.Length - 1)
 			{
 				double num2 = (double_0 - PhaseCompensationTables.FFgONVYzPLCkDYHAtXTszhnvNJGe[i - 1]) / (PhaseCompensationTables.FFgONVYzPLCkDYHAtXTszhnvNJGe[i] - PhaseCompensationTables.FFgONVYzPLCkDYHAtXTszhnvNJGe[i - 1]);
-				return nEbZDxRdDHKKADClvjiPEBZKBzK(num2 * PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA[i] + (1.0 - num2) * PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA[i - 1]) * num;
+				return DegreesToRadians(num2 * PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA[i] + (1.0 - num2) * PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA[i - 1]) * num;
 			}
-			return nEbZDxRdDHKKADClvjiPEBZKBzK(PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA[PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA.Length - 1]) * num;
+			return DegreesToRadians(PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA[PhaseCompensationTables.IIvQfNYNoYGXRgSjVlQqyyMmmLkiA.Length - 1]) * num;
 		}
 		return 0.0;
 	}
@@ -394,42 +394,42 @@ public static class MeasurementEngine
 	}
 
 
-	internal static BinaryFormatter smethod_1()
+	internal static BinaryFormatter CreateBinaryFormatter()
 	{
 		return new BinaryFormatter();
 	}
 
-	internal static string smethod_2()
+	internal static string GetCurrentDirectory()
 	{
 		return Environment.CurrentDirectory;
 	}
 
-	internal static string smethod_3(string string_0, string string_1)
+	internal static string Combine2(string string_0, string string_1)
 	{
 		return Path.Combine(string_0, string_1);
 	}
 
-	internal static FileStream smethod_4(string string_0, FileMode fileMode_0)
+	internal static FileStream CreateFileStream(string string_0, FileMode fileMode_0)
 	{
 		return new FileStream(string_0, fileMode_0);
 	}
 
-	internal static long smethod_5(Stream stream_0, long long_0, SeekOrigin seekOrigin_0)
+	internal static long Seek2(Stream stream_0, long long_0, SeekOrigin seekOrigin_0)
 	{
 		return stream_0.Seek(long_0, seekOrigin_0);
 	}
 
-	internal static void smethod_6(BinaryFormatter binaryFormatter_0, Stream stream_0, object object_0)
+	internal static void Serialize2(BinaryFormatter binaryFormatter_0, Stream stream_0, object object_0)
 	{
 		binaryFormatter_0.Serialize(stream_0, object_0);
 	}
 
-	internal static void smethod_7(Stream stream_0)
+	internal static void Flush2(Stream stream_0)
 	{
 		stream_0.Flush();
 	}
 
-	internal static void smethod_8(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}

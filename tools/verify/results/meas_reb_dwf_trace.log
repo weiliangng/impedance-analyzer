@@ -214,6 +214,8 @@
 < FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
 < FDwfAnalogInStatus => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
 > FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
 < FDwfAnalogInStatusData => 1
 > FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
@@ -252,14 +254,6 @@
 < FDwfAnalogInTriggerConditionSet => 1
 > FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
 < FDwfAnalogInConfigure => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
 < FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
@@ -534,10 +528,6 @@
 < FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
 < FDwfAnalogInStatus => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
 > FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
 < FDwfAnalogInStatusData => 1
 > FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
@@ -608,8 +598,6 @@
 < FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
 < FDwfAnalogInStatus => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
 > FDwfAnalogInStatusData( hdwf=1 idxChannel=0 rgdVoltData=ptr cdData=8192 )
 < FDwfAnalogInStatusData => 1
 > FDwfAnalogInStatusData( hdwf=1 idxChannel=1 rgdVoltData=ptr cdData=8192 )
@@ -648,6 +636,8 @@
 < FDwfAnalogInTriggerConditionSet => 1
 > FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
 < FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
 < FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
@@ -760,8 +750,6 @@
 < FDwfAnalogInTriggerConditionSet => 1
 > FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
 < FDwfAnalogInConfigure => 1
-> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
-< FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
 < FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
@@ -914,6 +902,8 @@
 < FDwfAnalogInTriggerConditionSet => 1
 > FDwfAnalogInConfigure( hdwf=1 fReconfigure=1 fStart=1 )
 < FDwfAnalogInConfigure => 1
+> FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
+< FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )
 < FDwfAnalogInStatus => 1
 > FDwfAnalogInStatus( hdwf=1 fReadData=1 psts=ptr )

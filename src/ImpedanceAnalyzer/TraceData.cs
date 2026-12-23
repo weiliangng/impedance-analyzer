@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
@@ -14,12 +14,12 @@ public class TraceData
 
 		public double wcYIYrbCNgnvefIZuYdrbsPOkvmA;
 
-		internal bool JoGGTlyHcYpqyAidMFWeQIfqoBET(KeyValuePair<double, double> keyValuePair_0)
+		internal bool IsAboveMinFrequency(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Key >= tKkQOYQrexdRPRKhpdMwcjBcBYJNA;
 		}
 
-		internal bool BQOEHLfyNJmApIfJDoAavqUonFOr(KeyValuePair<double, double> keyValuePair_0)
+		internal bool IsBelowMaxFrequency(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Key <= wcYIYrbCNgnvefIZuYdrbsPOkvmA;
 		}
@@ -39,22 +39,22 @@ public class TraceData
 
 		public static Func<KeyValuePair<double, double>, double> _003C_003E9__71_3;
 
-		internal double PZkJkIqbThGJqEvmazOcfvfxQemeb(KeyValuePair<double, double> keyValuePair_0)
+		internal double GetKey(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Key;
 		}
 
-		internal double rhwnRMafqNkOkmAoTYcqzQccMYTJ(KeyValuePair<double, double> keyValuePair_0)
+		internal double GetValue(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Value;
 		}
 
-		internal double EdCusYCpRshVuODToAtuSYKqBAog(KeyValuePair<double, double> keyValuePair_0)
+		internal double GetKey2(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Key;
 		}
 
-		internal double FoNtvmBajdjAemvMeIbJdqRfcfnCb(KeyValuePair<double, double> keyValuePair_0)
+		internal double GetValue2(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Value;
 		}
@@ -67,12 +67,12 @@ public class TraceData
 
 		public double wcYIYrbCNgnvefIZuYdrbsPOkvmA;
 
-		internal bool chWivYHwyfvMiPFmpIovaoZjLLOd(KeyValuePair<double, double> keyValuePair_0)
+		internal bool IsAboveMinFrequency2(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Key >= tKkQOYQrexdRPRKhpdMwcjBcBYJNA;
 		}
 
-		internal bool FlpeUnWQGBTUJHaBnkChuhBjngUC(KeyValuePair<double, double> keyValuePair_0)
+		internal bool IsBelowMaxFrequency2(KeyValuePair<double, double> keyValuePair_0)
 		{
 			return keyValuePair_0.Key <= wcYIYrbCNgnvefIZuYdrbsPOkvmA;
 		}
@@ -343,7 +343,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return smethod_0((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Keys);
+			return Min2((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Keys);
 		}
 	}
 
@@ -355,7 +355,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return smethod_1((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Keys);
+			return Max2((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Keys);
 		}
 	}
 
@@ -367,7 +367,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return smethod_0((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Values);
+			return Min2((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Values);
 		}
 	}
 
@@ -379,7 +379,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return smethod_1((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Values);
+			return Max2((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Values);
 		}
 	}
 
@@ -402,7 +402,7 @@ public class TraceData
 		PlotNegative = true;
 	}
 
-	public double iCgRnrfLYAaBKaSzCHYkhQRICQlHA(double double_0, double double_1)
+	public double GetMinValueInRange(double double_0, double double_1)
 	{
 		if (VilimbyfwcxTKsgvGyvrsNYuFFnJA != null && VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count != 0)
 		{
@@ -416,12 +416,12 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return smethod_0((IEnumerable<double>)source2.ToDictionary((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Value).Values);
+			return Min2((IEnumerable<double>)source2.ToDictionary((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Value).Values);
 		}
 		return 0.0;
 	}
 
-	public double MxJlPCNSaHnazSbbMElDHrhyhReW(double double_0, double double_1)
+	public double GetMaxValueInRange(double double_0, double double_1)
 	{
 		if (VilimbyfwcxTKsgvGyvrsNYuFFnJA != null && VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count != 0)
 		{
@@ -433,19 +433,19 @@ public class TraceData
 			IEnumerable<KeyValuePair<double, double>> source2 = source.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key <= double_1);
 			if (source2.Count() != 0)
 			{
-				return smethod_1((IEnumerable<double>)source2.ToDictionary((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Value).Values);
+				return Max2((IEnumerable<double>)source2.ToDictionary((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Value).Values);
 			}
 			return 0.0;
 		}
 		return 0.0;
 	}
 
-	public void vZaMCxIJfUHqrLiDfiYtayBRofEM(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void AddSeriesData(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
-		IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => smethod_4(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA)).GetEnumerator();
+		IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA)).GetEnumerator();
 		try
 		{
-			while (smethod_2((IEnumerator)enumerator))
+			while (MoveNext2((IEnumerator)enumerator))
 			{
 				DataItem current = enumerator.Current;
 				fDrnHoXTAVTDkuBPUnDDbXoVDnOS = current.fDrnHoXTAVTDkuBPUnDDbXoVDnOS;
@@ -463,14 +463,14 @@ public class TraceData
 		{
 			if (enumerator != null)
 			{
-				smethod_3((IDisposable)enumerator);
+				DisposeObject((IDisposable)enumerator);
 			}
 		}
 	}
 
-	public void xDfcAQWXXUdNbTlITDhkjYkimPZh(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void AddDataPoint(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
-		DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => smethod_4(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA)).FirstOrDefault();
+		DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA)).FirstOrDefault();
 		if (VilimbyfwcxTKsgvGyvrsNYuFFnJA.ContainsKey(aaSxhnEtShaKErJkhuzEQsgTyVOe.aHObJCevTxesdCNKgZOLKlsmpYtub))
 		{
 			VilimbyfwcxTKsgvGyvrsNYuFFnJA[aaSxhnEtShaKErJkhuzEQsgTyVOe.aHObJCevTxesdCNKgZOLKlsmpYtub] = aaSxhnEtShaKErJkhuzEQsgTyVOe.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
@@ -482,7 +482,7 @@ public class TraceData
 		fDrnHoXTAVTDkuBPUnDDbXoVDnOS = aaSxhnEtShaKErJkhuzEQsgTyVOe.fDrnHoXTAVTDkuBPUnDDbXoVDnOS;
 	}
 
-	public TraceData fvdOFtXhZWkFSXPovnijZNobBXtU()
+	public TraceData CloneTraceData()
 	{
 		TraceData hiZTGOLZCgbEACHYUqiIsjyUJUsf = new TraceData(fZzgCTyUPnClYyCwQeqQbeToIYryA)
 		{
@@ -510,38 +510,38 @@ public class TraceData
 	}
 
 	[CompilerGenerated]
-	private bool QLTlNAcShpULuEElcrxWGZxKOsXn(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	private bool IsMatchingItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
-		return smethod_4(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA);
+		return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA);
 	}
 
 	[CompilerGenerated]
-	private bool ysheigDdLzNLldtirDiJeRTRSgXoA(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	private bool IsMatchingItem2(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
-		return smethod_4(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA);
+		return StringEquals(aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity, fZzgCTyUPnClYyCwQeqQbeToIYryA);
 	}
 
-	internal static double smethod_0(IEnumerable<double> ienumerable_0)
+	internal static double Min2(IEnumerable<double> ienumerable_0)
 	{
 		return ienumerable_0.Min();
 	}
 
-	internal static double smethod_1(IEnumerable<double> ienumerable_0)
+	internal static double Max2(IEnumerable<double> ienumerable_0)
 	{
 		return ienumerable_0.Max();
 	}
 
-	internal static bool smethod_2(IEnumerator ienumerator_0)
+	internal static bool MoveNext2(IEnumerator ienumerator_0)
 	{
 		return ienumerator_0.MoveNext();
 	}
 
-	internal static void smethod_3(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static bool smethod_4(string string_0, string string_1)
+	internal static bool StringEquals(string string_0, string string_1)
 	{
 		return string_0 == string_1;
 	}

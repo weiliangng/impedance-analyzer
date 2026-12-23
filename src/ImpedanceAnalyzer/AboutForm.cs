@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -32,51 +32,51 @@ public class AboutForm : Form
 
 	public AboutForm()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 	}
 
-	private void wcfWIgBmaCXIdggCLICQKnqCUtLZ(object sender, EventArgs e)
+	private void OnLoad(object sender, EventArgs e)
 	{
-		smethod_1((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA, smethod_0(AboutResources.tCEkdJeYFAurDqFiINmuYGptbGPK, " ", AppInfo.yDKQvfvtIZHjjDAuRINObhpJdgKU()));
-		smethod_1((Control)VxeFNPHQfOoPPMeTXCRIagjbFYrbb, string.Empty);
+		SetText((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA, ConcatStrings(AboutResources.tCEkdJeYFAurDqFiINmuYGptbGPK, " ", AppInfo.GetVersionText()));
+		SetText((Control)VxeFNPHQfOoPPMeTXCRIagjbFYrbb, string.Empty);
 	}
 
-	private void uDZXRzoHrdWqRYUqKwmistZxqbpT(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OnReleaseNotesLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		smethod_2(AppInfo.QgbDFILBpRmEKtzJgDmGqOcmIvkcA());
+		Start2(AppInfo.GetYouTubeUrl());
 	}
 
-	private void GvuZhgAvMPLrlVpEnTVMBKLvdUJn(object sender, EventArgs e)
+	private void OnOkClick(object sender, EventArgs e)
 	{
-		smethod_3((Form)this, DialogResult.OK);
+		SetDialogResult((Form)this, DialogResult.OK);
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_4((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		ComponentResourceManager componentResourceManager = smethod_6(smethod_5(typeof(AboutForm).TypeHandle));
-		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = smethod_7();
-		LKyGsfDwDYYrPeQShBLOyiDiefTEA = smethod_7();
-		XcwoPKQtnwObCBuHqCWgfYmCAEUM = smethod_7();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = smethod_7();
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA = smethod_8();
-		tCJhOpfWmsoalOVGCPaCJawkwUIy = smethod_9();
-		orfwpDdgIOKCcfJXQgEsBnZQmMDT = smethod_10();
-		gooTNcmLqvqfKvojTWLrmPmhNxrQ = smethod_11();
-		EefEenfBPMZFlqMraozVuLzYxPpF = smethod_7();
-		VxeFNPHQfOoPPMeTXCRIagjbFYrbb = smethod_7();
-		wZFEtrkRijMsJFQlqHyabZcKqOyIA = smethod_7();
-		smethod_12((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA);
-		smethod_13((Control)this);
-		smethod_14((Control)WlTPYcdegrDaBbNDiHTLyUVWfVnrA, AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right);
+		ComponentResourceManager componentResourceManager = CreateComponentResourceManager(GetTypeFromHandle2(typeof(AboutForm).TypeHandle));
+		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = CreateLabel();
+		LKyGsfDwDYYrPeQShBLOyiDiefTEA = CreateLabel();
+		XcwoPKQtnwObCBuHqCWgfYmCAEUM = CreateLabel();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
+		eZmccyCSZUaxeidNKuMWWnMlsOKaA = CreatePictureBox();
+		tCJhOpfWmsoalOVGCPaCJawkwUIy = CreateButton();
+		orfwpDdgIOKCcfJXQgEsBnZQmMDT = CreateLinkLabel();
+		gooTNcmLqvqfKvojTWLrmPmhNxrQ = CreateSaveFileDialog();
+		EefEenfBPMZFlqMraozVuLzYxPpF = CreateLabel();
+		VxeFNPHQfOoPPMeTXCRIagjbFYrbb = CreateLabel();
+		wZFEtrkRijMsJFQlqHyabZcKqOyIA = CreateLabel();
+		BeginInit2((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA);
+		SuspendLayout2((Control)this);
+		SetAnchor((Control)WlTPYcdegrDaBbNDiHTLyUVWfVnrA, AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right);
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Location = new Point(9, 118);
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Name = "label4";
 		WlTPYcdegrDaBbNDiHTLyUVWfVnrA.Size = new Size(739, 135);
@@ -121,7 +121,7 @@ public class AboutForm : Form
 		tCJhOpfWmsoalOVGCPaCJawkwUIy.TabIndex = 13;
 		tCJhOpfWmsoalOVGCPaCJawkwUIy.Text = "OK";
 		tCJhOpfWmsoalOVGCPaCJawkwUIy.UseVisualStyleBackColor = false;
-		tCJhOpfWmsoalOVGCPaCJawkwUIy.Click += GvuZhgAvMPLrlVpEnTVMBKLvdUJn;
+		tCJhOpfWmsoalOVGCPaCJawkwUIy.Click += OnOkClick;
 		orfwpDdgIOKCcfJXQgEsBnZQmMDT.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 		orfwpDdgIOKCcfJXQgEsBnZQmMDT.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Regular, GraphicsUnit.Point, 0);
 		orfwpDdgIOKCcfJXQgEsBnZQmMDT.LinkColor = Color.FromArgb(13, 119, 182);
@@ -131,7 +131,7 @@ public class AboutForm : Form
 		orfwpDdgIOKCcfJXQgEsBnZQmMDT.TabIndex = 19;
 		orfwpDdgIOKCcfJXQgEsBnZQmMDT.TabStop = true;
 		orfwpDdgIOKCcfJXQgEsBnZQmMDT.Text = "View Release Notes";
-		orfwpDdgIOKCcfJXQgEsBnZQmMDT.LinkClicked += uDZXRzoHrdWqRYUqKwmistZxqbpT;
+		orfwpDdgIOKCcfJXQgEsBnZQmMDT.LinkClicked += OnReleaseNotesLinkClicked;
 		EefEenfBPMZFlqMraozVuLzYxPpF.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		EefEenfBPMZFlqMraozVuLzYxPpF.Location = new Point(9, 256);
 		EefEenfBPMZFlqMraozVuLzYxPpF.Name = "label3";
@@ -169,83 +169,83 @@ public class AboutForm : Form
 		base.Name = "FormAbout";
 		base.StartPosition = FormStartPosition.CenterParent;
 		Text = "Impedance Analyzer";
-		base.Load += wcfWIgBmaCXIdggCLICQKnqCUtLZ;
+		base.Load += OnLoad;
 		((ISupportInitialize)eZmccyCSZUaxeidNKuMWWnMlsOKaA).EndInit();
 		ResumeLayout(performLayout: false);
 		PerformLayout();
 	}
 
-	internal static string smethod_0(string string_0, string string_1, string string_2)
+	internal static string ConcatStrings(string string_0, string string_1, string string_2)
 	{
 		return string_0 + string_1 + string_2;
 	}
 
-	internal static void smethod_1(Control control_0, string string_0)
+	internal static void SetText(Control control_0, string string_0)
 	{
 		control_0.Text = string_0;
 	}
 
-	internal static Process smethod_2(string string_0)
+	internal static Process Start2(string string_0)
 	{
 		return Process.Start(string_0);
 	}
 
-	internal static void smethod_3(Form form_0, DialogResult dialogResult_0)
+	internal static void SetDialogResult(Form form_0, DialogResult dialogResult_0)
 	{
 		form_0.DialogResult = dialogResult_0;
 	}
 
-	internal static void smethod_4(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static Type smethod_5(RuntimeTypeHandle runtimeTypeHandle_0)
+	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
 	{
 		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
 	}
 
-	internal static ComponentResourceManager smethod_6(Type type_0)
+	internal static ComponentResourceManager CreateComponentResourceManager(Type type_0)
 	{
 		return new ComponentResourceManager(type_0);
 	}
 
-	internal static Label smethod_7()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static PictureBox smethod_8()
+	internal static PictureBox CreatePictureBox()
 	{
 		return new PictureBox();
 	}
 
-	internal static Button smethod_9()
+	internal static Button CreateButton()
 	{
 		return new Button();
 	}
 
-	internal static LinkLabel smethod_10()
+	internal static LinkLabel CreateLinkLabel()
 	{
 		return new LinkLabel();
 	}
 
-	internal static SaveFileDialog smethod_11()
+	internal static SaveFileDialog CreateSaveFileDialog()
 	{
 		return new SaveFileDialog();
 	}
 
-	internal static void smethod_12(ISupportInitialize isupportInitialize_0)
+	internal static void BeginInit2(ISupportInitialize isupportInitialize_0)
 	{
 		isupportInitialize_0.BeginInit();
 	}
 
-	internal static void smethod_13(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_14(Control control_0, AnchorStyles anchorStyles_0)
+	internal static void SetAnchor(Control control_0, AnchorStyles anchorStyles_0)
 	{
 		control_0.Anchor = anchorStyles_0;
 	}

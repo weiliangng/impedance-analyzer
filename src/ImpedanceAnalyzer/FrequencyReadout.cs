@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,7 +17,7 @@ public class FrequencyReadout : UserControl
 
 		public Func<DataItem, bool> IrgelABBUfxTVRjlxWzIFWsKWzQfA;
 
-		internal bool pMAgiHbsALFPFdbOCnGDEifmKKac(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+		internal bool MatchesGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
 			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		}
@@ -29,53 +29,53 @@ public class FrequencyReadout : UserControl
 
 	public FrequencyReadout()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 	}
 
-	public void OkgXUhaRAjZwAsGLhWxICuwPySlC(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
-		StringBuilder stringBuilder = smethod_0();
-		smethod_2(stringBuilder, smethod_1("Freq :", UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk[0].aHObJCevTxesdCNKgZOLKlsmpYtub, 3, 8, bool_0: true, "Hz", bool_1: true)));
-		smethod_2(stringBuilder, " ");
+		StringBuilder stringBuilder = CreateStringBuilder();
+		AppendLine2(stringBuilder, ConcatStrings("Freq :", UnitFormatter.FormatValue(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk[0].aHObJCevTxesdCNKgZOLKlsmpYtub, 3, 8, bool_0: true, "Hz", bool_1: true)));
+		AppendLine2(stringBuilder, " ");
 		int hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		for (hhiuyeoFEzEeEEJXWdcglFRcprrd = 0; hhiuyeoFEzEeEEJXWdcglFRcprrd < 4; hhiuyeoFEzEeEEJXWdcglFRcprrd++)
 		{
 			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd).GetEnumerator();
 			try
 			{
-				while (smethod_5((IEnumerator)enumerator))
+				while (MoveNext2((IEnumerator)enumerator))
 				{
 					DataItem current = enumerator.Current;
-					smethod_2(stringBuilder, smethod_4(smethod_3(current.ShortCode, 5), ":", UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(current.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, current.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true)));
+					AppendLine2(stringBuilder, ConcatStrings2(PadRight2(current.ShortCode, 5), ":", UnitFormatter.FormatValue(current.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, current.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true)));
 				}
 			}
 			finally
 			{
 				if (enumerator != null)
 				{
-					smethod_6((IDisposable)enumerator);
+					DisposeObject((IDisposable)enumerator);
 				}
 			}
-			smethod_2(stringBuilder, " ");
+			AppendLine2(stringBuilder, " ");
 		}
-		smethod_8((Control)MaofikGfntnCFvkvZncVKYIDCzTbA, smethod_7((object)stringBuilder));
-		smethod_9((Control)MaofikGfntnCFvkvZncVKYIDCzTbA);
+		SetText((Control)MaofikGfntnCFvkvZncVKYIDCzTbA, ToString2((object)stringBuilder));
+		Refresh2((Control)MaofikGfntnCFvkvZncVKYIDCzTbA);
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_6((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		MaofikGfntnCFvkvZncVKYIDCzTbA = smethod_10();
-		smethod_11((Control)this);
-		smethod_12((Control)MaofikGfntnCFvkvZncVKYIDCzTbA, AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
+		MaofikGfntnCFvkvZncVKYIDCzTbA = CreateLabel();
+		SuspendLayout2((Control)this);
+		SetAnchor((Control)MaofikGfntnCFvkvZncVKYIDCzTbA, AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
 		MaofikGfntnCFvkvZncVKYIDCzTbA.Location = new Point(12, 10);
 		MaofikGfntnCFvkvZncVKYIDCzTbA.Name = "labelInfo";
 		MaofikGfntnCFvkvZncVKYIDCzTbA.Size = new Size(230, 377);
@@ -89,67 +89,67 @@ public class FrequencyReadout : UserControl
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static StringBuilder smethod_0()
+	internal static StringBuilder CreateStringBuilder()
 	{
 		return new StringBuilder();
 	}
 
-	internal static string smethod_1(string string_0, string string_1)
+	internal static string ConcatStrings(string string_0, string string_1)
 	{
 		return string_0 + string_1;
 	}
 
-	internal static StringBuilder smethod_2(StringBuilder stringBuilder_0, string string_0)
+	internal static StringBuilder AppendLine2(StringBuilder stringBuilder_0, string string_0)
 	{
 		return stringBuilder_0.AppendLine(string_0);
 	}
 
-	internal static string smethod_3(string string_0, int int_0)
+	internal static string PadRight2(string string_0, int int_0)
 	{
 		return string_0.PadRight(int_0);
 	}
 
-	internal static string smethod_4(string string_0, string string_1, string string_2)
+	internal static string ConcatStrings2(string string_0, string string_1, string string_2)
 	{
 		return string_0 + string_1 + string_2;
 	}
 
-	internal static bool smethod_5(IEnumerator ienumerator_0)
+	internal static bool MoveNext2(IEnumerator ienumerator_0)
 	{
 		return ienumerator_0.MoveNext();
 	}
 
-	internal static void smethod_6(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static string smethod_7(object object_0)
+	internal static string ToString2(object object_0)
 	{
 		return object_0.ToString();
 	}
 
-	internal static void smethod_8(Control control_0, string string_0)
+	internal static void SetText(Control control_0, string string_0)
 	{
 		control_0.Text = string_0;
 	}
 
-	internal static void smethod_9(Control control_0)
+	internal static void Refresh2(Control control_0)
 	{
 		control_0.Refresh();
 	}
 
-	internal static Label smethod_10()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static void smethod_11(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_12(Control control_0, AnchorStyles anchorStyles_0)
+	internal static void SetAnchor(Control control_0, AnchorStyles anchorStyles_0)
 	{
 		control_0.Anchor = anchorStyles_0;
 	}

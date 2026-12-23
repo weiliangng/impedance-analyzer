@@ -111,7 +111,7 @@ adds only a `System.Resources.Extensions` binding redirect to the generated
 | Item | Value |
 | --- | --- |
 | Project | `src/ImpedanceAnalyzer/ImpedanceAnalyzer.csproj` |
-| Output | `bin\Release\net48\ImpedanceAnalyzer.exe` (768,000 bytes) + `.pdb` + `.exe.config` |
+| Output | `bin\Release\net48\ImpedanceAnalyzer.exe` (765,952 bytes, SHA-256 `dc5f6524...`) + `.pdb` + `.exe.config` |
 | Support DLLs copied locally | `System.Buffers.dll`, `System.Memory.dll`, `System.Numerics.Vectors.dll`, `System.Resources.Extensions.dll`, `System.Runtime.CompilerServices.Unsafe.dll` |
 | Target / platform | `net48`, `AnyCPU` (`Prefer32Bit=false`, CLR header flags `0x1`, matching the original) |
 | Assembly metadata | `1.4.1.0`, company `TheStuffMade`, copyright `Copyright A,Ac  2021`, GUID preserved |

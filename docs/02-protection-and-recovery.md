@@ -107,6 +107,17 @@ After `finalize_source.py`, two issues were fixed by hand in `src/`:
   option text. The decompiled C# emitted it as a new `virtual` method, which made `ToString()`
   return the type name; an explicit `public override string ToString()` was added and verified
   against the original (`100.000 Hz`).
+- A reflection probe of the protected original (`MethodAttributes`/`ReuseSlot`) identified all
+  overrides whose names had been obfuscated by ConfuserEx: `Dispose(bool)` on all forms/controls,
+  `OnClick` in `ThemedCheckBox`, `OnPaintBackground` and `OnPaint` in `ImpedanceChart` and
+  `ScopeView`. These are restored as `override` methods with `base.*` calls; before the fix the
+  renamed `OnPaintBackground`/`OnClick`/`Dispose` bodies could recurse into themselves.
+- All decompiler/ConfuserEx-obfuscated method names were replaced with semantic names:
+  485 `smethod_N` wrapper declarations (via `tools/rename_smethods.py`) and every remaining
+  obfuscated method name/overload/reference across the 56 source files and
+  `ImpedanceAnalyzer.Properties/Settings.cs` (via `tools/rename_methods.py` with
+  `tools/method_rename_map.json`). No `smethod_N` or random method name remains; see
+  `docs/07-rebuild-fidelity-and-libraries.md`.
 
 `net48` was chosen because `System.Resources.Extensions` 8.0.0 (needed to compile non-string
 WinForms `.resx` resources with the local .NET 8 SDK) requires .NET Framework 4.6.2 or newer, while

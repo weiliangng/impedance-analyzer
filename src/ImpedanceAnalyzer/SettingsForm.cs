@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
@@ -47,10 +47,10 @@ public class SettingsForm : Form
 
 	public SettingsForm()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 	}
 
-	public void OkgXUhaRAjZwAsGLhWxICuwPySlC()
+	public void UpdateView()
 	{
 		uBUFjZbMxtotwFqqFsXLaJeHMGKnc.Text = AppSettings.Main.Gain.ToString("0.00");
 		DGhrKmJmnzrHiCwvMwumgXWFYCnE.Text = AppSettings.Main.Shunt0.ToString("0.00");
@@ -61,16 +61,16 @@ public class SettingsForm : Form
 		NskCqYuWVreUUKvdIijozlMQNhMO.Text = AppSettings.Main.PassiveShunt.ToString("0.00");
 	}
 
-	private void xbPGdwRfBtKacAqWRPEAkzdogBAC(object sender, EventArgs e)
+	private void OnOkClick(object sender, EventArgs e)
 	{
 		try
 		{
-			AppSettings.Main.Gain = double.Parse(smethod_0((Control)uBUFjZbMxtotwFqqFsXLaJeHMGKnc));
-			AppSettings.Main.Shunt0 = double.Parse(smethod_0((Control)DGhrKmJmnzrHiCwvMwumgXWFYCnE));
-			AppSettings.Main.Shunt1 = double.Parse(smethod_0((Control)huvtCRQCpthcEZeZoEDhKfzdwEFhA));
-			AppSettings.Main.Shunt2 = double.Parse(smethod_0((Control)fnRbSQwVmNJAQkbBhJjrKCetLsDU));
-			AppSettings.Main.UseActivePlugIn = smethod_1(gYeBdIKQXAygMlhQsbXUqgZfuhlsA);
-			AppSettings.Main.PassiveShunt = double.Parse(smethod_0((Control)NskCqYuWVreUUKvdIijozlMQNhMO));
+			AppSettings.Main.Gain = double.Parse(GetText((Control)uBUFjZbMxtotwFqqFsXLaJeHMGKnc));
+			AppSettings.Main.Shunt0 = double.Parse(GetText((Control)DGhrKmJmnzrHiCwvMwumgXWFYCnE));
+			AppSettings.Main.Shunt1 = double.Parse(GetText((Control)huvtCRQCpthcEZeZoEDhKfzdwEFhA));
+			AppSettings.Main.Shunt2 = double.Parse(GetText((Control)fnRbSQwVmNJAQkbBhJjrKCetLsDU));
+			AppSettings.Main.UseActivePlugIn = GetChecked(gYeBdIKQXAygMlhQsbXUqgZfuhlsA);
+			AppSettings.Main.PassiveShunt = double.Parse(GetText((Control)NskCqYuWVreUUKvdIijozlMQNhMO));
 			AppSettings.SaveToConfig();
 			MeasurementEngine.SetCalibrationGain(0, AppSettings.Main.Shunt0);
 			MeasurementEngine.SetCalibrationGain(1, AppSettings.Main.Shunt1);
@@ -78,44 +78,44 @@ public class SettingsForm : Form
 		}
 		catch
 		{
-			smethod_2("Invalid values", "Impedance Analyzer");
+			Show2("Invalid values", "Impedance Analyzer");
 		}
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_3((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		gYeBdIKQXAygMlhQsbXUqgZfuhlsA = smethod_4();
-		zKEDxRenaqKagEkElLNVeNjyIxLM = smethod_4();
-		hynTgjagoXrizrkJvqgPyaNCwOAu = smethod_5();
-		NskCqYuWVreUUKvdIijozlMQNhMO = smethod_6();
-		EefEenfBPMZFlqMraozVuLzYxPpF = smethod_5();
-		XcwoPKQtnwObCBuHqCWgfYmCAEUM = smethod_5();
-		DGhrKmJmnzrHiCwvMwumgXWFYCnE = smethod_6();
-		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = smethod_5();
-		wZFEtrkRijMsJFQlqHyabZcKqOyIA = smethod_5();
-		huvtCRQCpthcEZeZoEDhKfzdwEFhA = smethod_6();
-		IfwRXVmktiFvlHBhuxpHvZRjjJQQ = smethod_5();
-		NzKeKnvlbiMdynvpmQKqdRDQlLzo = smethod_5();
-		fnRbSQwVmNJAQkbBhJjrKCetLsDU = smethod_6();
-		WTJLuxmszdzOVwnDpLteiPXIVwAC = smethod_5();
-		oAwNNJtdjcClRqVtuNyEbbIgtjCO = smethod_5();
-		uBUFjZbMxtotwFqqFsXLaJeHMGKnc = smethod_6();
-		xnrIFWRwPTEhjOSpKbSUDfAsXic = smethod_5();
-		JNZfOUbtvVuRQKuKZOMBXpsOspFs = smethod_7();
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = smethod_8();
-		smethod_9((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
-		smethod_10((Control)this);
-		smethod_11((Control)gYeBdIKQXAygMlhQsbXUqgZfuhlsA, bool_0: true);
-		smethod_12(gYeBdIKQXAygMlhQsbXUqgZfuhlsA, bool_0: true);
+		gYeBdIKQXAygMlhQsbXUqgZfuhlsA = CreateRadioButton();
+		zKEDxRenaqKagEkElLNVeNjyIxLM = CreateRadioButton();
+		hynTgjagoXrizrkJvqgPyaNCwOAu = CreateLabel();
+		NskCqYuWVreUUKvdIijozlMQNhMO = CreateTextBox();
+		EefEenfBPMZFlqMraozVuLzYxPpF = CreateLabel();
+		XcwoPKQtnwObCBuHqCWgfYmCAEUM = CreateLabel();
+		DGhrKmJmnzrHiCwvMwumgXWFYCnE = CreateTextBox();
+		WlTPYcdegrDaBbNDiHTLyUVWfVnrA = CreateLabel();
+		wZFEtrkRijMsJFQlqHyabZcKqOyIA = CreateLabel();
+		huvtCRQCpthcEZeZoEDhKfzdwEFhA = CreateTextBox();
+		IfwRXVmktiFvlHBhuxpHvZRjjJQQ = CreateLabel();
+		NzKeKnvlbiMdynvpmQKqdRDQlLzo = CreateLabel();
+		fnRbSQwVmNJAQkbBhJjrKCetLsDU = CreateTextBox();
+		WTJLuxmszdzOVwnDpLteiPXIVwAC = CreateLabel();
+		oAwNNJtdjcClRqVtuNyEbbIgtjCO = CreateLabel();
+		uBUFjZbMxtotwFqqFsXLaJeHMGKnc = CreateTextBox();
+		xnrIFWRwPTEhjOSpKbSUDfAsXic = CreateLabel();
+		JNZfOUbtvVuRQKuKZOMBXpsOspFs = CreatePanel();
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm = CreateButton();
+		SuspendLayout2((Control)JNZfOUbtvVuRQKuKZOMBXpsOspFs);
+		SuspendLayout3((Control)this);
+		SetAutoSize((Control)gYeBdIKQXAygMlhQsbXUqgZfuhlsA, bool_0: true);
+		SetChecked(gYeBdIKQXAygMlhQsbXUqgZfuhlsA, bool_0: true);
 		gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Location = new Point(12, 12);
 		gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Name = "radioButtonUsePlugin";
 		gYeBdIKQXAygMlhQsbXUqgZfuhlsA.Size = new Size(181, 21);
@@ -237,7 +237,7 @@ public class SettingsForm : Form
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.TabIndex = 0;
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Text = "OK";
 		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.UseVisualStyleBackColor = false;
-		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Click += xbPGdwRfBtKacAqWRPEAkzdogBAC;
+		XbwbtNIVAjlQYAQtfFtsNdzIXLrm.Click += OnOkClick;
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		BackColor = Color.White;
@@ -271,67 +271,67 @@ public class SettingsForm : Form
 		PerformLayout();
 	}
 
-	internal static string smethod_0(Control control_0)
+	internal static string GetText(Control control_0)
 	{
 		return control_0.Text;
 	}
 
-	internal static bool smethod_1(RadioButton radioButton_0)
+	internal static bool GetChecked(RadioButton radioButton_0)
 	{
 		return radioButton_0.Checked;
 	}
 
-	internal static DialogResult smethod_2(string string_0, string string_1)
+	internal static DialogResult Show2(string string_0, string string_1)
 	{
 		return MessageBox.Show(string_0, string_1);
 	}
 
-	internal static void smethod_3(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static RadioButton smethod_4()
+	internal static RadioButton CreateRadioButton()
 	{
 		return new RadioButton();
 	}
 
-	internal static Label smethod_5()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static TextBox smethod_6()
+	internal static TextBox CreateTextBox()
 	{
 		return new TextBox();
 	}
 
-	internal static Panel smethod_7()
+	internal static Panel CreatePanel()
 	{
 		return new Panel();
 	}
 
-	internal static Button smethod_8()
+	internal static Button CreateButton()
 	{
 		return new Button();
 	}
 
-	internal static void smethod_9(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_10(Control control_0)
+	internal static void SuspendLayout3(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static void smethod_11(Control control_0, bool bool_0)
+	internal static void SetAutoSize(Control control_0, bool bool_0)
 	{
 		control_0.AutoSize = bool_0;
 	}
 
-	internal static void smethod_12(RadioButton radioButton_0, bool bool_0)
+	internal static void SetChecked(RadioButton radioButton_0, bool bool_0)
 	{
 		radioButton_0.Checked = bool_0;
 	}

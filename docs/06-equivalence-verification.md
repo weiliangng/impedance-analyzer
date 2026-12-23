@@ -24,7 +24,7 @@ That interpretation was wrong:
 | Binary | PE machine | Optional magic | CLI header flags | Process bitness | `dwf.dll` loaded |
 | --- | --- | --- | --- | --- | --- |
 | Original (`a7406df9...`, 562,688 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
-| Rebuilt (`e34a3386...`, 768,000 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
+| Rebuilt (`dc5f6524...`, 765,952 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
 
 `0x14c` is the normal machine value for an IL-only PE32/AnyCPU assembly; `32BITREQUIRED`
 (`0x2`) and `32BITPREFERRED` (`0x20000`) are both clear. The rebuilt `.csproj` originally
@@ -141,9 +141,13 @@ compile/behavior fixes. The pre-rename decompiled tree is kept in
 This static evidence was used to enumerate protections and reconstruct data tables, but the
 primary equivalence evidence is the dynamic boundary testing above. No claim of byte or
 IL-level identity is made: the rebuild is unprotected, targets `net48` instead of `net45`,
-preserves many obfuscated private/designer names, and restores only the renamed public/primary
-members (55 types and 77 members, plus `UnitSymbols`) plus the behavioral fixes listed in
-`docs/02-protection-and-recovery.md`.
+preserves obfuscated field/property/designer names, restores the primary renamed members
+(55 types and 77 members, plus `UnitSymbols`), names all methods (485 `smethod_N` wrappers and
+the remaining ConfuserEx-renamed methods), and includes the behavioral fixes listed in
+`docs/02-protection-and-recovery.md`. The verification suite was rerun after the
+method-renaming/override pass: logic results still match (885/887 per mode, only the explained
+`cal.description` reflection artifact) and the full `Single` sweep still produces 279 identical
+collapsed DWF call pairs.
 
 ## Reproduction
 

@@ -31,6 +31,6 @@ public static class AppSettings
 	{
 		chartSettings.Save(SnBdTRDgUSfnVCgdOtOqcnZxYMht);
 		mainSettings.Save(SnBdTRDgUSfnVCgdOtOqcnZxYMht, 0, "main");
-		AppConfigFile.DQHCKIFaqfgEfSdwppjvIjbfKUGZA(SnBdTRDgUSfnVCgdOtOqcnZxYMht);
+		AppConfigFile.SaveAllSettings(SnBdTRDgUSfnVCgdOtOqcnZxYMht);
 	}
 }

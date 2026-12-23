@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 
 internal static class StringHash
 {
-	internal static uint puBDSNCztWWWeLiXaiuwQJyAnNoab(string string_0)
+	internal static uint ComputeFnv1aHash(string string_0)
 	{
 		uint num = default(uint);
 		if (string_0 != null)

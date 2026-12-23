@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
@@ -15,32 +15,32 @@ public class ParameterReadout : UserControl
 
 	public ParameterReadout()
 	{
-		VEARtSwJaQaUehXOxPaOMKmWstfUA();
+		InitializeComponent();
 	}
 
-	public void OkgXUhaRAjZwAsGLhWxICuwPySlC(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	public void UpdateView(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
-		smethod_0((Control)zNApSNfRBzJELMOFIDRrffKnyCcD, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode);
-		smethod_0((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH, UnitFormatter.CCYxfiQNNdfrowXOkyWBZWAfAyGu(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true));
-		smethod_0((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA, string_);
+		SetText((Control)zNApSNfRBzJELMOFIDRrffKnyCcD, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode);
+		SetText((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH, UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true));
+		SetText((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA, string_);
 	}
 
-	protected virtual void wPoDbXJRtMJHefcjsXSgCPgXfSxwA(bool disposing)
+	protected override void Dispose(bool disposing)
 	{
 		if (disposing && IFZNpzLrrzrOgYPzIrCsfknISoCu != null)
 		{
-			smethod_1((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
+			DisposeObject((IDisposable)IFZNpzLrrzrOgYPzIrCsfknISoCu);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
-	private void VEARtSwJaQaUehXOxPaOMKmWstfUA()
+	private void InitializeComponent()
 	{
-		zNApSNfRBzJELMOFIDRrffKnyCcD = smethod_2();
-		FOdcmyhapMIGhIDQCoxfvGOSefEZA = smethod_2();
-		ZzUCNUjLfqLAMIdXYuqSuedrAsgH = smethod_2();
-		smethod_3((Control)this);
-		smethod_5((Control)zNApSNfRBzJELMOFIDRrffKnyCcD, smethod_4("Microsoft Sans Serif", 9f, FontStyle.Regular, GraphicsUnit.Point, (byte)0));
+		zNApSNfRBzJELMOFIDRrffKnyCcD = CreateLabel();
+		FOdcmyhapMIGhIDQCoxfvGOSefEZA = CreateLabel();
+		ZzUCNUjLfqLAMIdXYuqSuedrAsgH = CreateLabel();
+		SuspendLayout2((Control)this);
+		SetFont((Control)zNApSNfRBzJELMOFIDRrffKnyCcD, CreateFont("Microsoft Sans Serif", 9f, FontStyle.Regular, GraphicsUnit.Point, (byte)0));
 		zNApSNfRBzJELMOFIDRrffKnyCcD.Location = new Point(2, 3);
 		zNApSNfRBzJELMOFIDRrffKnyCcD.Margin = new Padding(2, 0, 2, 0);
 		zNApSNfRBzJELMOFIDRrffKnyCcD.Name = "labelDesc";
@@ -75,32 +75,32 @@ public class ParameterReadout : UserControl
 		ResumeLayout(performLayout: false);
 	}
 
-	internal static void smethod_0(Control control_0, string string_0)
+	internal static void SetText(Control control_0, string string_0)
 	{
 		control_0.Text = string_0;
 	}
 
-	internal static void smethod_1(IDisposable idisposable_0)
+	internal static void DisposeObject(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	internal static Label smethod_2()
+	internal static Label CreateLabel()
 	{
 		return new Label();
 	}
 
-	internal static void smethod_3(Control control_0)
+	internal static void SuspendLayout2(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	internal static Font smethod_4(string string_0, float float_0, FontStyle fontStyle_0, GraphicsUnit graphicsUnit_0, byte byte_0)
+	internal static Font CreateFont(string string_0, float float_0, FontStyle fontStyle_0, GraphicsUnit graphicsUnit_0, byte byte_0)
 	{
 		return new Font(string_0, float_0, fontStyle_0, graphicsUnit_0, byte_0);
 	}
 
-	internal static void smethod_5(Control control_0, Font font_0)
+	internal static void SetFont(Control control_0, Font font_0)
 	{
 		control_0.Font = font_0;
 	}

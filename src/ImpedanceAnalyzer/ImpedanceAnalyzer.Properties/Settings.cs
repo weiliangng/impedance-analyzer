@@ -8,11 +8,11 @@ namespace ImpedanceAnalyzer.Properties;
 [GeneratedCode("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "15.6.0.0")]
 internal sealed class Settings : ApplicationSettingsBase
 {
-	private static Settings XwoMiSNYmuQuOyICoddmDqLCdEzu = (Settings)smethod_0((SettingsBase)new Settings());
+	private static Settings defaultInstance = (Settings)Synchronize((SettingsBase)new Settings());
 
-	public static Settings Default => XwoMiSNYmuQuOyICoddmDqLCdEzu;
+	public static Settings Default => defaultInstance;
 
-	static SettingsBase smethod_0(SettingsBase settingsBase_0)
+	static SettingsBase Synchronize(SettingsBase settingsBase_0)
 	{
 		return SettingsBase.Synchronized(settingsBase_0);
 	}

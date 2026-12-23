@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -23,7 +23,7 @@ internal class AboutResources
 		{
 			if (LnHfcKMboASfUdKLiFWzbyCNmGupA == null)
 			{
-				LnHfcKMboASfUdKLiFWzbyCNmGupA = smethod_2("AboutResources", smethod_1(smethod_0(typeof(AboutResources).TypeHandle)));
+				LnHfcKMboASfUdKLiFWzbyCNmGupA = CreateResourceManager("AboutResources", GetAssembly(GetTypeFromHandle2(typeof(AboutResources).TypeHandle)));
 			}
 			return LnHfcKMboASfUdKLiFWzbyCNmGupA;
 		}
@@ -38,28 +38,28 @@ internal class AboutResources
 		}
 	}
 
-	internal static string tCEkdJeYFAurDqFiINmuYGptbGPK => smethod_3(QlphwfphZmlPwbWSXtSOIqOHSywb, "strVersion", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static string tCEkdJeYFAurDqFiINmuYGptbGPK => GetString2(QlphwfphZmlPwbWSXtSOIqOHSywb, "strVersion", dIEDNujxAaepEnTcowYqBmFjUlBJ);
 
 	internal AboutResources()
 	{
 	}
 
-	internal static Type smethod_0(RuntimeTypeHandle runtimeTypeHandle_0)
+	internal static Type GetTypeFromHandle2(RuntimeTypeHandle runtimeTypeHandle_0)
 	{
 		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
 	}
 
-	internal static Assembly smethod_1(Type type_0)
+	internal static Assembly GetAssembly(Type type_0)
 	{
 		return type_0.Assembly;
 	}
 
-	internal static ResourceManager smethod_2(string string_0, Assembly assembly_0)
+	internal static ResourceManager CreateResourceManager(string string_0, Assembly assembly_0)
 	{
 		return new ResourceManager(string_0, assembly_0);
 	}
 
-	internal static string smethod_3(ResourceManager resourceManager_0, string string_0, CultureInfo cultureInfo_0)
+	internal static string GetString2(ResourceManager resourceManager_0, string string_0, CultureInfo cultureInfo_0)
 	{
 		return resourceManager_0.GetString(string_0, cultureInfo_0);
 	}
