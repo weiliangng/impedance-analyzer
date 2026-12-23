@@ -24,7 +24,7 @@ That interpretation was wrong:
 | Binary | PE machine | Optional magic | CLI header flags | Process bitness | `dwf.dll` loaded |
 | --- | --- | --- | --- | --- | --- |
 | Original (`a7406df9...`, 562,688 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
-| Rebuilt (`dc5f6524...`, 765,952 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
+| Rebuilt (`64551f1c...`, 765,952 bytes) | `0x14c` | `0x10b` (PE32) | `0x1` (`ILONLY`) | 64-bit on 64-bit Windows | `C:\Windows\System32\dwf.dll` (x64) |
 
 `0x14c` is the normal machine value for an IL-only PE32/AnyCPU assembly; `32BITREQUIRED`
 (`0x2`) and `32BITPREFERRED` (`0x20000`) are both clear. The rebuilt `.csproj` originally
@@ -114,17 +114,19 @@ output-enable mask `15`, and initial output mask `2`.
 The UI was driven with Win32 automation: dismiss the startup About dialog (`BM_CLICK` on
 `OK`), then click `Single`. Both reached `Status: Measurement Complete`.
 
-| Trace | Original | Rebuilt |
+| Trace (latest run) | Original | Rebuilt |
 | --- | ---: | ---: |
-| Raw lines | 890 (445 pairs) | 926 (463 pairs) |
-| Adjacent duplicate `FDwfAnalogInStatus` polls | 166 | 184 |
-| Pairs after collapsing consecutive identical status polls | 279 | 279 |
+| Raw lines | 1,020 (510 pairs) | 962 (481 pairs) |
+| Adjacent duplicate `FDwfAnalogInStatus` polls | 211 | 182 |
+| Pairs after collapsing consecutive identical status polls | 299 | 299 |
 
-After collapsing only consecutive identical `FDwfAnalogInStatus` polling calls (timing
-dependent, not behavioral), the complete call/return sequences are **identical, 0 diffs**
-(`python tools\verify\compare_dwf_traces.py ...`). This covers every frequency point in the
-sweep, AWG amplitude/frequency programming, scope range/enable/buffer/trigger setup, scope
-readout, shunt digital masks, and device shutdown for the worker.
+Earlier runs produced 890/926 raw lines and 279 collapsed pairs; raw counts depend on polling
+timing and shunt-state repeats, but the collapsed command sequence always matched after
+collapsing only consecutive identical `FDwfAnalogInStatus` polling calls. The latest complete
+call/return sequences are **identical, 0 diffs** (`python tools\verify\compare_dwf_traces.py ...`).
+This covers every frequency point in the sweep, AWG amplitude/frequency programming, scope
+range/enable/buffer/trigger setup, scope readout, shunt digital masks, and device shutdown for
+the worker.
 
 Saved traces: `tools/verify/results/meas_orig_dwf_trace.log` and
 `tools/verify/results/meas_reb_dwf_trace.log`.

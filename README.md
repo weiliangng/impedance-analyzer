@@ -18,8 +18,8 @@ research on the Impedance Analyzer / Audio Analyzer Suite ecosystem.
 ## Build
 
 Requirements: Windows with .NET Framework 4.8 runtime, a .NET SDK (8.x used here), and NuGet
-access for two packages (`Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3`,
-`System.Resources.Extensions 8.0.0`).
+access for the reference-assembly package
+`Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3`.
 
 ```powershell
 .\build.ps1
@@ -31,8 +31,9 @@ or directly:
 dotnet build .\src\ImpedanceAnalyzer\ImpedanceAnalyzer.csproj -c Release --source https://api.nuget.org/v3/index.json
 ```
 
-Output: `src\ImpedanceAnalyzer\bin\Release\net48\ImpedanceAnalyzer.exe` plus five support DLLs
-from `System.Resources.Extensions` and the generated `.exe.config`.
+Output: `src\ImpedanceAnalyzer\bin\Release\net48\ImpedanceAnalyzer.exe` plus
+`ImpedanceAnalyzer.exe.config` and `.pdb` (no extra support DLLs; the original `.resx` resources
+are precompiled to embedded `.resources` by `tools\compile_resources.ps1`).
 
 ## Run / test notes
 

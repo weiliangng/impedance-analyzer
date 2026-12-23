@@ -98,10 +98,12 @@ After `finalize_source.py`, two issues were fixed by hand in `src/`:
   (`<PlatformTarget>AnyCPU</PlatformTarget>` and `<Prefer32Bit>false</Prefer32Bit>`),
   `UseWindowsForms`, `GenerateResourceUsePreserializedResources=true`, references to
   `System.Numerics`, `System.Xml`, `System.Core`, `System.Web`, `System.Configuration`, plus NuGet
-  packages `Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3` and
-  `System.Resources.Extensions 8.0.0`. The project was initially set to `x86` based on the PE
-  machine field; verification showed the original runs 64-bit with `COR20` flags `0x1`, and the
-  project was changed to AnyCPU to match.
+  packages `Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3`. The project was initially
+  set to `x86` based on the PE machine field; verification showed the original runs 64-bit with
+  `COR20` flags `0x1`, and the project was changed to AnyCPU to match. WinForms `.resx` files
+  are precompiled to `.resources` with .NET Framework's `ResXResourceReader`/`ResourceWriter`
+  (`tools/compile_resources.ps1`, `tools/resx_to_resources.cs`) and embedded directly, so the
+  rebuild needs no `System.Resources.Extensions` or other support DLLs.
 - `UnitOption`'s display method was originally a renamed `virtual` method reusing the
   `Object.ToString` vtable slot (ConfuserEx-renamed override), so `ToString()` returned the
   option text. The decompiled C# emitted it as a new `virtual` method, which made `ToString()`
@@ -119,10 +121,9 @@ After `finalize_source.py`, two issues were fixed by hand in `src/`:
   `tools/method_rename_map.json`). No `smethod_N` or random method name remains; see
   `docs/07-rebuild-fidelity-and-libraries.md`.
 
-`net48` was chosen because `System.Resources.Extensions` 8.0.0 (needed to compile non-string
-WinForms `.resx` resources with the local .NET 8 SDK) requires .NET Framework 4.6.2 or newer, while
-the original targeted `net45`. The runtime behavior is equivalent on the installed .NET Framework
-4.8.
+`net48` is used by the current rebuild; the original targeted `net45`. Moving to `net45`
+reference assemblies is a remaining fidelity step (runtime behavior is equivalent on the
+installed .NET Framework 4.8).
 
 ## Renamed identifiers
 

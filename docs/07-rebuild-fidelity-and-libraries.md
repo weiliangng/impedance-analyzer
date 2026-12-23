@@ -26,13 +26,15 @@ import/export and settings/calibration logic are bespoke code. Consequently ther
 application library to substitute that would preserve behavior; doing so would break the
 black-box equivalence established in `docs/06-equivalence-verification.md`.
 
-The rebuild currently adds public build/runtime support packages only because the local .NET 8
-SDK needs `System.Resources.Extensions 8.0.0` to compile the original non-string WinForms
-`.resx` resources (`System.Resources.Extensions.dll`, `System.Buffers.dll`,
-`System.Memory.dll`, `System.Numerics.Vectors.dll`, `System.Runtime.CompilerServices.Unsafe.dll`).
-Those five DLLs are not present beside the original executable. Public tools used for recovery
-and verification (ILSpy, de4dot-cex, dnfile/pefile, Frida, Win32 UI automation) are tooling, not
-part of the reconstructed program.
+In earlier iterations the .NET 8 SDK needed public package `System.Resources.Extensions 8.0.0`
+(plus its four support DLLs) to compile the original non-string WinForms `.resx` resources, none
+of which exist beside the original executable. That dependency has now been removed: the
+`.resx` files are precompiled to `.resources` with .NET Framework's
+`ResXResourceReader`/`ResourceWriter` (`tools/compile_resources.ps1`, `tools/resx_to_resources.cs`)
+and embedded directly. The deployable rebuild output is only `ImpedanceAnalyzer.exe` +
+`ImpedanceAnalyzer.exe.config` (+ `.pdb`), with a BCL-only dependency set like the original.
+Public tools used for recovery and verification (ILSpy, de4dot-cex, dnfile/pefile, Frida, Win32
+UI automation) are tooling, not part of the reconstructed program.
 
 ## Method naming status
 
@@ -72,14 +74,13 @@ unprotected and semantically equivalent, not byte-identical to the protected rel
 What is achievable and is being tracked:
 
 - **Deterministic rebuilt output**: consecutive `dotnet build -t:Rebuild` runs currently produce
-  the same rebuilt exe SHA-256 (`DC5F6524...`, 765,952 bytes), so the reconstructed binary itself
+  the same rebuilt exe SHA-256 (`64551F1C...`, 765,952 bytes), so the reconstructed binary itself
   is reproducible.
 - **Behavioral equivalence**: logic differential harness + full DWF boundary trace (see
-  `docs/06-equivalence-verification.md`), re-run after the method-renaming and override fixes.
-- **Dependency/assembly-shape parity**: next step is to compile/embed `.resx` resources with
-  .NET Framework tooling or a `net45` reference-assembly build so the five
-  `System.Resources.Extensions` support DLLs are no longer required, matching the original
-  BCL-only deployment.
+  `docs/06-equivalence-verification.md`), re-run after the method-renaming, override and resource
+  embedding changes.
+- **Dependency/deployment parity**: done — the five support DLLs were eliminated by embedding
+  precompiled `.resources`; output is `ImpedanceAnalyzer.exe` + config (plus optional PDB).
 - **Remaining naming pass**: fields, properties and nested helper types, using the original
   pre-rename tree and runtime/UI evidence; then compare normalized metadata/IL structure against
   the normalized original (`artifacts/ImpedanceAnalyzer.clean.exe`).
