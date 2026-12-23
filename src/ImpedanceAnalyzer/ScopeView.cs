@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -27,8 +26,6 @@ public class ScopeView : UserControl
 
 	[CompilerGenerated]
 	private bool useRawSamples;
-
-	private IContainer components;
 
 	public bool UseRawSamples
 	{
@@ -248,15 +245,6 @@ public class ScopeView : UserControl
 				Monitor.Exit(lockObject);
 			}
 		}
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

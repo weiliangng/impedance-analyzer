@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
@@ -36,8 +35,6 @@ public class ImpedanceChart : UserControl
 
 	[CompilerGenerated]
 	private bool suppressCursorUpdates;
-
-	private IContainer components;
 
 	public bool SuppressCursorUpdates
 	{
@@ -414,42 +411,6 @@ public class ImpedanceChart : UserControl
 		UpdateBackBuffer();
 	}
 
-	private void OnChartOptionsChanged(object sender, EventArgs e)
-	{
-		UpdateBackBuffer();
-	}
-
-	private Dictionary<double, double> SmoothTraceValues(Dictionary<double, double> sourcePoints, int windowSize)
-	{
-		_ = new double[sourcePoints.Count];
-		double[] values = new double[sourcePoints.Count];
-		Dictionary<double, double> smoothedPoints = new Dictionary<double, double>();
-		int index = 0;
-		foreach (KeyValuePair<double, double> point in sourcePoints)
-		{
-			values[index++] = point.Value;
-		}
-		for (index = values.Length - 1; index > 0; index--)
-		{
-			double sum = 0.0;
-			double count = 0.0;
-			int sampleIndex = index;
-			while (sampleIndex > 0 && sampleIndex > index - windowSize)
-			{
-				sum += values[sampleIndex];
-				count += 1.0;
-				sampleIndex--;
-			}
-			values[index] = sum / count;
-		}
-		index = 0;
-		foreach (KeyValuePair<double, double> point in sourcePoints)
-		{
-			smoothedPoints.Add(point.Key, values[index++]);
-		}
-		return smoothedPoints;
-	}
-
 	private float ClampFloat(float value, float minimum, float maximum)
 	{
 		if (value < minimum)
@@ -659,15 +620,6 @@ public class ImpedanceChart : UserControl
 		}
 		RecalculateAndRedraw();
 		RenderGraph();
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

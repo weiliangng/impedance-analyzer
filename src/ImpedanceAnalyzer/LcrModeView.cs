@@ -1,7 +1,5 @@
 ﻿using System;
-using System.ComponentModel;
 using System.Drawing;
-using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 public class LcrModeView : UserControl
@@ -9,8 +7,6 @@ public class LcrModeView : UserControl
 	private AnalogDiscoveryDevice device;
 
 	private LcrMeasurementWorker measurementWorker;
-
-	private IContainer components;
 
 	private Label frequencyLabel;
 
@@ -113,15 +109,6 @@ public class LcrModeView : UserControl
 		}));
 	}
 
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
-	}
-
 	private void InitializeComponent()
 	{
 		frequencyLabel = new Label();
@@ -169,15 +156,4 @@ public class LcrModeView : UserControl
 		PerformLayout();
 	}
 
-	[CompilerGenerated]
-	private void EnableStartButton()
-	{
-		((Control)startButton).Enabled = true;
-	}
-
-	[CompilerGenerated]
-	private void DisableStartButton()
-	{
-		((Control)startButton).Enabled = false;
-	}
 }

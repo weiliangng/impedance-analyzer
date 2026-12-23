@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 public class LcrDataGrid : UserControl
@@ -12,11 +10,7 @@ public class LcrDataGrid : UserControl
 
 	private Color evenRowColor = Color.White;
 
-	private const int ColumnCount = 3;
-
 	private Dictionary<string, ParameterReadout> readouts = new Dictionary<string, ParameterReadout>();
-
-	private IContainer components;
 
 	private int ColumnWidth => ((Control)this).Width / 3;
 
@@ -76,15 +70,6 @@ public class LcrDataGrid : UserControl
 			}
 			LayoutReadouts();
 		}
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

@@ -1,12 +1,9 @@
 ﻿using System;
-using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
 public class ParameterReadout : UserControl
 {
-	private IContainer components;
-
 	private Label descriptionLabel;
 
 	private Label unitLabel;
@@ -23,15 +20,6 @@ public class ParameterReadout : UserControl
 		((Control)descriptionLabel).Text = item.ShortCode;
 		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var unitText, item.Value, 3, 8, addSpaceBeforeUnit: true, item.Unit, useMetricPrefix: true);
 		((Control)unitLabel).Text = unitText;
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

@@ -438,15 +438,4 @@ public class TraceData
 		return clone;
 	}
 
-	[CompilerGenerated]
-	private bool IsMatchingItem(DataItem item)
-	{
-		return (item.Identity == identity);
-	}
-
-	[CompilerGenerated]
-	private bool IsMatchingItem2(DataItem item)
-	{
-		return (item.Identity == identity);
-	}
 }

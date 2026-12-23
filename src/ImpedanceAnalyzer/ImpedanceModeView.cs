@@ -4,17 +4,12 @@ using System.ComponentModel;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Web;
 using System.Windows.Forms;
 
 public class ImpedanceModeView : UserControl
 {
-	private const double MinFrequency = 1.0;
-
-	private const double MaxFrequency = 20000000.0;
-
 	private AnalogDiscoveryDevice device;
 
 	private SweepMeasurementWorker measurementWorker;
@@ -943,12 +938,6 @@ public class ImpedanceModeView : UserControl
 	private void OnUseCalibrationChanged(object sender, EventArgs e)
 	{
 		AppSettings.Main.UseCalibration = useCalibrationCheckBox.Checked;
-		AppSettings.SaveToConfig();
-	}
-
-	private void OnAmplitudeChanged(object sender, EventArgs e)
-	{
-		AppSettings.Main.MaxAmplitudeIndex = ((ListControl)amplitudeComboBox).SelectedIndex;
 		AppSettings.SaveToConfig();
 	}
 
@@ -2014,154 +2003,4 @@ public class ImpedanceModeView : UserControl
 		ResumeLayout(performLayout: false);
 	}
 
-	[CompilerGenerated]
-	private bool IsActiveMemorySlot(ThemedCheckBox checkBox)
-	{
-		return checkBox.Index == activeMemoryIndex;
-	}
-
-	[CompilerGenerated]
-	private bool IsActiveMemorySlot2(ThemedCheckBox checkBox)
-	{
-		return checkBox.Index == activeMemoryIndex;
-	}
-
-	[CompilerGenerated]
-	private void DisableStartButtons()
-	{
-		((Control)singleButton).Enabled = false;
-		((Control)continuousButton).Enabled = false;
-		((Control)calibrateButton).Enabled = false;
-	}
-
-	[CompilerGenerated]
-	private void EnableStartButtons()
-	{
-		((Control)singleButton).Enabled = true;
-		((Control)calibrateButton).Enabled = true;
-		((Control)continuousButton).Enabled = true;
-	}
-
-	[CompilerGenerated]
-	private void StopChartUpdates()
-	{
-		impedanceChart.SuppressCursorUpdates = false;
-	}
-
-	[CompilerGenerated]
-	private void HandleCalibrationAborted()
-	{
-		((Control)calibrateButton).Text = "Calibrate";
-		MessageBox.Show(((IWin32Window)this), "Calibration aborted", "Impedance Analyzer");
-		isCalibrating = false;
-		calibrationCancelRequested = false;
-		((Control)calibrateButton).Enabled = true;
-		((Control)singleButton).Enabled = true;
-		((Control)continuousButton).Enabled = true;
-		EnableControls();
-		useCalibrationCheckBox.Checked = false;
-		memorySeries[activeMemoryIndex].Clear();
-		UpdateTraces();
-	}
-
-	[CompilerGenerated]
-	private void AdvanceCalibrationShunt()
-	{
-		shuntIndex--;
-		ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
-	}
-
-	[CompilerGenerated]
-	private void PrepareShortCalibration()
-	{
-		MessageBox.Show(((IWin32Window)this), "Prepare for Shorted Probes Calibration", "Impedance Analyzer");
-		calibrationStage = MeasurementEngine.CalibrationStage.Short;
-		if (!AppSettings.Main.UseActivePlugIn)
-		{
-			shuntIndex = 0;
-		}
-		else
-		{
-			shuntIndex = 2;
-		}
-		ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
-	}
-
-	[CompilerGenerated]
-	private void HandleCalibrationStageComplete()
-	{
-		if (((calibrationType == MeasurementEngine.CalibrationType.OpenShort) & (calibrationStage == MeasurementEngine.CalibrationStage.Short) & (shuntIndex == 0)) | ((calibrationType == MeasurementEngine.CalibrationType.OpenShortRef) & (calibrationStage == MeasurementEngine.CalibrationStage.Ref) & (shuntIndex == 0)))
-		{
-			MeasurementEngine.SaveCalibration();
-			double frequency = 0.0;
-			TryGetStartFrequency(out frequency);
-			AppSettings.Main.CalibrationStart = frequency;
-			TryGetStopFrequency(out frequency);
-			AppSettings.Main.CalibrationEnd = frequency;
-			StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
-			if (AppSettings.Main.UseActivePlugIn)
-			{
-				shuntIndex = 2;
-			}
-			else
-			{
-				shuntIndex = 0;
-			}
-			calibrationStage = MeasurementEngine.CalibrationStage.None;
-			calibrationType = MeasurementEngine.CalibrationType.None;
-			isCalibrating = false;
-			((Control)calibrateButton).Text = "Calibrate";
-			((Control)singleButton).Enabled = true;
-			((Control)calibrateButton).Enabled = true;
-			((Control)continuousButton).Enabled = true;
-			EnableControls();
-			useCalibrationCheckBox.Checked = true;
-			AppSettings.Main.UseCalibration = true;
-			AppSettings.SaveToConfig();
-			MessageBox.Show(((IWin32Window)this), "Calibration complete", "Impedance Analyzer");
-			memorySeries[activeMemoryIndex].Clear();
-			UpdateTraces();
-			return;
-		}
-		ReferenceResistorForm referenceDialog = new ReferenceResistorForm();
-		try
-		{
-			referenceDialog.UpdateView(AppSettings.Main.Reference);
-			if (((Form)referenceDialog).ShowDialog(((IWin32Window)this)) == DialogResult.OK)
-			{
-				AppSettings.Main.Reference = referenceDialog.ResistorValue;
-			}
-		}
-		finally
-		{
-			if (referenceDialog != null)
-			{
-				((IDisposable)referenceDialog).Dispose();
-			}
-		}
-		calibrationStage = MeasurementEngine.CalibrationStage.Ref;
-		if (AppSettings.Main.UseActivePlugIn)
-		{
-			shuntIndex = 2;
-		}
-		else
-		{
-			shuntIndex = 0;
-		}
-		ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
-	}
-
-	[CompilerGenerated]
-	private void ResetButtonStateOnConnect()
-	{
-		((Control)singleButton).Text = "Single";
-		((Control)continuousButton).Text = "Continuous";
-		if (device.IsDeviceConnected)
-		{
-			((Control)singleButton).Enabled = true;
-			((Control)calibrateButton).Enabled = true;
-			((Control)continuousButton).Enabled = true;
-		}
-		EnableControls();
-	}
 }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
@@ -11,8 +10,6 @@ public class CalibrationModeForm : Form
 
 	[CompilerGenerated]
 	private bool openShortRefSelected;
-
-	private IContainer components;
 
 	private Button openShortButton;
 
@@ -69,15 +66,6 @@ public class CalibrationModeForm : Form
 	{
 		IsOpenShortRefSelected = true;
 		((Form)this).DialogResult = DialogResult.OK;
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

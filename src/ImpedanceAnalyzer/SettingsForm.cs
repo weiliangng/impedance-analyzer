@@ -1,12 +1,9 @@
 ﻿using System;
-using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
 public class SettingsForm : Form
 {
-	private IContainer components;
-
 	private RadioButton usePluginRadioButton;
 
 	private RadioButton noPluginRadioButton;
@@ -80,15 +77,6 @@ public class SettingsForm : Form
 		{
 			MessageBox.Show("Invalid values", "Impedance Analyzer");
 		}
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

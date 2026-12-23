@@ -8,18 +8,6 @@ using System.Windows.Forms;
 
 internal class AnalogDiscoveryDevice : IDisposable
 {
-	private const string SystemChannelName = "SYS";
-
-	private const string UsbChannelName = "USB";
-
-	private const string PositiveSupplyChannelName = "V+";
-
-	private const string NegativeSupplyChannelName = "V-";
-
-	private const string AuxSupplyChannelName = "V+-";
-
-	private const string AuxChannelName = "Aux";
-
 	private int deviceHandle;
 
 	private int systemChannelIndex = -1;
@@ -52,18 +40,6 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	private int auxSupplyVoltageNodeIndex = -1;
 
-	private double systemVoltage;
-
-	private double systemCurrent;
-
-	private double systemTemperature;
-
-	private bool powerSupplyEnabled;
-
-	private double auxVoltage;
-
-	private double auxCurrent;
-
 	private bool abortAcquisition;
 
 	private int relayState;
@@ -81,18 +57,6 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	[CompilerGenerated]
 	private EventHandler<DeviceConnectedEventArgs> deviceConnectedHandlers;
-
-	public double SystemVoltage => systemVoltage;
-
-	public double SystemCurrent => systemCurrent;
-
-	public double SystemTemperature => systemTemperature;
-
-	public bool PowerSupplyEnabled => powerSupplyEnabled;
-
-	public double AuxVoltage => auxVoltage;
-
-	public double AuxCurrent => auxCurrent;
 
 	public bool IsDeviceConnected => isDeviceConnected;
 
@@ -236,29 +200,6 @@ internal class AnalogDiscoveryDevice : IDisposable
 		DwfDigitalIo.FDwfDigitalIOOutputSet(deviceHandle, outputMask);
 	}
 
-	private void GetPowerSupplyStatus(out bool ioEnabled, out double voltage, out double current)
-	{
-		ioEnabled = false;
-		voltage = 0.0;
-		current = 0.0;
-		if (!DwfAnalogIo.FDwfAnalogIOEnableGet(deviceHandle, ref ioEnabled))
-		{
-			ThrowDeviceError("RetrievePowerSupplyStatus");
-		}
-		if (!DwfAnalogIo.FDwfAnalogIOStatus(deviceHandle))
-		{
-			ThrowDeviceError("RetrievePowerSupplyStatus");
-		}
-		if (!DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(deviceHandle, auxSupplyChannelIndex, auxSupplyVoltageNodeIndex, ref voltage))
-		{
-			ThrowDeviceError("RetrievePowerSupplyStatus");
-		}
-		if (!DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(deviceHandle, auxSupplyChannelIndex, auxSupplyCurrentNodeIndex, ref current))
-		{
-			ThrowDeviceError("RetrievePowerSupplyStatus");
-		}
-	}
-
 	private void ThrowDeviceError(string operationName)
 	{
 		StringBuilder errorMessage = new StringBuilder();
@@ -316,32 +257,6 @@ internal class AnalogDiscoveryDevice : IDisposable
 			{
 				ThrowDeviceError("DisablePowerSupply");
 			}
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(((object)this));
-			}
-		}
-	}
-
-	private void GetDeviceStatus(out double systemVoltageValue, out double systemCurrentValue, out double systemTemperatureValue)
-	{
-		bool lockTaken = false;
-		try
-		{
-			Monitor.Enter(((object)this), ref lockTaken);
-			systemVoltageValue = 0.0;
-			systemCurrentValue = 0.0;
-			systemTemperatureValue = 0.0;
-			if (!DwfAnalogIo.FDwfAnalogIOStatus(deviceHandle))
-			{
-				ThrowDeviceError("RetrieveDeviceStatus");
-			}
-			DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(deviceHandle, systemChannelIndex, systemVoltageNodeIndex, ref systemVoltageValue);
-			DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(deviceHandle, systemChannelIndex, systemCurrentNodeIndex, ref systemCurrentValue);
-			DwfAnalogIo.FDwfAnalogIOChannelNodeStatus(deviceHandle, systemChannelIndex, systemTemperatureNodeIndex, ref systemTemperatureValue);
 		}
 		finally
 		{

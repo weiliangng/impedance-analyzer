@@ -7,10 +7,6 @@ using System.Windows.Forms;
 
 public class MainForm : Form
 {
-	private const double MinFrequency = 1.0;
-
-	private const double MaxFrequency = 20000000.0;
-
 	private AnalogDiscoveryDevice device;
 
 	private bool isImpedanceModeActive = true;

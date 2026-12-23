@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -14,8 +13,6 @@ public class DataItemList : UserControl
 
 	[CompilerGenerated]
 	private EventHandler optionsChangedHandlers;
-
-	private IContainer components;
 
 	public event EventHandler OptionsChanged
 	{
@@ -182,15 +179,6 @@ public class DataItemList : UserControl
 
 	private void OnFormLoad(object sender, EventArgs e)
 	{
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

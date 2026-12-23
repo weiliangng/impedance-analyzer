@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -173,21 +172,9 @@ public abstract class SettingsItemBase
 		return keys;
 	}
 
-	private IDictionary<string, object> GetReadableProperties()
-	{
-		return (from property in ((object)this).GetType().GetProperties()
-			where property.CanRead
-			select property).ToDictionary((PropertyInfo property) => ((MemberInfo)property).Name, (PropertyInfo property) => property.GetValue(((object)this), ((object[])null)));
-	}
-
 	private string GetSectionName()
 	{
 		return ((SettingsKeyAttribute)Attribute.GetCustomAttribute(((MemberInfo)((object)this).GetType()), Type.GetTypeFromHandle(typeof(SettingsKeyAttribute).TypeHandle))).Key;
 	}
 
-	[CompilerGenerated]
-	private object GetPropertyValue(PropertyInfo propertyInfo)
-	{
-		return propertyInfo.GetValue(((object)this), ((object[])null));
-	}
 }

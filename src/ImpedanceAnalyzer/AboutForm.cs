@@ -6,8 +6,6 @@ using System.Windows.Forms;
 
 public class AboutForm : Form
 {
-	private IContainer components;
-
 	private Label descriptionLabel;
 
 	private Label versionLabel;
@@ -49,15 +47,6 @@ public class AboutForm : Form
 	private void OnOkClick(object sender, EventArgs e)
 	{
 		((Form)this).DialogResult = DialogResult.OK;
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

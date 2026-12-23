@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Runtime.CompilerServices;
 
 [SettingsKeyAttribute(Key = "ChartSettingList")]
 public class ChartSettingList : SettingsList<ChartSetting>

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
@@ -8,8 +7,6 @@ public class ReferenceResistorForm : Form
 {
 	[CompilerGenerated]
 	private double resistorValue;
-
-	private IContainer components;
 
 	private Panel buttonPanel;
 
@@ -56,15 +53,6 @@ public class ReferenceResistorForm : Form
 			ResistorValue = parsedValue;
 			((Form)this).DialogResult = DialogResult.OK;
 		}
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

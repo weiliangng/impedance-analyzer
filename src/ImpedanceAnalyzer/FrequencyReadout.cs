@@ -1,17 +1,13 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Forms;
 
 public class FrequencyReadout : UserControl
 {
-	private IContainer components;
-
 	private Label infoLabel;
 
 	public FrequencyReadout()
@@ -47,15 +43,6 @@ public class FrequencyReadout : UserControl
 		}
 		((Control)infoLabel).Text = ((object)text).ToString();
 		((Control)infoLabel).Refresh();
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

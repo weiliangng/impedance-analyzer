@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Reflection;
 
 public abstract class SettingsList<T> : List<T> where T : SettingsItemBase, new()
 {

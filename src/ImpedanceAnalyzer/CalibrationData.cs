@@ -7,10 +7,6 @@ using System.Runtime.Serialization.Formatters.Binary;
 
 public class CalibrationData
 {
-	private const string CalibrationFilePrefix = "Cal";
-
-	private const string CalibrationFileExtension = ".dat";
-
 	[CompilerGenerated]
 	private double[] frequencies;
 

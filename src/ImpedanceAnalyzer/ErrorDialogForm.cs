@@ -6,8 +6,6 @@ using System.Windows.Forms;
 
 public class ErrorDialogForm : Form
 {
-	private IContainer components;
-
 	private PictureBox iconPictureBox;
 
 	private Panel buttonPanel;
@@ -41,15 +39,6 @@ public class ErrorDialogForm : Form
 	private void OnSecondLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
 		Process.Start(AppInfo.GetYouTubeUrl());
-	}
-
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing && components != null)
-		{
-			((IDisposable)components).Dispose();
-		}
-		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()
