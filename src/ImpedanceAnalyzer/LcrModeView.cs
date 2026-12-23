@@ -28,30 +28,30 @@ public class LcrModeView : UserControl
 		device.DeviceConnected += OnDeviceConnected;
 		if (!device.IsDeviceConnected)
 		{
-			((Control)startButton).Enabled = false;
+			startButton.Enabled = false;
 		}
 		frequencyComboBox.Items.Clear();
 		ComboBox.ObjectCollection items = frequencyComboBox.Items;
 		object[] units = UnitFormatter.GetFrequencyUnits();
 		items.AddRange(units);
-		((ListControl)frequencyComboBox).SelectedIndex = 9;
-		((ListControl)frequencyComboBox).SelectedValueChanged += ((EventHandler)OnFrequencySelectionChanged);
+		frequencyComboBox.SelectedIndex = 9;
+		frequencyComboBox.SelectedValueChanged += OnFrequencySelectionChanged;
 	}
 
 	private void OnDeviceConnected(object sender, DeviceConnectedEventArgs e)
 	{
-		((Control)this).Invoke(((Delegate)(Action)delegate
+		this.Invoke((Action)delegate
 		{
-			((Control)startButton).Enabled = true;
-		}));
+			startButton.Enabled = true;
+		});
 	}
 
 	private void OnDeviceError(object sender, DeviceErrorEventArgs e)
 	{
-		((Control)this).Invoke(((Delegate)(Action)delegate
+		this.Invoke((Action)delegate
 		{
-			((Control)startButton).Enabled = false;
-		}));
+			startButton.Enabled = false;
+		});
 	}
 
 	public void StartMeasurement()
@@ -64,7 +64,7 @@ public class LcrModeView : UserControl
 
 	private void OnFrequencySelectionChanged(object sender, EventArgs e)
 	{
-		if (UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out var frequency) && !(frequency < 1.0 || frequency > 20000000.0) && measurementWorker != null && measurementWorker.IsRunning)
+		if (UnitFormatter.TryParseFrequency(frequencyComboBox.Text, out var frequency) && !(frequency < 1.0 || frequency > 20000000.0) && measurementWorker != null && measurementWorker.IsRunning)
 		{
 			measurementWorker.SetFrequency(frequency);
 		}
@@ -82,9 +82,9 @@ public class LcrModeView : UserControl
 		{
 			measurementWorker.StartMeasurement();
 			measurementWorker = null;
-			((Control)startButton).Text = "Start";
+			startButton.Text = "Start";
 		}
-		else if (!UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out frequency))
+		else if (!UnitFormatter.TryParseFrequency(frequencyComboBox.Text, out frequency))
 		{
 			MessageBox.Show("Invalid frequency");
 		}
@@ -93,7 +93,7 @@ public class LcrModeView : UserControl
 			measurementWorker = new LcrMeasurementWorker(device, frequency, 0, useCalibrationValue: true, isCalibrationValue: false, continuousValue: true, LcrMeasurementWorker.AcquisitionSpeed.High);
 			measurementWorker.MeasurementCompleted += OnMeasurementCompleted;
 			measurementWorker.StopMeasurement();
-			((Control)startButton).Text = "Stop";
+			startButton.Text = "Stop";
 		}
 		else
 		{
@@ -103,10 +103,10 @@ public class LcrModeView : UserControl
 
 	private void OnMeasurementCompleted(object sender, MeasurementCompletedEventArgs e)
 	{
-		((Control)this).Invoke(((Delegate)(Action)delegate
+		this.Invoke((Action)delegate
 		{
 			lcrDataGrid.UpdateView(e.Series);
-		}));
+		});
 	}
 
 	private void InitializeComponent()
@@ -115,8 +115,8 @@ public class LcrModeView : UserControl
 		frequencyComboBox = new ComboBox();
 		startButton = new Button();
 		lcrDataGrid = new LcrDataGrid();
-		((Control)this).SuspendLayout();
-		((Control)frequencyLabel).AutoSize = true;
+		this.SuspendLayout();
+		frequencyLabel.AutoSize = true;
 		frequencyLabel.Location = new Point(33, 23);
 		frequencyLabel.Name = "label1";
 		frequencyLabel.Size = new Size(79, 17);

@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
-using System.Runtime.CompilerServices;
-using System.Threading;
 using System.Windows.Forms;
 
 public class TraceSettingsRow : UserControl
@@ -11,15 +9,6 @@ public class TraceSettingsRow : UserControl
 	private ChartSetting chartSetting;
 
 	private bool isUpdatingScale;
-
-	[CompilerGenerated]
-	private EventHandler settingsChangedHandlers;
-
-	[CompilerGenerated]
-	private string identity;
-
-	[CompilerGenerated]
-	private int groupId;
 
 	private IContainer components;
 
@@ -65,63 +54,11 @@ public class TraceSettingsRow : UserControl
 
 	public bool ShowTrace => showCheckBox.Checked;
 
-	public string Identity
-	{
-		[CompilerGenerated]
-		get
-		{
-			return identity;
-		}
-		[CompilerGenerated]
-		set
-		{
-			identity = value;
-		}
-	}
+	public string Identity { get; set; }
 
-	public int GroupId
-	{
-		[CompilerGenerated]
-		get
-		{
-			return groupId;
-		}
-		[CompilerGenerated]
-		set
-		{
-			groupId = value;
-		}
-	}
+	public int GroupId { get; set; }
 
-	public event EventHandler SettingsChanged
-	{
-		[CompilerGenerated]
-		add
-		{
-			EventHandler eventHandler = this.settingsChangedHandlers;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.settingsChangedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-		[CompilerGenerated]
-		remove
-		{
-			EventHandler eventHandler = this.settingsChangedHandlers;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.settingsChangedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-	}
+	public event EventHandler SettingsChanged;
 
 	public TraceSettingsRow()
 	{
@@ -129,18 +66,18 @@ public class TraceSettingsRow : UserControl
 		ComboBox.ObjectCollection minItems = minScaleComboBox.Items;
 		object[] scaleOptions = CreateScaleOptions();
 		minItems.AddRange(scaleOptions);
-		((ListControl)minScaleComboBox).SelectedIndex = 0;
+		minScaleComboBox.SelectedIndex = 0;
 		ComboBox.ObjectCollection maxItems = maxScaleComboBox.Items;
 		scaleOptions = CreateScaleOptions();
 		maxItems.AddRange(scaleOptions);
-		((ListControl)maxScaleComboBox).SelectedIndex = 0;
-		logLinComboBox.Items.Add(((object)"Log"));
-		logLinComboBox.Items.Add(((object)"Lin"));
-		((ListControl)logLinComboBox).SelectedIndex = 0;
-		leftRightComboBox.Items.Add(((object)"None"));
-		leftRightComboBox.Items.Add(((object)"Left"));
-		leftRightComboBox.Items.Add(((object)"Right"));
-		((ListControl)leftRightComboBox).SelectedIndex = 0;
+		maxScaleComboBox.SelectedIndex = 0;
+		logLinComboBox.Items.Add("Log");
+		logLinComboBox.Items.Add("Lin");
+		logLinComboBox.SelectedIndex = 0;
+		leftRightComboBox.Items.Add("None");
+		leftRightComboBox.Items.Add("Left");
+		leftRightComboBox.Items.Add("Right");
+		leftRightComboBox.SelectedIndex = 0;
 		widthNumericUpDown.Value = 2m;
 		valueLabel.Text = string.Empty;
 		unitLabel.Text = string.Empty;
@@ -163,14 +100,14 @@ public class TraceSettingsRow : UserControl
 	{
 		if (!isUpdatingScale)
 		{
-			if (((ListControl)maxScaleComboBox).SelectedIndex > 0 && ((UnitOption)maxScaleComboBox.SelectedItem).Value <= ((UnitOption)minScaleComboBox.SelectedItem).Value)
+			if (maxScaleComboBox.SelectedIndex > 0 && ((UnitOption)maxScaleComboBox.SelectedItem).Value <= ((UnitOption)minScaleComboBox.SelectedItem).Value)
 			{
 				isUpdatingScale = true;
 				chartSetting.MaxScaleIndex = 0;
-				((ListControl)maxScaleComboBox).SelectedIndex = 0;
+				maxScaleComboBox.SelectedIndex = 0;
 				isUpdatingScale = false;
 			}
-			chartSetting.MinScaleIndex = ((ListControl)minScaleComboBox).SelectedIndex;
+			chartSetting.MinScaleIndex = minScaleComboBox.SelectedIndex;
 			NotifySettingsChanged();
 		}
 	}
@@ -179,14 +116,14 @@ public class TraceSettingsRow : UserControl
 	{
 		if (!isUpdatingScale)
 		{
-			if (((ListControl)minScaleComboBox).SelectedIndex > 0 && ((UnitOption)maxScaleComboBox.SelectedItem).Value <= ((UnitOption)minScaleComboBox.SelectedItem).Value)
+			if (minScaleComboBox.SelectedIndex > 0 && ((UnitOption)maxScaleComboBox.SelectedItem).Value <= ((UnitOption)minScaleComboBox.SelectedItem).Value)
 			{
 				isUpdatingScale = true;
 				chartSetting.MinScaleIndex = 0;
-				((ListControl)minScaleComboBox).SelectedIndex = 0;
+				minScaleComboBox.SelectedIndex = 0;
 				isUpdatingScale = false;
 			}
-			chartSetting.MaxScaleIndex = ((ListControl)maxScaleComboBox).SelectedIndex;
+			chartSetting.MaxScaleIndex = maxScaleComboBox.SelectedIndex;
 			NotifySettingsChanged();
 		}
 	}
@@ -199,13 +136,13 @@ public class TraceSettingsRow : UserControl
 
 	private void OnLinLogChanged(object sender, EventArgs e)
 	{
-		chartSetting.LinLogIndex = ((ListControl)logLinComboBox).SelectedIndex;
+		chartSetting.LinLogIndex = logLinComboBox.SelectedIndex;
 		NotifySettingsChanged();
 	}
 
 	private void OnAxisSideChanged(object sender, EventArgs e)
 	{
-		chartSetting.LeftRightIndex = ((ListControl)leftRightComboBox).SelectedIndex;
+		chartSetting.LeftRightIndex = leftRightComboBox.SelectedIndex;
 		NotifySettingsChanged();
 	}
 
@@ -217,7 +154,7 @@ public class TraceSettingsRow : UserControl
 			MinScale = ((UnitOption)minScaleComboBox.SelectedItem).Value,
 			AutoMaxScale = ((maxScaleComboBox.SelectedItem.ToString() == "Auto") ? true : false),
 			AutoMinScale = ((minScaleComboBox.SelectedItem.ToString() == "Auto") ? true : false),
-			Color = ((Control)colorBox).BackColor,
+			Color = colorBox.BackColor,
 			LineWidth = (float)widthNumericUpDown.Value,
 			DrawOnLeftAxis = ((leftRightComboBox.SelectedItem.ToString() == "Left") ? true : false),
 			IsLogarithmic = ((logLinComboBox.SelectedItem.ToString() == "Log") ? true : false),
@@ -234,10 +171,7 @@ public class TraceSettingsRow : UserControl
 
 	private void NotifySettingsChanged()
 	{
-		if (this.settingsChangedHandlers != null)
-		{
-			this.settingsChangedHandlers(this, EventArgs.Empty);
-		}
+		SettingsChanged?.Invoke(this, EventArgs.Empty);
 	}
 
 	public ChartSetting GetChartSetting()
@@ -251,57 +185,57 @@ public class TraceSettingsRow : UserControl
 		Identity = setting.Identity;
 		GroupId = setting.GroupId;
 		showCheckBox.Checked = setting.Enabled;
-		((Control)colorBox).BackColor = setting.Color;
-		((ListControl)leftRightComboBox).SelectedIndex = setting.LeftRightIndex;
-		((ListControl)logLinComboBox).SelectedIndex = setting.LinLogIndex;
-		((ListControl)maxScaleComboBox).SelectedIndex = setting.MaxScaleIndex;
-		((ListControl)minScaleComboBox).SelectedIndex = setting.MinScaleIndex;
+		colorBox.BackColor = setting.Color;
+		leftRightComboBox.SelectedIndex = setting.LeftRightIndex;
+		logLinComboBox.SelectedIndex = setting.LinLogIndex;
+		maxScaleComboBox.SelectedIndex = setting.MaxScaleIndex;
+		minScaleComboBox.SelectedIndex = setting.MinScaleIndex;
 		widthNumericUpDown.Value = ((decimal)setting.Width);
 		negativeCheckBox.Checked = setting.PlotNegative;
-		((Control)descriptionLabel).Text = setting.ShortCode;
-		if (string.IsNullOrEmpty(((Control)valueLabel).Text))
+		descriptionLabel.Text = setting.ShortCode;
+		if (string.IsNullOrEmpty(valueLabel.Text))
 		{
-			((Control)valueLabel).Text = "0.000";
-			((Control)unitLabel).Text = string.Empty;
+			valueLabel.Text = "0.000";
+			unitLabel.Text = string.Empty;
 		}
 		UpdateControlVisibility();
 	}
 
-	public void UpdateView(DataItem item)
+	public void UpdateView(DataItem dataItem)
 	{
-		Identity = item.Identity;
-		GroupId = item.GroupId;
+		Identity = dataItem.Identity;
+		GroupId = dataItem.GroupId;
 		chartSetting = AppSettings.Charts.FindByIdentity(Identity);
 		if (chartSetting == null)
 		{
 			chartSetting = new ChartSetting(Identity);
 			chartSetting.GroupId = GroupId;
-			chartSetting.ShortCode = item.ShortCode;
+			chartSetting.ShortCode = dataItem.ShortCode;
 			AppSettings.Charts.Add(chartSetting);
 		}
-		((Control)descriptionLabel).Text = item.ShortCode;
-		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var unitText, item.Value, 3, 8, addSpaceBeforeUnit: true, item.Unit, useMetricPrefix: true);
-		((Control)unitLabel).Text = unitText;
+		descriptionLabel.Text = dataItem.ShortCode;
+		valueLabel.Text = UnitFormatter.FormatValue(out var unitText, dataItem.Value, 3, 8, addSpaceBeforeUnit: true, dataItem.Unit, useMetricPrefix: true);
+		unitLabel.Text = unitText;
 		UpdateControlVisibility();
 	}
 
 	private void UpdateControlVisibility()
 	{
-		if ((Identity == "Frequency"))
+		if (Identity == "Frequency")
 		{
-			((Control)showCheckBox).Visible = false;
-			((Control)colorBox).Visible = false;
-			((Control)leftRightComboBox).Visible = false;
-			((Control)logLinComboBox).Visible = false;
-			((Control)maxScaleComboBox).Visible = false;
-			((Control)minScaleComboBox).Visible = false;
-			((Control)widthNumericUpDown).Visible = false;
-			((Control)indicatorLabel).Visible = true;
-			((Control)maxLabel).Visible = true;
-			((Control)minLabel).Visible = true;
-			((Control)plotLabel).Visible = true;
-			((Control)sizeLabel).Visible = true;
-			((Control)negativeLabel).Visible = true;
+			showCheckBox.Visible = false;
+			colorBox.Visible = false;
+			leftRightComboBox.Visible = false;
+			logLinComboBox.Visible = false;
+			maxScaleComboBox.Visible = false;
+			minScaleComboBox.Visible = false;
+			widthNumericUpDown.Visible = false;
+			indicatorLabel.Visible = true;
+			maxLabel.Visible = true;
+			minLabel.Visible = true;
+			plotLabel.Visible = true;
+			sizeLabel.Visible = true;
+			negativeLabel.Visible = true;
 		}
 	}
 
@@ -323,10 +257,10 @@ public class TraceSettingsRow : UserControl
 		ColorDialog colorDialog = new ColorDialog();
 		try
 		{
-			colorDialog.Color = ((Control)colorBox).BackColor;
-			if (((CommonDialog)colorDialog).ShowDialog() == DialogResult.OK)
+			colorDialog.Color = colorBox.BackColor;
+			if (colorDialog.ShowDialog() == DialogResult.OK)
 			{
-				((Control)colorBox).BackColor = colorDialog.Color;
+				colorBox.BackColor = colorDialog.Color;
 				chartSetting.Color = colorDialog.Color;
 				NotifySettingsChanged();
 			}
@@ -335,7 +269,7 @@ public class TraceSettingsRow : UserControl
 		{
 			if (colorDialog != null)
 			{
-				((IDisposable)colorDialog).Dispose();
+				colorDialog.Dispose();
 			}
 		}
 	}
@@ -344,7 +278,7 @@ public class TraceSettingsRow : UserControl
 	{
 		if (disposing && components != null)
 		{
-			((IDisposable)components).Dispose();
+			components.Dispose();
 		}
 		base.Dispose(disposing);
 	}
@@ -372,7 +306,7 @@ public class TraceSettingsRow : UserControl
 		toolTip = new ToolTip(components);
 		((ISupportInitialize)colorBox).BeginInit();
 		((ISupportInitialize)widthNumericUpDown).BeginInit();
-		((Control)this).SuspendLayout();
+		this.SuspendLayout();
 		descriptionLabel.Location = new Point(13, 3);
 		descriptionLabel.Name = "labelDesc";
 		descriptionLabel.Size = new Size(49, 23);

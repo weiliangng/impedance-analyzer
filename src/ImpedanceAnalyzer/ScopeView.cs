@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -24,22 +23,7 @@ public class ScopeView : UserControl
 
 	private double noiseMetric;
 
-	[CompilerGenerated]
-	private bool useRawSamples;
-
-	public bool UseRawSamples
-	{
-		[CompilerGenerated]
-		get
-		{
-			return useRawSamples;
-		}
-		[CompilerGenerated]
-		set
-		{
-			useRawSamples = value;
-		}
-	}
+	public bool UseRawSamples { get; set; }
 
 	public double NoiseMetric => noiseMetric;
 
@@ -47,8 +31,8 @@ public class ScopeView : UserControl
 	{
 		InitializeComponent();
 		UseRawSamples = true;
-		((Control)this).Resize += ((EventHandler)OnSizeChanged);
-		((Control)this).SizeChanged += ((EventHandler)OnResize);
+		this.Resize += OnSizeChanged;
+		this.SizeChanged += OnResize;
 	}
 
 	public void UpdateView(double[] sampleValues, double sampleRateValue, double signalFrequencyValue)
@@ -107,20 +91,20 @@ public class ScopeView : UserControl
 			{
 				if (clearGraphics != null)
 				{
-					((IDisposable)clearGraphics).Dispose();
+					clearGraphics.Dispose();
 				}
 			}
 		}
 		Graphics paintGraphics = Graphics.FromHwnd(GetHandle());
 		try
 		{
-			paintGraphics.DrawImageUnscaled(((Image)backBuffer), Point.Empty);
+			paintGraphics.DrawImageUnscaled(backBuffer, Point.Empty);
 		}
 		finally
 		{
 			if (paintGraphics != null)
 			{
-				((IDisposable)paintGraphics).Dispose();
+				paintGraphics.Dispose();
 			}
 		}
 	}
@@ -134,9 +118,9 @@ public class ScopeView : UserControl
 		{
 			Monitor.Enter(lockObject, ref lockTaken);
 			Bitmap previousBuffer = backBuffer;
-			if (((Control)this).Width > 0 && ((Control)this).Height > 0)
+			if (this.Width > 0 && this.Height > 0)
 			{
-				backBuffer = new Bitmap(((Control)this).Width, ((Control)this).Height);
+				backBuffer = new Bitmap(this.Width, this.Height);
 			}
 			else
 			{
@@ -144,7 +128,7 @@ public class ScopeView : UserControl
 			}
 			if (previousBuffer != null)
 			{
-				((Image)previousBuffer).Dispose();
+				previousBuffer.Dispose();
 			}
 		}
 		finally
@@ -169,16 +153,16 @@ public class ScopeView : UserControl
 			{
 				return;
 			}
-			using Graphics graphics = Graphics.FromImage(((Image)backBuffer));
+			using Graphics graphics = Graphics.FromImage(backBuffer);
 			graphics.Clear(Color.White);
 			using (Pen pen = new Pen(Color.Silver))
 			{
 				using SolidBrush brush = new SolidBrush(traceColor);
-				int centerY = ((Control)this).Height / 2;
-				graphics.DrawLine(pen, 0, (((Control)this).Height / 2), (((Control)this).Width - 1), (((Control)this).Height / 2));
+				int centerY = this.Height / 2;
+				graphics.DrawLine(pen, 0, (this.Height / 2), (this.Width - 1), (this.Height / 2));
 				string zeroLabel = UnitFormatter.FormatValue(0.0, 3, 0, addSpaceBeforeUnit: false, "V", useMetricPrefix: false);
-				SizeF zeroLabelSize = graphics.MeasureString(zeroLabel, ((Control)this).Font);
-				int zeroLabelX = ((Control)this).Width - (int)(zeroLabelSize.Width + 5f);
+				SizeF zeroLabelSize = graphics.MeasureString(zeroLabel, this.Font);
+				int zeroLabelX = this.Width - (int)(zeroLabelSize.Width + 5f);
 				graphics.DrawString(zeroLabel, Font, brush, zeroLabelX, (float)centerY - zeroLabelSize.Height / 2f);
 				graphics.DrawLine(pen, base.Width / 2, 0, base.Width / 2, base.Height - 1);
 			}
@@ -249,7 +233,7 @@ public class ScopeView : UserControl
 
 	private void InitializeComponent()
 	{
-		((Control)this).SuspendLayout();
+		this.SuspendLayout();
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		base.Name = "ScopeView";

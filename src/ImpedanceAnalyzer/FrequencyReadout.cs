@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -17,39 +16,39 @@ public class FrequencyReadout : UserControl
 
 	public void UpdateView(DataSeries series)
 	{
-		StringBuilder text = new StringBuilder();
-		text.AppendLine(("Freq :" + UnitFormatter.FormatValue(series.Items[0].Frequency, 3, 8, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true)));
-		text.AppendLine(" ");
+		StringBuilder detailsText = new StringBuilder();
+		detailsText.AppendLine(("Freq :" + UnitFormatter.FormatValue(series.Items[0].Frequency, 3, 8, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true)));
+		detailsText.AppendLine(" ");
 		int groupId;
 		for (groupId = 0; groupId < 4; groupId++)
 		{
 			IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator();
 			try
 			{
-				while (((IEnumerator)itemEnumerator).MoveNext())
+				while (itemEnumerator.MoveNext())
 				{
 					DataItem currentItem = itemEnumerator.Current;
-					text.AppendLine((currentItem.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(currentItem.Value, 3, 8, addSpaceBeforeUnit: true, currentItem.Unit, useMetricPrefix: true)));
+					detailsText.AppendLine((currentItem.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(currentItem.Value, 3, 8, addSpaceBeforeUnit: true, currentItem.Unit, useMetricPrefix: true)));
 				}
 			}
 			finally
 			{
 				if (itemEnumerator != null)
 				{
-					((IDisposable)itemEnumerator).Dispose();
+					itemEnumerator.Dispose();
 				}
 			}
-			text.AppendLine(" ");
+			detailsText.AppendLine(" ");
 		}
-		((Control)infoLabel).Text = ((object)text).ToString();
-		((Control)infoLabel).Refresh();
+		infoLabel.Text = detailsText.ToString();
+		infoLabel.Refresh();
 	}
 
 	private void InitializeComponent()
 	{
 		infoLabel = new Label();
-		((Control)this).SuspendLayout();
-		((Control)infoLabel).Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
+		this.SuspendLayout();
+		infoLabel.Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
 		infoLabel.Location = new Point(12, 10);
 		infoLabel.Name = "labelInfo";
 		infoLabel.Size = new Size(230, 377);

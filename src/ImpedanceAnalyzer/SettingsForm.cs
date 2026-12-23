@@ -62,12 +62,12 @@ public class SettingsForm : Form
 	{
 		try
 		{
-			AppSettings.Main.Gain = double.Parse(((Control)gainTextBox).Text);
-			AppSettings.Main.Shunt0 = double.Parse(((Control)shunt1TextBox).Text);
-			AppSettings.Main.Shunt1 = double.Parse(((Control)shunt2TextBox).Text);
-			AppSettings.Main.Shunt2 = double.Parse(((Control)shunt3TextBox).Text);
+			AppSettings.Main.Gain = double.Parse(gainTextBox.Text);
+			AppSettings.Main.Shunt0 = double.Parse(shunt1TextBox.Text);
+			AppSettings.Main.Shunt1 = double.Parse(shunt2TextBox.Text);
+			AppSettings.Main.Shunt2 = double.Parse(shunt3TextBox.Text);
 			AppSettings.Main.UseActivePlugIn = usePluginRadioButton.Checked;
-			AppSettings.Main.PassiveShunt = double.Parse(((Control)passiveShuntTextBox).Text);
+			AppSettings.Main.PassiveShunt = double.Parse(passiveShuntTextBox.Text);
 			AppSettings.SaveToConfig();
 			MeasurementEngine.SetCalibrationGain(0, AppSettings.Main.Shunt0);
 			MeasurementEngine.SetCalibrationGain(1, AppSettings.Main.Shunt1);
@@ -100,9 +100,9 @@ public class SettingsForm : Form
 		gainLabel = new Label();
 		buttonPanel = new Panel();
 		okButton = new Button();
-		((Control)buttonPanel).SuspendLayout();
-		((Control)this).SuspendLayout();
-		((Control)usePluginRadioButton).AutoSize = true;
+		buttonPanel.SuspendLayout();
+		this.SuspendLayout();
+		usePluginRadioButton.AutoSize = true;
 		usePluginRadioButton.Checked = true;
 		usePluginRadioButton.Location = new Point(12, 12);
 		usePluginRadioButton.Name = "radioButtonUsePlugin";

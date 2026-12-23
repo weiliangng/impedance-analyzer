@@ -23,7 +23,7 @@ internal class AboutResources
 		{
 			if (resourceMan == null)
 			{
-				resourceMan = new ResourceManager("AboutResources", Type.GetTypeFromHandle(typeof(AboutResources).TypeHandle).Assembly);
+				resourceMan = new ResourceManager("AboutResources", typeof(AboutResources).Assembly);
 			}
 			return resourceMan;
 		}

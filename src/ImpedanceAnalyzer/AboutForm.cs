@@ -35,8 +35,8 @@ public class AboutForm : Form
 
 	private void OnLoad(object sender, EventArgs e)
 	{
-		((Control)versionLabel).Text = (AboutResources.Version + " " + AppInfo.GetVersionText());
-		((Control)lastUpdateCheckLabel).Text = string.Empty;
+		versionLabel.Text = (AboutResources.Version + " " + AppInfo.GetVersionText());
+		lastUpdateCheckLabel.Text = string.Empty;
 	}
 
 	private void OnReleaseNotesLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -46,12 +46,12 @@ public class AboutForm : Form
 
 	private void OnOkClick(object sender, EventArgs e)
 	{
-		((Form)this).DialogResult = DialogResult.OK;
+		this.DialogResult = DialogResult.OK;
 	}
 
 	private void InitializeComponent()
 	{
-		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(AboutForm).TypeHandle));
+		ComponentResourceManager componentResourceManager = new ComponentResourceManager(typeof(AboutForm));
 		descriptionLabel = new Label();
 		versionLabel = new Label();
 		copyrightLabel = new Label();
@@ -64,8 +64,8 @@ public class AboutForm : Form
 		lastUpdateCheckLabel = new Label();
 		freeSoftwareLabel = new Label();
 		((ISupportInitialize)logoPictureBox).BeginInit();
-		((Control)this).SuspendLayout();
-		((Control)descriptionLabel).Anchor = (AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right);
+		this.SuspendLayout();
+		descriptionLabel.Anchor = (AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right);
 		descriptionLabel.Location = new Point(9, 118);
 		descriptionLabel.Name = "label4";
 		descriptionLabel.Size = new Size(739, 135);

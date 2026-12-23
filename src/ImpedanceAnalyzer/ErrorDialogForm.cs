@@ -22,7 +22,7 @@ public class ErrorDialogForm : Form
 	{
 		set
 		{
-			((Control)messageLabel).Text = value;
+			messageLabel.Text = value;
 		}
 	}
 
@@ -43,7 +43,7 @@ public class ErrorDialogForm : Form
 
 	private void InitializeComponent()
 	{
-		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(ErrorDialogForm).TypeHandle));
+		ComponentResourceManager componentResourceManager = new ComponentResourceManager(typeof(ErrorDialogForm));
 		iconPictureBox = new PictureBox();
 		buttonPanel = new Panel();
 		reportBugLink = new LinkLabel();
@@ -51,8 +51,8 @@ public class ErrorDialogForm : Form
 		okButton = new Button();
 		messageLabel = new Label();
 		((ISupportInitialize)iconPictureBox).BeginInit();
-		((Control)buttonPanel).SuspendLayout();
-		((Control)this).SuspendLayout();
+		buttonPanel.SuspendLayout();
+		this.SuspendLayout();
 		iconPictureBox.Location = new Point(17, 25);
 		iconPictureBox.Name = "pictureBox1";
 		iconPictureBox.Size = new Size(65, 63);

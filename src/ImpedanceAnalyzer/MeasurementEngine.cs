@@ -150,15 +150,15 @@ public static class MeasurementEngine
 		FileStream stream = new FileStream(Path.Combine(Environment.CurrentDirectory, fileName), FileMode.OpenOrCreate);
 		try
 		{
-			((Stream)stream).Seek(0L, SeekOrigin.Begin);
-			formatter.Serialize(((Stream)stream), ((object)values));
-			((Stream)stream).Flush();
+			stream.Seek(0L, SeekOrigin.Begin);
+			formatter.Serialize(stream, values);
+			stream.Flush();
 		}
 		finally
 		{
 			if (stream != null)
 			{
-				((IDisposable)stream).Dispose();
+				stream.Dispose();
 			}
 		}
 	}

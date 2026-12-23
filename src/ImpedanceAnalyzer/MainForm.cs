@@ -54,9 +54,9 @@ public class MainForm : Form
 	public MainForm()
 	{
 		InitializeComponent();
-		((Form)this).Load += ((EventHandler)OnDeviceStatusTimerTick);
-		((Form)this).Shown += ((EventHandler)OnAboutLabelClicked);
-		((Control)versionLabel).Text = AppInfo.GetVersionText();
+		this.Load += OnDeviceStatusTimerTick;
+		this.Shown += OnAboutLabelClicked;
+		versionLabel.Text = AppInfo.GetVersionText();
 		StatusBarHelper.InitializeStatusLabel(statusLabel);
 		StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 		device = new AnalogDiscoveryDevice();
@@ -64,15 +64,15 @@ public class MainForm : Form
 		device.DeviceError += OnDeviceError;
 		lcrModeView = new LcrModeView();
 		lcrModeView.AttachDevice(device);
-		((Control)screenPanel).Controls.Add(((Control)lcrModeView));
-		((Control)lcrModeView).Dock = DockStyle.Fill;
-		((Control)lcrModeView).Hide();
+		screenPanel.Controls.Add(lcrModeView);
+		lcrModeView.Dock = DockStyle.Fill;
+		lcrModeView.Hide();
 		impedanceModeView = new ImpedanceModeView();
 		impedanceModeView.AttachDevice(device);
-		((Control)screenPanel).Controls.Add(((Control)impedanceModeView));
-		((Control)impedanceModeView).Dock = DockStyle.Fill;
-		((Control)impedanceModeView).Show();
-		((Form)this).FormClosed += ((FormClosedEventHandler)OnFormClosed);
+		screenPanel.Controls.Add(impedanceModeView);
+		impedanceModeView.Dock = DockStyle.Fill;
+		impedanceModeView.Show();
+		this.FormClosed += OnFormClosed;
 	}
 
 	private void OnAboutLabelClicked(object sender, EventArgs e)
@@ -80,13 +80,13 @@ public class MainForm : Form
 		AboutForm dialog = new AboutForm();
 		try
 		{
-			((Form)dialog).ShowDialog(((IWin32Window)this));
+			dialog.ShowDialog(this);
 		}
 		finally
 		{
 			if (dialog != null)
 			{
-				((IDisposable)dialog).Dispose();
+				dialog.Dispose();
 			}
 		}
 	}
@@ -134,14 +134,14 @@ public class MainForm : Form
 		AboutForm dialog = new AboutForm();
 		try
 		{
-			((Form)dialog).ShowInTaskbar = true;
-			((Form)dialog).ShowDialog(((IWin32Window)this));
+			dialog.ShowInTaskbar = true;
+			dialog.ShowDialog(this);
 		}
 		finally
 		{
 			if (dialog != null)
 			{
-				((IDisposable)dialog).Dispose();
+				dialog.Dispose();
 			}
 		}
 	}
@@ -151,15 +151,15 @@ public class MainForm : Form
 		SettingsForm dialog = new SettingsForm();
 		try
 		{
-			((Form)dialog).ShowInTaskbar = true;
+			dialog.ShowInTaskbar = true;
 			dialog.UpdateView();
-			((Form)dialog).ShowDialog(((IWin32Window)this));
+			dialog.ShowDialog(this);
 		}
 		finally
 		{
 			if (dialog != null)
 			{
-				((IDisposable)dialog).Dispose();
+				dialog.Dispose();
 			}
 		}
 	}
@@ -183,27 +183,27 @@ public class MainForm : Form
 
 	private void SwitchToImpedanceMode()
 	{
-		((Control)modeLink).Text = "Impedance Mode";
+		modeLink.Text = "Impedance Mode";
 		isImpedanceModeActive = false;
-		((Control)impedanceModeView).Hide();
+		impedanceModeView.Hide();
 		impedanceModeView.StartMeasurement();
-		((Control)lcrModeView).Show();
+		lcrModeView.Show();
 	}
 
 	private void SwitchToLcrMode()
 	{
-		((Control)modeLink).Text = "LCR Mode";
+		modeLink.Text = "LCR Mode";
 		isImpedanceModeActive = true;
-		((Control)lcrModeView).Hide();
+		lcrModeView.Hide();
 		lcrModeView.StartMeasurement();
-		((Control)impedanceModeView).Show();
+		impedanceModeView.Show();
 	}
 
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing && components != null)
 		{
-			((IDisposable)components).Dispose();
+			components.Dispose();
 		}
 		base.Dispose(disposing);
 	}
@@ -211,7 +211,7 @@ public class MainForm : Form
 	private void InitializeComponent()
 	{
 		components = new Container();
-		ComponentResourceManager componentResourceManager = new ComponentResourceManager(Type.GetTypeFromHandle(typeof(MainForm).TypeHandle));
+		ComponentResourceManager componentResourceManager = new ComponentResourceManager(typeof(MainForm));
 		statusPanel = new Panel();
 		websiteLink = new LinkLabel();
 		statusLabel = new Label();
@@ -229,16 +229,16 @@ public class MainForm : Form
 		modeLink = new LinkLabel();
 		toolTip = new ToolTip(components);
 		screenPanel = new Panel();
-		((Control)statusPanel).SuspendLayout();
-		((Control)headerPanel).SuspendLayout();
-		((Control)headerTitlePanel).SuspendLayout();
-		((Control)headerLinksPanel).SuspendLayout();
-		((Control)this).SuspendLayout();
-		((Control)statusPanel).BackColor = Color.SteelBlue;
+		statusPanel.SuspendLayout();
+		headerPanel.SuspendLayout();
+		headerTitlePanel.SuspendLayout();
+		headerLinksPanel.SuspendLayout();
+		this.SuspendLayout();
+		statusPanel.BackColor = Color.SteelBlue;
 		statusPanel.BorderStyle = BorderStyle.FixedSingle;
-		((Control)statusPanel).Controls.Add(((Control)websiteLink));
-		((Control)statusPanel).Controls.Add(((Control)statusLabel));
-		((Control)statusPanel).Dock = DockStyle.Bottom;
+		statusPanel.Controls.Add(websiteLink);
+		statusPanel.Controls.Add(statusLabel);
+		statusPanel.Dock = DockStyle.Bottom;
 		statusPanel.Location = new Point(0, 638);
 		statusPanel.Name = "panelStatus";
 		statusPanel.Size = new Size(1195, 28);

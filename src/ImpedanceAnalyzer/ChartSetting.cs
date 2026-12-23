@@ -1,206 +1,40 @@
 ﻿using System.Drawing;
-using System.Runtime.CompilerServices;
 
 [SettingsKeyAttribute(Key = "ChartSetting")]
 public class ChartSetting : SettingsItemBase
 {
-	[CompilerGenerated]
-	private string identity;
-
-	[CompilerGenerated]
-	private int groupId;
-
-	[CompilerGenerated]
-	private string shortCode;
-
-	[CompilerGenerated]
-	private bool enabled;
-
-	[CompilerGenerated]
-	private Color color;
-
-	[CompilerGenerated]
-	private int width;
-
-	[CompilerGenerated]
-	private int maxScaleIndex;
-
-	[CompilerGenerated]
-	private int minScaleIndex;
-
-	[CompilerGenerated]
-	private int linLogIndex;
-
-	[CompilerGenerated]
-	private int leftRightIndex;
-
-	[CompilerGenerated]
-	private bool plotNegative;
-
 	[SettingsKeyAttribute(Key = "Identity")]
-	public string Identity
-	{
-		[CompilerGenerated]
-		get
-		{
-			return identity;
-		}
-		[CompilerGenerated]
-		set
-		{
-			identity = value;
-		}
-	}
+	public string Identity { get; set; }
 
 	[SettingsKeyAttribute(Key = "GroupId")]
-	public int GroupId
-	{
-		[CompilerGenerated]
-		get
-		{
-			return groupId;
-		}
-		[CompilerGenerated]
-		set
-		{
-			groupId = value;
-		}
-	}
+	public int GroupId { get; set; }
 
 	[SettingsKeyAttribute(Key = "ShortCode")]
-	public string ShortCode
-	{
-		[CompilerGenerated]
-		get
-		{
-			return shortCode;
-		}
-		[CompilerGenerated]
-		set
-		{
-			shortCode = value;
-		}
-	}
+	public string ShortCode { get; set; }
 
 	[SettingsKeyAttribute(Key = "Enabled")]
-	public bool Enabled
-	{
-		[CompilerGenerated]
-		get
-		{
-			return enabled;
-		}
-		[CompilerGenerated]
-		set
-		{
-			enabled = value;
-		}
-	}
+	public bool Enabled { get; set; }
 
 	[SettingsKeyAttribute(Key = "Color")]
-	public Color Color
-	{
-		[CompilerGenerated]
-		get
-		{
-			return color;
-		}
-		[CompilerGenerated]
-		set
-		{
-			color = value;
-		}
-	}
+	public Color Color { get; set; }
 
 	[SettingsKeyAttribute(Key = "Width")]
-	public int Width
-	{
-		[CompilerGenerated]
-		get
-		{
-			return width;
-		}
-		[CompilerGenerated]
-		set
-		{
-			width = value;
-		}
-	}
+	public int Width { get; set; }
 
 	[SettingsKeyAttribute(Key = "MaxScaleIndex")]
-	public int MaxScaleIndex
-	{
-		[CompilerGenerated]
-		get
-		{
-			return maxScaleIndex;
-		}
-		[CompilerGenerated]
-		set
-		{
-			maxScaleIndex = value;
-		}
-	}
+	public int MaxScaleIndex { get; set; }
 
 	[SettingsKeyAttribute(Key = "MinScaleIndex")]
-	public int MinScaleIndex
-	{
-		[CompilerGenerated]
-		get
-		{
-			return minScaleIndex;
-		}
-		[CompilerGenerated]
-		set
-		{
-			minScaleIndex = value;
-		}
-	}
+	public int MinScaleIndex { get; set; }
 
 	[SettingsKeyAttribute(Key = "LinLogIndex")]
-	public int LinLogIndex
-	{
-		[CompilerGenerated]
-		get
-		{
-			return linLogIndex;
-		}
-		[CompilerGenerated]
-		set
-		{
-			linLogIndex = value;
-		}
-	}
+	public int LinLogIndex { get; set; }
 
 	[SettingsKeyAttribute(Key = "LeftRightIndex")]
-	public int LeftRightIndex
-	{
-		[CompilerGenerated]
-		get
-		{
-			return leftRightIndex;
-		}
-		[CompilerGenerated]
-		set
-		{
-			leftRightIndex = value;
-		}
-	}
+	public int LeftRightIndex { get; set; }
 
 	[SettingsKeyAttribute(Key = "PlotNegative")]
-	public bool PlotNegative
-	{
-		[CompilerGenerated]
-		get
-		{
-			return plotNegative;
-		}
-		[CompilerGenerated]
-		set
-		{
-			plotNegative = value;
-		}
-	}
+	public bool PlotNegative { get; set; }
 
 	public ChartSetting()
 	{

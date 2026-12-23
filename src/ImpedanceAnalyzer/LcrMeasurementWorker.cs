@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using System.Runtime.CompilerServices;
 using System.Threading;
 
 public class LcrMeasurementWorker
@@ -44,12 +43,6 @@ public class LcrMeasurementWorker
 
 	private AcquisitionSpeed speed;
 
-	[CompilerGenerated]
-	private EventHandler measurementFinishedHandlers;
-
-	[CompilerGenerated]
-	private EventHandler<MeasurementCompletedEventArgs> measurementCompletedHandlers;
-
 	public bool IsRunning => measurementRunning;
 
 	private double Frequency
@@ -59,14 +52,14 @@ public class LcrMeasurementWorker
 			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref lockTaken);
+				Monitor.Enter(this, ref lockTaken);
 				return frequency;
 			}
 			finally
 			{
 				if (lockTaken)
 				{
-					Monitor.Exit(((object)this));
+					Monitor.Exit(this);
 				}
 			}
 		}
@@ -75,14 +68,14 @@ public class LcrMeasurementWorker
 			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref lockTaken);
+				Monitor.Enter(this, ref lockTaken);
 				frequency = value;
 			}
 			finally
 			{
 				if (lockTaken)
 				{
-					Monitor.Exit(((object)this));
+					Monitor.Exit(this);
 				}
 			}
 		}
@@ -95,14 +88,14 @@ public class LcrMeasurementWorker
 			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref lockTaken);
+				Monitor.Enter(this, ref lockTaken);
 				return abortRequested;
 			}
 			finally
 			{
 				if (lockTaken)
 				{
-					Monitor.Exit(((object)this));
+					Monitor.Exit(this);
 				}
 			}
 		}
@@ -111,78 +104,22 @@ public class LcrMeasurementWorker
 			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref lockTaken);
+				Monitor.Enter(this, ref lockTaken);
 				abortRequested = value;
 			}
 			finally
 			{
 				if (lockTaken)
 				{
-					Monitor.Exit(((object)this));
+					Monitor.Exit(this);
 				}
 			}
 		}
 	}
 
-	public event EventHandler MeasurementFinished
-	{
-		[CompilerGenerated]
-		add
-		{
-			EventHandler eventHandler = this.measurementFinishedHandlers;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.measurementFinishedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-		[CompilerGenerated]
-		remove
-		{
-			EventHandler eventHandler = this.measurementFinishedHandlers;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.measurementFinishedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-	}
+	public event EventHandler MeasurementFinished;
 
-	public event EventHandler<MeasurementCompletedEventArgs> MeasurementCompleted
-	{
-		[CompilerGenerated]
-		add
-		{
-			EventHandler<MeasurementCompletedEventArgs> eventHandler = this.measurementCompletedHandlers;
-			EventHandler<MeasurementCompletedEventArgs> eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.measurementCompletedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-		[CompilerGenerated]
-		remove
-		{
-			EventHandler<MeasurementCompletedEventArgs> eventHandler = this.measurementCompletedHandlers;
-			EventHandler<MeasurementCompletedEventArgs> eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler<MeasurementCompletedEventArgs> value2 = (EventHandler<MeasurementCompletedEventArgs>)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.measurementCompletedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-	}
+	public event EventHandler<MeasurementCompletedEventArgs> MeasurementCompleted;
 
 	internal LcrMeasurementWorker(AnalogDiscoveryDevice deviceInstance, double frequencyHz, int shuntIndexValue, bool useCalibrationValue, bool isCalibrationValue, bool continuousValue, AcquisitionSpeed acquisitionSpeed)
 	{
@@ -217,7 +154,7 @@ public class LcrMeasurementWorker
 		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(((object)this), ref lockTaken);
+			Monitor.Enter(this, ref lockTaken);
 			if (measurementRunning)
 			{
 				AbortRequested = true;
@@ -227,7 +164,7 @@ public class LcrMeasurementWorker
 		{
 			if (lockTaken)
 			{
-				Monitor.Exit(((object)this));
+				Monitor.Exit(this);
 			}
 		}
 	}
@@ -237,7 +174,7 @@ public class LcrMeasurementWorker
 		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(((object)this), ref lockTaken);
+			Monitor.Enter(this, ref lockTaken);
 			if (measurementRunning)
 			{
 				throw new Exception("Measurement already running");
@@ -248,11 +185,11 @@ public class LcrMeasurementWorker
 		{
 			if (lockTaken)
 			{
-				Monitor.Exit(((object)this));
+				Monitor.Exit(this);
 			}
 		}
 		StatusBarHelper.SetStatusText("Preparing for measurement");
-		measurementThread = new Thread(((ThreadStart)RunMeasurement));
+		measurementThread = new Thread(RunMeasurement);
 		measurementThread.Name = "Measurement Worker";
 		measurementThread.IsBackground = true;
 		measurementThread.Start();
@@ -338,10 +275,7 @@ public class LcrMeasurementWorker
 						shuntSwitched = true;
 					}
 				}
-				if (this.measurementCompletedHandlers != null)
-				{
-					this.measurementCompletedHandlers(this, new MeasurementCompletedEventArgs(series));
-				}
+				MeasurementCompleted?.Invoke(this, new MeasurementCompletedEventArgs(series));
 			}
 			while (!AbortRequested & continuous);
 			device.DisableAnalogOut(-1);
@@ -350,10 +284,7 @@ public class LcrMeasurementWorker
 		{
 			abortRequested = true;
 		}
-		if (this.measurementFinishedHandlers != null)
-		{
-			this.measurementFinishedHandlers(this, EventArgs.Empty);
-		}
+		MeasurementFinished?.Invoke(this, EventArgs.Empty);
 		if (!AbortRequested)
 		{
 			StatusBarHelper.SetStatusText("Measurement Complete");
@@ -369,8 +300,8 @@ public class LcrMeasurementWorker
 	{
 		List<double[]> samplePairs = device.ReadAnalogInSamples(bufferSize, 2);
 		double[] averagedSamples = new double[bufferSize];
-		((IEnumerable<double>)samplePairs[1]).Max();
-		((IEnumerable<double>)samplePairs[1]).Min();
+		samplePairs[1].Max();
+		samplePairs[1].Min();
 		double averagingCount = 1.0;
 		if (averagingCount <= 1.0)
 		{

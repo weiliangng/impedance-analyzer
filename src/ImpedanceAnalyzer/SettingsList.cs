@@ -7,13 +7,13 @@ public abstract class SettingsList<T> : List<T> where T : SettingsItemBase, new(
 	{
 		string prefix = GetConfigSection();
 		string key = prefix + "/count";
-		if (settings.ContainsKey(key) && int.TryParse(settings[key], out int result))
+		if (settings.ContainsKey(key) && int.TryParse(settings[key], out int count))
 		{
-			for (int i = 1; i <= result; i++)
+			for (int i = 1; i <= count; i++)
 			{
-				T val = new T();
-				val.Load(settings, i, prefix);
-				Add(val);
+				T item = new T();
+				item.Load(settings, i, prefix);
+				Add(item);
 			}
 		}
 	}

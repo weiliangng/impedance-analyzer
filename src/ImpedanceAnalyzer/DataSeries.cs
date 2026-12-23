@@ -1,41 +1,10 @@
 ﻿using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 public class DataSeries
 {
-	[CompilerGenerated]
-	private double frequency;
+	public double Frequency { get; set; }
 
-	[CompilerGenerated]
-	private List<DataItem> items;
-
-	public double Frequency
-	{
-		[CompilerGenerated]
-		get
-		{
-			return frequency;
-		}
-		[CompilerGenerated]
-		set
-		{
-			frequency = value;
-		}
-	}
-
-	public List<DataItem> Items
-	{
-		[CompilerGenerated]
-		get
-		{
-			return items;
-		}
-		[CompilerGenerated]
-		set
-		{
-			items = value;
-		}
-	}
+	public List<DataItem> Items { get; set; }
 
 	public DataSeries()
 	{

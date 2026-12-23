@@ -45,12 +45,12 @@ public static class StatusBarHelper
 
 	internal static void RefreshStatusLabel()
 	{
-		if (statusLabel != null && ((Control)statusLabel).IsHandleCreated)
+		if (statusLabel != null && statusLabel.IsHandleCreated)
 		{
-			((Control)statusLabel).Invoke(((Delegate)(Action)delegate
+			statusLabel.Invoke((Action)delegate
 			{
-				((Control)statusLabel).Text = (statusText + "     " + calibrationText);
-			}));
+				statusLabel.Text = (statusText + "     " + calibrationText);
+			});
 		}
 	}
 }

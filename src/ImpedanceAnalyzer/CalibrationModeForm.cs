@@ -1,16 +1,9 @@
 ﻿using System;
 using System.Drawing;
-using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 public class CalibrationModeForm : Form
 {
-	[CompilerGenerated]
-	private bool openShortSelected;
-
-	[CompilerGenerated]
-	private bool openShortRefSelected;
-
 	private Button openShortButton;
 
 	private Button cancelButton;
@@ -21,33 +14,9 @@ public class CalibrationModeForm : Form
 
 	private Panel buttonPanel;
 
-	public bool IsOpenShortSelected
-	{
-		[CompilerGenerated]
-		get
-		{
-			return openShortSelected;
-		}
-		[CompilerGenerated]
-		private set
-		{
-			openShortSelected = value;
-		}
-	}
+	public bool IsOpenShortSelected { get; private set; }
 
-	public bool IsOpenShortRefSelected
-	{
-		[CompilerGenerated]
-		get
-		{
-			return openShortRefSelected;
-		}
-		[CompilerGenerated]
-		private set
-		{
-			openShortRefSelected = value;
-		}
-	}
+	public bool IsOpenShortRefSelected { get; private set; }
 
 	public CalibrationModeForm()
 	{
@@ -59,13 +28,13 @@ public class CalibrationModeForm : Form
 	private void OnOpenShortCalibrationClick(object sender, EventArgs e)
 	{
 		IsOpenShortSelected = true;
-		((Form)this).DialogResult = DialogResult.OK;
+		this.DialogResult = DialogResult.OK;
 	}
 
 	private void OnOpenShortRefCalibrationClick(object sender, EventArgs e)
 	{
 		IsOpenShortRefSelected = true;
-		((Form)this).DialogResult = DialogResult.OK;
+		this.DialogResult = DialogResult.OK;
 	}
 
 	private void InitializeComponent()
@@ -75,10 +44,10 @@ public class CalibrationModeForm : Form
 		openShortRefButton = new Button();
 		noteLabel = new Label();
 		buttonPanel = new Panel();
-		((Control)buttonPanel).SuspendLayout();
-		((Control)this).SuspendLayout();
-		((Control)openShortButton).BackColor = Color.White;
-		((ButtonBase)openShortButton).FlatStyle = FlatStyle.Flat;
+		buttonPanel.SuspendLayout();
+		this.SuspendLayout();
+		openShortButton.BackColor = Color.White;
+		openShortButton.FlatStyle = FlatStyle.Flat;
 		openShortButton.Location = new Point(12, 12);
 		openShortButton.Name = "buttonOpenShort";
 		openShortButton.Size = new Size(408, 39);

@@ -1,268 +1,41 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 public class TraceData
 {
 	private string identity;
 
-	[CompilerGenerated]
-	private Dictionary<double, double> points;
+	public Dictionary<double, double> Points { get; set; }
 
-	[CompilerGenerated]
-	private bool useMetricPrefix;
+	public bool UseMetricPrefix { get; set; }
 
-	[CompilerGenerated]
-	private int divisionCount;
+	public int DivisionCount { get; set; }
 
-	[CompilerGenerated]
-	private float lineWidth;
+	public float LineWidth { get; set; }
 
-	[CompilerGenerated]
-	private string unit;
+	public string Unit { get; set; }
 
-	[CompilerGenerated]
-	private bool isLogarithmic;
+	public bool IsLogarithmic { get; set; }
 
-	[CompilerGenerated]
-	private bool drawOnLeftAxis;
+	public bool DrawOnLeftAxis { get; set; }
 
-	[CompilerGenerated]
-	private bool showGridLines;
+	public bool ShowGridLines { get; set; }
 
-	[CompilerGenerated]
-	private Color color;
+	public Color Color { get; set; }
 
-	[CompilerGenerated]
-	private Color overrideColor;
+	public Color OverrideColor { get; set; }
 
-	[CompilerGenerated]
-	private double minScale;
+	public double MinScale { get; set; }
 
-	[CompilerGenerated]
-	private double maxScale;
+	public double MaxScale { get; set; }
 
-	[CompilerGenerated]
-	private bool autoMinScale;
+	public bool AutoMinScale { get; set; }
 
-	[CompilerGenerated]
-	private bool autoMaxScale;
+	public bool AutoMaxScale { get; set; }
 
-	[CompilerGenerated]
-	private bool plotNegative;
-
-	public Dictionary<double, double> Points
-	{
-		[CompilerGenerated]
-		get
-		{
-			return points;
-		}
-		[CompilerGenerated]
-		set
-		{
-			points = value;
-		}
-	}
-
-	public bool UseMetricPrefix
-	{
-		[CompilerGenerated]
-		get
-		{
-			return useMetricPrefix;
-		}
-		[CompilerGenerated]
-		set
-		{
-			useMetricPrefix = value;
-		}
-	}
-
-	public int DivisionCount
-	{
-		[CompilerGenerated]
-		get
-		{
-			return divisionCount;
-		}
-		[CompilerGenerated]
-		set
-		{
-			divisionCount = value;
-		}
-	}
-
-	public float LineWidth
-	{
-		[CompilerGenerated]
-		get
-		{
-			return lineWidth;
-		}
-		[CompilerGenerated]
-		set
-		{
-			lineWidth = value;
-		}
-	}
-
-	public string Unit
-	{
-		[CompilerGenerated]
-		get
-		{
-			return unit;
-		}
-		[CompilerGenerated]
-		set
-		{
-			unit = value;
-		}
-	}
-
-	public bool IsLogarithmic
-	{
-		[CompilerGenerated]
-		get
-		{
-			return isLogarithmic;
-		}
-		[CompilerGenerated]
-		set
-		{
-			isLogarithmic = value;
-		}
-	}
-
-	public bool DrawOnLeftAxis
-	{
-		[CompilerGenerated]
-		get
-		{
-			return drawOnLeftAxis;
-		}
-		[CompilerGenerated]
-		set
-		{
-			drawOnLeftAxis = value;
-		}
-	}
-
-	public bool ShowGridLines
-	{
-		[CompilerGenerated]
-		get
-		{
-			return showGridLines;
-		}
-		[CompilerGenerated]
-		set
-		{
-			showGridLines = value;
-		}
-	}
-
-	public Color Color
-	{
-		[CompilerGenerated]
-		get
-		{
-			return color;
-		}
-		[CompilerGenerated]
-		set
-		{
-			color = value;
-		}
-	}
-
-	public Color OverrideColor
-	{
-		[CompilerGenerated]
-		get
-		{
-			return overrideColor;
-		}
-		[CompilerGenerated]
-		set
-		{
-			overrideColor = value;
-		}
-	}
-
-	public double MinScale
-	{
-		[CompilerGenerated]
-		get
-		{
-			return minScale;
-		}
-		[CompilerGenerated]
-		set
-		{
-			minScale = value;
-		}
-	}
-
-	public double MaxScale
-	{
-		[CompilerGenerated]
-		get
-		{
-			return maxScale;
-		}
-		[CompilerGenerated]
-		set
-		{
-			maxScale = value;
-		}
-	}
-
-	public bool AutoMinScale
-	{
-		[CompilerGenerated]
-		get
-		{
-			return autoMinScale;
-		}
-		[CompilerGenerated]
-		set
-		{
-			autoMinScale = value;
-		}
-	}
-
-	public bool AutoMaxScale
-	{
-		[CompilerGenerated]
-		get
-		{
-			return autoMaxScale;
-		}
-		[CompilerGenerated]
-		set
-		{
-			autoMaxScale = value;
-		}
-	}
-
-	public bool PlotNegative
-	{
-		[CompilerGenerated]
-		get
-		{
-			return plotNegative;
-		}
-		[CompilerGenerated]
-		set
-		{
-			plotNegative = value;
-		}
-	}
+	public bool PlotNegative { get; set; }
 
 	public double MinFrequency
 	{
@@ -272,7 +45,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)Points.Keys).Min();
+			return Points.Keys.Min();
 		}
 	}
 
@@ -284,7 +57,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)Points.Keys).Max();
+			return Points.Keys.Max();
 		}
 	}
 
@@ -296,7 +69,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)Points.Values).Min();
+			return Points.Values.Min();
 		}
 	}
 
@@ -308,7 +81,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)Points.Values).Max();
+			return Points.Values.Max();
 		}
 	}
 
@@ -345,7 +118,7 @@ public class TraceData
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)inRange.ToDictionary((KeyValuePair<double, double> point) => point.Key, (KeyValuePair<double, double> point) => point.Value).Values).Min();
+			return inRange.ToDictionary((KeyValuePair<double, double> point) => point.Key, (KeyValuePair<double, double> point) => point.Value).Values.Min();
 		}
 		return 0.0;
 	}
@@ -362,7 +135,7 @@ public class TraceData
 			IEnumerable<KeyValuePair<double, double>> inRange = aboveMinimum.Where((KeyValuePair<double, double> point) => point.Key <= maxFrequency);
 			if (inRange.Count() != 0)
 			{
-				return ((IEnumerable<double>)inRange.ToDictionary((KeyValuePair<double, double> point) => point.Key, (KeyValuePair<double, double> point) => point.Value).Values).Max();
+				return inRange.ToDictionary((KeyValuePair<double, double> point) => point.Key, (KeyValuePair<double, double> point) => point.Value).Values.Max();
 			}
 			return 0.0;
 		}
@@ -371,10 +144,10 @@ public class TraceData
 
 	public void AddSeriesData(DataSeries series)
 	{
-		IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem item) => (item.Identity == identity)).GetEnumerator();
+		IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => (dataItem.Identity == identity)).GetEnumerator();
 		try
 		{
-			while (((IEnumerator)itemEnumerator).MoveNext())
+			while (itemEnumerator.MoveNext())
 			{
 				DataItem currentItem = itemEnumerator.Current;
 				Unit = currentItem.Unit;
@@ -392,14 +165,14 @@ public class TraceData
 		{
 			if (itemEnumerator != null)
 			{
-				((IDisposable)itemEnumerator).Dispose();
+				itemEnumerator.Dispose();
 			}
 		}
 	}
 
 	public void AddDataPoint(DataSeries series)
 	{
-		DataItem matchingItem = series.Items.Where((DataItem item) => (item.Identity == identity)).FirstOrDefault();
+		DataItem matchingItem = series.Items.Where((DataItem dataItem) => (dataItem.Identity == identity)).FirstOrDefault();
 		if (Points.ContainsKey(matchingItem.Frequency))
 		{
 			Points[matchingItem.Frequency] = matchingItem.Value;
@@ -437,5 +210,4 @@ public class TraceData
 		}
 		return clone;
 	}
-
 }

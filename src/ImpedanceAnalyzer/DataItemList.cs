@@ -1,48 +1,14 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Threading;
 using System.Windows.Forms;
 
 public class DataItemList : UserControl
 {
 	private List<TraceSettingsRow> traceRows = new List<TraceSettingsRow>();
 
-	[CompilerGenerated]
-	private EventHandler optionsChangedHandlers;
-
-	public event EventHandler OptionsChanged
-	{
-		[CompilerGenerated]
-		add
-		{
-			EventHandler eventHandler = this.optionsChangedHandlers;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.optionsChangedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-		[CompilerGenerated]
-		remove
-		{
-			EventHandler eventHandler = this.optionsChangedHandlers;
-			EventHandler eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler value2 = (EventHandler)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.optionsChangedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-	}
+	public event EventHandler OptionsChanged;
 
 	public DataItemList()
 	{
@@ -66,7 +32,7 @@ public class DataItemList : UserControl
 			IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator();
 			try
 			{
-				while (((IEnumerator)itemEnumerator).MoveNext())
+				while (itemEnumerator.MoveNext())
 				{
 					DataItem currentItem = itemEnumerator.Current;
 					UpdateOrAddItem(currentItem);
@@ -76,7 +42,7 @@ public class DataItemList : UserControl
 			{
 				if (itemEnumerator != null)
 				{
-					((IDisposable)itemEnumerator).Dispose();
+					itemEnumerator.Dispose();
 				}
 			}
 		}
@@ -88,7 +54,7 @@ public class DataItemList : UserControl
 		IEnumerator<TraceSettingsRow> rowEnumerator = traceRows.Where((TraceSettingsRow row) => row.ShowTrace).GetEnumerator();
 		try
 		{
-			while (((IEnumerator)rowEnumerator).MoveNext())
+			while (rowEnumerator.MoveNext())
 			{
 				TraceSettingsRow rowItem = rowEnumerator.Current;
 				traceDataList.Add(rowItem.CreateTraceData());
@@ -99,7 +65,7 @@ public class DataItemList : UserControl
 		{
 			if (rowEnumerator != null)
 			{
-				((IDisposable)rowEnumerator).Dispose();
+				rowEnumerator.Dispose();
 			}
 		}
 	}
@@ -108,7 +74,7 @@ public class DataItemList : UserControl
 	{
 		foreach (TraceSettingsRow traceRow in traceRows)
 		{
-			((Control)traceRow).Width = TraceSettingsRow.CollapsedWidth;
+			traceRow.Width = TraceSettingsRow.CollapsedWidth;
 		}
 	}
 
@@ -116,7 +82,7 @@ public class DataItemList : UserControl
 	{
 		foreach (TraceSettingsRow traceRow in traceRows)
 		{
-			((Control)traceRow).Width = TraceSettingsRow.ExpandedWidth;
+			traceRow.Width = TraceSettingsRow.ExpandedWidth;
 		}
 	}
 
@@ -136,16 +102,16 @@ public class DataItemList : UserControl
 		int top = 5;
 		if (traceRows.Count > 0)
 		{
-			top = ((Control)traceRows[traceRows.Count - 1]).Height + ((Control)traceRows[traceRows.Count - 1]).Top;
+			top = traceRows[traceRows.Count - 1].Height + traceRows[traceRows.Count - 1].Top;
 		}
 		traceRows.Add(traceRow);
-		((Control)this).Controls.Add(((Control)traceRow));
+		this.Controls.Add(traceRow);
 		traceRow.SettingsChanged += OnTraceRowIdentityChanged;
-		((Control)traceRow).Top = top;
-		((Control)traceRow).Width = TraceSettingsRow.CollapsedWidth;
+		traceRow.Top = top;
+		traceRow.Width = TraceSettingsRow.CollapsedWidth;
 		if (traceRows.Count % 2 == 1)
 		{
-			((Control)traceRow).BackColor = Color.Lavender;
+			traceRow.BackColor = Color.Lavender;
 		}
 		return traceRow;
 	}
@@ -171,10 +137,7 @@ public class DataItemList : UserControl
 				}
 			}
 		}
-		if (this.optionsChangedHandlers != null)
-		{
-			this.optionsChangedHandlers(this, EventArgs.Empty);
-		}
+		OptionsChanged?.Invoke(this, EventArgs.Empty);
 	}
 
 	private void OnFormLoad(object sender, EventArgs e)
@@ -183,7 +146,7 @@ public class DataItemList : UserControl
 
 	private void InitializeComponent()
 	{
-		((Control)this).SuspendLayout();
+		this.SuspendLayout();
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		AutoScroll = true;

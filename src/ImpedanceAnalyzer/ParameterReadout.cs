@@ -15,11 +15,11 @@ public class ParameterReadout : UserControl
 		InitializeComponent();
 	}
 
-	public void UpdateView(DataItem item)
+	public void UpdateView(DataItem dataItem)
 	{
-		((Control)descriptionLabel).Text = item.ShortCode;
-		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var unitText, item.Value, 3, 8, addSpaceBeforeUnit: true, item.Unit, useMetricPrefix: true);
-		((Control)unitLabel).Text = unitText;
+		descriptionLabel.Text = dataItem.ShortCode;
+		valueLabel.Text = UnitFormatter.FormatValue(out var unitText, dataItem.Value, 3, 8, addSpaceBeforeUnit: true, dataItem.Unit, useMetricPrefix: true);
+		unitLabel.Text = unitText;
 	}
 
 	private void InitializeComponent()
@@ -27,8 +27,8 @@ public class ParameterReadout : UserControl
 		descriptionLabel = new Label();
 		unitLabel = new Label();
 		valueLabel = new Label();
-		((Control)this).SuspendLayout();
-		((Control)descriptionLabel).Font = new Font("Microsoft Sans Serif", 9f, FontStyle.Regular, GraphicsUnit.Point, ((byte)0));
+		this.SuspendLayout();
+		descriptionLabel.Font = new Font("Microsoft Sans Serif", 9f, FontStyle.Regular, GraphicsUnit.Point, ((byte)0));
 		descriptionLabel.Location = new Point(2, 3);
 		descriptionLabel.Margin = new Padding(2, 0, 2, 0);
 		descriptionLabel.Name = "labelDesc";

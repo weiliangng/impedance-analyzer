@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -30,68 +28,22 @@ public class ImpedanceChart : UserControl
 
 	private DateTime lastMouseMoveTime = DateTime.Now;
 
-	[CompilerGenerated]
-	private EventHandler<MeasurementProgressEventArgs> cursorFrequencyChangedHandlers;
+	public bool SuppressCursorUpdates { get; set; }
 
-	[CompilerGenerated]
-	private bool suppressCursorUpdates;
-
-	public bool SuppressCursorUpdates
-	{
-		[CompilerGenerated]
-		get
-		{
-			return suppressCursorUpdates;
-		}
-		[CompilerGenerated]
-		set
-		{
-			suppressCursorUpdates = value;
-		}
-	}
-
-	public event EventHandler<MeasurementProgressEventArgs> CursorFrequencyChanged
-	{
-		[CompilerGenerated]
-		add
-		{
-			EventHandler<MeasurementProgressEventArgs> eventHandler = this.cursorFrequencyChangedHandlers;
-			EventHandler<MeasurementProgressEventArgs> eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Delegate.Combine(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.cursorFrequencyChangedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-		[CompilerGenerated]
-		remove
-		{
-			EventHandler<MeasurementProgressEventArgs> eventHandler = this.cursorFrequencyChangedHandlers;
-			EventHandler<MeasurementProgressEventArgs> eventHandler2;
-			do
-			{
-				eventHandler2 = eventHandler;
-				EventHandler<MeasurementProgressEventArgs> value2 = (EventHandler<MeasurementProgressEventArgs>)Delegate.Remove(((Delegate)eventHandler2), ((Delegate)value));
-				eventHandler = Interlocked.CompareExchange(ref this.cursorFrequencyChangedHandlers, value2, eventHandler2);
-			}
-			while ((object)eventHandler != eventHandler2);
-		}
-	}
+	public event EventHandler<MeasurementProgressEventArgs> CursorFrequencyChanged;
 
 	public ImpedanceChart()
 	{
 		InitializeComponent();
-		((Control)this).Resize += ((EventHandler)OnChartSettingsChanged);
-		((Control)this).SizeChanged += ((EventHandler)OnSettingsChanged);
-		((Control)this).MouseMove += ((MouseEventHandler)OnChartMouseMove);
+		this.Resize += OnChartSettingsChanged;
+		this.SizeChanged += OnSettingsChanged;
+		this.MouseMove += OnChartMouseMove;
 		traces = new List<TraceData>();
 	}
 
 	public void SetCursorPosition(double frequency)
 	{
-		double pixelsPerDecade = (float)((double)((Control)this).Width / (Math.Log10(maxFrequency) - Math.Log10(minFrequency)));
+		double pixelsPerDecade = (float)((double)this.Width / (Math.Log10(maxFrequency) - Math.Log10(minFrequency)));
 		int cursorXPosition = (int)((Math.Log10(frequency) - Math.Log10(minFrequency)) * pixelsPerDecade);
 		cursorX = cursorXPosition;
 	}
@@ -119,8 +71,8 @@ public class ImpedanceChart : UserControl
 	{
 		Color silver = Color.Silver;
 		Color black = Color.Black;
-		int height = ((Control)this).Height;
-		int width = ((Control)this).Width;
+		int height = this.Height;
+		int width = this.Width;
 		leftLabelOffset = 0;
 		rightLabelOffset = 0;
 		Dictionary<string, ChartPoint> chartPoints = BuildChartPoints(traces, minFrequency, maxFrequency);
@@ -134,7 +86,7 @@ public class ImpedanceChart : UserControl
 			{
 				return;
 			}
-			using Graphics graphics = Graphics.FromImage(((Image)backBuffer));
+			using Graphics graphics = Graphics.FromImage(backBuffer);
 			graphics.SmoothingMode = SmoothingMode.AntiAlias;
 			graphics.Clear(Color.White);
 			DrawXAxisTicks(graphics, horizontalScale, silver, height, logarithmicAxis);
@@ -300,7 +252,7 @@ public class ImpedanceChart : UserControl
 		IEnumerator<KeyValuePair<string, ChartPoint>> logarithmicEnumerator = chartPoints.Where((KeyValuePair<string, ChartPoint> pair) => pair.Value.IsLogarithmic).GetEnumerator();
 		try
 		{
-			while (((IEnumerator)logarithmicEnumerator).MoveNext())
+			while (logarithmicEnumerator.MoveNext())
 			{
 				KeyValuePair<string, ChartPoint> entry = logarithmicEnumerator.Current;
 				chartPoints[entry.Key].MinValue = Math.Max(chartPoints[entry.Key].MinValue, 1E-12);
@@ -322,7 +274,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (logarithmicEnumerator != null)
 			{
-				((IDisposable)logarithmicEnumerator).Dispose();
+				logarithmicEnumerator.Dispose();
 			}
 		}
 	}
@@ -342,10 +294,7 @@ public class ImpedanceChart : UserControl
 				double logFrequencyStep = (Math.Log(maxFrequency) - Math.Log(minFrequency)) / (double)base.Width;
 				frequency = Math.Exp(Math.Log(minFrequency) + logFrequencyStep * (double)e.X);
 			}
-			if (this.cursorFrequencyChangedHandlers != null)
-			{
-				this.cursorFrequencyChangedHandlers(this, new MeasurementProgressEventArgs(frequency));
-			}
+			CursorFrequencyChanged?.Invoke(this, new MeasurementProgressEventArgs(frequency));
 			cursorX = e.X;
 			RenderGraph();
 			lastMouseMoveTime = DateTime.Now;
@@ -366,14 +315,14 @@ public class ImpedanceChart : UserControl
 			{
 				if (clearGraphics != null)
 				{
-					((IDisposable)clearGraphics).Dispose();
+					clearGraphics.Dispose();
 				}
 			}
 		}
 		Graphics paintGraphics = Graphics.FromHwnd(GetHandle());
 		try
 		{
-			paintGraphics.DrawImageUnscaled(((Image)backBuffer), Point.Empty);
+			paintGraphics.DrawImageUnscaled(backBuffer, Point.Empty);
 			if (!((cursorX >= 0) & (cursorX <= 100000000)))
 			{
 				return;
@@ -382,13 +331,13 @@ public class ImpedanceChart : UserControl
 			try
 			{
 				pen.Width = 2f;
-				paintGraphics.DrawLine(pen, cursorX, 0, cursorX, (((Control)this).Height - 1));
+				paintGraphics.DrawLine(pen, cursorX, 0, cursorX, (this.Height - 1));
 			}
 			finally
 			{
 				if (pen != null)
 				{
-					((IDisposable)pen).Dispose();
+					pen.Dispose();
 				}
 			}
 		}
@@ -396,7 +345,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (paintGraphics != null)
 			{
-				((IDisposable)paintGraphics).Dispose();
+				paintGraphics.Dispose();
 			}
 		}
 	}
@@ -434,9 +383,9 @@ public class ImpedanceChart : UserControl
 				{
 					if ((int)((Math.Log10(frequency) - Math.Log10(minFrequency)) * pixelsPerUnit) > 50)
 					{
-						string text = UnitFormatter.FormatValue(frequency, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
-						double textWidth = graphics.MeasureString(text, ((Control)this).Font).Width;
-						graphics.DrawString(text, font, brush, (int)((Math.Log10(frequency) - Math.Log10(minFrequency)) * pixelsPerUnit) - (int)(textWidth / 2.0), height - 20);
+						string labelText = UnitFormatter.FormatValue(frequency, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
+						double textWidth = graphics.MeasureString(labelText, this.Font).Width;
+						graphics.DrawString(labelText, font, brush, (int)((Math.Log10(frequency) - Math.Log10(minFrequency)) * pixelsPerUnit) - (int)(textWidth / 2.0), height - 20);
 					}
 				}
 				return;
@@ -466,7 +415,7 @@ public class ImpedanceChart : UserControl
 					for (double tickFrequency = decade; tickFrequency <= decade * 10.0; tickFrequency += decade)
 					{
 						int tickX = (int)((Math.Log10(tickFrequency) - Math.Log10(minFrequency)) * pixelsPerUnit);
-						tickX = ClampInt(tickX, -10, ((Control)this).Width);
+						tickX = ClampInt(tickX, -10, this.Width);
 						graphics.DrawLine(pen, tickX, 0, tickX, (height - 1));
 					}
 				}
@@ -477,7 +426,7 @@ public class ImpedanceChart : UserControl
 				double frequencyStep = (maxFrequency - minFrequency) / 10.0;
 				for (int i = 1; i < tickCount; i++)
 				{
-					float tickX = (float)((Control)this).Width - (float)((double)i * frequencyStep * pixelsPerUnit);
+					float tickX = (float)this.Width - (float)((double)i * frequencyStep * pixelsPerUnit);
 					graphics.DrawLine(pen, tickX, 0f, tickX, ((float)(height - 1)));
 				}
 			}
@@ -486,7 +435,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (pen != null)
 			{
-				((IDisposable)pen).Dispose();
+				pen.Dispose();
 			}
 		}
 	}
@@ -514,7 +463,7 @@ public class ImpedanceChart : UserControl
 				for (double value = 1E-12; value < 10000000.0; value *= 10.0)
 				{
 					string labelText = UnitFormatter.FormatValue(value, 0, 0, addSpaceBeforeUnit: false, unit, useMetricPrefix);
-					SizeF labelSize = graphics.MeasureString(labelText, ((Control)this).Font);
+					SizeF labelSize = graphics.MeasureString(labelText, this.Font);
 					float labelY = (float)height - ((float)((Math.Log10(value) - Math.Log10(minValue)) * pixelsPerUnit) + labelSize.Height / 2f);
 					if (labelY > 0f - labelSize.Height && labelY < (float)height)
 					{
@@ -585,7 +534,7 @@ public class ImpedanceChart : UserControl
 		{
 			if (tickPen != null)
 			{
-				((IDisposable)tickPen).Dispose();
+				tickPen.Dispose();
 			}
 		}
 	}
@@ -598,17 +547,17 @@ public class ImpedanceChart : UserControl
 		{
 			Monitor.Enter(lockObject, ref lockTaken);
 			Bitmap previousBuffer = backBuffer;
-			if (((Control)this).Width <= 0 || ((Control)this).Height <= 0)
+			if (this.Width <= 0 || this.Height <= 0)
 			{
 				backBuffer = null;
 			}
 			else
 			{
-				backBuffer = new Bitmap(((Control)this).Width, ((Control)this).Height);
+				backBuffer = new Bitmap(this.Width, this.Height);
 			}
 			if (previousBuffer != null)
 			{
-				((Image)previousBuffer).Dispose();
+				previousBuffer.Dispose();
 			}
 		}
 		finally
@@ -624,7 +573,7 @@ public class ImpedanceChart : UserControl
 
 	private void InitializeComponent()
 	{
-		((Control)this).SuspendLayout();
+		this.SuspendLayout();
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		base.Name = "ImpedanceAnalyzerChart2";

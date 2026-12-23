@@ -117,16 +117,16 @@ public static class Fft
 		}
 	}
 
-	internal static uint ReverseBits(uint value, uint bitCount)
+	internal static uint ReverseBits(uint bits, uint bitCount)
 	{
-		uint result = 0u;
+		uint reversed = 0u;
 		for (uint index = 0u; index < bitCount; index++)
 		{
-			result <<= 1;
-			result |= value & 1;
-			value >>= 1;
+			reversed <<= 1;
+			reversed |= bits & 1;
+			bits >>= 1;
 		}
-		return result;
+		return reversed;
 	}
 }
 

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
@@ -48,7 +47,7 @@ public static class SweepMath
 
 	public static double ComputeNoiseMetric(double[] samples)
 	{
-		double offset = ((IEnumerable<double>)samples).Average();
+		double offset = samples.Average();
 		double[] centered = samples.Select((double sample) => sample -= offset).ToArray();
 		double positiveEnergy = 0.0;
 		double negativeEnergy = 0.0;

@@ -1,30 +1,13 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Xml;
 
 public static class AppConfigFile
 {
-	[CompilerGenerated]
-	internal static string configFilePath;
-
-	public static string ConfigFilePath
-	{
-		[CompilerGenerated]
-		get
-		{
-			return configFilePath;
-		}
-		[CompilerGenerated]
-		set
-		{
-			configFilePath = value;
-		}
-	}
+	public static string ConfigFilePath { get; set; }
 
 	public static IDictionary<string, string> GetAllSettings()
 	{
@@ -47,22 +30,22 @@ public static class AppConfigFile
 	public static void SaveAllSettings(IDictionary<string, string> settings)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode appSettingsNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
+		XmlNode appSettingsNode = xmlDocument.SelectSingleNode("//appSettings");
 		if (appSettingsNode != null)
 		{
 			IEnumerator<KeyValuePair<string, string>> enumerator = settings.GetEnumerator();
 			try
 			{
-				while (((IEnumerator)enumerator).MoveNext())
+				while (enumerator.MoveNext())
 				{
 					KeyValuePair<string, string> setting = enumerator.Current;
-					XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)setting.Key)));
+					XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", setting.Key));
 					if (element == null)
 					{
 						element = xmlDocument.CreateElement("add");
 						element.SetAttribute("key", setting.Key);
 						element.SetAttribute("value", setting.Value);
-						appSettingsNode.AppendChild(((XmlNode)element));
+						appSettingsNode.AppendChild(element);
 					}
 					else
 					{
@@ -74,7 +57,7 @@ public static class AppConfigFile
 			{
 				if (enumerator != null)
 				{
-					((IDisposable)enumerator).Dispose();
+					enumerator.Dispose();
 				}
 			}
 			xmlDocument.Save(GetConfigFilePath());
@@ -86,14 +69,14 @@ public static class AppConfigFile
 	public static void SetSetting(string key, string value)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode appSettingsNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
+		XmlNode appSettingsNode = xmlDocument.SelectSingleNode("//appSettings");
 		if (appSettingsNode == null)
 		{
 			throw new InvalidOperationException("appSettings section not found in config file.");
 		}
 		try
 		{
-			XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)key)));
+			XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", key));
 			if (element != null)
 			{
 				element.SetAttribute("value", value);
@@ -103,7 +86,7 @@ public static class AppConfigFile
 				element = xmlDocument.CreateElement("add");
 				element.SetAttribute("key", key);
 				element.SetAttribute("value", value);
-				appSettingsNode.AppendChild(((XmlNode)element));
+				appSettingsNode.AppendChild(element);
 			}
 			xmlDocument.Save(GetConfigFilePath());
 		}
@@ -116,19 +99,19 @@ public static class AppConfigFile
 	public static void RemoveSetting(string key)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode appSettingsNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
+		XmlNode appSettingsNode = xmlDocument.SelectSingleNode("//appSettings");
 		try
 		{
 			if (appSettingsNode == null)
 			{
 				throw new InvalidOperationException("appSettings section not found in config file.");
 			}
-			appSettingsNode.RemoveChild(appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)key))));
+			appSettingsNode.RemoveChild(appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", key)));
 			xmlDocument.Save(GetConfigFilePath());
 		}
 		catch (NullReferenceException exception)
 		{
-			throw new Exception(string.Format("The key {0} does not exist.", ((object)key)), ((Exception)exception));
+			throw new Exception(string.Format("The key {0} does not exist.", key), exception);
 		}
 	}
 
@@ -142,7 +125,7 @@ public static class AppConfigFile
 		}
 		catch (FileNotFoundException exception)
 		{
-			throw new Exception("No configuration file found.", ((Exception)exception));
+			throw new Exception("No configuration file found.", exception);
 		}
 	}
 

@@ -28,11 +28,11 @@ internal class DeviceStatusView : UserControl
 	{
 		if (device.IsDeviceConnected)
 		{
-			((Control)statusLabel).Text = "Device available";
+			statusLabel.Text = "Device available";
 		}
 		else
 		{
-			((Control)statusLabel).Text = "Device not available";
+			statusLabel.Text = "Device not available";
 		}
 	}
 
@@ -40,7 +40,7 @@ internal class DeviceStatusView : UserControl
 	{
 		if (disposing && components != null)
 		{
-			((IDisposable)components).Dispose();
+			components.Dispose();
 		}
 		base.Dispose(disposing);
 	}
@@ -50,8 +50,8 @@ internal class DeviceStatusView : UserControl
 		components = new Container();
 		statusLabel = new Label();
 		statusTimer = new Timer(components);
-		((Control)this).SuspendLayout();
-		((Control)statusLabel).Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
+		this.SuspendLayout();
+		statusLabel.Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
 		statusLabel.Location = new Point(12, 16);
 		statusLabel.Name = "labelInfo";
 		statusLabel.Size = new Size(202, 150);

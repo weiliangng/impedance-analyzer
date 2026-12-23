@@ -24,7 +24,7 @@ internal class AppImages
 		{
 			if (resourceMan == null)
 			{
-				resourceMan = new ResourceManager("AppImages", Type.GetTypeFromHandle(typeof(AppImages).TypeHandle).Assembly);
+				resourceMan = new ResourceManager("AppImages", typeof(AppImages).Assembly);
 			}
 			return resourceMan;
 		}

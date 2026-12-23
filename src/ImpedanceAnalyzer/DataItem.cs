@@ -1,108 +1,17 @@
-﻿using System.Runtime.CompilerServices;
-
+﻿
 public class DataItem
 {
-	[CompilerGenerated]
-	private int groupId;
+	public int GroupId { get; set; }
 
-	[CompilerGenerated]
-	private double frequency;
+	public double Frequency { get; set; }
 
-	[CompilerGenerated]
-	private double itemValue;
+	public double Value { get; set; }
 
-	[CompilerGenerated]
-	private string identity;
+	public string Identity { get; set; }
 
-	[CompilerGenerated]
-	private string unit;
+	public string Unit { get; set; }
 
-	[CompilerGenerated]
-	private string shortCode;
-
-	public int GroupId
-	{
-		[CompilerGenerated]
-		get
-		{
-			return groupId;
-		}
-		[CompilerGenerated]
-		set
-		{
-			groupId = value;
-		}
-	}
-
-	public double Frequency
-	{
-		[CompilerGenerated]
-		get
-		{
-			return frequency;
-		}
-		[CompilerGenerated]
-		set
-		{
-			frequency = value;
-		}
-	}
-
-	public double Value
-	{
-		[CompilerGenerated]
-		get
-		{
-			return itemValue;
-		}
-		[CompilerGenerated]
-		set
-		{
-			itemValue = value;
-		}
-	}
-
-	public string Identity
-	{
-		[CompilerGenerated]
-		get
-		{
-			return identity;
-		}
-		[CompilerGenerated]
-		set
-		{
-			identity = value;
-		}
-	}
-
-	public string Unit
-	{
-		[CompilerGenerated]
-		get
-		{
-			return unit;
-		}
-		[CompilerGenerated]
-		set
-		{
-			unit = value;
-		}
-	}
-
-	public string ShortCode
-	{
-		[CompilerGenerated]
-		get
-		{
-			return shortCode;
-		}
-		[CompilerGenerated]
-		set
-		{
-			shortCode = value;
-		}
-	}
+	public string ShortCode { get; set; }
 
 	public DataItem(double frequency, double value, string identity, string unit, string shortCode, int groupId)
 	{

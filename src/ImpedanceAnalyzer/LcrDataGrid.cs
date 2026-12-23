@@ -12,12 +12,12 @@ public class LcrDataGrid : UserControl
 
 	private Dictionary<string, ParameterReadout> readouts = new Dictionary<string, ParameterReadout>();
 
-	private int ColumnWidth => ((Control)this).Width / 3;
+	private int ColumnWidth => this.Width / 3;
 
 	public LcrDataGrid()
 	{
 		InitializeComponent();
-		((Control)this).Resize += ((EventHandler)OnResize);
+		this.Resize += OnResize;
 	}
 
 	private void OnResize(object sender, EventArgs e)
@@ -42,12 +42,12 @@ public class LcrDataGrid : UserControl
 
 	public void UpdateView(DataSeries series)
 	{
-		foreach (DataItem item in series.Items.Where((DataItem dataItem) => (dataItem.GroupId >= 0) & (dataItem.GroupId < 4)))
+		foreach (DataItem seriesItem in series.Items.Where((DataItem dataItem) => (dataItem.GroupId >= 0) & (dataItem.GroupId < 4)))
 		{
-			if (!readouts.ContainsKey(item.Identity))
+			if (!readouts.ContainsKey(seriesItem.Identity))
 			{
 				ParameterReadout readout = new ParameterReadout();
-				readout.UpdateView(item);
+				readout.UpdateView(seriesItem);
 				Point point = default(Point);
 				point.Y = readouts.Count / 3;
 				point.X = readouts.Count - point.Y * 3;
@@ -62,11 +62,11 @@ public class LcrDataGrid : UserControl
 				{
 					readout.BackColor = oddRowColor;
 				}
-				readouts.Add(item.Identity, readout);
+				readouts.Add(seriesItem.Identity, readout);
 			}
 			else
 			{
-				readouts[item.Identity].UpdateView(item);
+				readouts[seriesItem.Identity].UpdateView(seriesItem);
 			}
 			LayoutReadouts();
 		}
@@ -74,7 +74,7 @@ public class LcrDataGrid : UserControl
 
 	private void InitializeComponent()
 	{
-		((Control)this).SuspendLayout();
+		this.SuspendLayout();
 		base.AutoScaleDimensions = new SizeF(8f, 16f);
 		base.AutoScaleMode = AutoScaleMode.Font;
 		base.Name = "LcrDataGrid";

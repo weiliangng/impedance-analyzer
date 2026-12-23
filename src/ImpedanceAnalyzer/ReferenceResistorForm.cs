@@ -1,13 +1,9 @@
 ﻿using System;
 using System.Drawing;
-using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 public class ReferenceResistorForm : Form
 {
-	[CompilerGenerated]
-	private double resistorValue;
-
 	private Panel buttonPanel;
 
 	private Button okButton;
@@ -22,19 +18,7 @@ public class ReferenceResistorForm : Form
 
 	private Label noteLabel;
 
-	public double ResistorValue
-	{
-		[CompilerGenerated]
-		get
-		{
-			return resistorValue;
-		}
-		[CompilerGenerated]
-		private set
-		{
-			resistorValue = value;
-		}
-	}
+	public double ResistorValue { get; private set; }
 
 	public ReferenceResistorForm()
 	{
@@ -48,10 +32,10 @@ public class ReferenceResistorForm : Form
 
 	private void OnOkClick(object sender, EventArgs e)
 	{
-		if (double.TryParse(((Control)valueTextBox).Text, out var parsedValue))
+		if (double.TryParse(valueTextBox.Text, out var parsedValue))
 		{
 			ResistorValue = parsedValue;
-			((Form)this).DialogResult = DialogResult.OK;
+			this.DialogResult = DialogResult.OK;
 		}
 	}
 
@@ -64,11 +48,11 @@ public class ReferenceResistorForm : Form
 		valueTextBox = new TextBox();
 		ohmLabel = new Label();
 		noteLabel = new Label();
-		((Control)buttonPanel).SuspendLayout();
-		((Control)this).SuspendLayout();
-		((Control)buttonPanel).BackColor = Color.FromArgb(224, 224, 224);
-		((Control)buttonPanel).Controls.Add(((Control)okButton));
-		((Control)buttonPanel).Dock = DockStyle.Bottom;
+		buttonPanel.SuspendLayout();
+		this.SuspendLayout();
+		buttonPanel.BackColor = Color.FromArgb(224, 224, 224);
+		buttonPanel.Controls.Add(okButton);
+		buttonPanel.Dock = DockStyle.Bottom;
 		buttonPanel.Location = new Point(0, 140);
 		buttonPanel.Margin = new Padding(2, 2, 2, 2);
 		buttonPanel.Name = "panel1";
