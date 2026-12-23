@@ -5,56 +5,56 @@ public static class UnitFormatter
 {
 	public static UnitOption[] GetFrequencyUnits()
 	{
-		int num = 1;
-		List<UnitOption> list = new List<UnitOption>();
-		while ((double)num < 20000000.0)
+		int frequency = 1;
+		List<UnitOption> options = new List<UnitOption>();
+		while ((double)frequency < 20000000.0)
 		{
-			list.Add(new UnitOption(FormatValue(num, 3, 0, bool_0: true, "Hz", bool_1: true), num));
-			list.Add(new UnitOption(FormatValue(2 * num, 3, 0, bool_0: true, "Hz", bool_1: true), 2 * num));
-			if ((double)num < 10000000.0)
+			options.Add(new UnitOption(FormatValue(frequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true), frequency));
+			options.Add(new UnitOption(FormatValue(2 * frequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true), 2 * frequency));
+			if ((double)frequency < 10000000.0)
 			{
-				list.Add(new UnitOption(FormatValue(5 * num, 3, 0, bool_0: true, "Hz", bool_1: true), 5 * num));
+				options.Add(new UnitOption(FormatValue(5 * frequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true), 5 * frequency));
 			}
-			num *= 10;
+			frequency *= 10;
 		}
-		return list.ToArray();
+		return options.ToArray();
 	}
 
-	public static bool TryParseFrequency(string string_0, out double double_0)
+	public static bool TryParseFrequency(string text, out double value)
 	{
-		int i;
-		for (i = 0; i < string_0.Length && (((string_0[i] < 'a') | (string_0[i] > 'z')) & ((string_0[i] < 'A') | (string_0[i] > 'Z'))); i++)
+		int suffixIndex;
+		for (suffixIndex = 0; suffixIndex < text.Length && (((text[suffixIndex] < 'a') | (text[suffixIndex] > 'z')) & ((text[suffixIndex] < 'A') | (text[suffixIndex] > 'Z'))); suffixIndex++)
 		{
 		}
-		double_0 = 0.0;
-		if (double.TryParse(string_0.Substring(0, i), out double_0))
+		value = 0.0;
+		if (double.TryParse(text.Substring(0, suffixIndex), out value))
 		{
-			if (i < string_0.Length)
+			if (suffixIndex < text.Length)
 			{
-				switch (string_0[i])
+				switch (text[suffixIndex])
 				{
 				case 'u':
-					double_0 *= 1E-06;
+					value *= 1E-06;
 					break;
 				case 'm':
-					double_0 *= 0.001;
+					value *= 0.001;
 					break;
 				case 'n':
-					double_0 *= 1E-09;
+					value *= 1E-09;
 					break;
 				case 'p':
-					double_0 *= 1E-12;
+					value *= 1E-12;
 					break;
 				case 'G':
 				case 'g':
-					double_0 *= 1000000000.0;
+					value *= 1000000000.0;
 					break;
 				case 'K':
 				case 'k':
-					double_0 *= 1000.0;
+					value *= 1000.0;
 					break;
 				case 'M':
-					double_0 *= 1000000.0;
+					value *= 1000000.0;
 					break;
 				}
 			}
@@ -63,101 +63,101 @@ public static class UnitFormatter
 		return false;
 	}
 
-	public static string FormatValue(double double_0, int int_0, int int_1, bool bool_0, string string_0, bool bool_1)
+	public static string FormatValue(double value, int decimalPlaces, int width, bool addSpaceBeforeUnit, string unit, bool useMetricPrefix)
 	{
-		string string_1;
-		return (FormatValue(out string_1, double_0, int_0, int_1, bool_0, string_0, bool_1) + (bool_0 ? " " : string.Empty) + string_1);
+		string formattedUnit;
+		return (FormatValue(out formattedUnit, value, decimalPlaces, width, addSpaceBeforeUnit, unit, useMetricPrefix) + (addSpaceBeforeUnit ? " " : string.Empty) + formattedUnit);
 	}
 
-	public static string FormatValue(out string string_0, double double_0, int int_0, int int_1, bool bool_0, string string_1, bool bool_1)
+	public static string FormatValue(out string formattedUnit, double value, int decimalPlaces, int width, bool addSpaceBeforeUnit, string unit, bool useMetricPrefix)
 	{
-		string_0 = string.Empty;
-		double_0 = Math.Round(double_0, 15);
-		string text = "0";
-		if (!bool_1)
+		formattedUnit = string.Empty;
+		value = Math.Round(value, 15);
+		string numberFormat = "0";
+		if (!useMetricPrefix)
 		{
-			if (int_0 > 0)
+			if (decimalPlaces > 0)
 			{
-				text = text + "." + new string('0', int_0);
+				numberFormat = numberFormat + "." + new string('0', decimalPlaces);
 			}
-			string_0 = string_1;
-			if (string_1 == "%")
+			formattedUnit = unit;
+			if (unit == "%")
 			{
-				return double_0.ToString().PadLeft(int_1);
+				return value.ToString().PadLeft(width);
 			}
-			return double_0.ToString(text).PadLeft(int_1);
+			return value.ToString(numberFormat).PadLeft(width);
 		}
-		if (Math.Abs(double_0) >= 1.0)
+		if (Math.Abs(value) >= 1.0)
 		{
-			if (Math.Abs(double_0) < 1000000000000.0)
+			if (Math.Abs(value) < 1000000000000.0)
 			{
-				if (Math.Abs(double_0) < 1000000000.0)
+				if (Math.Abs(value) < 1000000000.0)
 				{
-					if (Math.Abs(double_0) < 1000000.0)
+					if (Math.Abs(value) < 1000000.0)
 					{
-						if (Math.Abs(double_0) >= 1000.0)
+						if (Math.Abs(value) >= 1000.0)
 						{
-							double_0 /= 1000.0;
-							string_0 = "k";
+							value /= 1000.0;
+							formattedUnit = "k";
 						}
 					}
 					else
 					{
-						double_0 /= 1000000.0;
-						string_0 = "M";
+						value /= 1000000.0;
+						formattedUnit = "M";
 					}
 				}
 				else
 				{
-					double_0 /= 1000000000.0;
-					string_0 = "G";
+					value /= 1000000000.0;
+					formattedUnit = "G";
 				}
 			}
 			else
 			{
-				double_0 /= 1000000000000.0;
-				string_0 = "T";
+				value /= 1000000000000.0;
+				formattedUnit = "T";
 			}
 		}
-		else if (Math.Abs(double_0) < 0.001)
+		else if (Math.Abs(value) < 0.001)
 		{
-			if (Math.Abs(double_0) < 1E-06)
+			if (Math.Abs(value) < 1E-06)
 			{
-				if (Math.Abs(double_0) < 1E-09)
+				if (Math.Abs(value) < 1E-09)
 				{
-					if (Math.Abs(double_0) >= 1E-12)
+					if (Math.Abs(value) >= 1E-12)
 					{
-						double_0 *= 1000000000000.0;
-						string_0 = "p";
+						value *= 1000000000000.0;
+						formattedUnit = "p";
 					}
-					else if (Math.Abs(double_0) >= 1E-15)
+					else if (Math.Abs(value) >= 1E-15)
 					{
-						double_0 *= 1000000000000000.0;
-						string_0 = "f";
+						value *= 1000000000000000.0;
+						formattedUnit = "f";
 					}
 				}
 				else
 				{
-					double_0 *= 1000000000.0;
-					string_0 = "n";
+					value *= 1000000000.0;
+					formattedUnit = "n";
 				}
 			}
 			else
 			{
-				double_0 *= 1000000.0;
-				string_0 = "u";
+				value *= 1000000.0;
+				formattedUnit = "u";
 			}
 		}
 		else
 		{
-			double_0 *= 1000.0;
-			string_0 = "m";
+			value *= 1000.0;
+			formattedUnit = "m";
 		}
-		if (int_0 > 0)
+		if (decimalPlaces > 0)
 		{
-			text = (text + "." + new string('0', int_0));
+			numberFormat = (numberFormat + "." + new string('0', decimalPlaces));
 		}
-		string_0 = (string_0 + string_1);
-		return double_0.ToString(text).PadLeft(int_1);
+		formattedUnit = (formattedUnit + unit);
+		return value.ToString(numberFormat).PadLeft(width);
 	}
 }

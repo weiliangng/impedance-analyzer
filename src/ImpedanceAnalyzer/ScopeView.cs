@@ -9,17 +9,6 @@ using System.Windows.Forms;
 
 public class ScopeView : UserControl
 {
-	[CompilerGenerated]
-	private sealed class OffsetSubtractor
-	{
-		public double offset;
-
-		internal double SubtractOffset(double double_0)
-		{
-			return double_0 -= offset;
-		}
-	}
-
 	private Bitmap backBuffer = new Bitmap(10, 10);
 
 	private object renderLock = new object();
@@ -65,11 +54,11 @@ public class ScopeView : UserControl
 		((Control)this).SizeChanged += ((EventHandler)OnResize);
 	}
 
-	public void UpdateView(double[] double_0, double double_1, double double_2)
+	public void UpdateView(double[] sampleValues, double sampleRateValue, double signalFrequencyValue)
 	{
-		samples = double_0;
-		sampleRate = double_1;
-		signalFrequency = double_2;
+		samples = sampleValues;
+		sampleRate = sampleRateValue;
+		signalFrequency = signalFrequencyValue;
 		RecalculateAndRedraw();
 		RenderGraph();
 	}
@@ -111,30 +100,30 @@ public class ScopeView : UserControl
 	{
 		if (backBuffer == null)
 		{
-			Graphics graphics = Graphics.FromHwnd(GetHandle());
+			Graphics clearGraphics = Graphics.FromHwnd(GetHandle());
 			try
 			{
-				graphics.Clear(Color.White);
+				clearGraphics.Clear(Color.White);
 				return;
 			}
 			finally
 			{
-				if (graphics != null)
+				if (clearGraphics != null)
 				{
-					((IDisposable)graphics).Dispose();
+					((IDisposable)clearGraphics).Dispose();
 				}
 			}
 		}
-		Graphics graphics2 = Graphics.FromHwnd(GetHandle());
+		Graphics paintGraphics = Graphics.FromHwnd(GetHandle());
 		try
 		{
-			graphics2.DrawImageUnscaled(((Image)backBuffer), Point.Empty);
+			paintGraphics.DrawImageUnscaled(((Image)backBuffer), Point.Empty);
 		}
 		finally
 		{
-			if (graphics2 != null)
+			if (paintGraphics != null)
 			{
-				((IDisposable)graphics2).Dispose();
+				((IDisposable)paintGraphics).Dispose();
 			}
 		}
 	}
@@ -142,12 +131,12 @@ public class ScopeView : UserControl
 	private void UpdateBackBuffer()
 	{
 		noiseMetric = 0.0;
-		object object_ = renderLock;
-		bool bool_ = false;
+		object lockObject = renderLock;
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(object_, ref bool_);
-			Bitmap dHIiCEIexJZzMsfFHpVJGCqKDxlHA = backBuffer;
+			Monitor.Enter(lockObject, ref lockTaken);
+			Bitmap previousBuffer = backBuffer;
 			if (((Control)this).Width > 0 && ((Control)this).Height > 0)
 			{
 				backBuffer = new Bitmap(((Control)this).Width, ((Control)this).Height);
@@ -156,16 +145,16 @@ public class ScopeView : UserControl
 			{
 				backBuffer = null;
 			}
-			if (dHIiCEIexJZzMsfFHpVJGCqKDxlHA != null)
+			if (previousBuffer != null)
 			{
-				((Image)dHIiCEIexJZzMsfFHpVJGCqKDxlHA).Dispose();
+				((Image)previousBuffer).Dispose();
 			}
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
-				Monitor.Exit(object_);
+				Monitor.Exit(lockObject);
 			}
 		}
 		RecalculateAndRedraw();
@@ -174,11 +163,11 @@ public class ScopeView : UserControl
 
 	private void RecalculateAndRedraw()
 	{
-		object obj = renderLock;
-		bool bool_ = false;
+		object lockObject = renderLock;
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(obj, ref bool_);
+			Monitor.Enter(lockObject, ref lockTaken);
 			if (backBuffer == null)
 			{
 				return;
@@ -188,75 +177,75 @@ public class ScopeView : UserControl
 			using (Pen pen = new Pen(Color.Silver))
 			{
 				using SolidBrush brush = new SolidBrush(traceColor);
-				int num = ((Control)this).Height / 2;
+				int centerY = ((Control)this).Height / 2;
 				graphics.DrawLine(pen, 0, (((Control)this).Height / 2), (((Control)this).Width - 1), (((Control)this).Height / 2));
-				string text = UnitFormatter.FormatValue(0.0, 3, 0, bool_0: false, "V", bool_1: false);
-				SizeF sizeF = graphics.MeasureString(text, ((Control)this).Font);
-				int num2 = ((Control)this).Width - (int)(sizeF.Width + 5f);
-				graphics.DrawString(text, Font, brush, num2, (float)num - sizeF.Height / 2f);
+				string zeroLabel = UnitFormatter.FormatValue(0.0, 3, 0, addSpaceBeforeUnit: false, "V", useMetricPrefix: false);
+				SizeF zeroLabelSize = graphics.MeasureString(zeroLabel, ((Control)this).Font);
+				int zeroLabelX = ((Control)this).Width - (int)(zeroLabelSize.Width + 5f);
+				graphics.DrawString(zeroLabel, Font, brush, zeroLabelX, (float)centerY - zeroLabelSize.Height / 2f);
 				graphics.DrawLine(pen, base.Width / 2, 0, base.Width / 2, base.Height - 1);
 			}
 			if (samples == null)
 			{
 				return;
 			}
-			double[] array;
+			double[] displaySamples;
 			if (UseRawSamples)
 			{
-				array = samples;
+				displaySamples = samples;
 			}
 			else
 			{
 				double offset = samples.Average();
-				array = samples.Select((double double_0) => double_0 -= offset).ToArray();
+				displaySamples = samples.Select((double sample) => sample -= offset).ToArray();
 			}
-			double num3 = sampleRate / signalFrequency;
-			double value = array.Min();
-			double value2 = array.Max();
-			noiseMetric = SweepMath.ComputeNoiseMetric(array);
-			double num4 = Math.Max(Math.Abs(value), Math.Abs(value2));
-			int num5 = (int)((double)samples.Length / 2.0 - num3 * 1.5);
-			int num6 = (int)(num3 * 3.0);
-			double num7 = (double)base.Width / (double)num6;
-			double num8 = (double)(base.Height - 30) / (num4 * 2.0);
-			using (Pen pen2 = new Pen(Color.Silver))
+			double samplesPerPeriod = sampleRate / signalFrequency;
+			double minSample = displaySamples.Min();
+			double maxSample = displaySamples.Max();
+			noiseMetric = SweepMath.ComputeNoiseMetric(displaySamples);
+			double maxMagnitude = Math.Max(Math.Abs(minSample), Math.Abs(maxSample));
+			int startIndex = (int)((double)samples.Length / 2.0 - samplesPerPeriod * 1.5);
+			int visibleSampleCount = (int)(samplesPerPeriod * 3.0);
+			double pixelsPerSample = (double)base.Width / (double)visibleSampleCount;
+			double pixelsPerVolt = (double)(base.Height - 30) / (maxMagnitude * 2.0);
+			using (Pen gridPen = new Pen(Color.Silver))
 			{
-				using SolidBrush brush2 = new SolidBrush(traceColor);
-				int num9 = base.Height / 2 - (int)(num4 * num8);
-				graphics.DrawLine(pen2, 0, num9, base.Width - 1, num9);
-				string s = UnitFormatter.FormatValue(num4, 3, 0, bool_0: false, "V", bool_1: false);
-				SizeF sizeF2 = graphics.MeasureString(s, Font);
-				int num10 = base.Width - (int)(sizeF2.Width + 5f);
-				graphics.DrawString(s, Font, brush2, num10, (float)num9 - sizeF2.Height / 2f);
-				num9 = base.Height / 2 - (int)(num4 * num8 / 2.0);
-				graphics.DrawLine(pen2, 0, num9, base.Width - 1, num9);
-				num9 = base.Height / 2 + (int)(num4 * num8);
-				graphics.DrawLine(pen2, 0, num9, base.Width - 1, num9);
-				s = UnitFormatter.FormatValue(0.0 - num4, 3, 0, bool_0: false, "V", bool_1: false);
-				sizeF2 = graphics.MeasureString(s, Font);
-				num10 = base.Width - (int)(sizeF2.Width + 5f);
-				graphics.DrawString(s, Font, brush2, num10, (float)num9 - sizeF2.Height / 2f);
-				num9 = base.Height / 2 + (int)(num4 * num8 / 2.0);
-				graphics.DrawLine(pen2, 0, num9, base.Width - 1, num9);
+				using SolidBrush labelBrush = new SolidBrush(traceColor);
+				int labelY = base.Height / 2 - (int)(maxMagnitude * pixelsPerVolt);
+				graphics.DrawLine(gridPen, 0, labelY, base.Width - 1, labelY);
+				string labelText = UnitFormatter.FormatValue(maxMagnitude, 3, 0, addSpaceBeforeUnit: false, "V", useMetricPrefix: false);
+				SizeF labelSize = graphics.MeasureString(labelText, Font);
+				int labelX = base.Width - (int)(labelSize.Width + 5f);
+				graphics.DrawString(labelText, Font, labelBrush, labelX, (float)labelY - labelSize.Height / 2f);
+				labelY = base.Height / 2 - (int)(maxMagnitude * pixelsPerVolt / 2.0);
+				graphics.DrawLine(gridPen, 0, labelY, base.Width - 1, labelY);
+				labelY = base.Height / 2 + (int)(maxMagnitude * pixelsPerVolt);
+				graphics.DrawLine(gridPen, 0, labelY, base.Width - 1, labelY);
+				labelText = UnitFormatter.FormatValue(0.0 - maxMagnitude, 3, 0, addSpaceBeforeUnit: false, "V", useMetricPrefix: false);
+				labelSize = graphics.MeasureString(labelText, Font);
+				labelX = base.Width - (int)(labelSize.Width + 5f);
+				graphics.DrawString(labelText, Font, labelBrush, labelX, (float)labelY - labelSize.Height / 2f);
+				labelY = base.Height / 2 + (int)(maxMagnitude * pixelsPerVolt / 2.0);
+				graphics.DrawLine(gridPen, 0, labelY, base.Width - 1, labelY);
 			}
-			List<Point> list = new List<Point>();
-			for (int num11 = 0; num11 < num6; num11++)
+			List<Point> points = new List<Point>();
+			for (int index = 0; index < visibleSampleCount; index++)
 			{
-				list.Add(new Point((int)(num7 * (double)num11), (int)(num8 * (0.0 - array[num11 + num5])) + base.Height / 2));
+				points.Add(new Point((int)(pixelsPerSample * (double)index), (int)(pixelsPerVolt * (0.0 - displaySamples[index + startIndex])) + base.Height / 2));
 			}
-			if (list.Count <= 1)
+			if (points.Count <= 1)
 			{
 				return;
 			}
-			using Pen pen3 = new Pen(traceColor);
-			pen3.Width = traceWidth;
-			graphics.DrawLines(pen3, list.ToArray());
+			using Pen tracePen = new Pen(traceColor);
+			tracePen.Width = traceWidth;
+			graphics.DrawLines(tracePen, points.ToArray());
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
-				Monitor.Exit(obj);
+				Monitor.Exit(lockObject);
 			}
 		}
 	}

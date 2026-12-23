@@ -81,26 +81,26 @@ public class MainForm : Form
 
 	private void OnAboutLabelClicked(object sender, EventArgs e)
 	{
-		AboutForm yDqSvGuQuYMgPWFaqerVCzKdypiKA = new AboutForm();
+		AboutForm dialog = new AboutForm();
 		try
 		{
-			((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA).ShowDialog(((IWin32Window)this));
+			((Form)dialog).ShowDialog(((IWin32Window)this));
 		}
 		finally
 		{
-			if (yDqSvGuQuYMgPWFaqerVCzKdypiKA != null)
+			if (dialog != null)
 			{
-				((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA).Dispose();
+				((IDisposable)dialog).Dispose();
 			}
 		}
 	}
 
-	private void OnDeviceError(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
+	private void OnDeviceError(object sender, DeviceErrorEventArgs e)
 	{
-		StatusBarHelper.SetStatusText(("Analog Discovery Disconnected: [" + hSrbTokTtkkGIfgaoFRqqfSVnovz_0.ErrorMessage + "]"));
+		StatusBarHelper.SetStatusText(("Analog Discovery Disconnected: [" + e.ErrorMessage + "]"));
 	}
 
-	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
+	private void OnDeviceConnected(object sender, DeviceConnectedEventArgs e)
 	{
 		StatusBarHelper.SetStatusText("Analog Discovery Connected");
 		device.EnableDefaultPowerSupplies();
@@ -135,35 +135,35 @@ public class MainForm : Form
 
 	private void OnAboutButtonClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		AboutForm yDqSvGuQuYMgPWFaqerVCzKdypiKA = new AboutForm();
+		AboutForm dialog = new AboutForm();
 		try
 		{
-			((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA).ShowInTaskbar = true;
-			((Form)yDqSvGuQuYMgPWFaqerVCzKdypiKA).ShowDialog(((IWin32Window)this));
+			((Form)dialog).ShowInTaskbar = true;
+			((Form)dialog).ShowDialog(((IWin32Window)this));
 		}
 		finally
 		{
-			if (yDqSvGuQuYMgPWFaqerVCzKdypiKA != null)
+			if (dialog != null)
 			{
-				((IDisposable)yDqSvGuQuYMgPWFaqerVCzKdypiKA).Dispose();
+				((IDisposable)dialog).Dispose();
 			}
 		}
 	}
 
 	private void OnSettingsLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		SettingsForm sYfwsfXXyMrZRjhpVqZjMKmeBMGo2 = new SettingsForm();
+		SettingsForm dialog = new SettingsForm();
 		try
 		{
-			((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2).ShowInTaskbar = true;
-			sYfwsfXXyMrZRjhpVqZjMKmeBMGo2.UpdateView();
-			((Form)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2).ShowDialog(((IWin32Window)this));
+			((Form)dialog).ShowInTaskbar = true;
+			dialog.UpdateView();
+			((Form)dialog).ShowDialog(((IWin32Window)this));
 		}
 		finally
 		{
-			if (sYfwsfXXyMrZRjhpVqZjMKmeBMGo2 != null)
+			if (dialog != null)
 			{
-				((IDisposable)sYfwsfXXyMrZRjhpVqZjMKmeBMGo2).Dispose();
+				((IDisposable)dialog).Dispose();
 			}
 		}
 	}

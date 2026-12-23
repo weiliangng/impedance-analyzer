@@ -6,84 +6,73 @@ using System.Runtime.CompilerServices;
 
 public static class SweepMath
 {
-	[CompilerGenerated]
-	private sealed class OffsetSubtractor
+	public static double[] GenerateSinusoid(int sampleCount, double amplitude, double frequency, int sampleRate)
 	{
-		public double offset;
-
-		internal double SubtractOffset(double double_0)
+		double[] samples = new double[sampleCount];
+		for (int i = 0; i < sampleCount; i++)
 		{
-			return double_0 -= offset;
+			samples[i] = amplitude * Math.Sin((Math.PI * 2.0 * frequency * (double)i / (double)sampleRate));
 		}
+		return samples;
 	}
 
-	public static double[] GenerateSinusoid(int int_0, double double_0, double double_1, int int_1)
+	public static double[] ApplyHannWindow(double[] samples)
 	{
-		double[] array = new double[int_0];
-		for (int i = 0; i < int_0; i++)
+		double[] windowedSamples = new double[samples.Length];
+		for (int i = 0; i < samples.Length; i++)
 		{
-			array[i] = double_0 * Math.Sin((Math.PI * 2.0 * double_1 * (double)i / (double)int_1));
+			double window = 0.5 * (1.0 - Math.Cos((Math.PI * 2.0 * (double)i / (double)(samples.Length - 1))));
+			windowedSamples[i] = window * samples[i];
 		}
-		return array;
+		return windowedSamples;
 	}
 
-	public static double[] ApplyHannWindow(double[] double_0)
+	public static double[] ComputeSpectrum(double[] samples, bool applyWindow = true)
 	{
-		double[] array = new double[double_0.Length];
-		for (int i = 0; i < double_0.Length; i++)
+		Complex[] complexSamples = new Complex[samples.Length];
+		if (applyWindow)
 		{
-			double num = 0.5 * (1.0 - Math.Cos((Math.PI * 2.0 * (double)i / (double)(double_0.Length - 1))));
-			array[i] = num * double_0[i];
+			samples = ApplyHannWindow(samples);
 		}
-		return array;
+		for (int i = 0; i < complexSamples.Length; i++)
+		{
+			complexSamples[i] = new Complex(samples[i], 0.0);
+		}
+		Complex[] spectrum = Fft.Transform(complexSamples);
+		double[] magnitudes = new double[complexSamples.Length / 2];
+		for (int j = 0; j < magnitudes.Length; j++)
+		{
+			magnitudes[j] = spectrum[j].Magnitude / (double)magnitudes.Length;
+		}
+		return magnitudes;
 	}
 
-	public static double[] ComputeSpectrum(double[] double_0, bool bool_0 = true)
+	public static double ComputeNoiseMetric(double[] samples)
 	{
-		Complex[] array = new Complex[double_0.Length];
-		if (bool_0)
+		double offset = ((IEnumerable<double>)samples).Average();
+		double[] centered = samples.Select((double sample) => sample -= offset).ToArray();
+		double positiveEnergy = 0.0;
+		double negativeEnergy = 0.0;
+		int positiveCount = 0;
+		int negativeCount = 0;
+		for (int index = 0; index < centered.Length; index++)
 		{
-			double_0 = ApplyHannWindow(double_0);
-		}
-		for (int i = 0; i < array.Length; i++)
-		{
-			array[i] = new Complex(double_0[i], 0.0);
-		}
-		Complex[] array2 = Fft.Transform(array);
-		double[] array3 = new double[array.Length / 2];
-		for (int j = 0; j < array3.Length; j++)
-		{
-			array3[j] = array2[j].Magnitude / (double)array3.Length;
-		}
-		return array3;
-	}
-
-	public static double ComputeNoiseMetric(double[] double_0)
-	{
-		double offset = ((IEnumerable<double>)double_0).Average();
-		double[] array = double_0.Select((double num6) => num6 -= offset).ToArray();
-		double num = 0.0;
-		double num2 = 0.0;
-		int num3 = 0;
-		int num4 = 0;
-		for (int num5 = 0; num5 < array.Length; num5++)
-		{
-			if (array[num5] <= 0.0)
+			if (centered[index] <= 0.0)
 			{
-				if (array[num5] < 0.0)
+				if (centered[index] < 0.0)
 				{
-					num2 += Math.Pow(array[num5], 2.0);
-					num4++;
+					negativeEnergy += Math.Pow(centered[index], 2.0);
+					negativeCount++;
 				}
 			}
 			else
 			{
-				num += Math.Pow(array[num5], 2.0);
-				num3++;
+				positiveEnergy += Math.Pow(centered[index], 2.0);
+				positiveCount++;
 			}
 		}
-		num2 /= (double)num4;
-		num /= (double)num3;
-		return (Math.Sqrt(num) + Math.Sqrt(num2)) / 2.0;
+		negativeEnergy /= (double)negativeCount;
+		positiveEnergy /= (double)positiveCount;
+		return (Math.Sqrt(positiveEnergy) + Math.Sqrt(negativeEnergy)) / 2.0;
 	}
 }

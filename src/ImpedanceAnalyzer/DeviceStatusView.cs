@@ -18,9 +18,9 @@ internal class DeviceStatusView : UserControl
 		InitializeComponent();
 	}
 
-	public void UpdateView(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0)
+	public void UpdateView(AnalogDiscoveryDevice deviceInstance)
 	{
-		device = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
+		device = deviceInstance;
 		statusTimer.Start();
 	}
 

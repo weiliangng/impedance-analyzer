@@ -16,139 +16,118 @@ public static class Fft
 		public uint ReversedIndex;
 	}
 
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class FftProjectionClosure
-	{
-		public static readonly FftProjectionClosure _003C_003E9 = new FftProjectionClosure();
-
-		public static Func<Complex, double> _003C_003E9__3_0;
-
-		public static Func<Complex, double> _003C_003E9__3_1;
-
-		internal double GetRealPart(Complex complex_0)
-		{
-			return complex_0.Real;
-		}
-
-		internal double GetImaginaryPart(Complex complex_0)
-		{
-			return complex_0.Imaginary;
-		}
-	}
-
 	internal static uint stageCount;
 
 	internal static uint fftSize;
 
 	internal static FftNode[] nodes;
 
-	public static Complex[] Transform(Complex[] complex_0)
+	public static Complex[] Transform(Complex[] input)
 	{
-		Complex[] array = new Complex[complex_0.Length];
-		InitializeTables((uint)complex_0.Length);
-		double[] array2 = complex_0.Select((Complex complex) => complex.Real).ToArray();
-		double[] array3 = complex_0.Select((Complex complex) => complex.Imaginary).ToArray();
-		ComputeFft(array2, array3);
-		for (int num = 0; num < array2.Length; num++)
+		Complex[] output = new Complex[input.Length];
+		InitializeTables((uint)input.Length);
+		double[] real = input.Select((Complex complex) => complex.Real).ToArray();
+		double[] imaginary = input.Select((Complex complex) => complex.Imaginary).ToArray();
+		ComputeFft(real, imaginary);
+		for (int index = 0; index < real.Length; index++)
 		{
-			array[num] = new Complex(array2[num], array3[num]);
+			output[index] = new Complex(real[index], imaginary[index]);
 		}
-		return array;
+		return output;
 	}
 
-	internal static void InitializeTables(uint uint_0)
+	internal static void InitializeTables(uint size)
 	{
-		stageCount = (uint)Math.Log(((double)uint_0), 2.0);
+		stageCount = (uint)Math.Log(((double)size), 2.0);
 		fftSize = (uint)(1 << (int)stageCount);
 		nodes = new FftNode[fftSize];
-		for (uint num = 0u; num < fftSize; num++)
+		for (uint nodeIndex = 0u; nodeIndex < fftSize; nodeIndex++)
 		{
-			nodes[num] = new FftNode();
+			nodes[nodeIndex] = new FftNode();
 		}
-		for (uint num2 = 0u; num2 < fftSize - 1; num2++)
+		for (uint linkIndex = 0u; linkIndex < fftSize - 1; linkIndex++)
 		{
-			nodes[num2].Next = nodes[num2 + 1];
+			nodes[linkIndex].Next = nodes[linkIndex + 1];
 		}
-		for (uint num3 = 0u; num3 < fftSize; num3++)
+		for (uint index = 0u; index < fftSize; index++)
 		{
-			nodes[num3].ReversedIndex = ReverseBits(num3, stageCount);
+			nodes[index].ReversedIndex = ReverseBits(index, stageCount);
 		}
 	}
 
-	internal static void ComputeFft(double[] double_0, double[] double_1, bool bool_0 = false)
+	internal static void ComputeFft(double[] real, double[] imaginary, bool inverse = false)
 	{
-		uint num = fftSize >> 1;
-		uint num2 = fftSize >> 1;
-		uint num3 = fftSize;
-		uint num4 = 1u;
-		FftNode FftNode = nodes[0];
-		uint num5 = 0u;
-		double num6 = (bool_0 ? (1.0 / (double)fftSize) : 1.0);
-		while (FftNode != null)
+		uint halfSize = fftSize >> 1;
+		uint secondHalfOffset = fftSize >> 1;
+		uint blockSize = fftSize;
+		uint twiddleStep = 1u;
+		FftNode node = nodes[0];
+		uint sampleIndex = 0u;
+		double scale = (inverse ? (1.0 / (double)fftSize) : 1.0);
+		while (node != null)
 		{
-			FftNode.Real = num6 * double_0[num5];
-			FftNode.Imaginary = num6 * double_1[num5];
-			FftNode = FftNode.Next;
-			num5++;
+			node.Real = scale * real[sampleIndex];
+			node.Imaginary = scale * imaginary[sampleIndex];
+			node = node.Next;
+			sampleIndex++;
 		}
-		for (uint num7 = 0u; num7 < stageCount; num7++)
+		for (uint stage = 0u; stage < stageCount; stage++)
 		{
-			double num8 = (double)num4 * 2.0 * Math.PI / (double)fftSize;
-			if (!bool_0)
+			double angle = (double)twiddleStep * 2.0 * Math.PI / (double)fftSize;
+			if (!inverse)
 			{
-				num8 *= -1.0;
+				angle *= -1.0;
 			}
-			double num9 = Math.Cos(num8);
-			double num10 = Math.Sin(num8);
-			for (uint num11 = 0u; num11 < fftSize; num11 += num3)
+			double cosAngle = Math.Cos(angle);
+			double sinAngle = Math.Sin(angle);
+			for (uint blockIndex = 0u; blockIndex < fftSize; blockIndex += blockSize)
 			{
-				FftNode iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = nodes[num11];
-				FftNode iydNIPRxQOjGiLcrwgJwdNreAbxzA3 = nodes[num11 + num2];
-				double num12 = 1.0;
-				double num13 = 0.0;
-				for (uint num14 = 0u; num14 < num; num14++)
+				FftNode evenNode = nodes[blockIndex];
+				FftNode oddNode = nodes[blockIndex + secondHalfOffset];
+				double twiddleReal = 1.0;
+				double twiddleImaginary = 0.0;
+				for (uint butterflyIndex = 0u; butterflyIndex < halfSize; butterflyIndex++)
 				{
-					double Real = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Real;
-					double pegnxlsUVAUlOHivIgMPKNpYcFlD = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Imaginary;
-					double cExnnluoyglsnjYNQkWELsCHdcpy2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Real;
-					double pegnxlsUVAUlOHivIgMPKNpYcFlD2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Imaginary;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Real = Real + cExnnluoyglsnjYNQkWELsCHdcpy2;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Imaginary = pegnxlsUVAUlOHivIgMPKNpYcFlD + pegnxlsUVAUlOHivIgMPKNpYcFlD2;
-					cExnnluoyglsnjYNQkWELsCHdcpy2 = Real - cExnnluoyglsnjYNQkWELsCHdcpy2;
-					pegnxlsUVAUlOHivIgMPKNpYcFlD2 = pegnxlsUVAUlOHivIgMPKNpYcFlD - pegnxlsUVAUlOHivIgMPKNpYcFlD2;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Real = cExnnluoyglsnjYNQkWELsCHdcpy2 * num12 - pegnxlsUVAUlOHivIgMPKNpYcFlD2 * num13;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Imaginary = cExnnluoyglsnjYNQkWELsCHdcpy2 * num13 + pegnxlsUVAUlOHivIgMPKNpYcFlD2 * num12;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Next;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA3 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Next;
-					double num15 = num12;
-					num12 = num12 * num9 - num13 * num10;
-					num13 = num15 * num10 + num13 * num9;
+					double evenReal = evenNode.Real;
+					double evenImaginary = evenNode.Imaginary;
+					double oddReal = oddNode.Real;
+					double oddImaginary = oddNode.Imaginary;
+					evenNode.Real = evenReal + oddReal;
+					evenNode.Imaginary = evenImaginary + oddImaginary;
+					oddReal = evenReal - oddReal;
+					oddImaginary = evenImaginary - oddImaginary;
+					oddNode.Real = oddReal * twiddleReal - oddImaginary * twiddleImaginary;
+					oddNode.Imaginary = oddReal * twiddleImaginary + oddImaginary * twiddleReal;
+					evenNode = evenNode.Next;
+					oddNode = oddNode.Next;
+					double previousTwiddleReal = twiddleReal;
+					twiddleReal = twiddleReal * cosAngle - twiddleImaginary * sinAngle;
+					twiddleImaginary = previousTwiddleReal * sinAngle + twiddleImaginary * cosAngle;
 				}
 			}
-			num >>= 1;
-			num2 >>= 1;
-			num3 >>= 1;
-			num4 <<= 1;
+			halfSize >>= 1;
+			secondHalfOffset >>= 1;
+			blockSize >>= 1;
+			twiddleStep <<= 1;
 		}
-		for (FftNode = nodes[0]; FftNode != null; FftNode = FftNode.Next)
+		for (node = nodes[0]; node != null; node = node.Next)
 		{
-			uint ReversedIndex = FftNode.ReversedIndex;
-			double_0[ReversedIndex] = FftNode.Real;
-			double_1[ReversedIndex] = FftNode.Imaginary;
+			uint targetIndex = node.ReversedIndex;
+			real[targetIndex] = node.Real;
+			imaginary[targetIndex] = node.Imaginary;
 		}
 	}
 
-	internal static uint ReverseBits(uint uint_0, uint uint_1)
+	internal static uint ReverseBits(uint value, uint bitCount)
 	{
-		uint num = 0u;
-		for (uint num2 = 0u; num2 < uint_1; num2++)
+		uint result = 0u;
+		for (uint index = 0u; index < bitCount; index++)
 		{
-			num <<= 1;
-			num |= uint_0 & 1;
-			uint_0 >>= 1;
+			result <<= 1;
+			result |= value & 1;
+			value >>= 1;
 		}
-		return num;
+		return result;
 	}
 }
 

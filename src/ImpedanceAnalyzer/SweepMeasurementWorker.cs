@@ -14,34 +14,6 @@ public class SweepMeasurementWorker
 		High
 	}
 
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class MeasurementItemPredicates
-	{
-		public static readonly MeasurementItemPredicates _003C_003E9 = new MeasurementItemPredicates();
-
-		public static Func<DataItem, bool> _003C_003E9__32_0;
-
-		public static Func<DataItem, bool> _003C_003E9__32_1;
-
-		public static Func<DataItem, bool> _003C_003E9__32_2;
-
-		internal bool IsDutVoltageItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak");
-		}
-
-		internal bool IsImpedanceItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Impedance");
-		}
-
-		internal bool IsSeriesResistanceItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "SeriesResistance");
-		}
-	}
-
 	private double shuntResistance;
 
 	private double startFrequency;
@@ -285,7 +257,7 @@ public class SweepMeasurementWorker
 						num3 = device.UpdateAnalogOut(0, num2, wOqBBeatTdYMJDkzzybABnwGoQLAb);
 						double double_ = GetMaxSampleRate(num3, speed);
 						double num4 = device.ConfigureAnalogInFrequency(double_, bufferSize, 0.0);
-						StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(num3, 3, 0, bool_0: true, "Hz", bool_1: true) + ", Shunt: " + UnitFormatter.FormatValue(shuntResistance, 3, 0, bool_0: true, "\u03a9", bool_1: true)));
+						StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(num3, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true) + ", Shunt: " + UnitFormatter.FormatValue(shuntResistance, 3, 0, addSpaceBeforeUnit: true, "\u03a9", useMetricPrefix: true)));
 						List<double[]> list = AcquireAveragedSamples(num3, num4);
 						tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = ComputeSeriesFromSamples(list[0], list[1], num4, num3);
 						double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak")).Value;

@@ -7,27 +7,6 @@ using System.Runtime.CompilerServices;
 
 public abstract class SettingsItemBase
 {
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class PropertyAccessorClosure
-	{
-		public static readonly PropertyAccessorClosure _003C_003E9 = new PropertyAccessorClosure();
-
-		public static Func<PropertyInfo, bool> _003C_003E9__15_0;
-
-		public static Func<PropertyInfo, string> _003C_003E9__15_1;
-
-		internal bool CanReadProperty(PropertyInfo propertyInfo_0)
-		{
-			return propertyInfo_0.CanRead;
-		}
-
-		internal string GetPropertyName(PropertyInfo propertyInfo_0)
-		{
-			return ((MemberInfo)propertyInfo_0).Name;
-		}
-	}
-
 	[CompilerGenerated]
 	private string id;
 
@@ -68,110 +47,110 @@ public abstract class SettingsItemBase
 		Index = 0;
 	}
 
-	public void Save(IDictionary<string, string> idictionary_0, int int_0, string string_0)
+	public void Save(IDictionary<string, string> settings, int itemIndex, string pathPrefix)
 	{
-		string text = string_0 + "/" + GetSectionName() + "/" + int_0 + "/";
-		foreach (string item in GetPropertyKeys())
+		string baseKey = pathPrefix + "/" + GetSectionName() + "/" + itemIndex + "/";
+		foreach (string key in GetPropertyKeys())
 		{
-			if (idictionary_0.ContainsKey(text + item))
+			if (settings.ContainsKey(baseKey + key))
 			{
-				idictionary_0[text + item] = GetSettingValue(item);
+				settings[baseKey + key] = GetSettingValue(key);
 			}
 			else
 			{
-				idictionary_0.Add(text + item, GetSettingValue(item));
+				settings.Add(baseKey + key, GetSettingValue(key));
 			}
 		}
 	}
 
-	public void Load(IDictionary<string, string> idictionary_0, int int_0, string string_0)
+	public void Load(IDictionary<string, string> settings, int itemIndex, string pathPrefix)
 	{
-		string text = string_0 + "/" + GetSectionName() + "/" + int_0 + "/";
-		foreach (string item in GetPropertyKeys())
+		string baseKey = pathPrefix + "/" + GetSectionName() + "/" + itemIndex + "/";
+		foreach (string key in GetPropertyKeys())
 		{
-			if (idictionary_0.ContainsKey(text + item))
+			if (settings.ContainsKey(baseKey + key))
 			{
-				SetSettingValue(item, idictionary_0[text + item]);
+				SetSettingValue(key, settings[baseKey + key]);
 			}
 		}
 	}
 
-	private string GetSettingValue(string string_0)
+	private string GetSettingValue(string key)
 	{
-		PropertyInfo propertyInfo_ = FindPropertyByKey(string_0);
-		if ((propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(string).TypeHandle)))
+		PropertyInfo propertyInfo = FindPropertyByKey(key);
+		if ((propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(string).TypeHandle)))
 		{
-			return (string)propertyInfo_.GetValue(((object)this), ((object[])null));
+			return (string)propertyInfo.GetValue(((object)this), ((object[])null));
 		}
-		if (!(propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(int).TypeHandle)))
+		if (!(propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(int).TypeHandle)))
 		{
-			if ((propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(bool).TypeHandle)))
+			if ((propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(bool).TypeHandle)))
 			{
-				return propertyInfo_.GetValue(((object)this), ((object[])null)).ToString();
+				return propertyInfo.GetValue(((object)this), ((object[])null)).ToString();
 			}
-			if (!(propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(double).TypeHandle)))
+			if (!(propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(double).TypeHandle)))
 			{
-				if (!(propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(Color).TypeHandle)))
+				if (!(propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(Color).TypeHandle)))
 				{
-					throw new InvalidOperationException(("Type: " + ((object)propertyInfo_.PropertyType).ToString() + " not implemented"));
+					throw new InvalidOperationException(("Type: " + ((object)propertyInfo.PropertyType).ToString() + " not implemented"));
 				}
-				return ColorTranslator.ToHtml(((Color)propertyInfo_.GetValue(((object)this), ((object[])null))));
+				return ColorTranslator.ToHtml(((Color)propertyInfo.GetValue(((object)this), ((object[])null))));
 			}
-			return propertyInfo_.GetValue(((object)this), ((object[])null)).ToString();
+			return propertyInfo.GetValue(((object)this), ((object[])null)).ToString();
 		}
-		return propertyInfo_.GetValue(((object)this), ((object[])null)).ToString();
+		return propertyInfo.GetValue(((object)this), ((object[])null)).ToString();
 	}
 
-	private void SetSettingValue(string string_0, string string_1)
+	private void SetSettingValue(string key, string rawValue)
 	{
-		PropertyInfo propertyInfo_ = FindPropertyByKey(string_0);
-		int result3;
-		if ((propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(string).TypeHandle)))
+		PropertyInfo propertyInfo = FindPropertyByKey(key);
+		int intValue;
+		if ((propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(string).TypeHandle)))
 		{
-			propertyInfo_.SetValue(((object)this), ((object)string_1), ((object[])null));
+			propertyInfo.SetValue(((object)this), ((object)rawValue), ((object[])null));
 		}
-		else if (!(propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(int).TypeHandle)))
+		else if (!(propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(int).TypeHandle)))
 		{
-			bool result2;
-			if (!(propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(bool).TypeHandle)))
+			bool boolValue;
+			if (!(propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(bool).TypeHandle)))
 			{
-				double result;
-				if (!(propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(double).TypeHandle)))
+				double doubleValue;
+				if (!(propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(double).TypeHandle)))
 				{
-					if (!(propertyInfo_.PropertyType == Type.GetTypeFromHandle(typeof(Color).TypeHandle)))
+					if (!(propertyInfo.PropertyType == Type.GetTypeFromHandle(typeof(Color).TypeHandle)))
 					{
-						throw new InvalidOperationException(("Type: " + ((object)propertyInfo_.PropertyType).ToString() + " not implemented"));
+						throw new InvalidOperationException(("Type: " + ((object)propertyInfo.PropertyType).ToString() + " not implemented"));
 					}
-					Color color = ColorTranslator.FromHtml(string_1);
-					propertyInfo_.SetValue(((object)this), ((object)color), ((object[])null));
+					Color color = ColorTranslator.FromHtml(rawValue);
+					propertyInfo.SetValue(((object)this), ((object)color), ((object[])null));
 				}
-				else if (double.TryParse(string_1, out result))
+				else if (double.TryParse(rawValue, out doubleValue))
 				{
-					propertyInfo_.SetValue(((object)this), ((object)result), ((object[])null));
+					propertyInfo.SetValue(((object)this), ((object)doubleValue), ((object[])null));
 				}
 			}
-			else if (bool.TryParse(string_1, out result2))
+			else if (bool.TryParse(rawValue, out boolValue))
 			{
-				propertyInfo_.SetValue(((object)this), ((object)result2), ((object[])null));
+				propertyInfo.SetValue(((object)this), ((object)boolValue), ((object[])null));
 			}
 		}
-		else if (int.TryParse(string_1, out result3))
+		else if (int.TryParse(rawValue, out intValue))
 		{
-			propertyInfo_.SetValue(((object)this), ((object)result3), ((object[])null));
+			propertyInfo.SetValue(((object)this), ((object)intValue), ((object[])null));
 		}
 	}
 
-	private PropertyInfo FindPropertyByKey(string string_0)
+	private PropertyInfo FindPropertyByKey(string key)
 	{
-		PropertyInfo[] array = ((object)this).GetType().GetProperties();
-		foreach (PropertyInfo propertyInfo in array)
+		PropertyInfo[] properties = ((object)this).GetType().GetProperties();
+		foreach (PropertyInfo property in properties)
 		{
-			object[] array2 = ((MemberInfo)propertyInfo).GetCustomAttributes(Type.GetTypeFromHandle(typeof(SettingsKeyAttribute).TypeHandle), true);
-			for (int j = 0; j < array2.Length; j++)
+			object[] attributes = ((MemberInfo)property).GetCustomAttributes(Type.GetTypeFromHandle(typeof(SettingsKeyAttribute).TypeHandle), true);
+			for (int attributeIndex = 0; attributeIndex < attributes.Length; attributeIndex++)
 			{
-				if ((((SettingsKeyAttribute)array2[j]).Key == string_0))
+				if ((((SettingsKeyAttribute)attributes[attributeIndex]).Key == key))
 				{
-					return propertyInfo;
+					return property;
 				}
 			}
 		}
@@ -180,25 +159,25 @@ public abstract class SettingsItemBase
 
 	private List<string> GetPropertyKeys()
 	{
-		List<string> list = new List<string>();
-		PropertyInfo[] array = ((object)this).GetType().GetProperties();
-		for (int i = 0; i < array.Length; i++)
+		List<string> keys = new List<string>();
+		PropertyInfo[] properties = ((object)this).GetType().GetProperties();
+		for (int propertyIndex = 0; propertyIndex < properties.Length; propertyIndex++)
 		{
-			object[] array2 = ((MemberInfo)array[i]).GetCustomAttributes(Type.GetTypeFromHandle(typeof(SettingsKeyAttribute).TypeHandle), true);
-			for (int j = 0; j < array2.Length; j++)
+			object[] attributes = ((MemberInfo)properties[propertyIndex]).GetCustomAttributes(Type.GetTypeFromHandle(typeof(SettingsKeyAttribute).TypeHandle), true);
+			for (int attributeIndex = 0; attributeIndex < attributes.Length; attributeIndex++)
 			{
-				SettingsKeyAttribute yQZJyRBBJHRYhftgYEeeofpKChkK2 = (SettingsKeyAttribute)array2[j];
-				list.Add(yQZJyRBBJHRYhftgYEeeofpKChkK2.Key);
+				SettingsKeyAttribute attribute = (SettingsKeyAttribute)attributes[attributeIndex];
+				keys.Add(attribute.Key);
 			}
 		}
-		return list;
+		return keys;
 	}
 
 	private IDictionary<string, object> GetReadableProperties()
 	{
-		return (from propertyInfo_0 in ((object)this).GetType().GetProperties()
-			where propertyInfo_0.CanRead
-			select propertyInfo_0).ToDictionary((PropertyInfo propertyInfo_0) => ((MemberInfo)propertyInfo_0).Name, (PropertyInfo propertyInfo_0) => propertyInfo_0.GetValue(((object)this), ((object[])null)));
+		return (from property in ((object)this).GetType().GetProperties()
+			where property.CanRead
+			select property).ToDictionary((PropertyInfo property) => ((MemberInfo)property).Name, (PropertyInfo property) => property.GetValue(((object)this), ((object[])null)));
 	}
 
 	private string GetSectionName()
@@ -207,8 +186,8 @@ public abstract class SettingsItemBase
 	}
 
 	[CompilerGenerated]
-	private object GetPropertyValue(PropertyInfo propertyInfo_0)
+	private object GetPropertyValue(PropertyInfo propertyInfo)
 	{
-		return propertyInfo_0.GetValue(((object)this), ((object[])null));
+		return propertyInfo.GetValue(((object)this), ((object[])null));
 	}
 }

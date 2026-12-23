@@ -41,41 +41,41 @@ public static class DwfDevice
 	}
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnum(DwfEnumFilter ukqpOIwKJuEqYkezXUfVZFmAkGiB_0, ref int int_0);
+	public static extern bool FDwfEnum(DwfEnumFilter filter, ref int deviceCount);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnumDeviceType(int int_0, ref DwfEnumDeviceType kZBVFrVngNLmGsCrDhfajKNbaTs_0, ref DwfEnumDevice ovibHQcXmpkrrwsHrchMdqENurYUA_0);
+	public static extern bool FDwfEnumDeviceType(int index, ref DwfEnumDeviceType deviceType, ref DwfEnumDevice device);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnumDeviceIsOpened(int int_0, ref bool bool_0);
+	public static extern bool FDwfEnumDeviceIsOpened(int index, ref bool isOpened);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnumUserName(int int_0, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0);
+	public static extern bool FDwfEnumUserName(int index, [MarshalAs(UnmanagedType.LPStr)] StringBuilder userName);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnumDeviceName(int int_0, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0);
+	public static extern bool FDwfEnumDeviceName(int index, [MarshalAs(UnmanagedType.LPStr)] StringBuilder deviceName);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnumSN(int int_0, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0);
+	public static extern bool FDwfEnumSN(int index, [MarshalAs(UnmanagedType.LPStr)] StringBuilder serialNumber);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfDeviceReset(int int_0);
+	public static extern bool FDwfDeviceReset(int deviceIndex);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfDeviceOpen(int int_0, ref int int_1);
+	public static extern bool FDwfDeviceOpen(int deviceIndex, ref int deviceHandle);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfDeviceClose(int int_0);
+	public static extern bool FDwfDeviceClose(int deviceHandle);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfDeviceCloseAll();
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfGetLastError(ref DwfErrorCode ydbDODmFluQljuBkObRUtlDhtUNk_0);
+	public static extern bool FDwfGetLastError(ref DwfErrorCode error);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfGetLastErrorMsg([Out][MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0);
+	public static extern bool FDwfGetLastErrorMsg([Out][MarshalAs(UnmanagedType.LPStr)] StringBuilder errorMessage);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfGetVersion([Out][MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0);
+	public static extern bool FDwfGetVersion([Out][MarshalAs(UnmanagedType.LPStr)] StringBuilder version);
 }

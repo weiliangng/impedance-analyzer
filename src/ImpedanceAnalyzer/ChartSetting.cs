@@ -207,9 +207,9 @@ public class ChartSetting : SettingsItemBase
 		ResetDefaults();
 	}
 
-	public ChartSetting(string string_0)
+	public ChartSetting(string identity)
 	{
-		Identity = string_0;
+		Identity = identity;
 		ResetDefaults();
 	}
 

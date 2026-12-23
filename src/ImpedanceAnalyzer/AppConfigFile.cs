@@ -31,43 +31,43 @@ public static class AppConfigFile
 	{
 		Dictionary<string, string> dictionary = new Dictionary<string, string>();
 		ConfigurationManager.RefreshSection("appSettings");
-		string[] array = ConfigurationManager.AppSettings.AllKeys;
-		foreach (string text in array)
+		string[] keys = ConfigurationManager.AppSettings.AllKeys;
+		foreach (string key in keys)
 		{
-			dictionary.Add(text, ConfigurationManager.AppSettings[text]);
+			dictionary.Add(key, ConfigurationManager.AppSettings[key]);
 		}
 		return dictionary;
 	}
 
-	public static string GetSetting(string string_0)
+	public static string GetSetting(string key)
 	{
 		ConfigurationManager.RefreshSection("appSettings");
-		return ConfigurationManager.AppSettings[string_0];
+		return ConfigurationManager.AppSettings[key];
 	}
 
-	public static void SaveAllSettings(IDictionary<string, string> idictionary_0)
+	public static void SaveAllSettings(IDictionary<string, string> settings)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode xmlNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
-		if (xmlNode != null)
+		XmlNode appSettingsNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
+		if (appSettingsNode != null)
 		{
-			IEnumerator<KeyValuePair<string, string>> enumerator = idictionary_0.GetEnumerator();
+			IEnumerator<KeyValuePair<string, string>> enumerator = settings.GetEnumerator();
 			try
 			{
 				while (((IEnumerator)enumerator).MoveNext())
 				{
-					KeyValuePair<string, string> current = enumerator.Current;
-					XmlElement xmlElement = (XmlElement)xmlNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)current.Key)));
-					if (xmlElement == null)
+					KeyValuePair<string, string> setting = enumerator.Current;
+					XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)setting.Key)));
+					if (element == null)
 					{
-						xmlElement = xmlDocument.CreateElement("add");
-						xmlElement.SetAttribute("key", current.Key);
-						xmlElement.SetAttribute("value", current.Value);
-						xmlNode.AppendChild(((XmlNode)xmlElement));
+						element = xmlDocument.CreateElement("add");
+						element.SetAttribute("key", setting.Key);
+						element.SetAttribute("value", setting.Value);
+						appSettingsNode.AppendChild(((XmlNode)element));
 					}
 					else
 					{
-						xmlElement.SetAttribute("value", current.Value);
+						element.SetAttribute("value", setting.Value);
 					}
 				}
 			}
@@ -84,27 +84,27 @@ public static class AppConfigFile
 		throw new InvalidOperationException("appSettings section not found in config file.");
 	}
 
-	public static void SetSetting(string string_0, string string_1)
+	public static void SetSetting(string key, string value)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode xmlNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
-		if (xmlNode == null)
+		XmlNode appSettingsNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
+		if (appSettingsNode == null)
 		{
 			throw new InvalidOperationException("appSettings section not found in config file.");
 		}
 		try
 		{
-			XmlElement xmlElement = (XmlElement)xmlNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)string_0)));
-			if (xmlElement != null)
+			XmlElement element = (XmlElement)appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)key)));
+			if (element != null)
 			{
-				xmlElement.SetAttribute("value", string_1);
+				element.SetAttribute("value", value);
 			}
 			else
 			{
-				xmlElement = xmlDocument.CreateElement("add");
-				xmlElement.SetAttribute("key", string_0);
-				xmlElement.SetAttribute("value", string_1);
-				xmlNode.AppendChild(((XmlNode)xmlElement));
+				element = xmlDocument.CreateElement("add");
+				element.SetAttribute("key", key);
+				element.SetAttribute("value", value);
+				appSettingsNode.AppendChild(((XmlNode)element));
 			}
 			xmlDocument.Save(GetConfigFilePath());
 		}
@@ -114,22 +114,22 @@ public static class AppConfigFile
 		}
 	}
 
-	public static void RemoveSetting(string string_0)
+	public static void RemoveSetting(string key)
 	{
 		XmlDocument xmlDocument = LoadXmlDocument();
-		XmlNode xmlNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
+		XmlNode appSettingsNode = ((XmlNode)xmlDocument).SelectSingleNode("//appSettings");
 		try
 		{
-			if (xmlNode == null)
+			if (appSettingsNode == null)
 			{
 				throw new InvalidOperationException("appSettings section not found in config file.");
 			}
-			xmlNode.RemoveChild(xmlNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)string_0))));
+			appSettingsNode.RemoveChild(appSettingsNode.SelectSingleNode(string.Format("//add[@key='{0}']", ((object)key))));
 			xmlDocument.Save(GetConfigFilePath());
 		}
-		catch (NullReferenceException exception_)
+		catch (NullReferenceException exception)
 		{
-			throw new Exception(string.Format("The key {0} does not exist.", ((object)string_0)), ((Exception)exception_));
+			throw new Exception(string.Format("The key {0} does not exist.", ((object)key)), ((Exception)exception));
 		}
 	}
 
@@ -137,13 +137,13 @@ public static class AppConfigFile
 	{
 		try
 		{
-			XmlDocument xmlDocument = new XmlDocument();
-			xmlDocument.Load(GetConfigFilePath());
-			return xmlDocument;
+			XmlDocument document = new XmlDocument();
+			document.Load(GetConfigFilePath());
+			return document;
 		}
-		catch (FileNotFoundException exception_)
+		catch (FileNotFoundException exception)
 		{
-			throw new Exception("No configuration file found.", ((Exception)exception_));
+			throw new Exception("No configuration file found.", ((Exception)exception));
 		}
 	}
 

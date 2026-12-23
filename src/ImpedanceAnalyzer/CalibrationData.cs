@@ -110,93 +110,93 @@ public class CalibrationData
 
 	public void DeleteCalibrationFiles()
 	{
-		string string_ = Path.Combine(Environment.CurrentDirectory, "CalFreq.dat");
-		if (File.Exists(string_))
+		string path = Path.Combine(Environment.CurrentDirectory, "CalFreq.dat");
+		if (File.Exists(path))
 		{
-			File.Delete(string_);
+			File.Delete(path);
 		}
-		string_ = Path.Combine(Environment.CurrentDirectory, "CalOpen.dat");
-		if (File.Exists(string_))
+		path = Path.Combine(Environment.CurrentDirectory, "CalOpen.dat");
+		if (File.Exists(path))
 		{
-			File.Delete(string_);
+			File.Delete(path);
 		}
-		string_ = Path.Combine(Environment.CurrentDirectory, "CalClosed.dat");
-		if (File.Exists(string_))
+		path = Path.Combine(Environment.CurrentDirectory, "CalClosed.dat");
+		if (File.Exists(path))
 		{
-			File.Delete(string_);
+			File.Delete(path);
 		}
-		string_ = Path.Combine(Environment.CurrentDirectory, "CalRef.dat");
-		if (File.Exists(string_))
+		path = Path.Combine(Environment.CurrentDirectory, "CalRef.dat");
+		if (File.Exists(path))
 		{
-			File.Delete(string_);
+			File.Delete(path);
 		}
-		string_ = Path.Combine(Environment.CurrentDirectory, "CalAmp.dat");
-		if (File.Exists(string_))
+		path = Path.Combine(Environment.CurrentDirectory, "CalAmp.dat");
+		if (File.Exists(path))
 		{
-			File.Delete(string_);
+			File.Delete(path);
 		}
 		ResetCalibration();
 	}
 
 	public void SaveCalibrationFiles()
 	{
-		BinaryFormatter binaryFormatter_ = new BinaryFormatter();
-		FileStream fileStream = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalFreq.dat"), FileMode.OpenOrCreate);
+		BinaryFormatter formatter = new BinaryFormatter();
+		FileStream frequencyStream = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalFreq.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			((Stream)fileStream).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream), ((object)Frequencies));
-			((Stream)fileStream).Flush();
+			((Stream)frequencyStream).Seek(0L, SeekOrigin.Begin);
+			formatter.Serialize(((Stream)frequencyStream), ((object)Frequencies));
+			((Stream)frequencyStream).Flush();
 		}
 		finally
 		{
-			if (fileStream != null)
+			if (frequencyStream != null)
 			{
-				((IDisposable)fileStream).Dispose();
+				((IDisposable)frequencyStream).Dispose();
 			}
 		}
-		FileStream fileStream2 = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalOpen.dat"), FileMode.OpenOrCreate);
+		FileStream openStream = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalOpen.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			((Stream)fileStream2).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream2), ((object)OpenCalibration));
-			((Stream)fileStream2).Flush();
+			((Stream)openStream).Seek(0L, SeekOrigin.Begin);
+			formatter.Serialize(((Stream)openStream), ((object)OpenCalibration));
+			((Stream)openStream).Flush();
 		}
 		finally
 		{
-			if (fileStream2 != null)
+			if (openStream != null)
 			{
-				((IDisposable)fileStream2).Dispose();
+				((IDisposable)openStream).Dispose();
 			}
 		}
-		FileStream fileStream3 = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalClosed.dat"), FileMode.OpenOrCreate);
+		FileStream shortStream = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalClosed.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			((Stream)fileStream3).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream3), ((object)ShortCalibration));
-			((Stream)fileStream3).Flush();
+			((Stream)shortStream).Seek(0L, SeekOrigin.Begin);
+			formatter.Serialize(((Stream)shortStream), ((object)ShortCalibration));
+			((Stream)shortStream).Flush();
 		}
 		finally
 		{
-			if (fileStream3 != null)
+			if (shortStream != null)
 			{
-				((IDisposable)fileStream3).Dispose();
+				((IDisposable)shortStream).Dispose();
 			}
 		}
 		if (ReferenceCalibration != null)
 		{
-			FileStream fileStream4 = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalRef.dat"), FileMode.OpenOrCreate);
+			FileStream referenceStream = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalRef.dat"), FileMode.OpenOrCreate);
 			try
 			{
-				((Stream)fileStream4).Seek(0L, SeekOrigin.Begin);
-				binaryFormatter_.Serialize(((Stream)fileStream4), ((object)ReferenceCalibration));
-				((Stream)fileStream4).Flush();
+				((Stream)referenceStream).Seek(0L, SeekOrigin.Begin);
+				formatter.Serialize(((Stream)referenceStream), ((object)ReferenceCalibration));
+				((Stream)referenceStream).Flush();
 			}
 			finally
 			{
-				if (fileStream4 != null)
+				if (referenceStream != null)
 				{
-					((IDisposable)fileStream4).Dispose();
+					((IDisposable)referenceStream).Dispose();
 				}
 			}
 		}
@@ -204,105 +204,105 @@ public class CalibrationData
 		{
 			return;
 		}
-		FileStream fileStream5 = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalAmp.dat"), FileMode.OpenOrCreate);
+		FileStream amplitudeStream = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalAmp.dat"), FileMode.OpenOrCreate);
 		try
 		{
-			((Stream)fileStream5).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream5), ((object)AmplitudeCalibration));
-			((Stream)fileStream5).Flush();
+			((Stream)amplitudeStream).Seek(0L, SeekOrigin.Begin);
+			formatter.Serialize(((Stream)amplitudeStream), ((object)AmplitudeCalibration));
+			((Stream)amplitudeStream).Flush();
 		}
 		finally
 		{
-			if (fileStream5 != null)
+			if (amplitudeStream != null)
 			{
-				((IDisposable)fileStream5).Dispose();
+				((IDisposable)amplitudeStream).Dispose();
 			}
 		}
 	}
 
 	public static CalibrationData LoadCalibrationFiles()
 	{
-		CalibrationData hLhOPDkfoqhifhUcZirFByjLAxZiA2 = new CalibrationData();
+		CalibrationData calibration = new CalibrationData();
 		try
 		{
-			BinaryFormatter binaryFormatter_ = new BinaryFormatter();
-			string string_ = Path.Combine(Environment.CurrentDirectory, "CalFreq.dat");
-			FileStream fileStream = new FileStream(string_, FileMode.Open);
+			BinaryFormatter formatter = new BinaryFormatter();
+			string path = Path.Combine(Environment.CurrentDirectory, "CalFreq.dat");
+			FileStream frequencyStream = new FileStream(path, FileMode.Open);
 			try
 			{
-				((Stream)fileStream).Seek(0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.Frequencies = (double[])binaryFormatter_.Deserialize(((Stream)fileStream));
+				((Stream)frequencyStream).Seek(0L, SeekOrigin.Begin);
+				calibration.Frequencies = (double[])formatter.Deserialize(((Stream)frequencyStream));
 			}
 			finally
 			{
-				if (fileStream != null)
+				if (frequencyStream != null)
 				{
-					((IDisposable)fileStream).Dispose();
+					((IDisposable)frequencyStream).Dispose();
 				}
 			}
-			string_ = Path.Combine(Environment.CurrentDirectory, "CalOpen.dat");
-			FileStream fileStream2 = new FileStream(string_, FileMode.Open);
+			path = Path.Combine(Environment.CurrentDirectory, "CalOpen.dat");
+			FileStream openStream = new FileStream(path, FileMode.Open);
 			try
 			{
-				((Stream)fileStream2).Seek(0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.OpenCalibration = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream2));
+				((Stream)openStream).Seek(0L, SeekOrigin.Begin);
+				calibration.OpenCalibration = (List<Complex[]>)formatter.Deserialize(((Stream)openStream));
 			}
 			finally
 			{
-				if (fileStream2 != null)
+				if (openStream != null)
 				{
-					((IDisposable)fileStream2).Dispose();
+					((IDisposable)openStream).Dispose();
 				}
 			}
-			string_ = Path.Combine(Environment.CurrentDirectory, "CalClosed.dat");
-			FileStream fileStream3 = new FileStream(string_, FileMode.Open);
+			path = Path.Combine(Environment.CurrentDirectory, "CalClosed.dat");
+			FileStream shortStream = new FileStream(path, FileMode.Open);
 			try
 			{
-				((Stream)fileStream3).Seek(0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.ShortCalibration = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream3));
+				((Stream)shortStream).Seek(0L, SeekOrigin.Begin);
+				calibration.ShortCalibration = (List<Complex[]>)formatter.Deserialize(((Stream)shortStream));
 			}
 			finally
 			{
-				if (fileStream3 != null)
+				if (shortStream != null)
 				{
-					((IDisposable)fileStream3).Dispose();
+					((IDisposable)shortStream).Dispose();
 				}
 			}
-			string_ = Path.Combine(Environment.CurrentDirectory, "CalRef.dat");
-			if (File.Exists(string_))
+			path = Path.Combine(Environment.CurrentDirectory, "CalRef.dat");
+			if (File.Exists(path))
 			{
-				FileStream fileStream4 = new FileStream(string_, FileMode.Open);
+				FileStream referenceStream = new FileStream(path, FileMode.Open);
 				try
 				{
-					((Stream)fileStream4).Seek(0L, SeekOrigin.Begin);
-					hLhOPDkfoqhifhUcZirFByjLAxZiA2.ReferenceCalibration = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream4));
+					((Stream)referenceStream).Seek(0L, SeekOrigin.Begin);
+					calibration.ReferenceCalibration = (List<Complex[]>)formatter.Deserialize(((Stream)referenceStream));
 				}
 				finally
 				{
-					if (fileStream4 != null)
+					if (referenceStream != null)
 					{
-						((IDisposable)fileStream4).Dispose();
+						((IDisposable)referenceStream).Dispose();
 					}
 				}
 			}
-			string_ = Path.Combine(Environment.CurrentDirectory, "CalAmp.dat");
-			if (File.Exists(string_))
+			path = Path.Combine(Environment.CurrentDirectory, "CalAmp.dat");
+			if (File.Exists(path))
 			{
-				FileStream fileStream5 = new FileStream(string_, FileMode.Open);
+				FileStream amplitudeStream = new FileStream(path, FileMode.Open);
 				try
 				{
-					((Stream)fileStream5).Seek(0L, SeekOrigin.Begin);
-					hLhOPDkfoqhifhUcZirFByjLAxZiA2.AmplitudeCalibration = (Complex[])binaryFormatter_.Deserialize(((Stream)fileStream5));
+					((Stream)amplitudeStream).Seek(0L, SeekOrigin.Begin);
+					calibration.AmplitudeCalibration = (Complex[])formatter.Deserialize(((Stream)amplitudeStream));
 				}
 				finally
 				{
-					if (fileStream5 != null)
+					if (amplitudeStream != null)
 					{
-						((IDisposable)fileStream5).Dispose();
+						((IDisposable)amplitudeStream).Dispose();
 					}
 				}
 			}
-			return hLhOPDkfoqhifhUcZirFByjLAxZiA2;
+			return calibration;
 		}
 		catch
 		{

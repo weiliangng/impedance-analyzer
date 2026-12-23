@@ -13,50 +13,50 @@ internal static class DwfAnalogIo
 	}
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOReset(int int_0);
+	public static extern bool FDwfAnalogIOReset(int device);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOConfigure(int int_0);
+	public static extern bool FDwfAnalogIOConfigure(int device);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOStatus(int int_0);
+	public static extern bool FDwfAnalogIOStatus(int device);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOEnableInfo(int int_0, ref bool bool_0, ref bool bool_1);
+	public static extern bool FDwfAnalogIOEnableInfo(int device, ref bool supportsEnable, ref bool supportsDisable);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOEnableSet(int int_0, bool bool_0);
+	public static extern bool FDwfAnalogIOEnableSet(int device, bool enable);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOEnableGet(int int_0, ref bool bool_0);
+	public static extern bool FDwfAnalogIOEnableGet(int device, ref bool enabled);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOEnableStatus(int int_0, ref bool bool_0);
+	public static extern bool FDwfAnalogIOEnableStatus(int device, ref bool enabled);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelCount(int int_0, ref int int_1);
+	public static extern bool FDwfAnalogIOChannelCount(int device, ref int channelCount);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelName(int int_0, int int_1, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_1);
+	public static extern bool FDwfAnalogIOChannelName(int device, int channel, [MarshalAs(UnmanagedType.LPStr)] StringBuilder channelName, [MarshalAs(UnmanagedType.LPStr)] StringBuilder channelLabel);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelInfo(int int_0, int int_1, ref int int_2);
+	public static extern bool FDwfAnalogIOChannelInfo(int device, int channel, ref int nodeCount);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelNodeName(int int_0, int int_1, int int_2, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_1);
+	public static extern bool FDwfAnalogIOChannelNodeName(int device, int channel, int node, [MarshalAs(UnmanagedType.LPStr)] StringBuilder nodeName, [MarshalAs(UnmanagedType.LPStr)] StringBuilder nodeLabel);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelNodeInfo(int int_0, int int_1, int int_2, ref DwfAnalogIoNodeType jeKapoKpXyfpInCMyfFAvoacwypD_0);
+	public static extern bool FDwfAnalogIOChannelNodeInfo(int device, int channel, int node, ref DwfAnalogIoNodeType nodeType);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelNodeSetInfo(int int_0, int int_1, int int_2, ref double double_0, ref double double_1, ref int int_3);
+	public static extern bool FDwfAnalogIOChannelNodeSetInfo(int device, int channel, int node, ref double minValue, ref double maxValue, ref int stepCount);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelNodeSet(int int_0, int int_1, int int_2, double double_0);
+	public static extern bool FDwfAnalogIOChannelNodeSet(int device, int channel, int node, double value);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelNodeGet(int int_0, int int_1, int int_2, ref double double_0);
+	public static extern bool FDwfAnalogIOChannelNodeGet(int device, int channel, int node, ref double value);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelNodeStatus(int int_0, int int_1, int int_2, ref double double_0);
+	public static extern bool FDwfAnalogIOChannelNodeStatus(int device, int channel, int node, ref double value);
 }

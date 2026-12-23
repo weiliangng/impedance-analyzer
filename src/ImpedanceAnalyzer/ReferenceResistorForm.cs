@@ -44,16 +44,16 @@ public class ReferenceResistorForm : Form
 		InitializeComponent();
 	}
 
-	public void UpdateView(double double_0)
+	public void UpdateView(double value)
 	{
-		valueTextBox.Text = double_0.ToString("0.0");
+		valueTextBox.Text = value.ToString("0.0");
 	}
 
 	private void OnOkClick(object sender, EventArgs e)
 	{
-		if (double.TryParse(((Control)valueTextBox).Text, out var result))
+		if (double.TryParse(((Control)valueTextBox).Text, out var parsedValue))
 		{
-			ResistorValue = result;
+			ResistorValue = parsedValue;
 			((Form)this).DialogResult = DialogResult.OK;
 		}
 	}

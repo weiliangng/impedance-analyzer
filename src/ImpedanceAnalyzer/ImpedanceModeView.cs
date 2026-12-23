@@ -11,90 +11,6 @@ using System.Windows.Forms;
 
 public class ImpedanceModeView : UserControl
 {
-	[CompilerGenerated]
-	private sealed class MeasurementCompletionUpdater
-	{
-		public ImpedanceModeView view;
-
-		public MeasurementCompletedEventArgs completedArgs;
-
-		public List<TraceData> traces;
-
-		internal void UpdateChartsAndReadouts()
-		{
-			view.impedanceChart.SetCursorPosition(completedArgs.Series.Frequency);
-			view.impedanceChart.UpdateTraces(traces);
-			view.traceItemList.UpdateView(completedArgs.Series);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class SelectedSeriesMatcher
-	{
-		public DataSeries selectedSeries;
-
-		internal bool SeriesMatchesSelectedFrequency(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
-		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency == selectedSeries.Frequency;
-		}
-	}
-
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class DataSeriesSelectorCache
-	{
-		public static readonly DataSeriesSelectorCache _003C_003E9 = new DataSeriesSelectorCache();
-
-		public static Func<DataItem, bool> _003C_003E9__53_0;
-
-		public static Func<DataItem, string> _003C_003E9__53_1;
-
-		public static Func<DataItem, bool> _003C_003E9__53_2;
-
-		public static Func<DataItem, double> _003C_003E9__53_3;
-
-		public static Func<DataSeries, double> _003C_003E9__54_0;
-
-		public static Func<DataSeries, double> _003C_003E9__54_1;
-
-		public static Func<DataItem, bool> _003C_003E9__55_0;
-
-		internal bool HasNonNegativeGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0;
-		}
-
-		internal string GetItemIdentity(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity;
-		}
-
-		internal bool IsGroupVisible(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0;
-		}
-
-		internal double GetItemValue(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value;
-		}
-
-		internal double GetSeriesFrequency(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
-		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency;
-		}
-
-		internal double GetSeriesFrequencyForChart(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
-		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency;
-		}
-
-		internal bool IsFrequencyItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Frequency");
-		}
-	}
-
 	private const double MinFrequency = 1.0;
 
 	private const double MaxFrequency = 20000000.0;
@@ -500,8 +416,8 @@ public class ImpedanceModeView : UserControl
 		object_ = UnitFormatter.GetFrequencyUnits();
 		objectCollection_4.AddRange(object_);
 		((ListControl)spanComboBox).SelectedIndex = 15;
-		((Control)startComboBox).Text = UnitFormatter.FormatValue(AppSettings.Main.StartFrequency, 3, 0, bool_0: true, "Hz", bool_1: true);
-		((Control)stopComboBox).Text = UnitFormatter.FormatValue(AppSettings.Main.StopFrequency, 3, 0, bool_0: true, "Hz", bool_1: true);
+		((Control)startComboBox).Text = UnitFormatter.FormatValue(AppSettings.Main.StartFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
+		((Control)stopComboBox).Text = UnitFormatter.FormatValue(AppSettings.Main.StopFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
 		samplesComboBox.Text = AppSettings.Main.Samples.ToString();
 		speedComboBox.SelectedIndex = AppSettings.Main.Speed;
 	}
@@ -690,14 +606,14 @@ public class ImpedanceModeView : UserControl
 		{
 			if (startStopRadioButton.Checked)
 			{
-				((Control)centerComboBox).Text = UnitFormatter.FormatValue((double_3 - double_2) / 2.0 + double_2, 3, 0, bool_0: true, "Hz", bool_1: true);
-				((Control)spanComboBox).Text = UnitFormatter.FormatValue(double_3 - double_2, 3, 0, bool_0: true, "Hz", bool_1: true);
+				((Control)centerComboBox).Text = UnitFormatter.FormatValue((double_3 - double_2) / 2.0 + double_2, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
+				((Control)spanComboBox).Text = UnitFormatter.FormatValue(double_3 - double_2, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
 				startStopRadioButton.Checked = true;
 			}
 			else
 			{
-				((Control)startComboBox).Text = UnitFormatter.FormatValue(double_2, 3, 0, bool_0: true, "Hz", bool_1: true);
-				((Control)stopComboBox).Text = UnitFormatter.FormatValue(double_3, 3, 0, bool_0: true, "Hz", bool_1: true);
+				((Control)startComboBox).Text = UnitFormatter.FormatValue(double_2, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
+				((Control)stopComboBox).Text = UnitFormatter.FormatValue(double_3, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
 				centerSpanRadioButton.Checked = true;
 			}
 			impedanceChart.SetAxisRange(double_2, double_3, bool_0: true);

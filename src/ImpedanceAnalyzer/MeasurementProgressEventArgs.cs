@@ -20,8 +20,8 @@ public class MeasurementProgressEventArgs : EventArgs
 		}
 	}
 
-	public MeasurementProgressEventArgs(double double_0)
+	public MeasurementProgressEventArgs(double frequency)
 	{
-		Frequency = double_0;
+		Frequency = frequency;
 	}
 }

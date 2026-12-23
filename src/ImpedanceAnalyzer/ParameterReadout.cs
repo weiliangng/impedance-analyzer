@@ -18,11 +18,11 @@ public class ParameterReadout : UserControl
 		InitializeComponent();
 	}
 
-	public void UpdateView(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	public void UpdateView(DataItem item)
 	{
-		((Control)descriptionLabel).Text = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
-		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Unit, bool_1: true);
-		((Control)unitLabel).Text = string_;
+		((Control)descriptionLabel).Text = item.ShortCode;
+		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var unitText, item.Value, 3, 8, addSpaceBeforeUnit: true, item.Unit, useMetricPrefix: true);
+		((Control)unitLabel).Text = unitText;
 	}
 
 	protected override void Dispose(bool disposing)

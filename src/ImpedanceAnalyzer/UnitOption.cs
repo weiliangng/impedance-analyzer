@@ -3,7 +3,7 @@
 public class UnitOption
 {
 	[CompilerGenerated]
-	private double value;
+	private double optionValue;
 
 	[CompilerGenerated]
 	private string displayText;
@@ -13,12 +13,12 @@ public class UnitOption
 		[CompilerGenerated]
 		get
 		{
-			return value;
+			return optionValue;
 		}
 		[CompilerGenerated]
 		set
 		{
-			value = value;
+			optionValue = value;
 		}
 	}
 
@@ -36,10 +36,10 @@ public class UnitOption
 		}
 	}
 
-	public UnitOption(string string_0, double double_0)
+	public UnitOption(string displayText, double value)
 	{
-		Value = double_0;
-		DisplayText = string_0;
+		Value = value;
+		DisplayText = displayText;
 	}
 
 	public virtual string GetDisplayText()

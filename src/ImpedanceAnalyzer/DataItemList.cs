@@ -10,55 +10,6 @@ using System.Windows.Forms;
 
 public class DataItemList : UserControl
 {
-	[CompilerGenerated]
-	private sealed class SelectedTraceMatcher
-	{
-		public ChartSetting selectedChartSetting;
-
-		internal bool MatchesSelectedTrace(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
-		{
-			return (xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity == selectedChartSetting.Identity);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class GroupIdMatcher
-	{
-		public int groupId;
-
-		public Func<DataItem, bool> itemFilter;
-
-		internal bool MatchesGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == groupId;
-		}
-	}
-
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class TraceEnabledSelector
-	{
-		public static readonly TraceEnabledSelector _003C_003E9 = new TraceEnabledSelector();
-
-		public static Func<TraceSettingsRow, bool> _003C_003E9__6_0;
-
-		internal bool IsTraceEnabled(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
-		{
-			return xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.ShowTrace;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class ConfiguredTraceMatcher
-	{
-		public DataItem dataItem;
-
-		internal bool MatchesConfiguredTrace(TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0)
-		{
-			return (xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity == dataItem.Identity);
-		}
-	}
-
 	private List<TraceSettingsRow> traceRows = new List<TraceSettingsRow>();
 
 	[CompilerGenerated]
@@ -101,34 +52,34 @@ public class DataItemList : UserControl
 		InitializeComponent();
 		foreach (ChartSetting selectedChartSetting in AppSettings.Charts)
 		{
-			TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = traceRows.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => (xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity == selectedChartSetting.Identity)).SingleOrDefault();
-			if (xsDuzwWqgaXbqquGoSnJqtCBlVsC == null)
+			TraceSettingsRow traceRow = traceRows.Where((TraceSettingsRow row) => (row.Identity == selectedChartSetting.Identity)).SingleOrDefault();
+			if (traceRow == null)
 			{
-				xsDuzwWqgaXbqquGoSnJqtCBlVsC = CreateTraceRow();
+				traceRow = CreateTraceRow();
 			}
-			xsDuzwWqgaXbqquGoSnJqtCBlVsC.UpdateView(selectedChartSetting);
+			traceRow.UpdateView(selectedChartSetting);
 		}
 	}
 
-	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void UpdateView(DataSeries series)
 	{
 		int groupId;
 		for (groupId = 0; groupId < 4; groupId++)
 		{
-			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == groupId).GetEnumerator();
+			IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator();
 			try
 			{
-				while (((IEnumerator)enumerator).MoveNext())
+				while (((IEnumerator)itemEnumerator).MoveNext())
 				{
-					DataItem current = enumerator.Current;
-					UpdateOrAddItem(current);
+					DataItem currentItem = itemEnumerator.Current;
+					UpdateOrAddItem(currentItem);
 				}
 			}
 			finally
 			{
-				if (enumerator != null)
+				if (itemEnumerator != null)
 				{
-					((IDisposable)enumerator).Dispose();
+					((IDisposable)itemEnumerator).Dispose();
 				}
 			}
 		}
@@ -136,90 +87,90 @@ public class DataItemList : UserControl
 
 	public List<TraceData> GetEnabledTraceDataList()
 	{
-		List<TraceData> list = new List<TraceData>();
-		IEnumerator<TraceSettingsRow> enumerator = traceRows.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.ShowTrace).GetEnumerator();
+		List<TraceData> traceDataList = new List<TraceData>();
+		IEnumerator<TraceSettingsRow> rowEnumerator = traceRows.Where((TraceSettingsRow row) => row.ShowTrace).GetEnumerator();
 		try
 		{
-			while (((IEnumerator)enumerator).MoveNext())
+			while (((IEnumerator)rowEnumerator).MoveNext())
 			{
-				TraceSettingsRow current = enumerator.Current;
-				list.Add(current.CreateTraceData());
+				TraceSettingsRow rowItem = rowEnumerator.Current;
+				traceDataList.Add(rowItem.CreateTraceData());
 			}
-			return list;
+			return traceDataList;
 		}
 		finally
 		{
-			if (enumerator != null)
+			if (rowEnumerator != null)
 			{
-				((IDisposable)enumerator).Dispose();
+				((IDisposable)rowEnumerator).Dispose();
 			}
 		}
 	}
 
 	public void CollapseTraceRows()
 	{
-		foreach (TraceSettingsRow item in traceRows)
+		foreach (TraceSettingsRow traceRow in traceRows)
 		{
-			((Control)item).Width = TraceSettingsRow.CollapsedWidth;
+			((Control)traceRow).Width = TraceSettingsRow.CollapsedWidth;
 		}
 	}
 
 	public void ExpandTraceRows()
 	{
-		foreach (TraceSettingsRow item in traceRows)
+		foreach (TraceSettingsRow traceRow in traceRows)
 		{
-			((Control)item).Width = TraceSettingsRow.ExpandedWidth;
+			((Control)traceRow).Width = TraceSettingsRow.ExpandedWidth;
 		}
 	}
 
-	private void UpdateOrAddItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	private void UpdateOrAddItem(DataItem item)
 	{
-		TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = traceRows.Where((TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC_0) => (xsDuzwWqgaXbqquGoSnJqtCBlVsC_0.Identity == aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity)).SingleOrDefault();
-		if (xsDuzwWqgaXbqquGoSnJqtCBlVsC == null)
+		TraceSettingsRow traceRow = traceRows.Where((TraceSettingsRow row) => (row.Identity == item.Identity)).SingleOrDefault();
+		if (traceRow == null)
 		{
-			xsDuzwWqgaXbqquGoSnJqtCBlVsC = CreateTraceRow();
+			traceRow = CreateTraceRow();
 		}
-		xsDuzwWqgaXbqquGoSnJqtCBlVsC.UpdateView(aaSxhnEtShaKErJkhuzEQsgTyVOe_0);
+		traceRow.UpdateView(item);
 	}
 
 	private TraceSettingsRow CreateTraceRow()
 	{
-		TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = new TraceSettingsRow();
-		int int_ = 5;
+		TraceSettingsRow traceRow = new TraceSettingsRow();
+		int top = 5;
 		if (traceRows.Count > 0)
 		{
-			int_ = ((Control)traceRows[traceRows.Count - 1]).Height + ((Control)traceRows[traceRows.Count - 1]).Top;
+			top = ((Control)traceRows[traceRows.Count - 1]).Height + ((Control)traceRows[traceRows.Count - 1]).Top;
 		}
-		traceRows.Add(xsDuzwWqgaXbqquGoSnJqtCBlVsC);
-		((Control)this).Controls.Add(((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC));
-		xsDuzwWqgaXbqquGoSnJqtCBlVsC.SettingsChanged += OnTraceRowIdentityChanged;
-		((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC).Top = int_;
-		((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC).Width = TraceSettingsRow.CollapsedWidth;
+		traceRows.Add(traceRow);
+		((Control)this).Controls.Add(((Control)traceRow));
+		traceRow.SettingsChanged += OnTraceRowIdentityChanged;
+		((Control)traceRow).Top = top;
+		((Control)traceRow).Width = TraceSettingsRow.CollapsedWidth;
 		if (traceRows.Count % 2 == 1)
 		{
-			((Control)xsDuzwWqgaXbqquGoSnJqtCBlVsC).BackColor = Color.Lavender;
+			((Control)traceRow).BackColor = Color.Lavender;
 		}
-		return xsDuzwWqgaXbqquGoSnJqtCBlVsC;
+		return traceRow;
 	}
 
 	private void OnTraceRowIdentityChanged(object sender, EventArgs e)
 	{
-		TraceSettingsRow xsDuzwWqgaXbqquGoSnJqtCBlVsC = sender as TraceSettingsRow;
-		ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ = xsDuzwWqgaXbqquGoSnJqtCBlVsC.GetChartSetting();
-		List<string> list = UnitSymbols.GetRelatedIdentities(qfXMrWoookIQhOQpopYlASCBtTYQ.Identity);
-		foreach (TraceSettingsRow item in traceRows)
+		TraceSettingsRow traceRow = sender as TraceSettingsRow;
+		ChartSetting chartSetting = traceRow.GetChartSetting();
+		List<string> relatedIdentities = UnitSymbols.GetRelatedIdentities(chartSetting.Identity);
+		foreach (TraceSettingsRow otherRow in traceRows)
 		{
-			if (item != xsDuzwWqgaXbqquGoSnJqtCBlVsC)
+			if (otherRow != traceRow)
 			{
-				ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ2 = item.GetChartSetting();
-				if (list.Contains(qfXMrWoookIQhOQpopYlASCBtTYQ2.Identity))
+				ChartSetting otherSetting = otherRow.GetChartSetting();
+				if (relatedIdentities.Contains(otherSetting.Identity))
 				{
-					qfXMrWoookIQhOQpopYlASCBtTYQ2.LeftRightIndex = qfXMrWoookIQhOQpopYlASCBtTYQ.LeftRightIndex;
-					qfXMrWoookIQhOQpopYlASCBtTYQ2.LinLogIndex = qfXMrWoookIQhOQpopYlASCBtTYQ.LinLogIndex;
-					qfXMrWoookIQhOQpopYlASCBtTYQ2.MaxScaleIndex = qfXMrWoookIQhOQpopYlASCBtTYQ.MaxScaleIndex;
-					qfXMrWoookIQhOQpopYlASCBtTYQ2.MinScaleIndex = qfXMrWoookIQhOQpopYlASCBtTYQ.MinScaleIndex;
-					qfXMrWoookIQhOQpopYlASCBtTYQ2.PlotNegative = qfXMrWoookIQhOQpopYlASCBtTYQ.PlotNegative;
-					item.UpdateView(qfXMrWoookIQhOQpopYlASCBtTYQ2);
+					otherSetting.LeftRightIndex = chartSetting.LeftRightIndex;
+					otherSetting.LinLogIndex = chartSetting.LinLogIndex;
+					otherSetting.MaxScaleIndex = chartSetting.MaxScaleIndex;
+					otherSetting.MinScaleIndex = chartSetting.MinScaleIndex;
+					otherSetting.PlotNegative = chartSetting.PlotNegative;
+					otherRow.UpdateView(otherSetting);
 				}
 			}
 		}

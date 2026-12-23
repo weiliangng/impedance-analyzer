@@ -9,7 +9,7 @@ public class DataItem
 	private double frequency;
 
 	[CompilerGenerated]
-	private double value;
+	private double itemValue;
 
 	[CompilerGenerated]
 	private string identity;
@@ -53,12 +53,12 @@ public class DataItem
 		[CompilerGenerated]
 		get
 		{
-			return value;
+			return itemValue;
 		}
 		[CompilerGenerated]
 		set
 		{
-			value = value;
+			itemValue = value;
 		}
 	}
 
@@ -104,13 +104,13 @@ public class DataItem
 		}
 	}
 
-	public DataItem(double double_0, double double_1, string string_0, string string_1, string string_2, int int_0)
+	public DataItem(double frequency, double value, string identity, string unit, string shortCode, int groupId)
 	{
-		Frequency = double_0;
-		Value = double_1;
-		Identity = string_0;
-		Unit = string_1;
-		ShortCode = string_2;
-		GroupId = int_0;
+		Frequency = frequency;
+		Value = value;
+		Identity = identity;
+		Unit = unit;
+		ShortCode = shortCode;
+		GroupId = groupId;
 	}
 }

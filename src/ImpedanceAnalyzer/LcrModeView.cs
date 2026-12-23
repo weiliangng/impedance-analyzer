@@ -6,19 +6,6 @@ using System.Windows.Forms;
 
 public class LcrModeView : UserControl
 {
-	[CompilerGenerated]
-	private sealed class MeasurementCompletionUpdater
-	{
-		public LcrModeView view;
-
-		public MeasurementCompletedEventArgs completedArgs;
-
-		internal void UpdateResultGrid()
-		{
-			view.lcrDataGrid.UpdateView(completedArgs.Series);
-		}
-	}
-
 	private AnalogDiscoveryDevice device;
 
 	private LcrMeasurementWorker measurementWorker;
@@ -38,9 +25,9 @@ public class LcrModeView : UserControl
 		InitializeComponent();
 	}
 
-	internal void AttachDevice(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0)
+	internal void AttachDevice(AnalogDiscoveryDevice deviceInstance)
 	{
-		device = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
+		device = deviceInstance;
 		device.DeviceError += OnDeviceError;
 		device.DeviceConnected += OnDeviceConnected;
 		if (!device.IsDeviceConnected)
@@ -48,14 +35,14 @@ public class LcrModeView : UserControl
 			((Control)startButton).Enabled = false;
 		}
 		frequencyComboBox.Items.Clear();
-		ComboBox.ObjectCollection objectCollection_ = frequencyComboBox.Items;
-		object[] object_ = UnitFormatter.GetFrequencyUnits();
-		objectCollection_.AddRange(object_);
+		ComboBox.ObjectCollection items = frequencyComboBox.Items;
+		object[] units = UnitFormatter.GetFrequencyUnits();
+		items.AddRange(units);
 		((ListControl)frequencyComboBox).SelectedIndex = 9;
 		((ListControl)frequencyComboBox).SelectedValueChanged += ((EventHandler)OnFrequencySelectionChanged);
 	}
 
-	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
+	private void OnDeviceConnected(object sender, DeviceConnectedEventArgs e)
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
@@ -63,7 +50,7 @@ public class LcrModeView : UserControl
 		}));
 	}
 
-	private void OnDeviceError(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
+	private void OnDeviceError(object sender, DeviceErrorEventArgs e)
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
@@ -81,9 +68,9 @@ public class LcrModeView : UserControl
 
 	private void OnFrequencySelectionChanged(object sender, EventArgs e)
 	{
-		if (UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out var double_) && !(double_ < 1.0 || double_ > 20000000.0) && measurementWorker != null && measurementWorker.IsRunning)
+		if (UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out var frequency) && !(frequency < 1.0 || frequency > 20000000.0) && measurementWorker != null && measurementWorker.IsRunning)
 		{
-			measurementWorker.SetFrequency(double_);
+			measurementWorker.SetFrequency(frequency);
 		}
 	}
 
@@ -94,20 +81,20 @@ public class LcrModeView : UserControl
 
 	private void ToggleLcrMeasurement()
 	{
-		double double_ = 1000.0;
+		double frequency = 1000.0;
 		if (measurementWorker != null && measurementWorker.IsRunning)
 		{
 			measurementWorker.StartMeasurement();
 			measurementWorker = null;
 			((Control)startButton).Text = "Start";
 		}
-		else if (!UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out double_))
+		else if (!UnitFormatter.TryParseFrequency(((Control)frequencyComboBox).Text, out frequency))
 		{
 			MessageBox.Show("Invalid frequency");
 		}
-		else if (!(double_ < 1.0 || double_ > 20000000.0))
+		else if (!(frequency < 1.0 || frequency > 20000000.0))
 		{
-			measurementWorker = new LcrMeasurementWorker(device, double_, 0, bool_0: true, bool_1: false, bool_2: true, LcrMeasurementWorker.AcquisitionSpeed.High);
+			measurementWorker = new LcrMeasurementWorker(device, frequency, 0, bool_0: true, bool_1: false, bool_2: true, LcrMeasurementWorker.AcquisitionSpeed.High);
 			measurementWorker.MeasurementCompleted += OnMeasurementCompleted;
 			measurementWorker.StopMeasurement();
 			((Control)startButton).Text = "Stop";
@@ -118,11 +105,11 @@ public class LcrModeView : UserControl
 		}
 	}
 
-	private void OnMeasurementCompleted(object object_0, MeasurementCompletedEventArgs ytDSRLKBKLuNwRvxxiOxTQpOARyh_0)
+	private void OnMeasurementCompleted(object sender, MeasurementCompletedEventArgs e)
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
-			lcrDataGrid.UpdateView(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+			lcrDataGrid.UpdateView(e.Series);
 		}));
 	}
 

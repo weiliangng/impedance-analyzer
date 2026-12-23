@@ -312,7 +312,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (!DwfAnalogIo.FDwfAnalogIOEnableSet(deviceHandle, bool_0: false))
+			if (!DwfAnalogIo.FDwfAnalogIOEnableSet(deviceHandle, enable: false))
 			{
 				ThrowDeviceError("DisablePowerSupply");
 			}
@@ -432,14 +432,14 @@ internal class AnalogDiscoveryDevice : IDisposable
 			{
 				Monitor.Enter(((object)this), ref bool_);
 				List<double[]> list = new List<double[]>();
-				if (!DwfAnalogIn.FDwfAnalogInConfigure(deviceHandle, bool_0: true, bool_1: true))
+				if (!DwfAnalogIn.FDwfAnalogInConfigure(deviceHandle, reconfigure: true, start: true))
 				{
 					ThrowDeviceError("StartAcquisition");
 				}
 				DwfAnalogIn.DwfState bSQXkokPInMadItsfuafPruhaFrM_ = DwfAnalogIn.DwfState.Wait;
 				do
 				{
-					DwfAnalogIn.FDwfAnalogInStatus(deviceHandle, bool_0: true, ref bSQXkokPInMadItsfuafPruhaFrM_);
+					DwfAnalogIn.FDwfAnalogInStatus(deviceHandle, readData: true, ref bSQXkokPInMadItsfuafPruhaFrM_);
 				}
 				while ((bSQXkokPInMadItsfuafPruhaFrM_ != DwfAnalogIn.DwfState.Done) | abortAcquisition);
 				for (int i = 0; i < int_1; i++)
@@ -467,7 +467,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (!DwfAnalogOut.FDwfAnalogOutNodeEnableSet_1(deviceHandle, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, bool_0: true))
+			if (!DwfAnalogOut.FDwfAnalogOutNodeEnableSet_1(deviceHandle, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, enable: true))
 			{
 				ThrowDeviceError("SetAnalogOutSimple");
 			}
@@ -494,7 +494,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, bool_0: false))
+			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, start: false))
 			{
 				ThrowDeviceError("UpdateAnalogOutSimple");
 			}
@@ -502,7 +502,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogOut.FDwfAnalogOutNodeAmplitudeSet(deviceHandle, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, double_0);
 			double double_2 = 0.0;
 			DwfAnalogOut.FDwfAnalogOutNodeFrequencyGet(deviceHandle, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, ref double_2);
-			DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, bool_0: true);
+			DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, start: true);
 			Thread.Sleep(20);
 			return double_2;
 		}
@@ -521,7 +521,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, bool_0: true))
+			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, start: true))
 			{
 				ThrowDeviceError("EnableAnalogOut");
 			}
@@ -541,7 +541,7 @@ internal class AnalogDiscoveryDevice : IDisposable
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, bool_0: false))
+			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, int_0, start: false))
 			{
 				ThrowDeviceError("DisableAnalogOut");
 			}

@@ -20,28 +20,28 @@ internal static class AppInfo
 
 	public static double GetDpiScale()
 	{
-		int num = 0;
-		num = (int)Registry.GetValue("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", ((object)0));
-		if (num == 0)
+		int dpi = 0;
+		dpi = (int)Registry.GetValue("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LogPixels", ((object)0));
+		if (dpi == 0)
 		{
-			num = Convert.ToInt32(((string)Registry.GetValue("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", ((object)"96"))));
+			dpi = Convert.ToInt32(((string)Registry.GetValue("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager", "LastLoadedDPI", ((object)"96"))));
 		}
-		return (double)(float)num / 96.0;
+		return (double)(float)dpi / 96.0;
 	}
 
-	public static void ShowErrorDialog(string string_0, IWin32Window iwin32Window_0)
+	public static void ShowErrorDialog(string message, IWin32Window owner)
 	{
-		ErrorDialogForm pCZSdLkBuvAZNiNypoPUJQIzeVyP = new ErrorDialogForm();
+		ErrorDialogForm dialog = new ErrorDialogForm();
 		try
 		{
-			pCZSdLkBuvAZNiNypoPUJQIzeVyP.Message = string_0;
-			((Form)pCZSdLkBuvAZNiNypoPUJQIzeVyP).ShowDialog(iwin32Window_0);
+			dialog.Message = message;
+			((Form)dialog).ShowDialog(owner);
 		}
 		finally
 		{
-			if (pCZSdLkBuvAZNiNypoPUJQIzeVyP != null)
+			if (dialog != null)
 			{
-				((IDisposable)pCZSdLkBuvAZNiNypoPUJQIzeVyP).Dispose();
+				((IDisposable)dialog).Dispose();
 			}
 		}
 	}

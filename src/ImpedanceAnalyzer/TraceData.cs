@@ -7,77 +7,6 @@ using System.Runtime.CompilerServices;
 
 public class TraceData
 {
-	[CompilerGenerated]
-	private sealed class FrequencyRangeFilter
-	{
-		public double minFrequency;
-
-		public double maxFrequency;
-
-		internal bool IsAboveMinFrequency(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key >= minFrequency;
-		}
-
-		internal bool IsBelowMaxFrequency(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key <= maxFrequency;
-		}
-	}
-
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class PairAccessorClosure
-	{
-		public static readonly PairAccessorClosure _003C_003E9 = new PairAccessorClosure();
-
-		public static Func<KeyValuePair<double, double>, double> _003C_003E9__68_2;
-
-		public static Func<KeyValuePair<double, double>, double> _003C_003E9__68_3;
-
-		public static Func<KeyValuePair<double, double>, double> _003C_003E9__71_2;
-
-		public static Func<KeyValuePair<double, double>, double> _003C_003E9__71_3;
-
-		internal double GetKey(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key;
-		}
-
-		internal double GetValue(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Value;
-		}
-
-		internal double GetKey2(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key;
-		}
-
-		internal double GetValue2(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Value;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class FrequencyRangeFilter2
-	{
-		public double minFrequency;
-
-		public double maxFrequency;
-
-		internal bool IsAboveMinFrequency2(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key >= minFrequency;
-		}
-
-		internal bool IsBelowMaxFrequency2(KeyValuePair<double, double> keyValuePair_0)
-		{
-			return keyValuePair_0.Key <= maxFrequency;
-		}
-	}
-
 	private string identity;
 
 	[CompilerGenerated]
@@ -383,7 +312,7 @@ public class TraceData
 		}
 	}
 
-	public TraceData(string string_0)
+	public TraceData(string traceIdentity)
 	{
 		Points = new Dictionary<double, double>();
 		Unit = string.Empty;
@@ -395,96 +324,96 @@ public class TraceData
 		AutoMaxScale = true;
 		MinScale = 0.0;
 		MaxScale = 1.0;
-		identity = string_0;
+		identity = traceIdentity;
 		LineWidth = 3f;
 		UseMetricPrefix = true;
 		DivisionCount = 8;
 		PlotNegative = true;
 	}
 
-	public double GetMinValueInRange(double double_0, double double_1)
+	public double GetMinValueInRange(double minFrequency, double maxFrequency)
 	{
 		if (Points != null && Points.Count != 0)
 		{
-			IEnumerable<KeyValuePair<double, double>> source = Points.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key >= double_0);
-			if (source.Count() == 0)
+			IEnumerable<KeyValuePair<double, double>> aboveMinimum = Points.Where((KeyValuePair<double, double> point) => point.Key >= minFrequency);
+			if (aboveMinimum.Count() == 0)
 			{
 				return 0.0;
 			}
-			IEnumerable<KeyValuePair<double, double>> source2 = source.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key <= double_1);
-			if (source2.Count() == 0)
+			IEnumerable<KeyValuePair<double, double>> inRange = aboveMinimum.Where((KeyValuePair<double, double> point) => point.Key <= maxFrequency);
+			if (inRange.Count() == 0)
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)source2.ToDictionary((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Value).Values).Min();
+			return ((IEnumerable<double>)inRange.ToDictionary((KeyValuePair<double, double> point) => point.Key, (KeyValuePair<double, double> point) => point.Value).Values).Min();
 		}
 		return 0.0;
 	}
 
-	public double GetMaxValueInRange(double double_0, double double_1)
+	public double GetMaxValueInRange(double minFrequency, double maxFrequency)
 	{
 		if (Points != null && Points.Count != 0)
 		{
-			IEnumerable<KeyValuePair<double, double>> source = Points.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key >= double_0);
-			if (source.Count() == 0)
+			IEnumerable<KeyValuePair<double, double>> aboveMinimum = Points.Where((KeyValuePair<double, double> point) => point.Key >= minFrequency);
+			if (aboveMinimum.Count() == 0)
 			{
 				return 0.0;
 			}
-			IEnumerable<KeyValuePair<double, double>> source2 = source.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key <= double_1);
-			if (source2.Count() != 0)
+			IEnumerable<KeyValuePair<double, double>> inRange = aboveMinimum.Where((KeyValuePair<double, double> point) => point.Key <= maxFrequency);
+			if (inRange.Count() != 0)
 			{
-				return ((IEnumerable<double>)source2.ToDictionary((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Value).Values).Max();
+				return ((IEnumerable<double>)inRange.ToDictionary((KeyValuePair<double, double> point) => point.Key, (KeyValuePair<double, double> point) => point.Value).Values).Max();
 			}
 			return 0.0;
 		}
 		return 0.0;
 	}
 
-	public void AddSeriesData(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void AddSeriesData(DataSeries series)
 	{
-		IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity)).GetEnumerator();
+		IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem item) => (item.Identity == identity)).GetEnumerator();
 		try
 		{
-			while (((IEnumerator)enumerator).MoveNext())
+			while (((IEnumerator)itemEnumerator).MoveNext())
 			{
-				DataItem current = enumerator.Current;
-				Unit = current.Unit;
-				if (!Points.ContainsKey(current.Frequency))
+				DataItem currentItem = itemEnumerator.Current;
+				Unit = currentItem.Unit;
+				if (!Points.ContainsKey(currentItem.Frequency))
 				{
-					Points.Add(current.Frequency, current.Value);
+					Points.Add(currentItem.Frequency, currentItem.Value);
 				}
 				else
 				{
-					Points[current.Frequency] = current.Value;
+					Points[currentItem.Frequency] = currentItem.Value;
 				}
 			}
 		}
 		finally
 		{
-			if (enumerator != null)
+			if (itemEnumerator != null)
 			{
-				((IDisposable)enumerator).Dispose();
+				((IDisposable)itemEnumerator).Dispose();
 			}
 		}
 	}
 
-	public void AddDataPoint(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void AddDataPoint(DataSeries series)
 	{
-		DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity)).FirstOrDefault();
-		if (Points.ContainsKey(aaSxhnEtShaKErJkhuzEQsgTyVOe.Frequency))
+		DataItem matchingItem = series.Items.Where((DataItem item) => (item.Identity == identity)).FirstOrDefault();
+		if (Points.ContainsKey(matchingItem.Frequency))
 		{
-			Points[aaSxhnEtShaKErJkhuzEQsgTyVOe.Frequency] = aaSxhnEtShaKErJkhuzEQsgTyVOe.Value;
+			Points[matchingItem.Frequency] = matchingItem.Value;
 		}
 		else
 		{
-			Points.Add(aaSxhnEtShaKErJkhuzEQsgTyVOe.Frequency, aaSxhnEtShaKErJkhuzEQsgTyVOe.Value);
+			Points.Add(matchingItem.Frequency, matchingItem.Value);
 		}
-		Unit = aaSxhnEtShaKErJkhuzEQsgTyVOe.Unit;
+		Unit = matchingItem.Unit;
 	}
 
 	public TraceData CloneTraceData()
 	{
-		TraceData hiZTGOLZCgbEACHYUqiIsjyUJUsf = new TraceData(identity)
+		TraceData clone = new TraceData(identity)
 		{
 			AutoMaxScale = AutoMaxScale,
 			AutoMinScale = AutoMinScale,
@@ -502,11 +431,11 @@ public class TraceData
 			DivisionCount = DivisionCount,
 			PlotNegative = PlotNegative
 		};
-		foreach (KeyValuePair<double, double> item in Points)
+		foreach (KeyValuePair<double, double> point in Points)
 		{
-			hiZTGOLZCgbEACHYUqiIsjyUJUsf.Points.Add(item.Key, item.Value);
+			clone.Points.Add(point.Key, point.Value);
 		}
-		return hiZTGOLZCgbEACHYUqiIsjyUJUsf;
+		return clone;
 	}
 
 	[CompilerGenerated]

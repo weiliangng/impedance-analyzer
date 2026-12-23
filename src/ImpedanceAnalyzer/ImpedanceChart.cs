@@ -11,20 +11,6 @@ using System.Windows.Forms;
 
 public class ImpedanceChart : UserControl
 {
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class PointVisibilityClosure
-	{
-		public static readonly PointVisibilityClosure _003C_003E9 = new PointVisibilityClosure();
-
-		public static Func<KeyValuePair<string, ChartPoint>, bool> _003C_003E9__24_0;
-
-		internal bool IsPointVisible(KeyValuePair<string, ChartPoint> keyValuePair_0)
-		{
-			return keyValuePair_0.Value.IsLogarithmic;
-		}
-	}
-
 	private Bitmap backBuffer = new Bitmap(10, 10);
 
 	private object renderLock = new object();
@@ -487,7 +473,7 @@ public class ImpedanceChart : UserControl
 				{
 					if ((int)((Math.Log10(num) - Math.Log10(minFrequency)) * double_0) > 50)
 					{
-						string text = UnitFormatter.FormatValue(num, 0, 0, bool_0: false, string.Empty, bool_1: true);
+						string text = UnitFormatter.FormatValue(num, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
 						double num2 = graphics_0.MeasureString(text, ((Control)this).Font).Width;
 						graphics_0.DrawString(text, font_0, brush, (int)((Math.Log10(num) - Math.Log10(minFrequency)) * double_0) - (int)(num2 / 2.0), int_0 - 20);
 					}
@@ -501,7 +487,7 @@ public class ImpedanceChart : UserControl
 		for (int i = 1; i < num3; i++)
 		{
 			float num5 = (float)((double)i * num4 * double_0);
-			string s = UnitFormatter.FormatValue(minFrequency + num4 * (double)i, 2, 0, bool_0: false, string.Empty, bool_1: true);
+			string s = UnitFormatter.FormatValue(minFrequency + num4 * (double)i, 2, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
 			double num6 = graphics_0.MeasureString(s, Font).Width;
 			graphics_0.DrawString(s, font_0, brush2, num5 - (float)(int)(num6 / 2.0), int_0 - 20);
 		}
@@ -566,7 +552,7 @@ public class ImpedanceChart : UserControl
 			{
 				for (double num2 = 1E-12; num2 < 10000000.0; num2 *= 10.0)
 				{
-					string text = UnitFormatter.FormatValue(num2, 0, 0, bool_0: false, string_0, bool_2);
+					string text = UnitFormatter.FormatValue(num2, 0, 0, addSpaceBeforeUnit: false, string_0, bool_2);
 					SizeF sizeF = graphics_0.MeasureString(text, ((Control)this).Font);
 					float num3 = (float)int_0 - ((float)((Math.Log10(num2) - Math.Log10(double_2)) * double_0) + sizeF.Height / 2f);
 					if (num3 > 0f - sizeF.Height && num3 < (float)int_0)
@@ -582,7 +568,7 @@ public class ImpedanceChart : UserControl
 				double num5 = (double_1 - double_2) / (double)int_2;
 				for (int i = 1; i < int_2; i++)
 				{
-					string s = UnitFormatter.FormatValue((double)i * num5 + double_2, 4, 0, bool_0: false, string_0, bool_2);
+					string s = UnitFormatter.FormatValue((double)i * num5 + double_2, 4, 0, addSpaceBeforeUnit: false, string_0, bool_2);
 					SizeF sizeF2 = graphics_0.MeasureString(s, Font);
 					float num6 = (float)int_0 - ((float)((double)i * num5 * double_0) + sizeF2.Height / 2f);
 					if (num6 > 0f - sizeF2.Height && num6 < (float)int_0)

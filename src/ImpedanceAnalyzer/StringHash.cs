@@ -2,17 +2,17 @@
 
 internal static class StringHash
 {
-	internal static uint ComputeFnv1aHash(string string_0)
+	internal static uint ComputeFnv1aHash(string text)
 	{
-		uint num = default(uint);
-		if (string_0 != null)
+		uint hash = default(uint);
+		if (text != null)
 		{
-			num = 2166136261u;
-			for (int i = 0; i < string_0.Length; i++)
+			hash = 2166136261u;
+			for (int i = 0; i < text.Length; i++)
 			{
-				num = (string_0[i] ^ num) * 16777619;
+				hash = (text[i] ^ hash) * 16777619;
 			}
 		}
-		return num;
+		return hash;
 	}
 }

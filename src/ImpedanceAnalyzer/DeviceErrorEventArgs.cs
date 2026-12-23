@@ -20,8 +20,8 @@ public class DeviceErrorEventArgs : EventArgs
 		}
 	}
 
-	public DeviceErrorEventArgs(string string_0)
+	public DeviceErrorEventArgs(string errorMessage)
 	{
-		ErrorMessage = string_0;
+		ErrorMessage = errorMessage;
 	}
 }

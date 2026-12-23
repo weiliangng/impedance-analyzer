@@ -4,41 +4,27 @@ using System.Windows.Forms;
 
 public static class StatusBarHelper
 {
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class UpdateLabelClosure
-	{
-		public static readonly UpdateLabelClosure _003C_003E9 = new UpdateLabelClosure();
-
-		public static Action _003C_003E9__6_0;
-
-		internal void UpdateStatusLabel()
-		{
-			((Control)statusLabel).Text = (statusText + "     " + calibrationText);
-		}
-	}
-
 	internal static Label statusLabel;
 
 	internal static string statusText = "Status: N/A";
 
 	internal static string calibrationText = "Cal: N/A";
 
-	public static void InitializeStatusLabel(Label label_0)
+	public static void InitializeStatusLabel(Label label)
 	{
-		statusLabel = label_0;
+		statusLabel = label;
 		RefreshStatusLabel();
 	}
 
-	public static void SetStatusText(string string_0)
+	public static void SetStatusText(string status)
 	{
-		statusText = ("Status: " + string_0);
+		statusText = ("Status: " + status);
 		RefreshStatusLabel();
 	}
 
-	public static void SetCalibrationText(double double_0, double double_1)
+	public static void SetCalibrationText(double startFrequency, double endFrequency)
 	{
-		if (double.IsNaN(double_0) | double.IsNaN(double_1))
+		if (double.IsNaN(startFrequency) | double.IsNaN(endFrequency))
 		{
 			calibrationText = ("Cal: " + MeasurementEngine.GetCalibrationDescription());
 		}
@@ -47,9 +33,9 @@ public static class StatusBarHelper
 			calibrationText = string.Concat((new string[7]
 			{
 				"Cal: ",
-				UnitFormatter.FormatValue(double_0, 3, 0, bool_0: true, "Hz", bool_1: true),
+				UnitFormatter.FormatValue(startFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true),
 				" - ",
-				UnitFormatter.FormatValue(double_1, 3, 0, bool_0: true, "Hz", bool_1: true),
+				UnitFormatter.FormatValue(endFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true),
 				"  (",
 				MeasurementEngine.GetCalibrationDescription(),
 				")"

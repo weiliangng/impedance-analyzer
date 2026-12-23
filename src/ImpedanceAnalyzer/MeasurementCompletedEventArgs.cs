@@ -20,8 +20,8 @@ public class MeasurementCompletedEventArgs : EventArgs
 		}
 	}
 
-	public MeasurementCompletedEventArgs(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public MeasurementCompletedEventArgs(DataSeries series)
 	{
-		Series = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0;
+		Series = series;
 	}
 }

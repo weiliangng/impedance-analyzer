@@ -8,20 +8,6 @@ using System.Windows.Forms;
 
 public class LcrDataGrid : UserControl
 {
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class LcrParameterSelector
-	{
-		public static readonly LcrParameterSelector _003C_003E9 = new LcrParameterSelector();
-
-		public static Func<DataItem, bool> _003C_003E9__9_0;
-
-		internal bool IsLcrParameter(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId < 4);
-		}
-	}
-
 	private Color oddRowColor = Color.Cornsilk;
 
 	private Color evenRowColor = Color.White;
@@ -47,42 +33,42 @@ public class LcrDataGrid : UserControl
 
 	private void LayoutReadouts()
 	{
-		int num = 0;
-		foreach (ParameterReadout value in readouts.Values)
+		int index = 0;
+		foreach (ParameterReadout readout in readouts.Values)
 		{
 			Point point = default(Point);
-			point.Y = num / 3;
-			point.X = num - point.Y * 3;
-			value.Width = ColumnWidth;
-			value.Top = point.Y * value.Height;
-			value.Left = point.X * value.Width;
-			num++;
+			point.Y = index / 3;
+			point.X = index - point.Y * 3;
+			readout.Width = ColumnWidth;
+			readout.Top = point.Y * readout.Height;
+			readout.Left = point.X * readout.Width;
+			index++;
 		}
 	}
 
-	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void UpdateView(DataSeries series)
 	{
-		foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId < 4)))
+		foreach (DataItem item in series.Items.Where((DataItem dataItem) => (dataItem.GroupId >= 0) & (dataItem.GroupId < 4)))
 		{
 			if (!readouts.ContainsKey(item.Identity))
 			{
-				ParameterReadout osxksaSZVmJGcDdtUIoIcEohhlyQ = new ParameterReadout();
-				osxksaSZVmJGcDdtUIoIcEohhlyQ.UpdateView(item);
+				ParameterReadout readout = new ParameterReadout();
+				readout.UpdateView(item);
 				Point point = default(Point);
 				point.Y = readouts.Count / 3;
 				point.X = readouts.Count - point.Y * 3;
-				base.Controls.Add(osxksaSZVmJGcDdtUIoIcEohhlyQ);
-				osxksaSZVmJGcDdtUIoIcEohhlyQ.Top = point.Y * osxksaSZVmJGcDdtUIoIcEohhlyQ.Height;
-				osxksaSZVmJGcDdtUIoIcEohhlyQ.Left = point.X * ColumnWidth;
+				base.Controls.Add(readout);
+				readout.Top = point.Y * readout.Height;
+				readout.Left = point.X * ColumnWidth;
 				if (readouts.Count % 2 != 1)
 				{
-					osxksaSZVmJGcDdtUIoIcEohhlyQ.BackColor = evenRowColor;
+					readout.BackColor = evenRowColor;
 				}
 				else
 				{
-					osxksaSZVmJGcDdtUIoIcEohhlyQ.BackColor = oddRowColor;
+					readout.BackColor = oddRowColor;
 				}
-				readouts.Add(item.Identity, osxksaSZVmJGcDdtUIoIcEohhlyQ);
+				readouts.Add(item.Identity, readout);
 			}
 			else
 			{

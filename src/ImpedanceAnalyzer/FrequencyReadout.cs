@@ -10,19 +10,6 @@ using System.Windows.Forms;
 
 public class FrequencyReadout : UserControl
 {
-	[CompilerGenerated]
-	private sealed class GroupIdMatcher
-	{
-		public int groupId;
-
-		public Func<DataItem, bool> itemFilter;
-
-		internal bool MatchesGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
-		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == groupId;
-		}
-	}
-
 	private IContainer components;
 
 	private Label infoLabel;
@@ -32,33 +19,33 @@ public class FrequencyReadout : UserControl
 		InitializeComponent();
 	}
 
-	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	public void UpdateView(DataSeries series)
 	{
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendLine(("Freq :" + UnitFormatter.FormatValue(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items[0].Frequency, 3, 8, bool_0: true, "Hz", bool_1: true)));
-		stringBuilder.AppendLine(" ");
+		StringBuilder text = new StringBuilder();
+		text.AppendLine(("Freq :" + UnitFormatter.FormatValue(series.Items[0].Frequency, 3, 8, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true)));
+		text.AppendLine(" ");
 		int groupId;
 		for (groupId = 0; groupId < 4; groupId++)
 		{
-			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == groupId).GetEnumerator();
+			IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator();
 			try
 			{
-				while (((IEnumerator)enumerator).MoveNext())
+				while (((IEnumerator)itemEnumerator).MoveNext())
 				{
-					DataItem current = enumerator.Current;
-					stringBuilder.AppendLine((current.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(current.Value, 3, 8, bool_0: true, current.Unit, bool_1: true)));
+					DataItem currentItem = itemEnumerator.Current;
+					text.AppendLine((currentItem.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(currentItem.Value, 3, 8, addSpaceBeforeUnit: true, currentItem.Unit, useMetricPrefix: true)));
 				}
 			}
 			finally
 			{
-				if (enumerator != null)
+				if (itemEnumerator != null)
 				{
-					((IDisposable)enumerator).Dispose();
+					((IDisposable)itemEnumerator).Dispose();
 				}
 			}
-			stringBuilder.AppendLine(" ");
+			text.AppendLine(" ");
 		}
-		((Control)infoLabel).Text = ((object)stringBuilder).ToString();
+		((Control)infoLabel).Text = ((object)text).ToString();
 		((Control)infoLabel).Refresh();
 	}
 

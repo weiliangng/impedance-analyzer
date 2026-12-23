@@ -126,13 +126,13 @@ public class TraceSettingsRow : UserControl
 	public TraceSettingsRow()
 	{
 		InitializeComponent();
-		ComboBox.ObjectCollection objectCollection_ = minScaleComboBox.Items;
-		object[] object_ = CreateScaleOptions();
-		objectCollection_.AddRange(object_);
+		ComboBox.ObjectCollection minItems = minScaleComboBox.Items;
+		object[] scaleOptions = CreateScaleOptions();
+		minItems.AddRange(scaleOptions);
 		((ListControl)minScaleComboBox).SelectedIndex = 0;
-		ComboBox.ObjectCollection objectCollection_2 = maxScaleComboBox.Items;
-		object_ = CreateScaleOptions();
-		objectCollection_2.AddRange(object_);
+		ComboBox.ObjectCollection maxItems = maxScaleComboBox.Items;
+		scaleOptions = CreateScaleOptions();
+		maxItems.AddRange(scaleOptions);
 		((ListControl)maxScaleComboBox).SelectedIndex = 0;
 		logLinComboBox.Items.Add(((object)"Log"));
 		logLinComboBox.Items.Add(((object)"Lin"));
@@ -245,20 +245,20 @@ public class TraceSettingsRow : UserControl
 		return chartSetting;
 	}
 
-	public void UpdateView(ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ_0)
+	public void UpdateView(ChartSetting setting)
 	{
-		chartSetting = qfXMrWoookIQhOQpopYlASCBtTYQ_0;
-		Identity = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity;
-		GroupId = qfXMrWoookIQhOQpopYlASCBtTYQ_0.GroupId;
-		showCheckBox.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Enabled;
-		((Control)colorBox).BackColor = qfXMrWoookIQhOQpopYlASCBtTYQ_0.Color;
-		((ListControl)leftRightComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LeftRightIndex;
-		((ListControl)logLinComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.LinLogIndex;
-		((ListControl)maxScaleComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MaxScaleIndex;
-		((ListControl)minScaleComboBox).SelectedIndex = qfXMrWoookIQhOQpopYlASCBtTYQ_0.MinScaleIndex;
-		widthNumericUpDown.Value = ((decimal)qfXMrWoookIQhOQpopYlASCBtTYQ_0.Width);
-		negativeCheckBox.Checked = qfXMrWoookIQhOQpopYlASCBtTYQ_0.PlotNegative;
-		((Control)descriptionLabel).Text = qfXMrWoookIQhOQpopYlASCBtTYQ_0.ShortCode;
+		chartSetting = setting;
+		Identity = setting.Identity;
+		GroupId = setting.GroupId;
+		showCheckBox.Checked = setting.Enabled;
+		((Control)colorBox).BackColor = setting.Color;
+		((ListControl)leftRightComboBox).SelectedIndex = setting.LeftRightIndex;
+		((ListControl)logLinComboBox).SelectedIndex = setting.LinLogIndex;
+		((ListControl)maxScaleComboBox).SelectedIndex = setting.MaxScaleIndex;
+		((ListControl)minScaleComboBox).SelectedIndex = setting.MinScaleIndex;
+		widthNumericUpDown.Value = ((decimal)setting.Width);
+		negativeCheckBox.Checked = setting.PlotNegative;
+		((Control)descriptionLabel).Text = setting.ShortCode;
 		if (string.IsNullOrEmpty(((Control)valueLabel).Text))
 		{
 			((Control)valueLabel).Text = "0.000";
@@ -267,21 +267,21 @@ public class TraceSettingsRow : UserControl
 		UpdateControlVisibility();
 	}
 
-	public void UpdateView(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	public void UpdateView(DataItem item)
 	{
-		Identity = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity;
-		GroupId = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId;
+		Identity = item.Identity;
+		GroupId = item.GroupId;
 		chartSetting = AppSettings.Charts.FindByIdentity(Identity);
 		if (chartSetting == null)
 		{
 			chartSetting = new ChartSetting(Identity);
 			chartSetting.GroupId = GroupId;
-			chartSetting.ShortCode = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
+			chartSetting.ShortCode = item.ShortCode;
 			AppSettings.Charts.Add(chartSetting);
 		}
-		((Control)descriptionLabel).Text = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
-		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Unit, bool_1: true);
-		((Control)unitLabel).Text = string_;
+		((Control)descriptionLabel).Text = item.ShortCode;
+		((Control)valueLabel).Text = UnitFormatter.FormatValue(out var unitText, item.Value, 3, 8, addSpaceBeforeUnit: true, item.Unit, useMetricPrefix: true);
+		((Control)unitLabel).Text = unitText;
 		UpdateControlVisibility();
 	}
 
@@ -307,15 +307,15 @@ public class TraceSettingsRow : UserControl
 
 	private UnitOption[] CreateScaleOptions()
 	{
-		List<UnitOption> list = new List<UnitOption>();
-		list.Add(new UnitOption("Auto", -1.0));
-		for (double num = 10000000.0; num > 1E-12; num /= 10.0)
+		List<UnitOption> options = new List<UnitOption>();
+		options.Add(new UnitOption("Auto", -1.0));
+		for (double magnitude = 10000000.0; magnitude > 1E-12; magnitude /= 10.0)
 		{
-			list.Add(new UnitOption(UnitFormatter.FormatValue(num * 5.0, 0, 0, bool_0: false, string.Empty, bool_1: true), num * 5.0));
-			list.Add(new UnitOption(UnitFormatter.FormatValue(num * 2.0, 0, 0, bool_0: false, string.Empty, bool_1: true), num * 2.0));
-			list.Add(new UnitOption(UnitFormatter.FormatValue(num, 0, 0, bool_0: false, string.Empty, bool_1: true), num));
+			options.Add(new UnitOption(UnitFormatter.FormatValue(magnitude * 5.0, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true), magnitude * 5.0));
+			options.Add(new UnitOption(UnitFormatter.FormatValue(magnitude * 2.0, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true), magnitude * 2.0));
+			options.Add(new UnitOption(UnitFormatter.FormatValue(magnitude, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true), magnitude));
 		}
-		return list.ToArray();
+		return options.ToArray();
 	}
 
 	private void OnColorClick(object sender, EventArgs e)
