@@ -112,7 +112,7 @@ support DLLs).
 | Item | Value |
 | --- | --- |
 | Project | `src/ImpedanceAnalyzer/ImpedanceAnalyzer.csproj` |
-| Output | `bin\Release\net48\ImpedanceAnalyzer.exe` (765,952 bytes, SHA-256 `64551f1c...`) + `.pdb` + `.exe.config` |
+| Output | `bin\Release\net48\ImpedanceAnalyzer.exe` (765,952 bytes, SHA-256 `64551f1c...`) + `.pdb` + `.exe.config`; tracked canonical copy in `dist\ImpedanceAnalyzer.exe` |
 | Support DLLs copied locally | None (precompiled `.resources` embedded; BCL-only deployment like the original) |
 | Target / platform | `net48`, `AnyCPU` (`Prefer32Bit=false`, CLR header flags `0x1`, matching the original) |
 | Assembly metadata | `1.4.1.0`, company `TheStuffMade`, copyright `Copyright A,Ac  2021`, GUID preserved |

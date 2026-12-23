@@ -10,6 +10,7 @@ research on the Impedance Analyzer / Audio Analyzer Suite ecosystem.
 | --- | --- |
 | `original/ImpedanceAnalyzer_2.0.0.0.release/` | Unmodified copy of the pristine release tree (17 files: app, config, manuals, plugin v2.2 schematic/board/photo/Gerbers). Never run the exe in this copy; it rewrites its `.config` on launch. |
 | `src/ImpedanceAnalyzer/` | Reconstructed C# WinForms source (`net48`, AnyCPU / 64-bit on 64-bit Windows) and project file. Builds with the .NET 8 SDK. |
+| `dist/` | Canonical reconstructed binary: `ImpedanceAnalyzer.exe` (unprotected rebuild) + generated `.exe.config`; see `dist/README.md`. |
 | `tools/` | Recovery scripts used to unpack, normalize, decrypt strings, extract data tables and produce the readable source. |
 | `artifacts/` | Intermediate binaries (`*.unpacked.exe`, `*.clean.exe`, `*.deobf.exe`), decrypted constants (`constants.json`, `const_plain.bin`), decrypted section dump (`section0_mem.bin`), `rwsc_data.json`, and `decompiled-pre-rename/` (ILSpy output before identifier renaming). |
 | `docs/` | Fingerprint, protection/recovery, architecture/formats, hardware, history/research, equivalence verification, rebuild fidelity/dependency audit, and extracted PDF text. |
