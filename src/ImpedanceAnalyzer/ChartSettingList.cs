@@ -5,13 +5,13 @@ using System.Runtime.CompilerServices;
 public class ChartSettingList : SettingsList<ChartSetting>
 {
 	[CompilerGenerated]
-	private sealed class guMPBSjtviFEzaVQRanmMAFesGNO
+	private sealed class IdentityMatcher
 	{
-		public string RBnBGDkemGInugdfjPWsqDxEmqaBA;
+		public string identity;
 
 		internal bool MatchesIdentity(ChartSetting qfXMrWoookIQhOQpopYlASCBtTYQ_0)
 		{
-			return (qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity == RBnBGDkemGInugdfjPWsqDxEmqaBA);
+			return (qfXMrWoookIQhOQpopYlASCBtTYQ_0.Identity == identity);
 		}
 	}
 

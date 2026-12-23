@@ -6,33 +6,33 @@ public static class StatusBarHelper
 {
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class DEKSZBrIqyPWoiOJYIzYhdkVrSrJ
+	private sealed class UpdateLabelClosure
 	{
-		public static readonly DEKSZBrIqyPWoiOJYIzYhdkVrSrJ _003C_003E9 = new DEKSZBrIqyPWoiOJYIzYhdkVrSrJ();
+		public static readonly UpdateLabelClosure _003C_003E9 = new UpdateLabelClosure();
 
 		public static Action _003C_003E9__6_0;
 
 		internal void UpdateStatusLabel()
 		{
-			((Control)YhyqoMCJmFHjZfrVdRHwovPESxwb).Text = (iFACSProddoFNcYtzjBnsBWDZiuG + "     " + hRhORXApocpQECXXtrcTrKbZyFVj);
+			((Control)statusLabel).Text = (statusText + "     " + calibrationText);
 		}
 	}
 
-	internal static Label YhyqoMCJmFHjZfrVdRHwovPESxwb;
+	internal static Label statusLabel;
 
-	internal static string iFACSProddoFNcYtzjBnsBWDZiuG = "Status: N/A";
+	internal static string statusText = "Status: N/A";
 
-	internal static string hRhORXApocpQECXXtrcTrKbZyFVj = "Cal: N/A";
+	internal static string calibrationText = "Cal: N/A";
 
 	public static void InitializeStatusLabel(Label label_0)
 	{
-		YhyqoMCJmFHjZfrVdRHwovPESxwb = label_0;
+		statusLabel = label_0;
 		RefreshStatusLabel();
 	}
 
 	public static void SetStatusText(string string_0)
 	{
-		iFACSProddoFNcYtzjBnsBWDZiuG = ("Status: " + string_0);
+		statusText = ("Status: " + string_0);
 		RefreshStatusLabel();
 	}
 
@@ -40,11 +40,11 @@ public static class StatusBarHelper
 	{
 		if (double.IsNaN(double_0) | double.IsNaN(double_1))
 		{
-			hRhORXApocpQECXXtrcTrKbZyFVj = ("Cal: " + MeasurementEngine.GetCalibrationDescription());
+			calibrationText = ("Cal: " + MeasurementEngine.GetCalibrationDescription());
 		}
 		else
 		{
-			hRhORXApocpQECXXtrcTrKbZyFVj = string.Concat((new string[7]
+			calibrationText = string.Concat((new string[7]
 			{
 				"Cal: ",
 				UnitFormatter.FormatValue(double_0, 3, 0, bool_0: true, "Hz", bool_1: true),
@@ -60,11 +60,11 @@ public static class StatusBarHelper
 
 	internal static void RefreshStatusLabel()
 	{
-		if (YhyqoMCJmFHjZfrVdRHwovPESxwb != null && ((Control)YhyqoMCJmFHjZfrVdRHwovPESxwb).IsHandleCreated)
+		if (statusLabel != null && ((Control)statusLabel).IsHandleCreated)
 		{
-			((Control)YhyqoMCJmFHjZfrVdRHwovPESxwb).Invoke(((Delegate)(Action)delegate
+			((Control)statusLabel).Invoke(((Delegate)(Action)delegate
 			{
-				((Control)YhyqoMCJmFHjZfrVdRHwovPESxwb).Text = (iFACSProddoFNcYtzjBnsBWDZiuG + "     " + hRhORXApocpQECXXtrcTrKbZyFVj);
+				((Control)statusLabel).Text = (statusText + "     " + calibrationText);
 			}));
 		}
 	}

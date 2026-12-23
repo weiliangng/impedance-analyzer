@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 internal static class Program
 {
-	internal static string gGWFHfAKlqaBMudPmxFRldzqgAfj = "D4EB55AE-F808-40C5-B628-066F027C9F45";
+	internal static string MutexName = "D4EB55AE-F808-40C5-B628-066F027C9F45";
 
 	[DllImport("user32.dll")]
 	internal static extern bool SetProcessDPIAware();
@@ -17,7 +17,7 @@ internal static class Program
 		{
 			SetProcessDPIAware();
 		}
-		using Mutex mutex = new Mutex(initiallyOwned: false, "Global\\" + gGWFHfAKlqaBMudPmxFRldzqgAfj);
+		using Mutex mutex = new Mutex(initiallyOwned: false, "Global\\" + MutexName);
 		if (!mutex.WaitOne(0, exitContext: false))
 		{
 			MessageBox.Show("Instance already running", "Impedance Analyzer", MessageBoxButtons.OK, MessageBoxIcon.Hand);

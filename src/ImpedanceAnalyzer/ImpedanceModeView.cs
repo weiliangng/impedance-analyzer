@@ -22,7 +22,7 @@ public class ImpedanceModeView : UserControl
 
 		internal void UpdateChartsAndReadouts()
 		{
-			JZUATUErCBxOOgPEFxzXBrotBwuT.yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetCursorPosition(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series.aHObJCevTxesdCNKgZOLKlsmpYtub);
+			JZUATUErCBxOOgPEFxzXBrotBwuT.yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetCursorPosition(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series.Frequency);
 			JZUATUErCBxOOgPEFxzXBrotBwuT.yfMBtqObbHvSvUFvyFTmhEHvnqLXA.UpdateTraces(arrgjzHYOWhVCSxnziiOBdzBHyQp);
 			JZUATUErCBxOOgPEFxzXBrotBwuT.nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(UsckDTTmQwlfTgkMtQguXCbKIvwV.Series);
 		}
@@ -35,7 +35,7 @@ public class ImpedanceModeView : UserControl
 
 		internal bool SeriesMatchesSelectedFrequency(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub == pZHfEDcFDAIqnZpOriDXdwEFVnJT.aHObJCevTxesdCNKgZOLKlsmpYtub;
+			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency == pZHfEDcFDAIqnZpOriDXdwEFVnJT.Frequency;
 		}
 	}
 
@@ -61,7 +61,7 @@ public class ImpedanceModeView : UserControl
 
 		internal bool HasNonNegativeGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0;
+			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0;
 		}
 
 		internal string GetItemIdentity(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
@@ -71,22 +71,22 @@ public class ImpedanceModeView : UserControl
 
 		internal bool IsGroupVisible(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0;
+			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0;
 		}
 
 		internal double GetItemValue(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value;
 		}
 
 		internal double GetSeriesFrequency(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub;
+			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency;
 		}
 
 		internal double GetSeriesFrequencyForChart(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 		{
-			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub;
+			return tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency;
 		}
 
 		internal bool IsFrequencyItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
@@ -117,9 +117,9 @@ public class ImpedanceModeView : UserControl
 
 	private bool CWLlAQurtnTyZbDqUddSOpJTgCJdA;
 
-	private MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx lEqLRoHxZzNZtIykWGHTWSblBtIA;
+	private MeasurementEngine.CalibrationStage lEqLRoHxZzNZtIykWGHTWSblBtIA;
 
-	private MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd HlUuUxPFBTfjLjOWlHihkGDhgXdj;
+	private MeasurementEngine.CalibrationType HlUuUxPFBTfjLjOWlHihkGDhgXdj;
 
 	private int viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 2;
 
@@ -245,7 +245,7 @@ public class ImpedanceModeView : UserControl
 		}
 		((Control)yAzdNRdEAvocmvHfdMLKZRodkzNW).Width = (TraceSettingsRow.dIhiwGftHvfHLZjlamNBXCZXhqom + 22);
 		nlJaTuKOZzrXBtSJBjilwBaGMeumA.xKdhBQksyhaVvWMOblXSADANePah += OnOptionsChanged;
-		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.ExSdRBDLEJksicwMLGkxUFCsFtaVA += OnMeasurementProgress;
+		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.CursorFrequencyChanged += OnMeasurementProgress;
 		NlNlSSBBdJttYZoTFVrxNuQYWrxe = new List<TraceData>();
 		PopulateAmplitudeOptions();
 		sVspHOAuCABbEGFflszjpoWtfKsG.Checked = AppSettings.Main.UsePhaseCompensation;
@@ -400,14 +400,14 @@ public class ImpedanceModeView : UserControl
 			List<TraceData> list2 = nlJaTuKOZzrXBtSJBjilwBaGMeumA.GetEnabledTraceDataList();
 			foreach (TraceData item2 in list2)
 			{
-				byte red = (byte)(((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.R * num > 255.0) ? 255.0 : ((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.R * num));
-				byte green = (byte)(((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.G * num > 255.0) ? 255.0 : ((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.G * num));
-				byte blue = (byte)(((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.B * num > 255.0) ? 255.0 : ((double)(int)item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe.B * num));
-				if (item2.WYUfIIflsNTPfeqLGruxRLTwJGmJA - 1f >= 1f)
+				byte red = (byte)(((double)(int)item2.Color.R * num > 255.0) ? 255.0 : ((double)(int)item2.Color.R * num));
+				byte green = (byte)(((double)(int)item2.Color.G * num > 255.0) ? 255.0 : ((double)(int)item2.Color.G * num));
+				byte blue = (byte)(((double)(int)item2.Color.B * num > 255.0) ? 255.0 : ((double)(int)item2.Color.B * num));
+				if (item2.LineWidth - 1f >= 1f)
 				{
-					item2.WYUfIIflsNTPfeqLGruxRLTwJGmJA -= 1f;
+					item2.LineWidth -= 1f;
 				}
-				item2.jgdyTARGfeKRHBWTYKTNLVaVGpHe = Color.FromArgb(red, green, blue);
+				item2.Color = Color.FromArgb(red, green, blue);
 				foreach (DataSeries item3 in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[item.Index])
 				{
 					item2.AddDataPoint(item3);
@@ -519,7 +519,7 @@ public class ImpedanceModeView : UserControl
 			Monitor.Enter(((object)object_1), ref bool_);
 			for (int i = 1; i < dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Count; i++)
 			{
-				if (dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i - 1].GioAdmJAeFCNAotEhreuklqzFFTk[0].aHObJCevTxesdCNKgZOLKlsmpYtub <= njISvSQjmYOmlLRjOwzCxzBAbNcy_0.aHObJCevTxesdCNKgZOLKlsmpYtub && !(dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i].GioAdmJAeFCNAotEhreuklqzFFTk[0].aHObJCevTxesdCNKgZOLKlsmpYtub < njISvSQjmYOmlLRjOwzCxzBAbNcy_0.aHObJCevTxesdCNKgZOLKlsmpYtub))
+				if (dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i - 1].Items[0].Frequency <= njISvSQjmYOmlLRjOwzCxzBAbNcy_0.Frequency && !(dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i].Items[0].Frequency < njISvSQjmYOmlLRjOwzCxzBAbNcy_0.Frequency))
 				{
 					nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][i]);
 					break;
@@ -548,7 +548,7 @@ public class ImpedanceModeView : UserControl
 
 	private double GetSelectedAmplitude()
 	{
-		return ((UnitOption)gIfeRigCWImUrMWLYVdfgwvSQeGkA.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+		return ((UnitOption)gIfeRigCWImUrMWLYVdfgwvSQeGkA.SelectedItem).Value;
 	}
 
 	private int GetSamplesInput()
@@ -719,7 +719,7 @@ public class ImpedanceModeView : UserControl
 			NlNlSSBBdJttYZoTFVrxNuQYWrxe.AddRange(BuildComparisonTraces());
 			jJNQQPNxUAdglhWlVSwpGlrwCNPW.Clear();
 			jJNQQPNxUAdglhWlVSwpGlrwCNPW.AddRange(nlJaTuKOZzrXBtSJBjilwBaGMeumA.GetEnabledTraceDataList());
-			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.JqZIRWxazbJuCraUxihRsnmwThKA = true;
+			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SuppressCursorUpdates = true;
 			if (double_2 != double_3 && num > 1)
 			{
 				double_2 *= 0.9;
@@ -760,7 +760,7 @@ public class ImpedanceModeView : UserControl
 			AddOrReplaceSeries(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
 			((Control)this).Invoke(((Delegate)(Action)delegate
 			{
-				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetCursorPosition(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series.aHObJCevTxesdCNKgZOLKlsmpYtub);
+				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetCursorPosition(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series.Frequency);
 				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.UpdateTraces(arrgjzHYOWhVCSxnziiOBdzBHyQp);
 				nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
 			}));
@@ -776,14 +776,14 @@ public class ImpedanceModeView : UserControl
 
 	private void AddOrReplaceSeries(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
-		DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].FirstOrDefault((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw3) => tuxmkENhMZAHmJEmfrIWkRcuOcGw3.aHObJCevTxesdCNKgZOLKlsmpYtub == tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub);
+		DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].FirstOrDefault((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw3) => tuxmkENhMZAHmJEmfrIWkRcuOcGw3.Frequency == tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency);
 		if (tuxmkENhMZAHmJEmfrIWkRcuOcGw2 == null)
 		{
 			dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA].Add(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0);
 		}
 		else
 		{
-			tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk;
+			tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items;
 		}
 	}
 
@@ -791,7 +791,7 @@ public class ImpedanceModeView : UserControl
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
-			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.JqZIRWxazbJuCraUxihRsnmwThKA = false;
+			yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SuppressCursorUpdates = false;
 		}));
 		if (jbHbRyMONsxFSDCFjKLXaEYbtPrg)
 		{
@@ -800,11 +800,11 @@ public class ImpedanceModeView : UserControl
 				MeasurementEngine.BuildCalibrationData(dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA], lEqLRoHxZzNZtIykWGHTWSblBtIA, viQdbVBoSeoOqyoXXpSFTmOmsqRVA);
 				if (viQdbVBoSeoOqyoXXpSFTmOmsqRVA <= 0)
 				{
-					if (lEqLRoHxZzNZtIykWGHTWSblBtIA != MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Open || viQdbVBoSeoOqyoXXpSFTmOmsqRVA != 0)
+					if (lEqLRoHxZzNZtIykWGHTWSblBtIA != MeasurementEngine.CalibrationStage.Open || viQdbVBoSeoOqyoXXpSFTmOmsqRVA != 0)
 					{
 						((Control)this).Invoke(((Delegate)(Action)delegate
 						{
-							if (((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShort) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)) | ((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShortRef) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)))
+							if (((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.CalibrationType.OpenShort) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.CalibrationStage.Short) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)) | ((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.CalibrationType.OpenShortRef) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.CalibrationStage.Ref) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)))
 							{
 								MeasurementEngine.SaveCalibration();
 								double double_ = 0.0;
@@ -821,8 +821,8 @@ public class ImpedanceModeView : UserControl
 								{
 									viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
 								}
-								lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.None;
-								HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.None;
+								lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.None;
+								HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.CalibrationType.None;
 								jbHbRyMONsxFSDCFjKLXaEYbtPrg = false;
 								((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ).Text = "Calibrate";
 								((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = true;
@@ -854,7 +854,7 @@ public class ImpedanceModeView : UserControl
 										((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt).Dispose();
 									}
 								}
-								lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref;
+								lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.Ref;
 								if (AppSettings.Main.UseActivePlugIn)
 								{
 									viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 2;
@@ -871,7 +871,7 @@ public class ImpedanceModeView : UserControl
 					((Control)this).Invoke(((Delegate)(Action)delegate
 					{
 						MessageBox.Show(((IWin32Window)this), "Prepare for Shorted Probes Calibration", "Impedance Analyzer");
-						lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short;
+						lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.Short;
 						if (!AppSettings.Main.UseActivePlugIn)
 						{
 							viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
@@ -902,8 +902,8 @@ public class ImpedanceModeView : UserControl
 				{
 					viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
 				}
-				lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.None;
-				HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.None;
+				lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.None;
+				HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.CalibrationType.None;
 				MeasurementEngine.LoadCalibration();
 				AppSettings.Main.CalibrationStart = double.NaN;
 				AppSettings.Main.CalibrationEnd = double.NaN;
@@ -972,8 +972,8 @@ public class ImpedanceModeView : UserControl
 				}
 				jbHbRyMONsxFSDCFjKLXaEYbtPrg = true;
 				CWLlAQurtnTyZbDqUddSOpJTgCJdA = false;
-				lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Open;
-				HlUuUxPFBTfjLjOWlHihkGDhgXdj = (ilaYOYwjTgwvqwGsaONgllyOMSah2.alvMZOXaCcEahkYSDErRQEEEGVSSA ? MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShort : MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShortRef);
+				lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.Open;
+				HlUuUxPFBTfjLjOWlHihkGDhgXdj = (ilaYOYwjTgwvqwGsaONgllyOMSah2.alvMZOXaCcEahkYSDErRQEEEGVSSA ? MeasurementEngine.CalibrationType.OpenShort : MeasurementEngine.CalibrationType.OpenShortRef);
 				MessageBox.Show(((IWin32Window)this), "Prepare for Open Probes Calibration", "Impedance Analyzer");
 				if (ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true))
 				{
@@ -1122,16 +1122,16 @@ public class ImpedanceModeView : UserControl
 		{
 			string string_1 = ("Description:" + HttpUtility.UrlEncode(abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA]));
 			((TextWriter)streamWriter).WriteLine(string_1);
-			string[] string_2 = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][0].GioAdmJAeFCNAotEhreuklqzFFTk
-				where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0
+			string[] string_2 = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA][0].Items
+				where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0
 				select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity).ToArray();
 			string string_3 = string.Join(",", string_2);
 			((TextWriter)streamWriter).WriteLine(string_3);
 			foreach (DataSeries item in dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA])
 			{
-				double[] values = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in item.GioAdmJAeFCNAotEhreuklqzFFTk
-					where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0
-					select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA).ToArray();
+				double[] values = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in item.Items
+					where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0
+					select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value).ToArray();
 				string string_4 = string.Join(",", values);
 				((TextWriter)streamWriter).WriteLine(string_4);
 			}
@@ -1159,7 +1159,7 @@ public class ImpedanceModeView : UserControl
 				List<DataSeries> list = ImportCsv(((FileDialog)openFileDialog).FileName, out string_);
 				dAVcXdFlyCNUZzjIEMmUXCZIrQpNA[bRsqtWJQZcdJexKDAfLcICzyEYtHA] = list;
 				abOOpDsRkYbESyfjTFNDBsuqktycb[bRsqtWJQZcdJexKDAfLcICzyEYtHA] = string_;
-				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetAxisRange(list.Min((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub) * 1.111111, list.Max((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.aHObJCevTxesdCNKgZOLKlsmpYtub) * 0.9090909, bool_0: true);
+				yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SetAxisRange(list.Min((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency) * 1.111111, list.Max((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency) * 0.9090909, bool_0: true);
 				((Control)riSaBalyaIUNLRNniNbfKbUzKPYo).Text = string_;
 				nlJaTuKOZzrXBtSJBjilwBaGMeumA.UpdateView(list[0]);
 				UpdateTraces();
@@ -1198,12 +1198,12 @@ public class ImpedanceModeView : UserControl
 				List<string> list3 = string_2.Split((new char[1] { ',' })).ToList();
 				for (int i = 0; i < list3.Count; i++)
 				{
-					tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(CreateDataItemByIdentity(list2[i], 0.0, Convert.ToDouble(list3[i])));
+					tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(CreateDataItemByIdentity(list2[i], 0.0, Convert.ToDouble(list3[i])));
 				}
-				tuxmkENhMZAHmJEmfrIWkRcuOcGw2.aHObJCevTxesdCNKgZOLKlsmpYtub = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Frequency")).FirstOrDefault().GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
-				foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk)
+				tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Frequency = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Frequency")).FirstOrDefault().Value;
+				foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items)
 				{
-					item.aHObJCevTxesdCNKgZOLKlsmpYtub = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.aHObJCevTxesdCNKgZOLKlsmpYtub;
+					item.Frequency = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Frequency;
 				}
 				list.Add(tuxmkENhMZAHmJEmfrIWkRcuOcGw2);
 			}
@@ -2068,7 +2068,7 @@ public class ImpedanceModeView : UserControl
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.Font = new Font("Microsoft Sans Serif", 10.2f);
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.Location = new Point(0, 123);
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.Margin = new Padding(0, 4, 4, 4);
-		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.JqZIRWxazbJuCraUxihRsnmwThKA = false;
+		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SuppressCursorUpdates = false;
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.Name = "impedanceAnalyzerChart21";
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.Size = new Size(811, 437);
 		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.TabIndex = 44;
@@ -2129,7 +2129,7 @@ public class ImpedanceModeView : UserControl
 	[CompilerGenerated]
 	private void StopChartUpdates()
 	{
-		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.JqZIRWxazbJuCraUxihRsnmwThKA = false;
+		yfMBtqObbHvSvUFvyFTmhEHvnqLXA.SuppressCursorUpdates = false;
 	}
 
 	[CompilerGenerated]
@@ -2159,7 +2159,7 @@ public class ImpedanceModeView : UserControl
 	private void PrepareShortCalibration()
 	{
 		MessageBox.Show(((IWin32Window)this), "Prepare for Shorted Probes Calibration", "Impedance Analyzer");
-		lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short;
+		lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.Short;
 		if (!AppSettings.Main.UseActivePlugIn)
 		{
 			viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
@@ -2174,7 +2174,7 @@ public class ImpedanceModeView : UserControl
 	[CompilerGenerated]
 	private void HandleCalibrationStageComplete()
 	{
-		if (((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShort) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Short) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)) | ((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.OpenShortRef) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)))
+		if (((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.CalibrationType.OpenShort) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.CalibrationStage.Short) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)) | ((HlUuUxPFBTfjLjOWlHihkGDhgXdj == MeasurementEngine.CalibrationType.OpenShortRef) & (lEqLRoHxZzNZtIykWGHTWSblBtIA == MeasurementEngine.CalibrationStage.Ref) & (viQdbVBoSeoOqyoXXpSFTmOmsqRVA == 0)))
 		{
 			MeasurementEngine.SaveCalibration();
 			double double_ = 0.0;
@@ -2191,8 +2191,8 @@ public class ImpedanceModeView : UserControl
 			{
 				viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 0;
 			}
-			lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.None;
-			HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.RiOsnXEDLBcYZXjXGZyRHJHfuLGd.None;
+			lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.None;
+			HlUuUxPFBTfjLjOWlHihkGDhgXdj = MeasurementEngine.CalibrationType.None;
 			jbHbRyMONsxFSDCFjKLXaEYbtPrg = false;
 			((Control)JcjgwtPbCKULmXNkOaiabzMSXPDQ).Text = "Calibrate";
 			((Control)colWeUfLDkMQMkqhHwbYcRQdSIBi).Enabled = true;
@@ -2223,7 +2223,7 @@ public class ImpedanceModeView : UserControl
 				((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt).Dispose();
 			}
 		}
-		lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.IBGMxvEZvtkwsKIWsqIJvhyohtbx.Ref;
+		lEqLRoHxZzNZtIykWGHTWSblBtIA = MeasurementEngine.CalibrationStage.Ref;
 		if (AppSettings.Main.UseActivePlugIn)
 		{
 			viQdbVBoSeoOqyoXXpSFTmOmsqRVA = 2;

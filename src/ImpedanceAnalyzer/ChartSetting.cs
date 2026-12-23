@@ -5,37 +5,37 @@ using System.Runtime.CompilerServices;
 public class ChartSetting : SettingsItemBase
 {
 	[CompilerGenerated]
-	private string VViLACSSqydujbkOkKgYBSOHiiwtb;
+	private string identity;
 
 	[CompilerGenerated]
-	private int KdJQuhFtWlZfxTblYLOdNmMhuUfF;
+	private int groupId;
 
 	[CompilerGenerated]
-	private string xKvEEOJabhUDFlzsWxHiidjzqLrkA;
+	private string shortCode;
 
 	[CompilerGenerated]
-	private bool fRymQyzVpGklyIAawOeNMRopgyQd;
+	private bool enabled;
 
 	[CompilerGenerated]
-	private Color GCzdhjevLwHTiHADCPUhDngyNgOr;
+	private Color color;
 
 	[CompilerGenerated]
-	private int yfjAKXCFfnBmEdVHdJovfJQNnPtkB;
+	private int width;
 
 	[CompilerGenerated]
-	private int GeNTqRddXhcwRxALhisglNOMaYAS;
+	private int maxScaleIndex;
 
 	[CompilerGenerated]
-	private int ElwboyCABMLROfCkigbdJuliuOmdb;
+	private int minScaleIndex;
 
 	[CompilerGenerated]
-	private int NXIlHPSBpFafluGfbjfwXmTWcRoDA;
+	private int linLogIndex;
 
 	[CompilerGenerated]
-	private int tpVBbYyAahaokbtFpLyzAaDBbvgAA;
+	private int leftRightIndex;
 
 	[CompilerGenerated]
-	private bool bCAgFzqeITxXWHAVhtsMrLrjUJMT;
+	private bool plotNegative;
 
 	[SettingsKeyAttribute(Key = "Identity")]
 	public string Identity
@@ -43,12 +43,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return VViLACSSqydujbkOkKgYBSOHiiwtb;
+			return identity;
 		}
 		[CompilerGenerated]
 		set
 		{
-			VViLACSSqydujbkOkKgYBSOHiiwtb = value;
+			identity = value;
 		}
 	}
 
@@ -58,12 +58,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return KdJQuhFtWlZfxTblYLOdNmMhuUfF;
+			return groupId;
 		}
 		[CompilerGenerated]
 		set
 		{
-			KdJQuhFtWlZfxTblYLOdNmMhuUfF = value;
+			groupId = value;
 		}
 	}
 
@@ -73,12 +73,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return xKvEEOJabhUDFlzsWxHiidjzqLrkA;
+			return shortCode;
 		}
 		[CompilerGenerated]
 		set
 		{
-			xKvEEOJabhUDFlzsWxHiidjzqLrkA = value;
+			shortCode = value;
 		}
 	}
 
@@ -88,12 +88,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return fRymQyzVpGklyIAawOeNMRopgyQd;
+			return enabled;
 		}
 		[CompilerGenerated]
 		set
 		{
-			fRymQyzVpGklyIAawOeNMRopgyQd = value;
+			enabled = value;
 		}
 	}
 
@@ -103,12 +103,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return GCzdhjevLwHTiHADCPUhDngyNgOr;
+			return color;
 		}
 		[CompilerGenerated]
 		set
 		{
-			GCzdhjevLwHTiHADCPUhDngyNgOr = value;
+			color = value;
 		}
 	}
 
@@ -118,12 +118,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return yfjAKXCFfnBmEdVHdJovfJQNnPtkB;
+			return width;
 		}
 		[CompilerGenerated]
 		set
 		{
-			yfjAKXCFfnBmEdVHdJovfJQNnPtkB = value;
+			width = value;
 		}
 	}
 
@@ -133,12 +133,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return GeNTqRddXhcwRxALhisglNOMaYAS;
+			return maxScaleIndex;
 		}
 		[CompilerGenerated]
 		set
 		{
-			GeNTqRddXhcwRxALhisglNOMaYAS = value;
+			maxScaleIndex = value;
 		}
 	}
 
@@ -148,12 +148,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return ElwboyCABMLROfCkigbdJuliuOmdb;
+			return minScaleIndex;
 		}
 		[CompilerGenerated]
 		set
 		{
-			ElwboyCABMLROfCkigbdJuliuOmdb = value;
+			minScaleIndex = value;
 		}
 	}
 
@@ -163,12 +163,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return NXIlHPSBpFafluGfbjfwXmTWcRoDA;
+			return linLogIndex;
 		}
 		[CompilerGenerated]
 		set
 		{
-			NXIlHPSBpFafluGfbjfwXmTWcRoDA = value;
+			linLogIndex = value;
 		}
 	}
 
@@ -178,12 +178,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return tpVBbYyAahaokbtFpLyzAaDBbvgAA;
+			return leftRightIndex;
 		}
 		[CompilerGenerated]
 		set
 		{
-			tpVBbYyAahaokbtFpLyzAaDBbvgAA = value;
+			leftRightIndex = value;
 		}
 	}
 
@@ -193,12 +193,12 @@ public class ChartSetting : SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return bCAgFzqeITxXWHAVhtsMrLrjUJMT;
+			return plotNegative;
 		}
 		[CompilerGenerated]
 		set
 		{
-			bCAgFzqeITxXWHAVhtsMrLrjUJMT = value;
+			plotNegative = value;
 		}
 	}
 

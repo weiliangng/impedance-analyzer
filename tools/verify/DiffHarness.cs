@@ -154,8 +154,8 @@ class DiffHarness
 
         // ---- Phase compensation tables ----
         Type pct = T("PzUlrMPPZyNNtkCwwXCsNvbKyauK", "PhaseCompensationTables");
-        double[] freqTable = (double[])pct.GetField("FFgONVYzPLCkDYHAtXTszhnvNJGe", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
-        double[] corrTable = (double[])pct.GetField("IIvQfNYNoYGXRgSjVlQqyyMmmLkiA", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+        double[] freqTable = (double[])pct.GetField(rebuilt ? "FrequencyTable" : "FFgONVYzPLCkDYHAtXTszhnvNJGe", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+        double[] corrTable = (double[])pct.GetField(rebuilt ? "CorrectionTable" : "IIvQfNYNoYGXRgSjVlQqyyMmmLkiA", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
         Out("pct.freq.Length", freqTable.Length);
         Out("pct.corr.Length", corrTable.Length);
         for (int i = 0; i < freqTable.Length; i++)
@@ -255,3 +255,4 @@ class DiffHarness
         return s;
     }
 }
+

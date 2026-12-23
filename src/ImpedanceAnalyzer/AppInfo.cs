@@ -4,7 +4,7 @@ using Microsoft.Win32;
 
 internal static class AppInfo
 {
-	internal static string MQgPAoMEvnrYtmvaTpQtAyAcUdmr = "2.0";
+	internal static string MajorVersion = "2.0";
 
 	public static double Gain
 	{
@@ -48,7 +48,7 @@ internal static class AppInfo
 
 	public static string GetVersionText()
 	{
-		return MQgPAoMEvnrYtmvaTpQtAyAcUdmr;
+		return MajorVersion;
 	}
 
 	public static string GetYouTubeUrl()

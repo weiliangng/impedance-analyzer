@@ -1,22 +1,22 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Text;
 
 public static class DwfDevice
 {
-	public enum UkqpOIwKJuEqYkezXUfVZFmAkGiB
+	public enum DwfEnumFilter
 	{
 		All,
 		EExplorer,
 		Discovery
 	}
 
-	public enum kZBVFrVngNLmGsCrDhfajKNbaTs
+	public enum DwfEnumDeviceType
 	{
 		EExplorer = 1,
 		Discovery
 	}
 
-	public enum OVIbHQcXmpkrrwsHrchMdqENurYUA
+	public enum DwfEnumDevice
 	{
 		EExplorerC = 2,
 		EExplorerE = 4,
@@ -26,7 +26,7 @@ public static class DwfDevice
 		DiscoveryC = 3
 	}
 
-	public enum YDbDODmFluQljuBkObRUtlDhtUNk
+	public enum DwfErrorCode
 	{
 		NoErc = 0,
 		UnknownError = 1,
@@ -41,10 +41,10 @@ public static class DwfDevice
 	}
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnum(UkqpOIwKJuEqYkezXUfVZFmAkGiB ukqpOIwKJuEqYkezXUfVZFmAkGiB_0, ref int int_0);
+	public static extern bool FDwfEnum(DwfEnumFilter ukqpOIwKJuEqYkezXUfVZFmAkGiB_0, ref int int_0);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfEnumDeviceType(int int_0, ref kZBVFrVngNLmGsCrDhfajKNbaTs kZBVFrVngNLmGsCrDhfajKNbaTs_0, ref OVIbHQcXmpkrrwsHrchMdqENurYUA ovibHQcXmpkrrwsHrchMdqENurYUA_0);
+	public static extern bool FDwfEnumDeviceType(int int_0, ref DwfEnumDeviceType kZBVFrVngNLmGsCrDhfajKNbaTs_0, ref DwfEnumDevice ovibHQcXmpkrrwsHrchMdqENurYUA_0);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
 	public static extern bool FDwfEnumDeviceIsOpened(int int_0, ref bool bool_0);
@@ -71,7 +71,7 @@ public static class DwfDevice
 	public static extern bool FDwfDeviceCloseAll();
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	public static extern bool FDwfGetLastError(ref YDbDODmFluQljuBkObRUtlDhtUNk ydbDODmFluQljuBkObRUtlDhtUNk_0);
+	public static extern bool FDwfGetLastError(ref DwfErrorCode ydbDODmFluQljuBkObRUtlDhtUNk_0);
 
 	[DllImport("dwf.dll", CharSet = CharSet.Auto, SetLastError = true)]
 	public static extern bool FDwfGetLastErrorMsg([Out][MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0);

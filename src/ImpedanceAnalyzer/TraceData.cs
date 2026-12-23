@@ -8,28 +8,28 @@ using System.Runtime.CompilerServices;
 public class TraceData
 {
 	[CompilerGenerated]
-	private sealed class DhIwIwclmwXVJfsSABEMjJsvSthx
+	private sealed class FrequencyRangeFilter
 	{
-		public double tKkQOYQrexdRPRKhpdMwcjBcBYJNA;
+		public double minFrequency;
 
-		public double wcYIYrbCNgnvefIZuYdrbsPOkvmA;
+		public double maxFrequency;
 
 		internal bool IsAboveMinFrequency(KeyValuePair<double, double> keyValuePair_0)
 		{
-			return keyValuePair_0.Key >= tKkQOYQrexdRPRKhpdMwcjBcBYJNA;
+			return keyValuePair_0.Key >= minFrequency;
 		}
 
 		internal bool IsBelowMaxFrequency(KeyValuePair<double, double> keyValuePair_0)
 		{
-			return keyValuePair_0.Key <= wcYIYrbCNgnvefIZuYdrbsPOkvmA;
+			return keyValuePair_0.Key <= maxFrequency;
 		}
 	}
 
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class RoSzoTveShxNVGhDhbKpYrypLwuR
+	private sealed class PairAccessorClosure
 	{
-		public static readonly RoSzoTveShxNVGhDhbKpYrypLwuR _003C_003E9 = new RoSzoTveShxNVGhDhbKpYrypLwuR();
+		public static readonly PairAccessorClosure _003C_003E9 = new PairAccessorClosure();
 
 		public static Func<KeyValuePair<double, double>, double> _003C_003E9__68_2;
 
@@ -61,263 +61,263 @@ public class TraceData
 	}
 
 	[CompilerGenerated]
-	private sealed class bVNJXiNxAsHAAmFMApcMnNULwCEf
+	private sealed class FrequencyRangeFilter2
 	{
-		public double tKkQOYQrexdRPRKhpdMwcjBcBYJNA;
+		public double minFrequency;
 
-		public double wcYIYrbCNgnvefIZuYdrbsPOkvmA;
+		public double maxFrequency;
 
 		internal bool IsAboveMinFrequency2(KeyValuePair<double, double> keyValuePair_0)
 		{
-			return keyValuePair_0.Key >= tKkQOYQrexdRPRKhpdMwcjBcBYJNA;
+			return keyValuePair_0.Key >= minFrequency;
 		}
 
 		internal bool IsBelowMaxFrequency2(KeyValuePair<double, double> keyValuePair_0)
 		{
-			return keyValuePair_0.Key <= wcYIYrbCNgnvefIZuYdrbsPOkvmA;
+			return keyValuePair_0.Key <= maxFrequency;
 		}
 	}
 
-	private string fZzgCTyUPnClYyCwQeqQbeToIYryA;
+	private string identity;
 
 	[CompilerGenerated]
-	private Dictionary<double, double> QeJllXrWqSdzTmRjjqdBDwbwlJrE;
+	private Dictionary<double, double> points;
 
 	[CompilerGenerated]
-	private bool dNGOgwOpgRSkOvAGWjCmVarxzoeW;
+	private bool useMetricPrefix;
 
 	[CompilerGenerated]
-	private int jSrjCavUPyJStjqsizrnwDmDjsln;
+	private int divisionCount;
 
 	[CompilerGenerated]
-	private float sQJJhiWDkWGeIZPtbRyCMbhDDblS;
+	private float lineWidth;
 
 	[CompilerGenerated]
-	private string LVUXtDJJKEFWNpWJqhtTzkXTiutD;
+	private string unit;
 
 	[CompilerGenerated]
-	private bool ndvtgTrerlOkxfQelvdYLDNsHWPA;
+	private bool isLogarithmic;
 
 	[CompilerGenerated]
-	private bool sGIEpdRYTwiZrxDJCUnsAEnjkVYu;
+	private bool drawOnLeftAxis;
 
 	[CompilerGenerated]
-	private bool syodeGtiiLHnMbLUloVXRMUSmsjZ;
+	private bool showGridLines;
 
 	[CompilerGenerated]
-	private Color fielujpYItHkgAfMJEdBLydVGBKk;
+	private Color color;
 
 	[CompilerGenerated]
-	private Color SpgSnopfSzSmUAMzjcnCzwaNSrNT;
+	private Color overrideColor;
 
 	[CompilerGenerated]
-	private double brefScsUxVtjAhxFiHcjipBGSWcI;
+	private double minScale;
 
 	[CompilerGenerated]
-	private double udyDaBJNSBwQwLUbqGXiEJntimSj;
+	private double maxScale;
 
 	[CompilerGenerated]
-	private bool IOSoPrisThfKOxOhKTbiFsxITMXl;
+	private bool autoMinScale;
 
 	[CompilerGenerated]
-	private bool BIKfsVavAKOUqEzGKvZlHskttnOkA;
+	private bool autoMaxScale;
 
 	[CompilerGenerated]
-	private bool bCAgFzqeITxXWHAVhtsMrLrjUJMT;
+	private bool plotNegative;
 
-	public Dictionary<double, double> VilimbyfwcxTKsgvGyvrsNYuFFnJA
+	public Dictionary<double, double> Points
 	{
 		[CompilerGenerated]
 		get
 		{
-			return QeJllXrWqSdzTmRjjqdBDwbwlJrE;
+			return points;
 		}
 		[CompilerGenerated]
 		set
 		{
-			QeJllXrWqSdzTmRjjqdBDwbwlJrE = value;
+			points = value;
 		}
 	}
 
-	public bool iygfnbDDkRjCbcHIswllArymUBRHb
+	public bool UseMetricPrefix
 	{
 		[CompilerGenerated]
 		get
 		{
-			return dNGOgwOpgRSkOvAGWjCmVarxzoeW;
+			return useMetricPrefix;
 		}
 		[CompilerGenerated]
 		set
 		{
-			dNGOgwOpgRSkOvAGWjCmVarxzoeW = value;
+			useMetricPrefix = value;
 		}
 	}
 
-	public int GxEFctKSDcxCTExEmwBYcvbILlxq
+	public int DivisionCount
 	{
 		[CompilerGenerated]
 		get
 		{
-			return jSrjCavUPyJStjqsizrnwDmDjsln;
+			return divisionCount;
 		}
 		[CompilerGenerated]
 		set
 		{
-			jSrjCavUPyJStjqsizrnwDmDjsln = value;
+			divisionCount = value;
 		}
 	}
 
-	public float WYUfIIflsNTPfeqLGruxRLTwJGmJA
+	public float LineWidth
 	{
 		[CompilerGenerated]
 		get
 		{
-			return sQJJhiWDkWGeIZPtbRyCMbhDDblS;
+			return lineWidth;
 		}
 		[CompilerGenerated]
 		set
 		{
-			sQJJhiWDkWGeIZPtbRyCMbhDDblS = value;
+			lineWidth = value;
 		}
 	}
 
-	public string fDrnHoXTAVTDkuBPUnDDbXoVDnOS
+	public string Unit
 	{
 		[CompilerGenerated]
 		get
 		{
-			return LVUXtDJJKEFWNpWJqhtTzkXTiutD;
+			return unit;
 		}
 		[CompilerGenerated]
 		set
 		{
-			LVUXtDJJKEFWNpWJqhtTzkXTiutD = value;
+			unit = value;
 		}
 	}
 
-	public bool vYSpljPVnJUfFyOwacvsjLbgYsQd
+	public bool IsLogarithmic
 	{
 		[CompilerGenerated]
 		get
 		{
-			return ndvtgTrerlOkxfQelvdYLDNsHWPA;
+			return isLogarithmic;
 		}
 		[CompilerGenerated]
 		set
 		{
-			ndvtgTrerlOkxfQelvdYLDNsHWPA = value;
+			isLogarithmic = value;
 		}
 	}
 
-	public bool rjudKDEQZJIFVZLCJeSLCGEZtfTXA
+	public bool DrawOnLeftAxis
 	{
 		[CompilerGenerated]
 		get
 		{
-			return sGIEpdRYTwiZrxDJCUnsAEnjkVYu;
+			return drawOnLeftAxis;
 		}
 		[CompilerGenerated]
 		set
 		{
-			sGIEpdRYTwiZrxDJCUnsAEnjkVYu = value;
+			drawOnLeftAxis = value;
 		}
 	}
 
-	public bool lRlLaQmxQKZPSlOJFmopQcbfOblh
+	public bool ShowGridLines
 	{
 		[CompilerGenerated]
 		get
 		{
-			return syodeGtiiLHnMbLUloVXRMUSmsjZ;
+			return showGridLines;
 		}
 		[CompilerGenerated]
 		set
 		{
-			syodeGtiiLHnMbLUloVXRMUSmsjZ = value;
+			showGridLines = value;
 		}
 	}
 
-	public Color jgdyTARGfeKRHBWTYKTNLVaVGpHe
+	public Color Color
 	{
 		[CompilerGenerated]
 		get
 		{
-			return fielujpYItHkgAfMJEdBLydVGBKk;
+			return color;
 		}
 		[CompilerGenerated]
 		set
 		{
-			fielujpYItHkgAfMJEdBLydVGBKk = value;
+			color = value;
 		}
 	}
 
-	public Color dPupmLdMXSCbIMCAPXfwhZcpFtOG
+	public Color OverrideColor
 	{
 		[CompilerGenerated]
 		get
 		{
-			return SpgSnopfSzSmUAMzjcnCzwaNSrNT;
+			return overrideColor;
 		}
 		[CompilerGenerated]
 		set
 		{
-			SpgSnopfSzSmUAMzjcnCzwaNSrNT = value;
+			overrideColor = value;
 		}
 	}
 
-	public double kBeAeRaHNkQJUvelIFGgMmZpEnGZA
+	public double MinScale
 	{
 		[CompilerGenerated]
 		get
 		{
-			return brefScsUxVtjAhxFiHcjipBGSWcI;
+			return minScale;
 		}
 		[CompilerGenerated]
 		set
 		{
-			brefScsUxVtjAhxFiHcjipBGSWcI = value;
+			minScale = value;
 		}
 	}
 
-	public double VIMGsxJaxmiYrOECwkmsKuqOUPCNA
+	public double MaxScale
 	{
 		[CompilerGenerated]
 		get
 		{
-			return udyDaBJNSBwQwLUbqGXiEJntimSj;
+			return maxScale;
 		}
 		[CompilerGenerated]
 		set
 		{
-			udyDaBJNSBwQwLUbqGXiEJntimSj = value;
+			maxScale = value;
 		}
 	}
 
-	public bool RhRPxOLXDFrKVZcWmCKAFfyiDUEj
+	public bool AutoMinScale
 	{
 		[CompilerGenerated]
 		get
 		{
-			return IOSoPrisThfKOxOhKTbiFsxITMXl;
+			return autoMinScale;
 		}
 		[CompilerGenerated]
 		set
 		{
-			IOSoPrisThfKOxOhKTbiFsxITMXl = value;
+			autoMinScale = value;
 		}
 	}
 
-	public bool XcqDZKxmAkdNoMhfkynzzCAyhBNS
+	public bool AutoMaxScale
 	{
 		[CompilerGenerated]
 		get
 		{
-			return BIKfsVavAKOUqEzGKvZlHskttnOkA;
+			return autoMaxScale;
 		}
 		[CompilerGenerated]
 		set
 		{
-			BIKfsVavAKOUqEzGKvZlHskttnOkA = value;
+			autoMaxScale = value;
 		}
 	}
 
@@ -326,87 +326,87 @@ public class TraceData
 		[CompilerGenerated]
 		get
 		{
-			return bCAgFzqeITxXWHAVhtsMrLrjUJMT;
+			return plotNegative;
 		}
 		[CompilerGenerated]
 		set
 		{
-			bCAgFzqeITxXWHAVhtsMrLrjUJMT = value;
+			plotNegative = value;
 		}
 	}
 
-	public double aeTvhaDGdUFqcgrEiqaxiAOBkRxcb
+	public double MinFrequency
 	{
 		get
 		{
-			if (!((VilimbyfwcxTKsgvGyvrsNYuFFnJA != null) & (VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count > 0)))
+			if (!((Points != null) & (Points.Count > 0)))
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Keys).Min();
+			return ((IEnumerable<double>)Points.Keys).Min();
 		}
 	}
 
-	public double TZhRbDFHiOukzHAtkLHIragRkfge
+	public double MaxFrequency
 	{
 		get
 		{
-			if (!((VilimbyfwcxTKsgvGyvrsNYuFFnJA != null) & (VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count > 0)))
+			if (!((Points != null) & (Points.Count > 0)))
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Keys).Max();
+			return ((IEnumerable<double>)Points.Keys).Max();
 		}
 	}
 
-	public double AMjnYuzTGtGrguxNmHPnkjvUHmCH
+	public double MinValue
 	{
 		get
 		{
-			if (!((VilimbyfwcxTKsgvGyvrsNYuFFnJA != null) & (VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count > 0)))
+			if (!((Points != null) & (Points.Count > 0)))
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Values).Min();
+			return ((IEnumerable<double>)Points.Values).Min();
 		}
 	}
 
-	public double TlgJUqVjqMscSOgOcvpLnNvWDruX
+	public double MaxValue
 	{
 		get
 		{
-			if (!((VilimbyfwcxTKsgvGyvrsNYuFFnJA != null) & (VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count > 0)))
+			if (!((Points != null) & (Points.Count > 0)))
 			{
 				return 0.0;
 			}
-			return ((IEnumerable<double>)VilimbyfwcxTKsgvGyvrsNYuFFnJA.Values).Max();
+			return ((IEnumerable<double>)Points.Values).Max();
 		}
 	}
 
 	public TraceData(string string_0)
 	{
-		VilimbyfwcxTKsgvGyvrsNYuFFnJA = new Dictionary<double, double>();
-		fDrnHoXTAVTDkuBPUnDDbXoVDnOS = string.Empty;
-		vYSpljPVnJUfFyOwacvsjLbgYsQd = false;
-		rjudKDEQZJIFVZLCJeSLCGEZtfTXA = false;
-		lRlLaQmxQKZPSlOJFmopQcbfOblh = true;
-		jgdyTARGfeKRHBWTYKTNLVaVGpHe = Color.Blue;
-		RhRPxOLXDFrKVZcWmCKAFfyiDUEj = true;
-		XcqDZKxmAkdNoMhfkynzzCAyhBNS = true;
-		kBeAeRaHNkQJUvelIFGgMmZpEnGZA = 0.0;
-		VIMGsxJaxmiYrOECwkmsKuqOUPCNA = 1.0;
-		fZzgCTyUPnClYyCwQeqQbeToIYryA = string_0;
-		WYUfIIflsNTPfeqLGruxRLTwJGmJA = 3f;
-		iygfnbDDkRjCbcHIswllArymUBRHb = true;
-		GxEFctKSDcxCTExEmwBYcvbILlxq = 8;
+		Points = new Dictionary<double, double>();
+		Unit = string.Empty;
+		IsLogarithmic = false;
+		DrawOnLeftAxis = false;
+		ShowGridLines = true;
+		Color = Color.Blue;
+		AutoMinScale = true;
+		AutoMaxScale = true;
+		MinScale = 0.0;
+		MaxScale = 1.0;
+		identity = string_0;
+		LineWidth = 3f;
+		UseMetricPrefix = true;
+		DivisionCount = 8;
 		PlotNegative = true;
 	}
 
 	public double GetMinValueInRange(double double_0, double double_1)
 	{
-		if (VilimbyfwcxTKsgvGyvrsNYuFFnJA != null && VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count != 0)
+		if (Points != null && Points.Count != 0)
 		{
-			IEnumerable<KeyValuePair<double, double>> source = VilimbyfwcxTKsgvGyvrsNYuFFnJA.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key >= double_0);
+			IEnumerable<KeyValuePair<double, double>> source = Points.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key >= double_0);
 			if (source.Count() == 0)
 			{
 				return 0.0;
@@ -423,9 +423,9 @@ public class TraceData
 
 	public double GetMaxValueInRange(double double_0, double double_1)
 	{
-		if (VilimbyfwcxTKsgvGyvrsNYuFFnJA != null && VilimbyfwcxTKsgvGyvrsNYuFFnJA.Count != 0)
+		if (Points != null && Points.Count != 0)
 		{
-			IEnumerable<KeyValuePair<double, double>> source = VilimbyfwcxTKsgvGyvrsNYuFFnJA.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key >= double_0);
+			IEnumerable<KeyValuePair<double, double>> source = Points.Where((KeyValuePair<double, double> keyValuePair_0) => keyValuePair_0.Key >= double_0);
 			if (source.Count() == 0)
 			{
 				return 0.0;
@@ -442,20 +442,20 @@ public class TraceData
 
 	public void AddSeriesData(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
-		IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == fZzgCTyUPnClYyCwQeqQbeToIYryA)).GetEnumerator();
+		IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity)).GetEnumerator();
 		try
 		{
 			while (((IEnumerator)enumerator).MoveNext())
 			{
 				DataItem current = enumerator.Current;
-				fDrnHoXTAVTDkuBPUnDDbXoVDnOS = current.fDrnHoXTAVTDkuBPUnDDbXoVDnOS;
-				if (!VilimbyfwcxTKsgvGyvrsNYuFFnJA.ContainsKey(current.aHObJCevTxesdCNKgZOLKlsmpYtub))
+				Unit = current.Unit;
+				if (!Points.ContainsKey(current.Frequency))
 				{
-					VilimbyfwcxTKsgvGyvrsNYuFFnJA.Add(current.aHObJCevTxesdCNKgZOLKlsmpYtub, current.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA);
+					Points.Add(current.Frequency, current.Value);
 				}
 				else
 				{
-					VilimbyfwcxTKsgvGyvrsNYuFFnJA[current.aHObJCevTxesdCNKgZOLKlsmpYtub] = current.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+					Points[current.Frequency] = current.Value;
 				}
 			}
 		}
@@ -470,41 +470,41 @@ public class TraceData
 
 	public void AddDataPoint(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
-		DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == fZzgCTyUPnClYyCwQeqQbeToIYryA)).FirstOrDefault();
-		if (VilimbyfwcxTKsgvGyvrsNYuFFnJA.ContainsKey(aaSxhnEtShaKErJkhuzEQsgTyVOe.aHObJCevTxesdCNKgZOLKlsmpYtub))
+		DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity)).FirstOrDefault();
+		if (Points.ContainsKey(aaSxhnEtShaKErJkhuzEQsgTyVOe.Frequency))
 		{
-			VilimbyfwcxTKsgvGyvrsNYuFFnJA[aaSxhnEtShaKErJkhuzEQsgTyVOe.aHObJCevTxesdCNKgZOLKlsmpYtub] = aaSxhnEtShaKErJkhuzEQsgTyVOe.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+			Points[aaSxhnEtShaKErJkhuzEQsgTyVOe.Frequency] = aaSxhnEtShaKErJkhuzEQsgTyVOe.Value;
 		}
 		else
 		{
-			VilimbyfwcxTKsgvGyvrsNYuFFnJA.Add(aaSxhnEtShaKErJkhuzEQsgTyVOe.aHObJCevTxesdCNKgZOLKlsmpYtub, aaSxhnEtShaKErJkhuzEQsgTyVOe.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA);
+			Points.Add(aaSxhnEtShaKErJkhuzEQsgTyVOe.Frequency, aaSxhnEtShaKErJkhuzEQsgTyVOe.Value);
 		}
-		fDrnHoXTAVTDkuBPUnDDbXoVDnOS = aaSxhnEtShaKErJkhuzEQsgTyVOe.fDrnHoXTAVTDkuBPUnDDbXoVDnOS;
+		Unit = aaSxhnEtShaKErJkhuzEQsgTyVOe.Unit;
 	}
 
 	public TraceData CloneTraceData()
 	{
-		TraceData hiZTGOLZCgbEACHYUqiIsjyUJUsf = new TraceData(fZzgCTyUPnClYyCwQeqQbeToIYryA)
+		TraceData hiZTGOLZCgbEACHYUqiIsjyUJUsf = new TraceData(identity)
 		{
-			XcqDZKxmAkdNoMhfkynzzCAyhBNS = XcqDZKxmAkdNoMhfkynzzCAyhBNS,
-			RhRPxOLXDFrKVZcWmCKAFfyiDUEj = RhRPxOLXDFrKVZcWmCKAFfyiDUEj,
-			fZzgCTyUPnClYyCwQeqQbeToIYryA = fZzgCTyUPnClYyCwQeqQbeToIYryA,
-			rjudKDEQZJIFVZLCJeSLCGEZtfTXA = rjudKDEQZJIFVZLCJeSLCGEZtfTXA,
-			jgdyTARGfeKRHBWTYKTNLVaVGpHe = jgdyTARGfeKRHBWTYKTNLVaVGpHe,
-			dPupmLdMXSCbIMCAPXfwhZcpFtOG = dPupmLdMXSCbIMCAPXfwhZcpFtOG,
-			vYSpljPVnJUfFyOwacvsjLbgYsQd = vYSpljPVnJUfFyOwacvsjLbgYsQd,
-			VIMGsxJaxmiYrOECwkmsKuqOUPCNA = VIMGsxJaxmiYrOECwkmsKuqOUPCNA,
-			kBeAeRaHNkQJUvelIFGgMmZpEnGZA = kBeAeRaHNkQJUvelIFGgMmZpEnGZA,
-			lRlLaQmxQKZPSlOJFmopQcbfOblh = lRlLaQmxQKZPSlOJFmopQcbfOblh,
-			WYUfIIflsNTPfeqLGruxRLTwJGmJA = WYUfIIflsNTPfeqLGruxRLTwJGmJA,
-			fDrnHoXTAVTDkuBPUnDDbXoVDnOS = fDrnHoXTAVTDkuBPUnDDbXoVDnOS,
-			iygfnbDDkRjCbcHIswllArymUBRHb = iygfnbDDkRjCbcHIswllArymUBRHb,
-			GxEFctKSDcxCTExEmwBYcvbILlxq = GxEFctKSDcxCTExEmwBYcvbILlxq,
+			AutoMaxScale = AutoMaxScale,
+			AutoMinScale = AutoMinScale,
+			identity = identity,
+			DrawOnLeftAxis = DrawOnLeftAxis,
+			Color = Color,
+			OverrideColor = OverrideColor,
+			IsLogarithmic = IsLogarithmic,
+			MaxScale = MaxScale,
+			MinScale = MinScale,
+			ShowGridLines = ShowGridLines,
+			LineWidth = LineWidth,
+			Unit = Unit,
+			UseMetricPrefix = UseMetricPrefix,
+			DivisionCount = DivisionCount,
 			PlotNegative = PlotNegative
 		};
-		foreach (KeyValuePair<double, double> item in VilimbyfwcxTKsgvGyvrsNYuFFnJA)
+		foreach (KeyValuePair<double, double> item in Points)
 		{
-			hiZTGOLZCgbEACHYUqiIsjyUJUsf.VilimbyfwcxTKsgvGyvrsNYuFFnJA.Add(item.Key, item.Value);
+			hiZTGOLZCgbEACHYUqiIsjyUJUsf.Points.Add(item.Key, item.Value);
 		}
 		return hiZTGOLZCgbEACHYUqiIsjyUJUsf;
 	}
@@ -512,12 +512,12 @@ public class TraceData
 	[CompilerGenerated]
 	private bool IsMatchingItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
-		return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == fZzgCTyUPnClYyCwQeqQbeToIYryA);
+		return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity);
 	}
 
 	[CompilerGenerated]
 	private bool IsMatchingItem2(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
-		return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == fZzgCTyUPnClYyCwQeqQbeToIYryA);
+		return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity);
 	}
 }

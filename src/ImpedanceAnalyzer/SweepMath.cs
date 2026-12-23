@@ -7,13 +7,13 @@ using System.Runtime.CompilerServices;
 public static class SweepMath
 {
 	[CompilerGenerated]
-	private sealed class DeFEzaaxwIfbKeyMwIMsKGpeOIkd
+	private sealed class OffsetSubtractor
 	{
-		public double NTfGNffeBNEHvwvtFCVVBfumXMXbb;
+		public double offset;
 
 		internal double SubtractOffset(double double_0)
 		{
-			return double_0 -= NTfGNffeBNEHvwvtFCVVBfumXMXbb;
+			return double_0 -= offset;
 		}
 	}
 
@@ -60,8 +60,8 @@ public static class SweepMath
 
 	public static double ComputeNoiseMetric(double[] double_0)
 	{
-		double NTfGNffeBNEHvwvtFCVVBfumXMXbb = ((IEnumerable<double>)double_0).Average();
-		double[] array = double_0.Select((double num6) => num6 -= NTfGNffeBNEHvwvtFCVVBfumXMXbb).ToArray();
+		double offset = ((IEnumerable<double>)double_0).Average();
+		double[] array = double_0.Select((double num6) => num6 -= offset).ToArray();
 		double num = 0.0;
 		double num2 = 0.0;
 		int num3 = 0;

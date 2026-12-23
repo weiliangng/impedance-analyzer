@@ -12,33 +12,33 @@ using System.Runtime.CompilerServices;
 [GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
 internal class AboutResources
 {
-	internal static ResourceManager LnHfcKMboASfUdKLiFWzbyCNmGupA;
+	internal static ResourceManager resourceMan;
 
-	internal static CultureInfo dIEDNujxAaepEnTcowYqBmFjUlBJ;
+	internal static CultureInfo resourceCulture;
 
 	[EditorBrowsable(EditorBrowsableState.Advanced)]
-	internal static ResourceManager QlphwfphZmlPwbWSXtSOIqOHSywb
+	internal static ResourceManager ResourceManager
 	{
 		get
 		{
-			if (LnHfcKMboASfUdKLiFWzbyCNmGupA == null)
+			if (resourceMan == null)
 			{
-				LnHfcKMboASfUdKLiFWzbyCNmGupA = new ResourceManager("AboutResources", Type.GetTypeFromHandle(typeof(AboutResources).TypeHandle).Assembly);
+				resourceMan = new ResourceManager("AboutResources", Type.GetTypeFromHandle(typeof(AboutResources).TypeHandle).Assembly);
 			}
-			return LnHfcKMboASfUdKLiFWzbyCNmGupA;
+			return resourceMan;
 		}
 	}
 
 	[EditorBrowsable(EditorBrowsableState.Advanced)]
-	internal static CultureInfo rBYBKTUQGOTnQrvFXasljuHaQGWs
+	internal static CultureInfo Culture
 	{
 		set
 		{
-			dIEDNujxAaepEnTcowYqBmFjUlBJ = value;
+			resourceCulture = value;
 		}
 	}
 
-	internal static string tCEkdJeYFAurDqFiINmuYGptbGPK => QlphwfphZmlPwbWSXtSOIqOHSywb.GetString("strVersion", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static string Version => ResourceManager.GetString("strVersion", resourceCulture);
 
 	internal AboutResources()
 	{

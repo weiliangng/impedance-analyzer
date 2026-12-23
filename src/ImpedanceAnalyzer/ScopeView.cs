@@ -10,66 +10,66 @@ using System.Windows.Forms;
 public class ScopeView : UserControl
 {
 	[CompilerGenerated]
-	private sealed class hZGXKERbtfUppBUhYkALZMzxdjtjA
+	private sealed class OffsetSubtractor
 	{
-		public double NTfGNffeBNEHvwvtFCVVBfumXMXbb;
+		public double offset;
 
 		internal double SubtractOffset(double double_0)
 		{
-			return double_0 -= NTfGNffeBNEHvwvtFCVVBfumXMXbb;
+			return double_0 -= offset;
 		}
 	}
 
-	private Bitmap DHIiCEIexJZzMsfFHpVJGCqKDxlHA = new Bitmap(10, 10);
+	private Bitmap backBuffer = new Bitmap(10, 10);
 
-	private object tTbcpxGVzKfsKayzLpWakCsMSkLAA = new object();
+	private object renderLock = new object();
 
-	private double[] HYGthdlXfDVjiFlnQktuqNNRgZfu;
+	private double[] samples;
 
-	private double aWviCAsSiykAzpGfDNiYcKYwsUmU;
+	private double sampleRate;
 
-	private double FFgONVYzPLCkDYHAtXTszhnvNJGe;
+	private double signalFrequency;
 
-	private Color PBTISwaUXhkKWKLkWDebfdWDIHHlb = Color.Red;
+	private Color traceColor = Color.Red;
 
-	private float KcnqVMssSRyUUesXHDwGUjPctYFG = 3f;
+	private float traceWidth = 3f;
 
-	private double bifMmakzqmpgqtkNjaouINryPcBO;
+	private double noiseMetric;
 
 	[CompilerGenerated]
-	private bool EYvixZfhjsKmPIqEmgtFpulqbsaeA;
+	private bool useRawSamples;
 
 	private IContainer IFZNpzLrrzrOgYPzIrCsfknISoCu;
 
-	public bool yMMCBnxWixJCMfhRiTUVepHElmqC
+	public bool UseRawSamples
 	{
 		[CompilerGenerated]
 		get
 		{
-			return EYvixZfhjsKmPIqEmgtFpulqbsaeA;
+			return useRawSamples;
 		}
 		[CompilerGenerated]
 		set
 		{
-			EYvixZfhjsKmPIqEmgtFpulqbsaeA = value;
+			useRawSamples = value;
 		}
 	}
 
-	public double SArNENkSNLiGhnhXhBLUdHBcznBdA => bifMmakzqmpgqtkNjaouINryPcBO;
+	public double NoiseMetric => noiseMetric;
 
 	public ScopeView()
 	{
 		InitializeComponent();
-		yMMCBnxWixJCMfhRiTUVepHElmqC = true;
+		UseRawSamples = true;
 		((Control)this).Resize += ((EventHandler)OnSizeChanged);
 		((Control)this).SizeChanged += ((EventHandler)OnResize);
 	}
 
 	public void UpdateView(double[] double_0, double double_1, double double_2)
 	{
-		HYGthdlXfDVjiFlnQktuqNNRgZfu = double_0;
-		aWviCAsSiykAzpGfDNiYcKYwsUmU = double_1;
-		FFgONVYzPLCkDYHAtXTszhnvNJGe = double_2;
+		samples = double_0;
+		sampleRate = double_1;
+		signalFrequency = double_2;
 		RecalculateAndRedraw();
 		RenderGraph();
 	}
@@ -109,9 +109,9 @@ public class ScopeView : UserControl
 
 	private void RenderGraph()
 	{
-		if (DHIiCEIexJZzMsfFHpVJGCqKDxlHA == null)
+		if (backBuffer == null)
 		{
-			Graphics graphics = Graphics.FromHwnd(method_0());
+			Graphics graphics = Graphics.FromHwnd(GetHandle());
 			try
 			{
 				graphics.Clear(Color.White);
@@ -125,10 +125,10 @@ public class ScopeView : UserControl
 				}
 			}
 		}
-		Graphics graphics2 = Graphics.FromHwnd(method_0());
+		Graphics graphics2 = Graphics.FromHwnd(GetHandle());
 		try
 		{
-			graphics2.DrawImageUnscaled(((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA), Point.Empty);
+			graphics2.DrawImageUnscaled(((Image)backBuffer), Point.Empty);
 		}
 		finally
 		{
@@ -141,20 +141,20 @@ public class ScopeView : UserControl
 
 	private void UpdateBackBuffer()
 	{
-		bifMmakzqmpgqtkNjaouINryPcBO = 0.0;
-		object object_ = tTbcpxGVzKfsKayzLpWakCsMSkLAA;
+		noiseMetric = 0.0;
+		object object_ = renderLock;
 		bool bool_ = false;
 		try
 		{
 			Monitor.Enter(object_, ref bool_);
-			Bitmap dHIiCEIexJZzMsfFHpVJGCqKDxlHA = DHIiCEIexJZzMsfFHpVJGCqKDxlHA;
+			Bitmap dHIiCEIexJZzMsfFHpVJGCqKDxlHA = backBuffer;
 			if (((Control)this).Width > 0 && ((Control)this).Height > 0)
 			{
-				DHIiCEIexJZzMsfFHpVJGCqKDxlHA = new Bitmap(((Control)this).Width, ((Control)this).Height);
+				backBuffer = new Bitmap(((Control)this).Width, ((Control)this).Height);
 			}
 			else
 			{
-				DHIiCEIexJZzMsfFHpVJGCqKDxlHA = null;
+				backBuffer = null;
 			}
 			if (dHIiCEIexJZzMsfFHpVJGCqKDxlHA != null)
 			{
@@ -174,20 +174,20 @@ public class ScopeView : UserControl
 
 	private void RecalculateAndRedraw()
 	{
-		object obj = tTbcpxGVzKfsKayzLpWakCsMSkLAA;
+		object obj = renderLock;
 		bool bool_ = false;
 		try
 		{
 			Monitor.Enter(obj, ref bool_);
-			if (DHIiCEIexJZzMsfFHpVJGCqKDxlHA == null)
+			if (backBuffer == null)
 			{
 				return;
 			}
-			using Graphics graphics = Graphics.FromImage(((Image)DHIiCEIexJZzMsfFHpVJGCqKDxlHA));
+			using Graphics graphics = Graphics.FromImage(((Image)backBuffer));
 			graphics.Clear(Color.White);
 			using (Pen pen = new Pen(Color.Silver))
 			{
-				using SolidBrush brush = new SolidBrush(PBTISwaUXhkKWKLkWDebfdWDIHHlb);
+				using SolidBrush brush = new SolidBrush(traceColor);
 				int num = ((Control)this).Height / 2;
 				graphics.DrawLine(pen, 0, (((Control)this).Height / 2), (((Control)this).Width - 1), (((Control)this).Height / 2));
 				string text = UnitFormatter.FormatValue(0.0, 3, 0, bool_0: false, "V", bool_1: false);
@@ -196,32 +196,32 @@ public class ScopeView : UserControl
 				graphics.DrawString(text, Font, brush, num2, (float)num - sizeF.Height / 2f);
 				graphics.DrawLine(pen, base.Width / 2, 0, base.Width / 2, base.Height - 1);
 			}
-			if (HYGthdlXfDVjiFlnQktuqNNRgZfu == null)
+			if (samples == null)
 			{
 				return;
 			}
 			double[] array;
-			if (yMMCBnxWixJCMfhRiTUVepHElmqC)
+			if (UseRawSamples)
 			{
-				array = HYGthdlXfDVjiFlnQktuqNNRgZfu;
+				array = samples;
 			}
 			else
 			{
-				double NTfGNffeBNEHvwvtFCVVBfumXMXbb = HYGthdlXfDVjiFlnQktuqNNRgZfu.Average();
-				array = HYGthdlXfDVjiFlnQktuqNNRgZfu.Select((double double_0) => double_0 -= NTfGNffeBNEHvwvtFCVVBfumXMXbb).ToArray();
+				double offset = samples.Average();
+				array = samples.Select((double double_0) => double_0 -= offset).ToArray();
 			}
-			double num3 = aWviCAsSiykAzpGfDNiYcKYwsUmU / FFgONVYzPLCkDYHAtXTszhnvNJGe;
+			double num3 = sampleRate / signalFrequency;
 			double value = array.Min();
 			double value2 = array.Max();
-			bifMmakzqmpgqtkNjaouINryPcBO = SweepMath.ComputeNoiseMetric(array);
+			noiseMetric = SweepMath.ComputeNoiseMetric(array);
 			double num4 = Math.Max(Math.Abs(value), Math.Abs(value2));
-			int num5 = (int)((double)HYGthdlXfDVjiFlnQktuqNNRgZfu.Length / 2.0 - num3 * 1.5);
+			int num5 = (int)((double)samples.Length / 2.0 - num3 * 1.5);
 			int num6 = (int)(num3 * 3.0);
 			double num7 = (double)base.Width / (double)num6;
 			double num8 = (double)(base.Height - 30) / (num4 * 2.0);
 			using (Pen pen2 = new Pen(Color.Silver))
 			{
-				using SolidBrush brush2 = new SolidBrush(PBTISwaUXhkKWKLkWDebfdWDIHHlb);
+				using SolidBrush brush2 = new SolidBrush(traceColor);
 				int num9 = base.Height / 2 - (int)(num4 * num8);
 				graphics.DrawLine(pen2, 0, num9, base.Width - 1, num9);
 				string s = UnitFormatter.FormatValue(num4, 3, 0, bool_0: false, "V", bool_1: false);
@@ -248,8 +248,8 @@ public class ScopeView : UserControl
 			{
 				return;
 			}
-			using Pen pen3 = new Pen(PBTISwaUXhkKWKLkWDebfdWDIHHlb);
-			pen3.Width = KcnqVMssSRyUUesXHDwGUjPctYFG;
+			using Pen pen3 = new Pen(traceColor);
+			pen3.Width = traceWidth;
 			graphics.DrawLines(pen3, list.ToArray());
 		}
 		finally
@@ -281,7 +281,7 @@ public class ScopeView : UserControl
 		ResumeLayout(performLayout: false);
 	}
 
-	IntPtr method_0()
+	IntPtr GetHandle()
 	{
 		return base.Handle;
 	}

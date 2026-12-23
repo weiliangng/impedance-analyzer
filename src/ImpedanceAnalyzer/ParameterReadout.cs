@@ -21,7 +21,7 @@ public class ParameterReadout : UserControl
 	public void UpdateView(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
 		((Control)zNApSNfRBzJELMOFIDRrffKnyCcD).Text = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
-		((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true);
+		((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Unit, bool_1: true);
 		((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA).Text = string_;
 	}
 

@@ -9,9 +9,9 @@ public abstract class SettingsItemBase
 {
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class MxaILqwHelaDYkGgqPtMWvDgnKGu
+	private sealed class PropertyAccessorClosure
 	{
-		public static readonly MxaILqwHelaDYkGgqPtMWvDgnKGu _003C_003E9 = new MxaILqwHelaDYkGgqPtMWvDgnKGu();
+		public static readonly PropertyAccessorClosure _003C_003E9 = new PropertyAccessorClosure();
 
 		public static Func<PropertyInfo, bool> _003C_003E9__15_0;
 
@@ -29,22 +29,22 @@ public abstract class SettingsItemBase
 	}
 
 	[CompilerGenerated]
-	private string mcKzhpUlXDmoHBTqZyVpNWoALSRL;
+	private string id;
 
 	[CompilerGenerated]
-	private int snDrswpHfDfqOHzEOPZgeQXEkWBUA;
+	private int index;
 
 	public string Id
 	{
 		[CompilerGenerated]
 		get
 		{
-			return mcKzhpUlXDmoHBTqZyVpNWoALSRL;
+			return id;
 		}
 		[CompilerGenerated]
 		set
 		{
-			mcKzhpUlXDmoHBTqZyVpNWoALSRL = value;
+			id = value;
 		}
 	}
 
@@ -53,12 +53,12 @@ public abstract class SettingsItemBase
 		[CompilerGenerated]
 		get
 		{
-			return snDrswpHfDfqOHzEOPZgeQXEkWBUA;
+			return index;
 		}
 		[CompilerGenerated]
 		set
 		{
-			snDrswpHfDfqOHzEOPZgeQXEkWBUA = value;
+			index = value;
 		}
 	}
 
@@ -194,7 +194,7 @@ public abstract class SettingsItemBase
 		return list;
 	}
 
-	private IDictionary<string, object> TgHHTDSdrwRmLEPbXQbmajNOgPAf()
+	private IDictionary<string, object> GetReadableProperties()
 	{
 		return (from propertyInfo_0 in ((object)this).GetType().GetProperties()
 			where propertyInfo_0.CanRead

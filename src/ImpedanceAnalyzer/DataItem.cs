@@ -1,64 +1,64 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 
 public class DataItem
 {
 	[CompilerGenerated]
-	private int AbyYCrCABhWsIwoYGUXXPpYUjxRj;
+	private int groupId;
 
 	[CompilerGenerated]
-	private double fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+	private double frequency;
 
 	[CompilerGenerated]
-	private double CAdhrGuXyLSmPCzDCttJxiFyuCjc;
+	private double value;
 
 	[CompilerGenerated]
-	private string VViLACSSqydujbkOkKgYBSOHiiwtb;
+	private string identity;
 
 	[CompilerGenerated]
-	private string LVUXtDJJKEFWNpWJqhtTzkXTiutD;
+	private string unit;
 
 	[CompilerGenerated]
-	private string xKvEEOJabhUDFlzsWxHiidjzqLrkA;
+	private string shortCode;
 
-	public int aWOoYqNDDpgZyuVOKhqPhiUvLvOJ
+	public int GroupId
 	{
 		[CompilerGenerated]
 		get
 		{
-			return AbyYCrCABhWsIwoYGUXXPpYUjxRj;
+			return groupId;
 		}
 		[CompilerGenerated]
 		set
 		{
-			AbyYCrCABhWsIwoYGUXXPpYUjxRj = value;
+			groupId = value;
 		}
 	}
 
-	public double aHObJCevTxesdCNKgZOLKlsmpYtub
+	public double Frequency
 	{
 		[CompilerGenerated]
 		get
 		{
-			return fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+			return frequency;
 		}
 		[CompilerGenerated]
 		set
 		{
-			fxrtAGUazDwEZOmJjQwSqlUEHlfi = value;
+			frequency = value;
 		}
 	}
 
-	public double GQoBAKAlGtmXHlVWDfuCMdfPDJgyA
+	public double Value
 	{
 		[CompilerGenerated]
 		get
 		{
-			return CAdhrGuXyLSmPCzDCttJxiFyuCjc;
+			return value;
 		}
 		[CompilerGenerated]
 		set
 		{
-			CAdhrGuXyLSmPCzDCttJxiFyuCjc = value;
+			value = value;
 		}
 	}
 
@@ -67,26 +67,26 @@ public class DataItem
 		[CompilerGenerated]
 		get
 		{
-			return VViLACSSqydujbkOkKgYBSOHiiwtb;
+			return identity;
 		}
 		[CompilerGenerated]
 		set
 		{
-			VViLACSSqydujbkOkKgYBSOHiiwtb = value;
+			identity = value;
 		}
 	}
 
-	public string fDrnHoXTAVTDkuBPUnDDbXoVDnOS
+	public string Unit
 	{
 		[CompilerGenerated]
 		get
 		{
-			return LVUXtDJJKEFWNpWJqhtTzkXTiutD;
+			return unit;
 		}
 		[CompilerGenerated]
 		set
 		{
-			LVUXtDJJKEFWNpWJqhtTzkXTiutD = value;
+			unit = value;
 		}
 	}
 
@@ -95,22 +95,22 @@ public class DataItem
 		[CompilerGenerated]
 		get
 		{
-			return xKvEEOJabhUDFlzsWxHiidjzqLrkA;
+			return shortCode;
 		}
 		[CompilerGenerated]
 		set
 		{
-			xKvEEOJabhUDFlzsWxHiidjzqLrkA = value;
+			shortCode = value;
 		}
 	}
 
 	public DataItem(double double_0, double double_1, string string_0, string string_1, string string_2, int int_0)
 	{
-		aHObJCevTxesdCNKgZOLKlsmpYtub = double_0;
-		GQoBAKAlGtmXHlVWDfuCMdfPDJgyA = double_1;
+		Frequency = double_0;
+		Value = double_1;
 		Identity = string_0;
-		fDrnHoXTAVTDkuBPUnDDbXoVDnOS = string_1;
+		Unit = string_1;
 		ShortCode = string_2;
-		aWOoYqNDDpgZyuVOKhqPhiUvLvOJ = int_0;
+		GroupId = int_0;
 	}
 }

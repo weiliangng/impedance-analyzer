@@ -6,21 +6,21 @@ using System.Runtime.CompilerServices;
 internal static class UnitSymbols
 {
 	[CompilerGenerated]
-	private sealed class QxGbZTfmXrnCmwHlQuhaIVLwjGiI
+	private sealed class UnitSymbolMatcher
 	{
-		public string gSHmcUhvWgDnneZfFczYDDgcEaEJ;
+		public string symbol;
 
 		internal bool MatchesUnitSymbol(KeyValuePair<string, string> keyValuePair_0)
 		{
-			return (keyValuePair_0.Value == gSHmcUhvWgDnneZfFczYDDgcEaEJ);
+			return (keyValuePair_0.Value == symbol);
 		}
 	}
 
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class rCFamPwoYYykOYTNQuMcpUqyri
+	private sealed class UnitNameSelector
 	{
-		public static readonly rCFamPwoYYykOYTNQuMcpUqyri _003C_003E9 = new rCFamPwoYYykOYTNQuMcpUqyri();
+		public static readonly UnitNameSelector _003C_003E9 = new UnitNameSelector();
 
 		public static Func<KeyValuePair<string, string>, string> _003C_003E9__2_1;
 
@@ -60,9 +60,9 @@ internal static class UnitSymbols
 
 	public static List<string> GetRelatedIdentities(string string_0)
 	{
-		string gSHmcUhvWgDnneZfFczYDDgcEaEJ = Symbols[string_0];
+		string symbol = Symbols[string_0];
 		return (from keyValuePair_0 in Symbols
-			where (keyValuePair_0.Value == gSHmcUhvWgDnneZfFczYDDgcEaEJ)
+			where (keyValuePair_0.Value == symbol)
 			select keyValuePair_0.Key).ToList();
 	}
 }

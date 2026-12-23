@@ -163,7 +163,7 @@ public class TraceSettingsRow : UserControl
 	{
 		if (!oFevUQrxqIhcsPDbxYPFuxCVNocI)
 		{
-			if (((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA)
+			if (((ListControl)RIkcagckyFcSrAqQGiNxooSxeyiV).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).Value <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).Value)
 			{
 				oFevUQrxqIhcsPDbxYPFuxCVNocI = true;
 				udSuJHUADaGVxfXxVNEOKvhyxbBP.MaxScaleIndex = 0;
@@ -179,7 +179,7 @@ public class TraceSettingsRow : UserControl
 	{
 		if (!oFevUQrxqIhcsPDbxYPFuxCVNocI)
 		{
-			if (((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA)
+			if (((ListControl)spdAfnsdmNDFEGDxckxHjTMeeqgsA).SelectedIndex > 0 && ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).Value <= ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).Value)
 			{
 				oFevUQrxqIhcsPDbxYPFuxCVNocI = true;
 				udSuJHUADaGVxfXxVNEOKvhyxbBP.MinScaleIndex = 0;
@@ -213,15 +213,15 @@ public class TraceSettingsRow : UserControl
 	{
 		return new TraceData(Identity)
 		{
-			VIMGsxJaxmiYrOECwkmsKuqOUPCNA = ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA,
-			kBeAeRaHNkQJUvelIFGgMmZpEnGZA = ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA,
-			XcqDZKxmAkdNoMhfkynzzCAyhBNS = ((RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem.ToString() == "Auto") ? true : false),
-			RhRPxOLXDFrKVZcWmCKAFfyiDUEj = ((spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem.ToString() == "Auto") ? true : false),
-			jgdyTARGfeKRHBWTYKTNLVaVGpHe = ((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor,
-			WYUfIIflsNTPfeqLGruxRLTwJGmJA = (float)qVdNKnNwiSnpVRvjRMInNORAKxEh.Value,
-			rjudKDEQZJIFVZLCJeSLCGEZtfTXA = ((MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "Left") ? true : false),
-			vYSpljPVnJUfFyOwacvsjLbgYsQd = ((LLGwUjRTfwdUZnnFcrMMABRQfJzt.SelectedItem.ToString() == "Log") ? true : false),
-			lRlLaQmxQKZPSlOJFmopQcbfOblh = !(MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "None"),
+			MaxScale = ((UnitOption)RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem).Value,
+			MinScale = ((UnitOption)spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem).Value,
+			AutoMaxScale = ((RIkcagckyFcSrAqQGiNxooSxeyiV.SelectedItem.ToString() == "Auto") ? true : false),
+			AutoMinScale = ((spdAfnsdmNDFEGDxckxHjTMeeqgsA.SelectedItem.ToString() == "Auto") ? true : false),
+			Color = ((Control)ccwNdEAUNYDqGbPJfijiBtAlpoJU).BackColor,
+			LineWidth = (float)qVdNKnNwiSnpVRvjRMInNORAKxEh.Value,
+			DrawOnLeftAxis = ((MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "Left") ? true : false),
+			IsLogarithmic = ((LLGwUjRTfwdUZnnFcrMMABRQfJzt.SelectedItem.ToString() == "Log") ? true : false),
+			ShowGridLines = !(MXODfLIeXMxbTdeODWjUfZwAzsuv.SelectedItem.ToString() == "None"),
 			PlotNegative = YFAvuVikjEUFzRBzeAbgnjcGytRQ.Checked
 		};
 	}
@@ -270,7 +270,7 @@ public class TraceSettingsRow : UserControl
 	public void UpdateView(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 	{
 		Identity = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity;
-		GroupId = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ;
+		GroupId = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId;
 		udSuJHUADaGVxfXxVNEOKvhyxbBP = AppSettings.Charts.FindByIdentity(Identity);
 		if (udSuJHUADaGVxfXxVNEOKvhyxbBP == null)
 		{
@@ -280,7 +280,7 @@ public class TraceSettingsRow : UserControl
 			AppSettings.Charts.Add(udSuJHUADaGVxfXxVNEOKvhyxbBP);
 		}
 		((Control)zNApSNfRBzJELMOFIDRrffKnyCcD).Text = aaSxhnEtShaKErJkhuzEQsgTyVOe_0.ShortCode;
-		((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true);
+		((Control)ZzUCNUjLfqLAMIdXYuqSuedrAsgH).Text = UnitFormatter.FormatValue(out var string_, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value, 3, 8, bool_0: true, aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Unit, bool_1: true);
 		((Control)FOdcmyhapMIGhIDQCoxfvGOSefEZA).Text = string_;
 		UpdateControlVisibility();
 	}

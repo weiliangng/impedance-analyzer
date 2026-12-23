@@ -1,22 +1,22 @@
-using System;
+﻿using System;
 using System.Runtime.CompilerServices;
 
 public class MeasurementCompletedEventArgs : EventArgs
 {
 	[CompilerGenerated]
-	private DataSeries nXQDgOVqVpbPTeLRrItrVqHAMMaT;
+	private DataSeries series;
 
 	public DataSeries Series
 	{
 		[CompilerGenerated]
 		get
 		{
-			return nXQDgOVqVpbPTeLRrItrVqHAMMaT;
+			return series;
 		}
 		[CompilerGenerated]
 		private set
 		{
-			nXQDgOVqVpbPTeLRrItrVqHAMMaT = value;
+			series = value;
 		}
 	}
 

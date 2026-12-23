@@ -1,9 +1,9 @@
-using System;
+﻿using System;
 
 public static class PhaseCompensationTables
 {
 	// 200-point logarithmic frequency table, 10 kHz .. 10 MHz
-	public static double[] FFgONVYzPLCkDYHAtXTszhnvNJGe = new double[200]
+	public static double[] FrequencyTable = new double[200]
 	{
 		10000.0, 10353.21843, 10718.91319, 11097.52496, 11489.51,
 		11895.34067, 12315.50603, 12750.51241, 13200.88401, 13667.16356,
@@ -48,7 +48,7 @@ public static class PhaseCompensationTables
 	};
 
 	// 200-point correction table (dB), 0 .. -12.5055
-	public static double[] IIvQfNYNoYGXRgSjVlQqyyMmmLkiA = new double[200]
+	public static double[] CorrectionTable = new double[200]
 	{
 		0.0, -0.008402478, -0.033514974, -0.047476448, -0.075917737,
 		-0.065454473, -0.091254141, -0.119140185, -0.098922714, -0.099432639,

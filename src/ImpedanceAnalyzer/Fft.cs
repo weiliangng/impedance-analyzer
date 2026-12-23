@@ -5,22 +5,22 @@ using System.Runtime.CompilerServices;
 
 public static class Fft
 {
-	internal class iydNIPRxQOjGiLcrwgJwdNreAbxzA
+	internal class FftNode
 	{
-		public double cExnnluoyglsnjYNQkWELsCHdcpy;
+		public double Real;
 
-		public double PegnxlsUVAUlOHivIgMPKNpYcFlD;
+		public double Imaginary;
 
-		public iydNIPRxQOjGiLcrwgJwdNreAbxzA GOVebdlTqfbryYkrhpQypDlwdNSw;
+		public FftNode Next;
 
-		public uint zDLqFRYnRyghLrlpnjQQyBHqyQay;
+		public uint ReversedIndex;
 	}
 
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class kmYVbpccolkLszyTamaJqSjQBpmG
+	private sealed class FftProjectionClosure
 	{
-		public static readonly kmYVbpccolkLszyTamaJqSjQBpmG _003C_003E9 = new kmYVbpccolkLszyTamaJqSjQBpmG();
+		public static readonly FftProjectionClosure _003C_003E9 = new FftProjectionClosure();
 
 		public static Func<Complex, double> _003C_003E9__3_0;
 
@@ -37,11 +37,11 @@ public static class Fft
 		}
 	}
 
-	internal static uint yciqRXskAYDJgtocsJUoRGomFIpw;
+	internal static uint stageCount;
 
-	internal static uint bdaiYjiVlmjauidyDZfTNOCfRMwwB;
+	internal static uint fftSize;
 
-	internal static iydNIPRxQOjGiLcrwgJwdNreAbxzA[] JndfIMHkgozKnjJVNpNXpbOZHAlJA;
+	internal static FftNode[] nodes;
 
 	public static Complex[] Transform(Complex[] complex_0)
 	{
@@ -59,68 +59,68 @@ public static class Fft
 
 	internal static void InitializeTables(uint uint_0)
 	{
-		yciqRXskAYDJgtocsJUoRGomFIpw = (uint)Math.Log(((double)uint_0), 2.0);
-		bdaiYjiVlmjauidyDZfTNOCfRMwwB = (uint)(1 << (int)yciqRXskAYDJgtocsJUoRGomFIpw);
-		JndfIMHkgozKnjJVNpNXpbOZHAlJA = new iydNIPRxQOjGiLcrwgJwdNreAbxzA[bdaiYjiVlmjauidyDZfTNOCfRMwwB];
-		for (uint num = 0u; num < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num++)
+		stageCount = (uint)Math.Log(((double)uint_0), 2.0);
+		fftSize = (uint)(1 << (int)stageCount);
+		nodes = new FftNode[fftSize];
+		for (uint num = 0u; num < fftSize; num++)
 		{
-			JndfIMHkgozKnjJVNpNXpbOZHAlJA[num] = new iydNIPRxQOjGiLcrwgJwdNreAbxzA();
+			nodes[num] = new FftNode();
 		}
-		for (uint num2 = 0u; num2 < bdaiYjiVlmjauidyDZfTNOCfRMwwB - 1; num2++)
+		for (uint num2 = 0u; num2 < fftSize - 1; num2++)
 		{
-			JndfIMHkgozKnjJVNpNXpbOZHAlJA[num2].GOVebdlTqfbryYkrhpQypDlwdNSw = JndfIMHkgozKnjJVNpNXpbOZHAlJA[num2 + 1];
+			nodes[num2].Next = nodes[num2 + 1];
 		}
-		for (uint num3 = 0u; num3 < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num3++)
+		for (uint num3 = 0u; num3 < fftSize; num3++)
 		{
-			JndfIMHkgozKnjJVNpNXpbOZHAlJA[num3].zDLqFRYnRyghLrlpnjQQyBHqyQay = ReverseBits(num3, yciqRXskAYDJgtocsJUoRGomFIpw);
+			nodes[num3].ReversedIndex = ReverseBits(num3, stageCount);
 		}
 	}
 
 	internal static void ComputeFft(double[] double_0, double[] double_1, bool bool_0 = false)
 	{
-		uint num = bdaiYjiVlmjauidyDZfTNOCfRMwwB >> 1;
-		uint num2 = bdaiYjiVlmjauidyDZfTNOCfRMwwB >> 1;
-		uint num3 = bdaiYjiVlmjauidyDZfTNOCfRMwwB;
+		uint num = fftSize >> 1;
+		uint num2 = fftSize >> 1;
+		uint num3 = fftSize;
 		uint num4 = 1u;
-		iydNIPRxQOjGiLcrwgJwdNreAbxzA iydNIPRxQOjGiLcrwgJwdNreAbxzA = JndfIMHkgozKnjJVNpNXpbOZHAlJA[0];
+		FftNode FftNode = nodes[0];
 		uint num5 = 0u;
-		double num6 = (bool_0 ? (1.0 / (double)bdaiYjiVlmjauidyDZfTNOCfRMwwB) : 1.0);
-		while (iydNIPRxQOjGiLcrwgJwdNreAbxzA != null)
+		double num6 = (bool_0 ? (1.0 / (double)fftSize) : 1.0);
+		while (FftNode != null)
 		{
-			iydNIPRxQOjGiLcrwgJwdNreAbxzA.cExnnluoyglsnjYNQkWELsCHdcpy = num6 * double_0[num5];
-			iydNIPRxQOjGiLcrwgJwdNreAbxzA.PegnxlsUVAUlOHivIgMPKNpYcFlD = num6 * double_1[num5];
-			iydNIPRxQOjGiLcrwgJwdNreAbxzA = iydNIPRxQOjGiLcrwgJwdNreAbxzA.GOVebdlTqfbryYkrhpQypDlwdNSw;
+			FftNode.Real = num6 * double_0[num5];
+			FftNode.Imaginary = num6 * double_1[num5];
+			FftNode = FftNode.Next;
 			num5++;
 		}
-		for (uint num7 = 0u; num7 < yciqRXskAYDJgtocsJUoRGomFIpw; num7++)
+		for (uint num7 = 0u; num7 < stageCount; num7++)
 		{
-			double num8 = (double)num4 * 2.0 * Math.PI / (double)bdaiYjiVlmjauidyDZfTNOCfRMwwB;
+			double num8 = (double)num4 * 2.0 * Math.PI / (double)fftSize;
 			if (!bool_0)
 			{
 				num8 *= -1.0;
 			}
 			double num9 = Math.Cos(num8);
 			double num10 = Math.Sin(num8);
-			for (uint num11 = 0u; num11 < bdaiYjiVlmjauidyDZfTNOCfRMwwB; num11 += num3)
+			for (uint num11 = 0u; num11 < fftSize; num11 += num3)
 			{
-				iydNIPRxQOjGiLcrwgJwdNreAbxzA iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = JndfIMHkgozKnjJVNpNXpbOZHAlJA[num11];
-				iydNIPRxQOjGiLcrwgJwdNreAbxzA iydNIPRxQOjGiLcrwgJwdNreAbxzA3 = JndfIMHkgozKnjJVNpNXpbOZHAlJA[num11 + num2];
+				FftNode iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = nodes[num11];
+				FftNode iydNIPRxQOjGiLcrwgJwdNreAbxzA3 = nodes[num11 + num2];
 				double num12 = 1.0;
 				double num13 = 0.0;
 				for (uint num14 = 0u; num14 < num; num14++)
 				{
-					double cExnnluoyglsnjYNQkWELsCHdcpy = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.cExnnluoyglsnjYNQkWELsCHdcpy;
-					double pegnxlsUVAUlOHivIgMPKNpYcFlD = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.PegnxlsUVAUlOHivIgMPKNpYcFlD;
-					double cExnnluoyglsnjYNQkWELsCHdcpy2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.cExnnluoyglsnjYNQkWELsCHdcpy;
-					double pegnxlsUVAUlOHivIgMPKNpYcFlD2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.PegnxlsUVAUlOHivIgMPKNpYcFlD;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA2.cExnnluoyglsnjYNQkWELsCHdcpy = cExnnluoyglsnjYNQkWELsCHdcpy + cExnnluoyglsnjYNQkWELsCHdcpy2;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA2.PegnxlsUVAUlOHivIgMPKNpYcFlD = pegnxlsUVAUlOHivIgMPKNpYcFlD + pegnxlsUVAUlOHivIgMPKNpYcFlD2;
-					cExnnluoyglsnjYNQkWELsCHdcpy2 = cExnnluoyglsnjYNQkWELsCHdcpy - cExnnluoyglsnjYNQkWELsCHdcpy2;
+					double Real = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Real;
+					double pegnxlsUVAUlOHivIgMPKNpYcFlD = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Imaginary;
+					double cExnnluoyglsnjYNQkWELsCHdcpy2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Real;
+					double pegnxlsUVAUlOHivIgMPKNpYcFlD2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Imaginary;
+					iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Real = Real + cExnnluoyglsnjYNQkWELsCHdcpy2;
+					iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Imaginary = pegnxlsUVAUlOHivIgMPKNpYcFlD + pegnxlsUVAUlOHivIgMPKNpYcFlD2;
+					cExnnluoyglsnjYNQkWELsCHdcpy2 = Real - cExnnluoyglsnjYNQkWELsCHdcpy2;
 					pegnxlsUVAUlOHivIgMPKNpYcFlD2 = pegnxlsUVAUlOHivIgMPKNpYcFlD - pegnxlsUVAUlOHivIgMPKNpYcFlD2;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA3.cExnnluoyglsnjYNQkWELsCHdcpy = cExnnluoyglsnjYNQkWELsCHdcpy2 * num12 - pegnxlsUVAUlOHivIgMPKNpYcFlD2 * num13;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA3.PegnxlsUVAUlOHivIgMPKNpYcFlD = cExnnluoyglsnjYNQkWELsCHdcpy2 * num13 + pegnxlsUVAUlOHivIgMPKNpYcFlD2 * num12;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.GOVebdlTqfbryYkrhpQypDlwdNSw;
-					iydNIPRxQOjGiLcrwgJwdNreAbxzA3 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.GOVebdlTqfbryYkrhpQypDlwdNSw;
+					iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Real = cExnnluoyglsnjYNQkWELsCHdcpy2 * num12 - pegnxlsUVAUlOHivIgMPKNpYcFlD2 * num13;
+					iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Imaginary = cExnnluoyglsnjYNQkWELsCHdcpy2 * num13 + pegnxlsUVAUlOHivIgMPKNpYcFlD2 * num12;
+					iydNIPRxQOjGiLcrwgJwdNreAbxzA2 = iydNIPRxQOjGiLcrwgJwdNreAbxzA2.Next;
+					iydNIPRxQOjGiLcrwgJwdNreAbxzA3 = iydNIPRxQOjGiLcrwgJwdNreAbxzA3.Next;
 					double num15 = num12;
 					num12 = num12 * num9 - num13 * num10;
 					num13 = num15 * num10 + num13 * num9;
@@ -131,11 +131,11 @@ public static class Fft
 			num3 >>= 1;
 			num4 <<= 1;
 		}
-		for (iydNIPRxQOjGiLcrwgJwdNreAbxzA = JndfIMHkgozKnjJVNpNXpbOZHAlJA[0]; iydNIPRxQOjGiLcrwgJwdNreAbxzA != null; iydNIPRxQOjGiLcrwgJwdNreAbxzA = iydNIPRxQOjGiLcrwgJwdNreAbxzA.GOVebdlTqfbryYkrhpQypDlwdNSw)
+		for (FftNode = nodes[0]; FftNode != null; FftNode = FftNode.Next)
 		{
-			uint zDLqFRYnRyghLrlpnjQQyBHqyQay = iydNIPRxQOjGiLcrwgJwdNreAbxzA.zDLqFRYnRyghLrlpnjQQyBHqyQay;
-			double_0[zDLqFRYnRyghLrlpnjQQyBHqyQay] = iydNIPRxQOjGiLcrwgJwdNreAbxzA.cExnnluoyglsnjYNQkWELsCHdcpy;
-			double_1[zDLqFRYnRyghLrlpnjQQyBHqyQay] = iydNIPRxQOjGiLcrwgJwdNreAbxzA.PegnxlsUVAUlOHivIgMPKNpYcFlD;
+			uint ReversedIndex = FftNode.ReversedIndex;
+			double_0[ReversedIndex] = FftNode.Real;
+			double_1[ReversedIndex] = FftNode.Imaginary;
 		}
 	}
 

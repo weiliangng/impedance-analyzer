@@ -19,7 +19,7 @@ public class FrequencyReadout : UserControl
 
 		internal bool MatchesGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd;
+			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		}
 	}
 
@@ -35,18 +35,18 @@ public class FrequencyReadout : UserControl
 	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendLine(("Freq :" + UnitFormatter.FormatValue(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk[0].aHObJCevTxesdCNKgZOLKlsmpYtub, 3, 8, bool_0: true, "Hz", bool_1: true)));
+		stringBuilder.AppendLine(("Freq :" + UnitFormatter.FormatValue(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items[0].Frequency, 3, 8, bool_0: true, "Hz", bool_1: true)));
 		stringBuilder.AppendLine(" ");
 		int hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		for (hhiuyeoFEzEeEEJXWdcglFRcprrd = 0; hhiuyeoFEzEeEEJXWdcglFRcprrd < 4; hhiuyeoFEzEeEEJXWdcglFRcprrd++)
 		{
-			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd).GetEnumerator();
+			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == hhiuyeoFEzEeEEJXWdcglFRcprrd).GetEnumerator();
 			try
 			{
 				while (((IEnumerator)enumerator).MoveNext())
 				{
 					DataItem current = enumerator.Current;
-					stringBuilder.AppendLine((current.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(current.GQoBAKAlGtmXHlVWDfuCMdfPDJgyA, 3, 8, bool_0: true, current.fDrnHoXTAVTDkuBPUnDDbXoVDnOS, bool_1: true)));
+					stringBuilder.AppendLine((current.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(current.Value, 3, 8, bool_0: true, current.Unit, bool_1: true)));
 				}
 			}
 			finally

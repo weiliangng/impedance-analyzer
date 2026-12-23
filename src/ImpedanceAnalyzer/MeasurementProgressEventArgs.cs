@@ -1,27 +1,27 @@
-using System;
+﻿using System;
 using System.Runtime.CompilerServices;
 
 public class MeasurementProgressEventArgs : EventArgs
 {
 	[CompilerGenerated]
-	private double fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+	private double frequency;
 
-	public double aHObJCevTxesdCNKgZOLKlsmpYtub
+	public double Frequency
 	{
 		[CompilerGenerated]
 		get
 		{
-			return fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+			return frequency;
 		}
 		[CompilerGenerated]
 		private set
 		{
-			fxrtAGUazDwEZOmJjQwSqlUEHlfi = value;
+			frequency = value;
 		}
 	}
 
 	public MeasurementProgressEventArgs(double double_0)
 	{
-		aHObJCevTxesdCNKgZOLKlsmpYtub = double_0;
+		Frequency = double_0;
 	}
 }

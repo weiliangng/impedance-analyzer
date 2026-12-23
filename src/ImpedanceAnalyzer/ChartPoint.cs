@@ -1,161 +1,161 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Runtime.CompilerServices;
 
 public class ChartPoint
 {
 	[CompilerGenerated]
-	private string LVUXtDJJKEFWNpWJqhtTzkXTiutD;
+	private string unit;
 
 	[CompilerGenerated]
-	private double zNrIizbvSorjYwkDBewfUXSRfLIeA;
+	private double minValue;
 
 	[CompilerGenerated]
-	private double xbhiDWESCwLKnhKAIChRsPuYilIhb;
+	private double maxValue;
 
 	[CompilerGenerated]
-	private bool ndvtgTrerlOkxfQelvdYLDNsHWPA;
+	private bool isLogarithmic;
 
 	[CompilerGenerated]
-	private bool KXlLxKYYBMeqKCBdZcSglpLLUUZj;
+	private bool showGridLines;
 
 	[CompilerGenerated]
-	private Color SpgSnopfSzSmUAMzjcnCzwaNSrNT;
+	private Color color;
 
 	[CompilerGenerated]
-	private bool vdPlDXgJfMDVjBkXGnBVfuQppOhPA;
+	private bool drawOnLeftAxis;
 
 	[CompilerGenerated]
-	private bool NZvamkxjbuSxVXYDeIYDDgqIWZYN;
+	private bool useMetricPrefix;
 
 	[CompilerGenerated]
-	private int jSrjCavUPyJStjqsizrnwDmDjsln;
+	private int divisionCount;
 
 	[CompilerGenerated]
-	private bool bCAgFzqeITxXWHAVhtsMrLrjUJMT;
+	private bool plotNegative;
 
-	public string fDrnHoXTAVTDkuBPUnDDbXoVDnOS
+	public string Unit
 	{
 		[CompilerGenerated]
 		get
 		{
-			return LVUXtDJJKEFWNpWJqhtTzkXTiutD;
+			return unit;
 		}
 		[CompilerGenerated]
 		set
 		{
-			LVUXtDJJKEFWNpWJqhtTzkXTiutD = value;
+			unit = value;
 		}
 	}
 
-	public double AMjnYuzTGtGrguxNmHPnkjvUHmCH
+	public double MinValue
 	{
 		[CompilerGenerated]
 		get
 		{
-			return zNrIizbvSorjYwkDBewfUXSRfLIeA;
+			return minValue;
 		}
 		[CompilerGenerated]
 		set
 		{
-			zNrIizbvSorjYwkDBewfUXSRfLIeA = value;
+			minValue = value;
 		}
 	}
 
-	public double TlgJUqVjqMscSOgOcvpLnNvWDruX
+	public double MaxValue
 	{
 		[CompilerGenerated]
 		get
 		{
-			return xbhiDWESCwLKnhKAIChRsPuYilIhb;
+			return maxValue;
 		}
 		[CompilerGenerated]
 		set
 		{
-			xbhiDWESCwLKnhKAIChRsPuYilIhb = value;
+			maxValue = value;
 		}
 	}
 
-	public bool vYSpljPVnJUfFyOwacvsjLbgYsQd
+	public bool IsLogarithmic
 	{
 		[CompilerGenerated]
 		get
 		{
-			return ndvtgTrerlOkxfQelvdYLDNsHWPA;
+			return isLogarithmic;
 		}
 		[CompilerGenerated]
 		set
 		{
-			ndvtgTrerlOkxfQelvdYLDNsHWPA = value;
+			isLogarithmic = value;
 		}
 	}
 
-	public bool rbfahoDSYlMQdzGIgHZembVAhilEA
+	public bool ShowGridLines
 	{
 		[CompilerGenerated]
 		get
 		{
-			return KXlLxKYYBMeqKCBdZcSglpLLUUZj;
+			return showGridLines;
 		}
 		[CompilerGenerated]
 		set
 		{
-			KXlLxKYYBMeqKCBdZcSglpLLUUZj = value;
+			showGridLines = value;
 		}
 	}
 
-	public Color dPupmLdMXSCbIMCAPXfwhZcpFtOG
+	public Color Color
 	{
 		[CompilerGenerated]
 		get
 		{
-			return SpgSnopfSzSmUAMzjcnCzwaNSrNT;
+			return color;
 		}
 		[CompilerGenerated]
 		set
 		{
-			SpgSnopfSzSmUAMzjcnCzwaNSrNT = value;
+			color = value;
 		}
 	}
 
-	public bool jmNymuUPblFxkbydVEBLGkcrZHhgA
+	public bool DrawOnLeftAxis
 	{
 		[CompilerGenerated]
 		get
 		{
-			return vdPlDXgJfMDVjBkXGnBVfuQppOhPA;
+			return drawOnLeftAxis;
 		}
 		[CompilerGenerated]
 		set
 		{
-			vdPlDXgJfMDVjBkXGnBVfuQppOhPA = value;
+			drawOnLeftAxis = value;
 		}
 	}
 
-	public bool izrapsPfqrMZeLtexhaVyqxzSPJl
+	public bool UseMetricPrefix
 	{
 		[CompilerGenerated]
 		get
 		{
-			return NZvamkxjbuSxVXYDeIYDDgqIWZYN;
+			return useMetricPrefix;
 		}
 		[CompilerGenerated]
 		set
 		{
-			NZvamkxjbuSxVXYDeIYDDgqIWZYN = value;
+			useMetricPrefix = value;
 		}
 	}
 
-	public int GxEFctKSDcxCTExEmwBYcvbILlxq
+	public int DivisionCount
 	{
 		[CompilerGenerated]
 		get
 		{
-			return jSrjCavUPyJStjqsizrnwDmDjsln;
+			return divisionCount;
 		}
 		[CompilerGenerated]
 		set
 		{
-			jSrjCavUPyJStjqsizrnwDmDjsln = value;
+			divisionCount = value;
 		}
 	}
 
@@ -164,12 +164,12 @@ public class ChartPoint
 		[CompilerGenerated]
 		get
 		{
-			return bCAgFzqeITxXWHAVhtsMrLrjUJMT;
+			return plotNegative;
 		}
 		[CompilerGenerated]
 		set
 		{
-			bCAgFzqeITxXWHAVhtsMrLrjUJMT = value;
+			plotNegative = value;
 		}
 	}
 }

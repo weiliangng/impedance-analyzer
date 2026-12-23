@@ -1,22 +1,22 @@
-using System;
+﻿using System;
 using System.Runtime.CompilerServices;
 
 public class SettingsKeyAttribute : Attribute
 {
 	[CompilerGenerated]
-	private string ZITDTdjGcOfaIxoxjnItbEdinoRnB;
+	private string key;
 
 	public string Key
 	{
 		[CompilerGenerated]
 		get
 		{
-			return ZITDTdjGcOfaIxoxjnItbEdinoRnB;
+			return key;
 		}
 		[CompilerGenerated]
 		set
 		{
-			ZITDTdjGcOfaIxoxjnItbEdinoRnB = value;
+			key = value;
 		}
 	}
 }

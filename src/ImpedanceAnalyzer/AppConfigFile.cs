@@ -11,23 +11,23 @@ using System.Xml;
 public static class AppConfigFile
 {
 	[CompilerGenerated]
-	internal static string tkjCpjfPJeoZPbVLdgHTTTXcYzwYb;
+	internal static string configFilePath;
 
-	public static string KJjFTeHgRgGaAABNDfblCArdPtSK
+	public static string ConfigFilePath
 	{
 		[CompilerGenerated]
 		get
 		{
-			return tkjCpjfPJeoZPbVLdgHTTTXcYzwYb;
+			return configFilePath;
 		}
 		[CompilerGenerated]
 		set
 		{
-			tkjCpjfPJeoZPbVLdgHTTTXcYzwYb = value;
+			configFilePath = value;
 		}
 	}
 
-	public static IDictionary<string, string> plKeIHRsTQLFzbYnpAaVRPqJPSUU()
+	public static IDictionary<string, string> GetAllSettings()
 	{
 		Dictionary<string, string> dictionary = new Dictionary<string, string>();
 		ConfigurationManager.RefreshSection("appSettings");
@@ -149,9 +149,9 @@ public static class AppConfigFile
 
 	internal static string GetConfigFilePath()
 	{
-		if (!string.IsNullOrEmpty(KJjFTeHgRgGaAABNDfblCArdPtSK))
+		if (!string.IsNullOrEmpty(ConfigFilePath))
 		{
-			return KJjFTeHgRgGaAABNDfblCArdPtSK;
+			return ConfigFilePath;
 		}
 		return (Assembly.GetEntryAssembly().Location + ".config");
 	}

@@ -7,105 +7,105 @@ using System.Runtime.Serialization.Formatters.Binary;
 
 public class CalibrationData
 {
-	private const string fTDEOoWuGgBmlvNBcFDPFVnyIXtgA = "Cal";
+	private const string CalibrationFilePrefix = "Cal";
 
-	private const string sfMsGeKLueohjCxlNFdnHgbtTllr = ".dat";
-
-	[CompilerGenerated]
-	private double[] fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+	private const string CalibrationFileExtension = ".dat";
 
 	[CompilerGenerated]
-	private List<Complex[]> QmxcGWQNKpeiMcXZZeVDlktlAbqM;
+	private double[] frequencies;
 
 	[CompilerGenerated]
-	private List<Complex[]> iPjDaYddbKQxVryqjeyJGGSfnDAlb;
+	private List<Complex[]> openCalibration;
 
 	[CompilerGenerated]
-	private List<Complex[]> SadhlWbBKpCETvyrYfmkuFhqfLzFA;
+	private List<Complex[]> shortCalibration;
 
 	[CompilerGenerated]
-	private Complex[] jJOIVsvdgqlHnBuoaKCiPYtpQzCf;
+	private List<Complex[]> referenceCalibration;
 
-	public double[] gGrsxeUtjgcURfuFgwyFdeHpyrii = new double[3];
+	[CompilerGenerated]
+	private Complex[] amplitudeCalibration;
 
-	public double LjYVqdeXFNqfHJTCLttjdBqHRCeT = 16.0;
+	public double[] ShuntResistances = new double[3];
 
-	public double[] aHObJCevTxesdCNKgZOLKlsmpYtub
+	public double Gain = 16.0;
+
+	public double[] Frequencies
 	{
 		[CompilerGenerated]
 		get
 		{
-			return fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+			return frequencies;
 		}
 		[CompilerGenerated]
 		set
 		{
-			fxrtAGUazDwEZOmJjQwSqlUEHlfi = value;
+			frequencies = value;
 		}
 	}
 
-	public List<Complex[]> xLkqloKlXSfVEevGmBTovckBBUeyA
+	public List<Complex[]> OpenCalibration
 	{
 		[CompilerGenerated]
 		get
 		{
-			return QmxcGWQNKpeiMcXZZeVDlktlAbqM;
+			return openCalibration;
 		}
 		[CompilerGenerated]
 		set
 		{
-			QmxcGWQNKpeiMcXZZeVDlktlAbqM = value;
+			openCalibration = value;
 		}
 	}
 
-	public List<Complex[]> QmjenBapJIYwFFNFookEZxgxnJJL
+	public List<Complex[]> ShortCalibration
 	{
 		[CompilerGenerated]
 		get
 		{
-			return iPjDaYddbKQxVryqjeyJGGSfnDAlb;
+			return shortCalibration;
 		}
 		[CompilerGenerated]
 		set
 		{
-			iPjDaYddbKQxVryqjeyJGGSfnDAlb = value;
+			shortCalibration = value;
 		}
 	}
 
-	public List<Complex[]> WfIxHmJvdcVCcMRJRxxxMysWKWeO
+	public List<Complex[]> ReferenceCalibration
 	{
 		[CompilerGenerated]
 		get
 		{
-			return SadhlWbBKpCETvyrYfmkuFhqfLzFA;
+			return referenceCalibration;
 		}
 		[CompilerGenerated]
 		set
 		{
-			SadhlWbBKpCETvyrYfmkuFhqfLzFA = value;
+			referenceCalibration = value;
 		}
 	}
 
-	public Complex[] WoyLXwkycuPFPilDiVUjHrYskuFp
+	public Complex[] AmplitudeCalibration
 	{
 		[CompilerGenerated]
 		get
 		{
-			return jJOIVsvdgqlHnBuoaKCiPYtpQzCf;
+			return amplitudeCalibration;
 		}
 		[CompilerGenerated]
 		set
 		{
-			jJOIVsvdgqlHnBuoaKCiPYtpQzCf = value;
+			amplitudeCalibration = value;
 		}
 	}
 
 	private CalibrationData()
 	{
 		ResetCalibration();
-		gGrsxeUtjgcURfuFgwyFdeHpyrii[0] = AppSettings.Main.Shunt0;
-		gGrsxeUtjgcURfuFgwyFdeHpyrii[1] = AppSettings.Main.Shunt1;
-		gGrsxeUtjgcURfuFgwyFdeHpyrii[2] = AppSettings.Main.Shunt2;
+		ShuntResistances[0] = AppSettings.Main.Shunt0;
+		ShuntResistances[1] = AppSettings.Main.Shunt1;
+		ShuntResistances[2] = AppSettings.Main.Shunt2;
 	}
 
 	public void DeleteCalibrationFiles()
@@ -145,7 +145,7 @@ public class CalibrationData
 		try
 		{
 			((Stream)fileStream).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream), ((object)aHObJCevTxesdCNKgZOLKlsmpYtub));
+			binaryFormatter_.Serialize(((Stream)fileStream), ((object)Frequencies));
 			((Stream)fileStream).Flush();
 		}
 		finally
@@ -159,7 +159,7 @@ public class CalibrationData
 		try
 		{
 			((Stream)fileStream2).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream2), ((object)xLkqloKlXSfVEevGmBTovckBBUeyA));
+			binaryFormatter_.Serialize(((Stream)fileStream2), ((object)OpenCalibration));
 			((Stream)fileStream2).Flush();
 		}
 		finally
@@ -173,7 +173,7 @@ public class CalibrationData
 		try
 		{
 			((Stream)fileStream3).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream3), ((object)QmjenBapJIYwFFNFookEZxgxnJJL));
+			binaryFormatter_.Serialize(((Stream)fileStream3), ((object)ShortCalibration));
 			((Stream)fileStream3).Flush();
 		}
 		finally
@@ -183,13 +183,13 @@ public class CalibrationData
 				((IDisposable)fileStream3).Dispose();
 			}
 		}
-		if (WfIxHmJvdcVCcMRJRxxxMysWKWeO != null)
+		if (ReferenceCalibration != null)
 		{
 			FileStream fileStream4 = new FileStream(Path.Combine(Environment.CurrentDirectory, "CalRef.dat"), FileMode.OpenOrCreate);
 			try
 			{
 				((Stream)fileStream4).Seek(0L, SeekOrigin.Begin);
-				binaryFormatter_.Serialize(((Stream)fileStream4), ((object)WfIxHmJvdcVCcMRJRxxxMysWKWeO));
+				binaryFormatter_.Serialize(((Stream)fileStream4), ((object)ReferenceCalibration));
 				((Stream)fileStream4).Flush();
 			}
 			finally
@@ -200,7 +200,7 @@ public class CalibrationData
 				}
 			}
 		}
-		if (WoyLXwkycuPFPilDiVUjHrYskuFp == null)
+		if (AmplitudeCalibration == null)
 		{
 			return;
 		}
@@ -208,7 +208,7 @@ public class CalibrationData
 		try
 		{
 			((Stream)fileStream5).Seek(0L, SeekOrigin.Begin);
-			binaryFormatter_.Serialize(((Stream)fileStream5), ((object)WoyLXwkycuPFPilDiVUjHrYskuFp));
+			binaryFormatter_.Serialize(((Stream)fileStream5), ((object)AmplitudeCalibration));
 			((Stream)fileStream5).Flush();
 		}
 		finally
@@ -231,7 +231,7 @@ public class CalibrationData
 			try
 			{
 				((Stream)fileStream).Seek(0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.aHObJCevTxesdCNKgZOLKlsmpYtub = (double[])binaryFormatter_.Deserialize(((Stream)fileStream));
+				hLhOPDkfoqhifhUcZirFByjLAxZiA2.Frequencies = (double[])binaryFormatter_.Deserialize(((Stream)fileStream));
 			}
 			finally
 			{
@@ -245,7 +245,7 @@ public class CalibrationData
 			try
 			{
 				((Stream)fileStream2).Seek(0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.xLkqloKlXSfVEevGmBTovckBBUeyA = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream2));
+				hLhOPDkfoqhifhUcZirFByjLAxZiA2.OpenCalibration = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream2));
 			}
 			finally
 			{
@@ -259,7 +259,7 @@ public class CalibrationData
 			try
 			{
 				((Stream)fileStream3).Seek(0L, SeekOrigin.Begin);
-				hLhOPDkfoqhifhUcZirFByjLAxZiA2.QmjenBapJIYwFFNFookEZxgxnJJL = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream3));
+				hLhOPDkfoqhifhUcZirFByjLAxZiA2.ShortCalibration = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream3));
 			}
 			finally
 			{
@@ -275,7 +275,7 @@ public class CalibrationData
 				try
 				{
 					((Stream)fileStream4).Seek(0L, SeekOrigin.Begin);
-					hLhOPDkfoqhifhUcZirFByjLAxZiA2.WfIxHmJvdcVCcMRJRxxxMysWKWeO = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream4));
+					hLhOPDkfoqhifhUcZirFByjLAxZiA2.ReferenceCalibration = (List<Complex[]>)binaryFormatter_.Deserialize(((Stream)fileStream4));
 				}
 				finally
 				{
@@ -292,7 +292,7 @@ public class CalibrationData
 				try
 				{
 					((Stream)fileStream5).Seek(0L, SeekOrigin.Begin);
-					hLhOPDkfoqhifhUcZirFByjLAxZiA2.WoyLXwkycuPFPilDiVUjHrYskuFp = (Complex[])binaryFormatter_.Deserialize(((Stream)fileStream5));
+					hLhOPDkfoqhifhUcZirFByjLAxZiA2.AmplitudeCalibration = (Complex[])binaryFormatter_.Deserialize(((Stream)fileStream5));
 				}
 				finally
 				{
@@ -312,16 +312,16 @@ public class CalibrationData
 
 	private void ResetCalibration()
 	{
-		aHObJCevTxesdCNKgZOLKlsmpYtub = null;
-		WoyLXwkycuPFPilDiVUjHrYskuFp = null;
-		xLkqloKlXSfVEevGmBTovckBBUeyA = new List<Complex[]>();
-		QmjenBapJIYwFFNFookEZxgxnJJL = new List<Complex[]>();
-		WfIxHmJvdcVCcMRJRxxxMysWKWeO = new List<Complex[]>();
+		Frequencies = null;
+		AmplitudeCalibration = null;
+		OpenCalibration = new List<Complex[]>();
+		ShortCalibration = new List<Complex[]>();
+		ReferenceCalibration = new List<Complex[]>();
 		for (int i = 0; i < 3; i++)
 		{
-			xLkqloKlXSfVEevGmBTovckBBUeyA.Add(new Complex[1] { 0 });
-			QmjenBapJIYwFFNFookEZxgxnJJL.Add(new Complex[1] { 0 });
-			WfIxHmJvdcVCcMRJRxxxMysWKWeO.Add(new Complex[1] { 0 });
+			OpenCalibration.Add(new Complex[1] { 0 });
+			ShortCalibration.Add(new Complex[1] { 0 });
+			ReferenceCalibration.Add(new Complex[1] { 0 });
 		}
 	}
 }

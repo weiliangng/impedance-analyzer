@@ -13,43 +13,43 @@ using System.Runtime.CompilerServices;
 [CompilerGenerated]
 internal class AppImages
 {
-	internal static ResourceManager LnHfcKMboASfUdKLiFWzbyCNmGupA;
+	internal static ResourceManager resourceMan;
 
-	internal static CultureInfo dIEDNujxAaepEnTcowYqBmFjUlBJ;
+	internal static CultureInfo resourceCulture;
 
 	[EditorBrowsable(EditorBrowsableState.Advanced)]
-	internal static ResourceManager QlphwfphZmlPwbWSXtSOIqOHSywb
+	internal static ResourceManager ResourceManager
 	{
 		get
 		{
-			if (LnHfcKMboASfUdKLiFWzbyCNmGupA == null)
+			if (resourceMan == null)
 			{
-				LnHfcKMboASfUdKLiFWzbyCNmGupA = new ResourceManager("AppImages", Type.GetTypeFromHandle(typeof(AppImages).TypeHandle).Assembly);
+				resourceMan = new ResourceManager("AppImages", Type.GetTypeFromHandle(typeof(AppImages).TypeHandle).Assembly);
 			}
-			return LnHfcKMboASfUdKLiFWzbyCNmGupA;
+			return resourceMan;
 		}
 	}
 
 	[EditorBrowsable(EditorBrowsableState.Advanced)]
-	internal static CultureInfo rBYBKTUQGOTnQrvFXasljuHaQGWs
+	internal static CultureInfo Culture
 	{
 		set
 		{
-			dIEDNujxAaepEnTcowYqBmFjUlBJ = value;
+			resourceCulture = value;
 		}
 	}
 
-	internal static Bitmap HCiEtrSPbmEXabmKcgGtDJyZInvO => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("clear", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap Clear => (Bitmap)ResourceManager.GetObject("clear", resourceCulture);
 
-	internal static Bitmap OtIYOJlMtTqErUGmyNTfROjLnoye => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("Data-Export", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap DataExport => (Bitmap)ResourceManager.GetObject("Data-Export", resourceCulture);
 
-	internal static Bitmap gkIyvCsNejweNejsYbeBJLpeAfZz => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("Data-Export1", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap DataExportAlt => (Bitmap)ResourceManager.GetObject("Data-Export1", resourceCulture);
 
-	internal static Bitmap hCyQvRZxemxgJalGgkgltZqNoPME => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("import", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap Import => (Bitmap)ResourceManager.GetObject("import", resourceCulture);
 
-	internal static Bitmap ixNlSIswdlOIpiZSptxCZnyQMHzl => (Bitmap)QlphwfphZmlPwbWSXtSOIqOHSywb.GetObject("ohm", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static Bitmap Ohm => (Bitmap)ResourceManager.GetObject("ohm", resourceCulture);
 
-	internal static string tCEkdJeYFAurDqFiINmuYGptbGPK => QlphwfphZmlPwbWSXtSOIqOHSywb.GetString("strVersion", dIEDNujxAaepEnTcowYqBmFjUlBJ);
+	internal static string VersionText => ResourceManager.GetString("strVersion", resourceCulture);
 
 	internal AppImages()
 	{

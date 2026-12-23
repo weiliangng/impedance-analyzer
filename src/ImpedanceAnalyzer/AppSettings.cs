@@ -6,7 +6,7 @@ public static class AppSettings
 
 	private static ChartSettingList chartSettings;
 
-	internal static IDictionary<string, string> SnBdTRDgUSfnVCgdOtOqcnZxYMht;
+	internal static IDictionary<string, string> configValues;
 
 	public static ChartSettingList Charts => chartSettings;
 
@@ -14,7 +14,7 @@ public static class AppSettings
 
 	static AppSettings()
 	{
-		SnBdTRDgUSfnVCgdOtOqcnZxYMht = new Dictionary<string, string>();
+		configValues = new Dictionary<string, string>();
 		chartSettings = new ChartSettingList();
 		mainSettings = new MainSettings();
 		LoadFromConfig();
@@ -22,15 +22,15 @@ public static class AppSettings
 
 	public static void LoadFromConfig()
 	{
-		SnBdTRDgUSfnVCgdOtOqcnZxYMht = AppConfigFile.plKeIHRsTQLFzbYnpAaVRPqJPSUU();
-		chartSettings.Load(SnBdTRDgUSfnVCgdOtOqcnZxYMht);
-		mainSettings.Load(SnBdTRDgUSfnVCgdOtOqcnZxYMht, 0, "main");
+		configValues = AppConfigFile.GetAllSettings();
+		chartSettings.Load(configValues);
+		mainSettings.Load(configValues, 0, "main");
 	}
 
 	public static void SaveToConfig()
 	{
-		chartSettings.Save(SnBdTRDgUSfnVCgdOtOqcnZxYMht);
-		mainSettings.Save(SnBdTRDgUSfnVCgdOtOqcnZxYMht, 0, "main");
-		AppConfigFile.SaveAllSettings(SnBdTRDgUSfnVCgdOtOqcnZxYMht);
+		chartSettings.Save(configValues);
+		mainSettings.Save(configValues, 0, "main");
+		AppConfigFile.SaveAllSettings(configValues);
 	}
 }

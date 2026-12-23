@@ -3,52 +3,52 @@
 public class UnitOption
 {
 	[CompilerGenerated]
-	private double CAdhrGuXyLSmPCzDCttJxiFyuCjc;
+	private double value;
 
 	[CompilerGenerated]
-	private string eqveCHIgBTpIlFOBaGzHGkkdlKioe;
+	private string displayText;
 
-	public double GQoBAKAlGtmXHlVWDfuCMdfPDJgyA
+	public double Value
 	{
 		[CompilerGenerated]
 		get
 		{
-			return CAdhrGuXyLSmPCzDCttJxiFyuCjc;
+			return value;
 		}
 		[CompilerGenerated]
 		set
 		{
-			CAdhrGuXyLSmPCzDCttJxiFyuCjc = value;
+			value = value;
 		}
 	}
 
-	public string CiQdGfaQNQEuvXTBVLsUijMYrskUA
+	public string DisplayText
 	{
 		[CompilerGenerated]
 		get
 		{
-			return eqveCHIgBTpIlFOBaGzHGkkdlKioe;
+			return displayText;
 		}
 		[CompilerGenerated]
 		set
 		{
-			eqveCHIgBTpIlFOBaGzHGkkdlKioe = value;
+			displayText = value;
 		}
 	}
 
 	public UnitOption(string string_0, double double_0)
 	{
-		GQoBAKAlGtmXHlVWDfuCMdfPDJgyA = double_0;
-		CiQdGfaQNQEuvXTBVLsUijMYrskUA = string_0;
+		Value = double_0;
+		DisplayText = string_0;
 	}
 
 	public virtual string GetDisplayText()
 	{
-		return CiQdGfaQNQEuvXTBVLsUijMYrskUA;
+		return DisplayText;
 	}
 
 	public override string ToString()
 	{
-		return CiQdGfaQNQEuvXTBVLsUijMYrskUA;
+		return DisplayText;
 	}
 }

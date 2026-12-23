@@ -1,9 +1,9 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Text;
 
 internal static class DwfAnalogIo
 {
-	public enum jeKapoKpXyfpInCMyfFAvoacwypD : byte
+	public enum DwfAnalogIoNodeType : byte
 	{
 		Enable = 1,
 		Voltage,
@@ -46,7 +46,7 @@ internal static class DwfAnalogIo
 	public static extern bool FDwfAnalogIOChannelNodeName(int int_0, int int_1, int int_2, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_0, [MarshalAs(UnmanagedType.LPStr)] StringBuilder stringBuilder_1);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogIOChannelNodeInfo(int int_0, int int_1, int int_2, ref jeKapoKpXyfpInCMyfFAvoacwypD jeKapoKpXyfpInCMyfFAvoacwypD_0);
+	public static extern bool FDwfAnalogIOChannelNodeInfo(int int_0, int int_1, int int_2, ref DwfAnalogIoNodeType jeKapoKpXyfpInCMyfFAvoacwypD_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfAnalogIOChannelNodeSetInfo(int int_0, int int_1, int int_2, ref double double_0, ref double double_1, ref int int_3);

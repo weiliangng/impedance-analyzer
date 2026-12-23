@@ -1,8 +1,8 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 
 internal static class DwfDigitalIo
 {
-	public enum aVpwQDpEmnyrxHcjlgSmthCxhJhY : byte
+	public enum DwfState : byte
 	{
 		Ready = 0,
 		Config = 4,
@@ -14,19 +14,19 @@ internal static class DwfDigitalIo
 		Done = 2
 	}
 
-	public enum qWcYbxVnBwacBYQtOTXGnBIiARJv
+	public enum DwfDigitalInClockSource
 	{
 		Internal,
 		External
 	}
 
-	public enum FRRDeiuJnoBFukHSlPDqKCtyXMHt
+	public enum DwfDigitalInSampleMode
 	{
 		Simple,
 		Noise
 	}
 
-	public enum LzyCmwFtYUnFBnhFEIAJxHLZqLBBA
+	public enum DwfDigitalOutOutput
 	{
 		PushPull,
 		OpenDrain,
@@ -34,14 +34,14 @@ internal static class DwfDigitalIo
 		ThreeState
 	}
 
-	public enum jPKgUoUmxgXrnRKlhEGixJqzPQIy
+	public enum DwfDigitalOutType
 	{
 		Pulse,
 		Custom,
 		Random
 	}
 
-	public enum SpheLHhIUQpHKnHjBBqnApmzpxkab
+	public enum DwfDigitalOutIdle
 	{
 		Init,
 		Low,
@@ -68,7 +68,7 @@ internal static class DwfDigitalIo
 	public static extern bool FDwfDigitalInConfigure(int int_0, bool bool_0, bool bool_1);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfDigitalInStatus(int int_0, bool bool_0, ref aVpwQDpEmnyrxHcjlgSmthCxhJhY aVpwQDpEmnyrxHcjlgSmthCxhJhY_0);
+	public static extern bool FDwfDigitalInStatus(int int_0, bool bool_0, ref DwfState aVpwQDpEmnyrxHcjlgSmthCxhJhY_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfDigitalInStatusSamplesLeft(int int_0, ref int int_1);
@@ -92,10 +92,10 @@ internal static class DwfDigitalIo
 	public static extern bool FDwfDigitalInClockSourceInfo(int int_0, ref int int_1);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfDigitalInClockSourceSet(int int_0, qWcYbxVnBwacBYQtOTXGnBIiARJv qWcYbxVnBwacBYQtOTXGnBIiARJv_0);
+	public static extern bool FDwfDigitalInClockSourceSet(int int_0, DwfDigitalInClockSource qWcYbxVnBwacBYQtOTXGnBIiARJv_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfDigitalInClockSourceGet(int int_0, ref qWcYbxVnBwacBYQtOTXGnBIiARJv qWcYbxVnBwacBYQtOTXGnBIiARJv_0);
+	public static extern bool FDwfDigitalInClockSourceGet(int int_0, ref DwfDigitalInClockSource qWcYbxVnBwacBYQtOTXGnBIiARJv_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfDigitalInDividerInfo(int int_0, ref uint uint_0);

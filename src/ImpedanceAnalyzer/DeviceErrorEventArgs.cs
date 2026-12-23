@@ -1,22 +1,22 @@
-using System;
+﻿using System;
 using System.Runtime.CompilerServices;
 
 public class DeviceErrorEventArgs : EventArgs
 {
 	[CompilerGenerated]
-	private string bxwiQUCfdjLpwzYrXGjxFZqWggvA;
+	private string errorMessage;
 
 	public string ErrorMessage
 	{
 		[CompilerGenerated]
 		get
 		{
-			return bxwiQUCfdjLpwzYrXGjxFZqWggvA;
+			return errorMessage;
 		}
 		[CompilerGenerated]
 		private set
 		{
-			bxwiQUCfdjLpwzYrXGjxFZqWggvA = value;
+			errorMessage = value;
 		}
 	}
 

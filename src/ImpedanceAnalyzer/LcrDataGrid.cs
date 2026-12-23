@@ -18,7 +18,7 @@ public class LcrDataGrid : UserControl
 
 		internal bool IsLcrParameter(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ < 4);
+			return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId < 4);
 		}
 	}
 
@@ -62,7 +62,7 @@ public class LcrDataGrid : UserControl
 
 	public void UpdateView(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
 	{
-		foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ < 4)))
+		foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0) & (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId < 4)))
 		{
 			if (!pDgtnsrifXjEWhfwWMGVlStNCSDoA.ContainsKey(item.Identity))
 			{

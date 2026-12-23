@@ -37,7 +37,7 @@ public class AboutForm : Form
 
 	private void OnLoad(object sender, EventArgs e)
 	{
-		((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA).Text = (AboutResources.tCEkdJeYFAurDqFiINmuYGptbGPK + " " + AppInfo.GetVersionText());
+		((Control)LKyGsfDwDYYrPeQShBLOyiDiefTEA).Text = (AboutResources.Version + " " + AppInfo.GetVersionText());
 		((Control)VxeFNPHQfOoPPMeTXCRIagjbFYrbb).Text = string.Empty;
 	}
 
@@ -103,7 +103,7 @@ public class AboutForm : Form
 		hynTgjagoXrizrkJvqgPyaNCwOAu.Size = new Size(591, 69);
 		hynTgjagoXrizrkJvqgPyaNCwOAu.TabIndex = 15;
 		hynTgjagoXrizrkJvqgPyaNCwOAu.Text = "Impedance Analyzer";
-		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Image = AppImages.ixNlSIswdlOIpiZSptxCZnyQMHzl;
+		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Image = AppImages.Ohm;
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Location = new Point(12, 12);
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Name = "pictureBox1";
 		eZmccyCSZUaxeidNKuMWWnMlsOKaA.Size = new Size(110, 96);

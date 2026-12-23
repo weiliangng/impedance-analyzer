@@ -30,7 +30,7 @@ public class DataItemList : UserControl
 
 		internal bool MatchesGroupId(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
 		{
-			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd;
+			return aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		}
 	}
 
@@ -115,7 +115,7 @@ public class DataItemList : UserControl
 		int hhiuyeoFEzEeEEJXWdcglFRcprrd;
 		for (hhiuyeoFEzEeEEJXWdcglFRcprrd = 0; hhiuyeoFEzEeEEJXWdcglFRcprrd < 4; hhiuyeoFEzEeEEJXWdcglFRcprrd++)
 		{
-			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.GioAdmJAeFCNAotEhreuklqzFFTk.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.aWOoYqNDDpgZyuVOKhqPhiUvLvOJ == hhiuyeoFEzEeEEJXWdcglFRcprrd).GetEnumerator();
+			IEnumerator<DataItem> enumerator = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId == hhiuyeoFEzEeEEJXWdcglFRcprrd).GetEnumerator();
 			try
 			{
 				while (((IEnumerator)enumerator).MoveNext())

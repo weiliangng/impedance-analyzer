@@ -1,44 +1,44 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 public class DataSeries
 {
 	[CompilerGenerated]
-	private double fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+	private double frequency;
 
 	[CompilerGenerated]
-	private List<DataItem> kfddiKxpTDHohxMtWlIWOWyVDfAY;
+	private List<DataItem> items;
 
-	public double aHObJCevTxesdCNKgZOLKlsmpYtub
+	public double Frequency
 	{
 		[CompilerGenerated]
 		get
 		{
-			return fxrtAGUazDwEZOmJjQwSqlUEHlfi;
+			return frequency;
 		}
 		[CompilerGenerated]
 		set
 		{
-			fxrtAGUazDwEZOmJjQwSqlUEHlfi = value;
+			frequency = value;
 		}
 	}
 
-	public List<DataItem> GioAdmJAeFCNAotEhreuklqzFFTk
+	public List<DataItem> Items
 	{
 		[CompilerGenerated]
 		get
 		{
-			return kfddiKxpTDHohxMtWlIWOWyVDfAY;
+			return items;
 		}
 		[CompilerGenerated]
 		set
 		{
-			kfddiKxpTDHohxMtWlIWOWyVDfAY = value;
+			items = value;
 		}
 	}
 
 	public DataSeries()
 	{
-		GioAdmJAeFCNAotEhreuklqzFFTk = new List<DataItem>();
+		Items = new List<DataItem>();
 	}
 }

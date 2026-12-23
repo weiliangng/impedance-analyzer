@@ -365,12 +365,12 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogIn.FDwfAnalogInChannelOffsetSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, double_1);
 			DwfAnalogIn.FDwfAnalogInFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, double_2);
 			DwfAnalogIn.FDwfAnalogInBufferSizeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_1);
-			DwfAnalogIn.FDwfAnalogInTriggerSourceSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.BqacCGFugnhsnfAWQDIdYBDbLhWM.DetectorAnalogIn);
+			DwfAnalogIn.FDwfAnalogInTriggerSourceSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.DwfTriggerSource.DetectorAnalogIn);
 			DwfAnalogIn.FDwfAnalogInTriggerAutoTimeoutSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, 10.0);
 			DwfAnalogIn.FDwfAnalogInTriggerChannelSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_2);
-			DwfAnalogIn.FDwfAnalogInTriggerTypeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.yXBeGTuEXtQVXPqraxRSlGBJuRWR.Edge);
+			DwfAnalogIn.FDwfAnalogInTriggerTypeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.DwfTriggerType.Edge);
 			DwfAnalogIn.FDwfAnalogInTriggerLevelSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, double_3);
-			DwfAnalogIn.FDwfAnalogInTriggerConditionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.dGrGMcbIUChyGnHqBnXysMNcEdnq.RisingPositive);
+			DwfAnalogIn.FDwfAnalogInTriggerConditionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.DwfTriggerSlope.RisingPositive);
 			Thread.Sleep(2000);
 		}
 		finally
@@ -401,12 +401,12 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogIn.FDwfAnalogInBufferSizeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0);
 			double double_2 = 0.0;
 			DwfAnalogIn.FDwfAnalogInFrequencyGet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, ref double_2);
-			DwfAnalogIn.FDwfAnalogInTriggerSourceSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.BqacCGFugnhsnfAWQDIdYBDbLhWM.DetectorAnalogIn);
+			DwfAnalogIn.FDwfAnalogInTriggerSourceSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.DwfTriggerSource.DetectorAnalogIn);
 			DwfAnalogIn.FDwfAnalogInTriggerAutoTimeoutSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, 10.0);
 			DwfAnalogIn.FDwfAnalogInTriggerChannelSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, 0);
-			DwfAnalogIn.FDwfAnalogInTriggerTypeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.yXBeGTuEXtQVXPqraxRSlGBJuRWR.Edge);
+			DwfAnalogIn.FDwfAnalogInTriggerTypeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.DwfTriggerType.Edge);
 			DwfAnalogIn.FDwfAnalogInTriggerLevelSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, double_1);
-			DwfAnalogIn.FDwfAnalogInTriggerConditionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.dGrGMcbIUChyGnHqBnXysMNcEdnq.RisingPositive);
+			DwfAnalogIn.FDwfAnalogInTriggerConditionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, DwfAnalogIn.DwfTriggerSlope.RisingPositive);
 			Thread.Sleep(20);
 			return double_2;
 		}
@@ -436,12 +436,12 @@ internal class AnalogDiscoveryDevice : IDisposable
 				{
 					ThrowDeviceError("StartAcquisition");
 				}
-				DwfAnalogIn.bSQXkokPInMadItsfuafPruhaFrM bSQXkokPInMadItsfuafPruhaFrM_ = DwfAnalogIn.bSQXkokPInMadItsfuafPruhaFrM.Wait;
+				DwfAnalogIn.DwfState bSQXkokPInMadItsfuafPruhaFrM_ = DwfAnalogIn.DwfState.Wait;
 				do
 				{
 					DwfAnalogIn.FDwfAnalogInStatus(xGYwrEexKLlMgHNzqWghDyuxRsOJ, bool_0: true, ref bSQXkokPInMadItsfuafPruhaFrM_);
 				}
-				while ((bSQXkokPInMadItsfuafPruhaFrM_ != DwfAnalogIn.bSQXkokPInMadItsfuafPruhaFrM.Done) | VyqclmXwUbXGTEGAXfscdLoKBfcpA);
+				while ((bSQXkokPInMadItsfuafPruhaFrM_ != DwfAnalogIn.DwfState.Done) | VyqclmXwUbXGTEGAXfscdLoKBfcpA);
 				for (int i = 0; i < int_1; i++)
 				{
 					double[] array = new double[int_0];
@@ -461,22 +461,22 @@ internal class AnalogDiscoveryDevice : IDisposable
 		throw new ArgumentException("channels");
 	}
 
-	public double ConfigureAnalogOut(int int_0, DwfAnalogOut.hoaTTbbgDOyfwwFECqiPxDhVdcax hoaTTbbgDOyfwwFECqiPxDhVdcax_0, double double_0, double double_1, double double_2)
+	public double ConfigureAnalogOut(int int_0, DwfAnalogOut.DwfFunction hoaTTbbgDOyfwwFECqiPxDhVdcax_0, double double_0, double double_1, double double_2)
 	{
 		bool bool_ = false;
 		try
 		{
 			Monitor.Enter(((object)this), ref bool_);
-			if (!DwfAnalogOut.FDwfAnalogOutNodeEnableSet_1(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, bool_0: true))
+			if (!DwfAnalogOut.FDwfAnalogOutNodeEnableSet_1(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, bool_0: true))
 			{
 				ThrowDeviceError("SetAnalogOutSimple");
 			}
-			DwfAnalogOut.FDwfAnalogOutNodeFunctionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, hoaTTbbgDOyfwwFECqiPxDhVdcax_0);
-			DwfAnalogOut.FDwfAnalogOutNodeFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_0);
-			DwfAnalogOut.FDwfAnalogOutNodeAmplitudeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_1);
-			DwfAnalogOut.FDwfAnalogOutNodeOffsetSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_2);
+			DwfAnalogOut.FDwfAnalogOutNodeFunctionSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, hoaTTbbgDOyfwwFECqiPxDhVdcax_0);
+			DwfAnalogOut.FDwfAnalogOutNodeFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, double_0);
+			DwfAnalogOut.FDwfAnalogOutNodeAmplitudeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, double_1);
+			DwfAnalogOut.FDwfAnalogOutNodeOffsetSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, double_2);
 			double double_3 = 0.0;
-			DwfAnalogOut.FDwfAnalogOutNodeFrequencyGet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, ref double_3);
+			DwfAnalogOut.FDwfAnalogOutNodeFrequencyGet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, ref double_3);
 			return double_3;
 		}
 		finally
@@ -498,10 +498,10 @@ internal class AnalogDiscoveryDevice : IDisposable
 			{
 				ThrowDeviceError("UpdateAnalogOutSimple");
 			}
-			DwfAnalogOut.FDwfAnalogOutNodeFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_1);
-			DwfAnalogOut.FDwfAnalogOutNodeAmplitudeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, double_0);
+			DwfAnalogOut.FDwfAnalogOutNodeFrequencySet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, double_1);
+			DwfAnalogOut.FDwfAnalogOutNodeAmplitudeSet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, double_0);
 			double double_2 = 0.0;
-			DwfAnalogOut.FDwfAnalogOutNodeFrequencyGet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.zJMiUUcoSkOqtqosLtLMGARJLbOW.Carrier, ref double_2);
+			DwfAnalogOut.FDwfAnalogOutNodeFrequencyGet(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, DwfAnalogOut.DwfAnalogOutNode.Carrier, ref double_2);
 			DwfAnalogOut.FDwfAnalogOutConfigure(xGYwrEexKLlMgHNzqWghDyuxRsOJ, int_0, bool_0: true);
 			Thread.Sleep(20);
 			return double_2;

@@ -1,8 +1,8 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 
 internal static class DwfAnalogIn
 {
-	public enum bSQXkokPInMadItsfuafPruhaFrM : byte
+	public enum DwfState : byte
 	{
 		Ready = 0,
 		Config = 4,
@@ -14,7 +14,7 @@ internal static class DwfAnalogIn
 		Done = 2
 	}
 
-	public enum BqacCGFugnhsnfAWQDIdYBDbLhWM : byte
+	public enum DwfTriggerSource : byte
 	{
 		None,
 		PC,
@@ -33,20 +33,20 @@ internal static class DwfAnalogIn
 		External4
 	}
 
-	public enum yXBeGTuEXtQVXPqraxRSlGBJuRWR
+	public enum DwfTriggerType
 	{
 		Edge,
 		Pulse,
 		Transition
 	}
 
-	public enum dGrGMcbIUChyGnHqBnXysMNcEdnq
+	public enum DwfTriggerSlope
 	{
 		RisingPositive,
 		FallingNegative
 	}
 
-	public enum yJUYBEisDNgixBQkWPIoEeupqbTAb
+	public enum DwfAcquisitionMode
 	{
 		Single,
 		ScanShift,
@@ -61,7 +61,7 @@ internal static class DwfAnalogIn
 	public static extern bool FDwfAnalogInConfigure(int int_0, bool bool_0, bool bool_1);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogInStatus(int int_0, bool bool_0, ref bSQXkokPInMadItsfuafPruhaFrM bSQXkokPInMadItsfuafPruhaFrM_0);
+	public static extern bool FDwfAnalogInStatus(int int_0, bool bool_0, ref DwfState bSQXkokPInMadItsfuafPruhaFrM_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfAnalogInStatusSamplesLeft(int int_0, ref int int_1);
@@ -103,7 +103,7 @@ internal static class DwfAnalogIn
 	public static extern bool FDwfAnalogInBufferSizeGet(int int_0, ref int int_1);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogInAcquisitionModeSet(int int_0, yJUYBEisDNgixBQkWPIoEeupqbTAb yJUYBEisDNgixBQkWPIoEeupqbTAb_0);
+	public static extern bool FDwfAnalogInAcquisitionModeSet(int int_0, DwfAcquisitionMode yJUYBEisDNgixBQkWPIoEeupqbTAb_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfAnalogInChannelCount(int int_0, ref int int_1);
@@ -118,13 +118,13 @@ internal static class DwfAnalogIn
 	public static extern bool FDwfAnalogInChannelOffsetSet(int int_0, int int_1, double double_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogInTriggerSourceSet(int int_0, BqacCGFugnhsnfAWQDIdYBDbLhWM bqacCGFugnhsnfAWQDIdYBDbLhWM_0);
+	public static extern bool FDwfAnalogInTriggerSourceSet(int int_0, DwfTriggerSource bqacCGFugnhsnfAWQDIdYBDbLhWM_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfAnalogInTriggerAutoTimeoutSet(int int_0, double double_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogInTriggerTypeSet(int int_0, yXBeGTuEXtQVXPqraxRSlGBJuRWR yXBeGTuEXtQVXPqraxRSlGBJuRWR_0);
+	public static extern bool FDwfAnalogInTriggerTypeSet(int int_0, DwfTriggerType yXBeGTuEXtQVXPqraxRSlGBJuRWR_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
 	public static extern bool FDwfAnalogInTriggerChannelSet(int int_0, int int_1);
@@ -133,5 +133,5 @@ internal static class DwfAnalogIn
 	public static extern bool FDwfAnalogInTriggerLevelSet(int int_0, double double_0);
 
 	[DllImport("dwf.dll", SetLastError = true)]
-	public static extern bool FDwfAnalogInTriggerConditionSet(int int_0, dGrGMcbIUChyGnHqBnXysMNcEdnq dGrGMcbIUChyGnHqBnXysMNcEdnq_0);
+	public static extern bool FDwfAnalogInTriggerConditionSet(int int_0, DwfTriggerSlope dGrGMcbIUChyGnHqBnXysMNcEdnq_0);
 }

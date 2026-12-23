@@ -258,7 +258,7 @@ public class SweepMeasurementWorker
 			double wOqBBeatTdYMJDkzzybABnwGoQLAb = WOqBBeatTdYMJDkzzybABnwGoQLAb;
 			double num2 = ukZnTBlpHahDNLHiANLqoqBklWEj;
 			MwzePkGqElZFAYMtqZpKptECYXoA = false;
-			double num3 = xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogOut(0, DwfAnalogOut.hoaTTbbgDOyfwwFECqiPxDhVdcax.Sine, WOqBBeatTdYMJDkzzybABnwGoQLAb, ukZnTBlpHahDNLHiANLqoqBklWEj, 0.0);
+			double num3 = xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogOut(0, DwfAnalogOut.DwfFunction.Sine, WOqBBeatTdYMJDkzzybABnwGoQLAb, ukZnTBlpHahDNLHiANLqoqBklWEj, 0.0);
 			xrjKLQQuBftEdGWZGIAiDpnOidABA.ConfigureAnalogIn(-1, 5.0, 0.0, 100000.0, WYRjczePiuyJEBRvtQYlgYZsPRqp, 0, 0.0);
 			xrjKLQQuBftEdGWZGIAiDpnOidABA.SetAnalogInRange(-1, 5.0);
 			do
@@ -288,7 +288,7 @@ public class SweepMeasurementWorker
 						StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(num3, 3, 0, bool_0: true, "Hz", bool_1: true) + ", Shunt: " + UnitFormatter.FormatValue(poJsSqyBlnAmNZjSPjMdxNvjBMbu, 3, 0, bool_0: true, "\u03a9", bool_1: true)));
 						List<double[]> list = AcquireAveragedSamples(num3, num4);
 						tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = ComputeSeriesFromSamples(list[0], list[1], num4, num3);
-						double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+						double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak")).Value;
 						gQoBAKAlGtmXHlVWDfuCMdfPDJgyA *= AppInfo.Gain / 2.0;
 						double num5 = num2;
 						double num6 = ukZnTBlpHahDNLHiANLqoqBklWEj;
@@ -325,8 +325,8 @@ public class SweepMeasurementWorker
 							continue;
 						}
 						int num7 = 2;
-						double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Impedance")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
-						_ = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "SeriesResistance")).GQoBAKAlGtmXHlVWDfuCMdfPDJgyA;
+						double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Impedance")).Value;
+						_ = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "SeriesResistance")).Value;
 						GdnvEtEOfONOqLojyXDkERJSUQKe = gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2;
 						if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 >= AppSettings.Main.Shunt1Limit)
 						{
@@ -565,34 +565,34 @@ public class SweepMeasurementWorker
 		{
 			num10 += 360.0;
 		}
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.aHObJCevTxesdCNKgZOLKlsmpYtub = double_3;
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, Complex.Abs(value), "ImpedanceNoCal", "\u03a9", "|Z|", -1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_3, "Frequency", "Hz", "Freq", 0));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_15, "Impedance", "\u03a9", "|Z|", 0));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, num10, "Phase", "\u00b0", "Phase", 0));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_7, "SeriesResistance", "\u03a9", "Rs", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_8, "SeriesReactance", "\u03a9", "Xs", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_9, "SeriesInductance", "H", "Ls", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_10, "SeriesCapacitance", "F", "Cs", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_16, "QSeriesInductance", string.Empty, "Q", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_11, "DissipationFactor", string.Empty, "D", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_12, "ParallelResistance", "\u03a9", "Rp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, real, "ParallelConductance", "S", "Gp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, imaginary, "ParallelSusceptance", "S", "Bp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_13, "ParallelInductance", "H", "Lp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_14, "ParallelCapacitance", "F", "Cp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, magnitude * 2.0, "RefVoltagePeakPeak", "Vpp", "Ref", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, magnitude2 * 2.0, "DutVoltagePeakPeak", "Vpp", "Dut", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, num9 * 2.0, "CurrentPeakPeak", "App", "I", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, num7, "Shunt", "\u03a9", "Shunt", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, complex6.Real, "ImpedanceReal", string.Empty, "Zreal", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, complex6.Imaginary, "ImpedanceImaginary", string.Empty, "Z imag", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_5, "RefVoltageRms", "Vrms", "Ref", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, double_6, "DutVoltageRms", "Vrms", "Dut", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, num3, "RefReal", string.Empty, "RefReal", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, num4, "RefImaginary", string.Empty, "RefImag", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, num5, "dutReal", string.Empty, "DutReal", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.GioAdmJAeFCNAotEhreuklqzFFTk.Add(new DataItem(double_3, num6, "dutImaginary", string.Empty, "DutImag", 4));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Frequency = double_3;
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, Complex.Abs(value), "ImpedanceNoCal", "\u03a9", "|Z|", -1));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_3, "Frequency", "Hz", "Freq", 0));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_15, "Impedance", "\u03a9", "|Z|", 0));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num10, "Phase", "\u00b0", "Phase", 0));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_7, "SeriesResistance", "\u03a9", "Rs", 1));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_8, "SeriesReactance", "\u03a9", "Xs", 1));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_9, "SeriesInductance", "H", "Ls", 1));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_10, "SeriesCapacitance", "F", "Cs", 1));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_16, "QSeriesInductance", string.Empty, "Q", 1));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_11, "DissipationFactor", string.Empty, "D", 1));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_12, "ParallelResistance", "\u03a9", "Rp", 2));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, real, "ParallelConductance", "S", "Gp", 2));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, imaginary, "ParallelSusceptance", "S", "Bp", 2));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_13, "ParallelInductance", "H", "Lp", 2));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_14, "ParallelCapacitance", "F", "Cp", 2));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, magnitude * 2.0, "RefVoltagePeakPeak", "Vpp", "Ref", 3));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, magnitude2 * 2.0, "DutVoltagePeakPeak", "Vpp", "Dut", 3));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num9 * 2.0, "CurrentPeakPeak", "App", "I", 3));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num7, "Shunt", "\u03a9", "Shunt", 3));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, complex6.Real, "ImpedanceReal", string.Empty, "Zreal", 4));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, complex6.Imaginary, "ImpedanceImaginary", string.Empty, "Z imag", 4));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_5, "RefVoltageRms", "Vrms", "Ref", 3));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_6, "DutVoltageRms", "Vrms", "Dut", 3));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num3, "RefReal", string.Empty, "RefReal", 4));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num4, "RefImaginary", string.Empty, "RefImag", 4));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num5, "dutReal", string.Empty, "DutReal", 4));
+		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num6, "dutImaginary", string.Empty, "DutImag", 4));
 		return tuxmkENhMZAHmJEmfrIWkRcuOcGw2;
 	}
 
