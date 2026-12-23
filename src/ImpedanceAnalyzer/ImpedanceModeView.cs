@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Web;
 using System.Windows.Forms;
 
@@ -424,10 +423,8 @@ public class ImpedanceModeView : UserControl
 			return;
 		}
 		List<DataSeries> seriesList = memorySeries[activeMemoryIndex];
-		bool lockTaken = false;
-		try
+		lock (seriesList)
 		{
-			Monitor.Enter(seriesList, ref lockTaken);
 			for (int i = 1; i < memorySeries[activeMemoryIndex].Count; i++)
 			{
 				if (memorySeries[activeMemoryIndex][i - 1].Items[0].Frequency <= e.Frequency && !(memorySeries[activeMemoryIndex][i].Items[0].Frequency < e.Frequency))
@@ -435,13 +432,6 @@ public class ImpedanceModeView : UserControl
 					traceItemList.UpdateView(memorySeries[activeMemoryIndex][i]);
 					break;
 				}
-			}
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(seriesList);
 			}
 		}
 	}
@@ -613,18 +603,9 @@ public class ImpedanceModeView : UserControl
 			}
 			impedanceChart.SetAxisRange(startFrequency, stopFrequency, isLogarithmic: true);
 			List<DataSeries> seriesList = memorySeries[activeMemoryIndex];
-			bool lockTaken = false;
-			try
+			lock (seriesList)
 			{
-				Monitor.Enter(seriesList, ref lockTaken);
 				memorySeries[activeMemoryIndex] = new List<DataSeries>();
-			}
-			finally
-			{
-				if (lockTaken)
-				{
-					Monitor.Exit(seriesList);
-				}
 			}
 			comparisonTraces.Clear();
 			comparisonTraces.AddRange(BuildComparisonTraces());
@@ -664,10 +645,8 @@ public class ImpedanceModeView : UserControl
 		traces.AddRange(comparisonTraces);
 		traces.AddRange(activeMeasurementTraces);
 		List<DataSeries> seriesList = memorySeries[activeMemoryIndex];
-		bool lockTaken = false;
-		try
+		lock (seriesList)
 		{
-			Monitor.Enter(seriesList, ref lockTaken);
 			AddOrReplaceSeries(e.Series);
 			this.Invoke((Action)delegate
 			{
@@ -675,13 +654,6 @@ public class ImpedanceModeView : UserControl
 				impedanceChart.UpdateTraces(traces);
 				traceItemList.UpdateView(e.Series);
 			});
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(seriesList);
-			}
 		}
 	}
 
@@ -749,20 +721,12 @@ public class ImpedanceModeView : UserControl
 							}
 							else
 							{
-								ReferenceResistorForm referenceDialog = new ReferenceResistorForm();
-								try
+								using (ReferenceResistorForm referenceDialog = new ReferenceResistorForm())
 								{
 									referenceDialog.UpdateView(AppSettings.Main.Reference);
 									if (referenceDialog.ShowDialog(this) == DialogResult.OK)
 									{
 										AppSettings.Main.Reference = referenceDialog.ResistorValue;
-									}
-								}
-								finally
-								{
-									if (referenceDialog != null)
-									{
-										referenceDialog.Dispose();
 									}
 								}
 								calibrationStage = MeasurementEngine.CalibrationStage.Ref;
@@ -862,8 +826,7 @@ public class ImpedanceModeView : UserControl
 			}
 			return;
 		}
-		CalibrationModeForm calibrationDialog = new CalibrationModeForm();
-		try
+		using (CalibrationModeForm calibrationDialog = new CalibrationModeForm())
 		{
 			if (calibrationDialog.ShowDialog() == DialogResult.OK)
 			{
@@ -902,13 +865,6 @@ public class ImpedanceModeView : UserControl
 					singleButton.Enabled = true;
 					continuousButton.Enabled = true;
 				}
-			}
-		}
-		finally
-		{
-			if (calibrationDialog != null)
-			{
-				calibrationDialog.Dispose();
 			}
 		}
 	}
@@ -988,8 +944,7 @@ public class ImpedanceModeView : UserControl
 	{
 		if (memorySeries[activeMemoryIndex] != null && memorySeries[activeMemoryIndex].Count != 0)
 		{
-			SaveFileDialog saveFileDialog = new SaveFileDialog();
-			try
+			using (SaveFileDialog saveFileDialog = new SaveFileDialog())
 			{
 				saveFileDialog.DefaultExt = "csv";
 				saveFileDialog.FileName = "impedance";
@@ -1005,13 +960,6 @@ public class ImpedanceModeView : UserControl
 				}
 				return;
 			}
-			finally
-			{
-				if (saveFileDialog != null)
-				{
-					saveFileDialog.Dispose();
-				}
-			}
 		}
 		MessageBox.Show("Nothing to export", "Impedance Analyzer");
 	}
@@ -1022,8 +970,7 @@ public class ImpedanceModeView : UserControl
 		{
 			return;
 		}
-		StreamWriter writer = File.CreateText(filePath);
-		try
+		using (StreamWriter writer = File.CreateText(filePath))
 		{
 			string descriptionLine = ("Description:" + HttpUtility.UrlEncode(memoryDescriptions[activeMemoryIndex]));
 			writer.WriteLine(descriptionLine);
@@ -1042,19 +989,11 @@ public class ImpedanceModeView : UserControl
 			}
 			writer.Flush();
 		}
-		finally
-		{
-			if (writer != null)
-			{
-				writer.Dispose();
-			}
-		}
 	}
 
 	private void OnImportCsvClick(object sender, EventArgs e)
 	{
-		OpenFileDialog openFileDialog = new OpenFileDialog();
-		try
+		using (OpenFileDialog openFileDialog = new OpenFileDialog())
 		{
 			openFileDialog.DefaultExt = "csv";
 			openFileDialog.Title = "Import CSV";
@@ -1070,20 +1009,12 @@ public class ImpedanceModeView : UserControl
 				UpdateTraces();
 			}
 		}
-		finally
-		{
-			if (openFileDialog != null)
-			{
-				openFileDialog.Dispose();
-			}
-		}
 	}
 
 	private List<DataSeries> ImportCsv(string filePath, out string description)
 	{
 		List<DataSeries> importedSeries = new List<DataSeries>();
-		StreamReader reader = File.OpenText(filePath);
-		try
+		using (StreamReader reader = File.OpenText(filePath))
 		{
 			string line = reader.ReadLine();
 			if (!line.StartsWith("Description:"))
@@ -1113,13 +1044,6 @@ public class ImpedanceModeView : UserControl
 				importedSeries.Add(series);
 			}
 			return importedSeries;
-		}
-		finally
-		{
-			if (reader != null)
-			{
-				reader.Dispose();
-			}
 		}
 	}
 

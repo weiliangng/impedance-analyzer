@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Threading;
 using System.Windows.Forms;
 
 public class ScopeView : UserControl
@@ -81,31 +80,15 @@ public class ScopeView : UserControl
 	{
 		if (backBuffer == null)
 		{
-			Graphics clearGraphics = Graphics.FromHwnd(GetHandle());
-			try
+			using (Graphics clearGraphics = Graphics.FromHwnd(GetHandle()))
 			{
 				clearGraphics.Clear(Color.White);
 				return;
 			}
-			finally
-			{
-				if (clearGraphics != null)
-				{
-					clearGraphics.Dispose();
-				}
-			}
 		}
-		Graphics paintGraphics = Graphics.FromHwnd(GetHandle());
-		try
+		using (Graphics paintGraphics = Graphics.FromHwnd(GetHandle()))
 		{
 			paintGraphics.DrawImageUnscaled(backBuffer, Point.Empty);
-		}
-		finally
-		{
-			if (paintGraphics != null)
-			{
-				paintGraphics.Dispose();
-			}
 		}
 	}
 
@@ -113,10 +96,8 @@ public class ScopeView : UserControl
 	{
 		noiseMetric = 0.0;
 		object lockObject = renderLock;
-		bool lockTaken = false;
-		try
+		lock (lockObject)
 		{
-			Monitor.Enter(lockObject, ref lockTaken);
 			Bitmap previousBuffer = backBuffer;
 			if (this.Width > 0 && this.Height > 0)
 			{
@@ -131,13 +112,6 @@ public class ScopeView : UserControl
 				previousBuffer.Dispose();
 			}
 		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(lockObject);
-			}
-		}
 		RecalculateAndRedraw();
 		RenderGraph();
 	}
@@ -145,10 +119,8 @@ public class ScopeView : UserControl
 	private void RecalculateAndRedraw()
 	{
 		object lockObject = renderLock;
-		bool lockTaken = false;
-		try
+		lock (lockObject)
 		{
-			Monitor.Enter(lockObject, ref lockTaken);
 			if (backBuffer == null)
 			{
 				return;
@@ -221,13 +193,6 @@ public class ScopeView : UserControl
 			using Pen tracePen = new Pen(traceColor);
 			tracePen.Width = traceWidth;
 			graphics.DrawLines(tracePen, points.ToArray());
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(lockObject);
-			}
 		}
 	}
 

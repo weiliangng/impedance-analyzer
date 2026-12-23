@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
-using System.Threading;
 using System.Windows.Forms;
 
 public class ImpedanceChart : UserControl
@@ -78,10 +77,8 @@ public class ImpedanceChart : UserControl
 		Dictionary<string, ChartPoint> chartPoints = BuildChartPoints(traces, minFrequency, maxFrequency);
 		float horizontalScale = (logarithmicAxis ? ((float)((double)width / (Math.Log10(maxFrequency) - Math.Log10(minFrequency)))) : ((float)((double)width / (maxFrequency - minFrequency))));
 		object lockObject = renderLock;
-		bool lockTaken = false;
-		try
+		lock (lockObject)
 		{
-			Monitor.Enter(lockObject, ref lockTaken);
 			if (backBuffer == null)
 			{
 				return;
@@ -149,13 +146,6 @@ public class ImpedanceChart : UserControl
 				DrawYAxisLabels(pixelsPerUnit: (!chartPointEntry.Value.IsLogarithmic) ? ((double)(float)((double)height / (chartPointEntry.Value.MaxValue - chartPointEntry.Value.MinValue))) : ((double)(float)((double)height / (Math.Log10(chartPointEntry.Value.MaxValue) - Math.Log10(chartPointEntry.Value.MinValue)))), graphics: graphics, color: chartPointEntry.Value.Color, font: Font, drawOnLeftAxis: chartPointEntry.Value.DrawOnLeftAxis, unit: chartPointEntry.Key, maxValue: chartPointEntry.Value.MaxValue, minValue: chartPointEntry.Value.MinValue, height: height, width: width, isLogarithmic: chartPointEntry.Value.IsLogarithmic, useMetricPrefix: chartPointEntry.Value.UseMetricPrefix, divisionCount: chartPointEntry.Value.DivisionCount);
 			}
 			DrawXAxisLabels(graphics, black, Font, horizontalScale, height, logarithmicAxis);
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(lockObject);
-			}
 		}
 	}
 
@@ -249,8 +239,7 @@ public class ImpedanceChart : UserControl
 			chartPoints[trace.Unit].UseMetricPrefix = trace.UseMetricPrefix;
 			chartPoints[trace.Unit].DivisionCount = trace.DivisionCount;
 		}
-		IEnumerator<KeyValuePair<string, ChartPoint>> logarithmicEnumerator = chartPoints.Where((KeyValuePair<string, ChartPoint> pair) => pair.Value.IsLogarithmic).GetEnumerator();
-		try
+		using (IEnumerator<KeyValuePair<string, ChartPoint>> logarithmicEnumerator = chartPoints.Where((KeyValuePair<string, ChartPoint> pair) => pair.Value.IsLogarithmic).GetEnumerator())
 		{
 			while (logarithmicEnumerator.MoveNext())
 			{
@@ -269,13 +258,6 @@ public class ImpedanceChart : UserControl
 				}
 			}
 			return chartPoints;
-		}
-		finally
-		{
-			if (logarithmicEnumerator != null)
-			{
-				logarithmicEnumerator.Dispose();
-			}
 		}
 	}
 
@@ -305,47 +287,23 @@ public class ImpedanceChart : UserControl
 	{
 		if (backBuffer == null)
 		{
-			Graphics clearGraphics = Graphics.FromHwnd(GetHandle());
-			try
+			using (Graphics clearGraphics = Graphics.FromHwnd(GetHandle()))
 			{
 				clearGraphics.Clear(Color.White);
 				return;
 			}
-			finally
-			{
-				if (clearGraphics != null)
-				{
-					clearGraphics.Dispose();
-				}
-			}
 		}
-		Graphics paintGraphics = Graphics.FromHwnd(GetHandle());
-		try
+		using (Graphics paintGraphics = Graphics.FromHwnd(GetHandle()))
 		{
 			paintGraphics.DrawImageUnscaled(backBuffer, Point.Empty);
 			if (!((cursorX >= 0) & (cursorX <= 100000000)))
 			{
 				return;
 			}
-			Pen pen = new Pen(Color.Orange);
-			try
+			using (Pen pen = new Pen(Color.Orange))
 			{
 				pen.Width = 2f;
 				paintGraphics.DrawLine(pen, cursorX, 0, cursorX, (this.Height - 1));
-			}
-			finally
-			{
-				if (pen != null)
-				{
-					pen.Dispose();
-				}
-			}
-		}
-		finally
-		{
-			if (paintGraphics != null)
-			{
-				paintGraphics.Dispose();
 			}
 		}
 	}
@@ -405,8 +363,7 @@ public class ImpedanceChart : UserControl
 
 	private void DrawXAxisTicks(Graphics graphics, double pixelsPerUnit, Color color, int height, bool isLogarithmic)
 	{
-		Pen pen = new Pen(color);
-		try
+		using (Pen pen = new Pen(color))
 		{
 			if (isLogarithmic)
 			{
@@ -429,13 +386,6 @@ public class ImpedanceChart : UserControl
 					float tickX = (float)this.Width - (float)((double)i * frequencyStep * pixelsPerUnit);
 					graphics.DrawLine(pen, tickX, 0f, tickX, ((float)(height - 1)));
 				}
-			}
-		}
-		finally
-		{
-			if (pen != null)
-			{
-				pen.Dispose();
 			}
 		}
 	}
@@ -502,8 +452,7 @@ public class ImpedanceChart : UserControl
 
 	private void DrawYAxisTicks(Graphics graphics, Color color, double pixelsPerUnit, int width, int height, double minValue, double maxValue, bool isLogarithmic, int divisionCount)
 	{
-		Pen tickPen = new Pen(color);
-		try
+		using (Pen tickPen = new Pen(color))
 		{
 			if (isLogarithmic)
 			{
@@ -530,22 +479,13 @@ public class ImpedanceChart : UserControl
 				}
 			}
 		}
-		finally
-		{
-			if (tickPen != null)
-			{
-				tickPen.Dispose();
-			}
-		}
 	}
 
 	private void UpdateBackBuffer()
 	{
 		object lockObject = renderLock;
-		bool lockTaken = false;
-		try
+		lock (lockObject)
 		{
-			Monitor.Enter(lockObject, ref lockTaken);
 			Bitmap previousBuffer = backBuffer;
 			if (this.Width <= 0 || this.Height <= 0)
 			{
@@ -558,13 +498,6 @@ public class ImpedanceChart : UserControl
 			if (previousBuffer != null)
 			{
 				previousBuffer.Dispose();
-			}
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(lockObject);
 			}
 		}
 		RecalculateAndRedraw();

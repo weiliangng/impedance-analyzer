@@ -61,6 +61,14 @@ class DiffHarness
         return p.GetValue(obj, null);
     }
 
+    static void SetProp(object obj, string orig, string reb, object value)
+    {
+        Type t = obj.GetType();
+        PropertyInfo p = t.GetProperty(rebuilt ? reb : orig, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+        if (p == null) throw new Exception("prop not found: " + t.Name + "." + (rebuilt ? reb : orig));
+        p.SetValue(obj, value, null);
+    }
+
     static void WriteCal(string name, object obj)
     {
         BinaryFormatter bf = new BinaryFormatter();
@@ -211,7 +219,6 @@ class DiffHarness
         double[] fmtVals = new double[] { 0, 1, 1.5, 999, 1000, 1234.5678, 1e6, 2.5e9, 1e-3, 1e-4, 2e-6, 5e-9, 3e-12, -4.2e3, 0.2000000001, double.NaN, double.PositiveInfinity };
         for (int i = 0; i < fmtVals.Length; i++)
         {
-            string unitPart;
             Out("fmt[" + i + "]", Invoke(fmt, null, new object[] { fmtVals[i], 3, 0, true, "Hz", true }));
             Out("fmt0[" + i + "]", Invoke(fmt, null, new object[] { fmtVals[i], 0, 8, true, "V", false }));
         }
@@ -230,6 +237,34 @@ class DiffHarness
         object uoObj = Activator.CreateInstance(uo, new object[] { "100.000 Hz", 100.0 });
         Out("unitoption.ToString", uoObj.ToString());
         Out("unitoption.display", Invoke(M(uo, "LBuCKYCLCKnEdIdOOeyfHUcVvQxMA", "GetDisplayText", Type.EmptyTypes), uoObj));
+        Out("unitoption.Value.ctor", Prop(uoObj, "GQoBAKAlGtmXHlVWDfuCMdfPDJgyA", "Value"));
+        Out("unitoption.DisplayText.ctor", Prop(uoObj, "CiQdGfaQNQEuvXTBVLsUijMYrskUA", "DisplayText"));
+        SetProp(uoObj, "GQoBAKAlGtmXHlVWDfuCMdfPDJgyA", "Value", 250.5);
+        SetProp(uoObj, "CiQdGfaQNQEuvXTBVLsUijMYrskUA", "DisplayText", "250.500 Hz");
+        Out("unitoption.Value.set", Prop(uoObj, "GQoBAKAlGtmXHlVWDfuCMdfPDJgyA", "Value"));
+        Out("unitoption.DisplayText.set", Prop(uoObj, "CiQdGfaQNQEuvXTBVLsUijMYrskUA", "DisplayText"));
+
+        // ---- DataItem constructor and property setters ----
+        Type di = T("AaSxhnEtShaKErJkhuzEQsgTyVOe", "DataItem");
+        object diObj = Activator.CreateInstance(di, new object[] { 1000.0, 42.5, "Impedance", "\u03a9", "|Z|", 2 });
+        Out("dataitem.Frequency.ctor", Prop(diObj, "aHObJCevTxesdCNKgZOLKlsmpYtub", "Frequency"));
+        Out("dataitem.Value.ctor", Prop(diObj, "GQoBAKAlGtmXHlVWDfuCMdfPDJgyA", "Value"));
+        Out("dataitem.Identity.ctor", Prop(diObj, "IEoZBMNqzIlHdPSpJkamwBdEHDik", "Identity"));
+        Out("dataitem.Unit.ctor", Prop(diObj, "fDrnHoXTAVTDkuBPUnDDbXoVDnOS", "Unit"));
+        Out("dataitem.ShortCode.ctor", Prop(diObj, "SLSaewckcMcTOkrMPSmKCoUjKHNm", "ShortCode"));
+        Out("dataitem.GroupId.ctor", Prop(diObj, "aWOoYqNDDpgZyuVOKhqPhiUvLvOJ", "GroupId"));
+        SetProp(diObj, "aHObJCevTxesdCNKgZOLKlsmpYtub", "Frequency", 2000.0);
+        SetProp(diObj, "GQoBAKAlGtmXHlVWDfuCMdfPDJgyA", "Value", -12.25);
+        SetProp(diObj, "IEoZBMNqzIlHdPSpJkamwBdEHDik", "Identity", "Test");
+        SetProp(diObj, "fDrnHoXTAVTDkuBPUnDDbXoVDnOS", "Unit", "V");
+        SetProp(diObj, "SLSaewckcMcTOkrMPSmKCoUjKHNm", "ShortCode", "T");
+        SetProp(diObj, "aWOoYqNDDpgZyuVOKhqPhiUvLvOJ", "GroupId", 7);
+        Out("dataitem.Frequency.set", Prop(diObj, "aHObJCevTxesdCNKgZOLKlsmpYtub", "Frequency"));
+        Out("dataitem.Value.set", Prop(diObj, "GQoBAKAlGtmXHlVWDfuCMdfPDJgyA", "Value"));
+        Out("dataitem.Identity.set", Prop(diObj, "IEoZBMNqzIlHdPSpJkamwBdEHDik", "Identity"));
+        Out("dataitem.Unit.set", Prop(diObj, "fDrnHoXTAVTDkuBPUnDDbXoVDnOS", "Unit"));
+        Out("dataitem.ShortCode.set", Prop(diObj, "SLSaewckcMcTOkrMPSmKCoUjKHNm", "ShortCode"));
+        Out("dataitem.GroupId.set", Prop(diObj, "aWOoYqNDDpgZyuVOKhqPhiUvLvOJ", "GroupId"));
 
         // ---- SweepMath / Fft path ----
         Type sm = T("tKherAanICOQQLmwCHtAusgCAJrcb", "SweepMath");

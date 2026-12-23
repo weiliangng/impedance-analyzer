@@ -147,19 +147,11 @@ public static class MeasurementEngine
 	internal static void SaveCalibrationArray(double[] values, string fileName)
 	{
 		BinaryFormatter formatter = new BinaryFormatter();
-		FileStream stream = new FileStream(Path.Combine(Environment.CurrentDirectory, fileName), FileMode.OpenOrCreate);
-		try
+		using (FileStream stream = new FileStream(Path.Combine(Environment.CurrentDirectory, fileName), FileMode.OpenOrCreate))
 		{
 			stream.Seek(0L, SeekOrigin.Begin);
 			formatter.Serialize(stream, values);
 			stream.Flush();
-		}
-		finally
-		{
-			if (stream != null)
-			{
-				stream.Dispose();
-			}
 		}
 	}
 

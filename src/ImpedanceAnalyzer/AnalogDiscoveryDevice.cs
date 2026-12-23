@@ -104,18 +104,9 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	public void SetAnalogInRange(int channelIndex, double rangeVolts)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			DwfAnalogIn.FDwfAnalogInChannelRangeSet(deviceHandle, channelIndex, rangeVolts);
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
-			}
 		}
 	}
 
@@ -156,10 +147,8 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	public void ConfigurePowerSupplies(double positiveVoltage, double positiveCurrentLimit, bool positiveEnabled, double negativeVoltage, double negativeCurrentLimit, bool negativeEnabled, bool ioEnabled)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogIo.FDwfAnalogIOChannelNodeSet(deviceHandle, positiveSupplyChannelIndex, positiveSupplyEnableNodeIndex, 5.0))
 			{
 				ThrowDeviceError("EnablePowerSupply");
@@ -172,41 +161,23 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogIo.FDwfAnalogIOChannelNodeSet(deviceHandle, negativeSupplyChannelIndex, negativeSupplyCurrentNodeIndex, negativeCurrentLimit);
 			DwfAnalogIo.FDwfAnalogIOEnableSet(deviceHandle, ioEnabled);
 		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
-			}
-		}
 	}
 
 	public void DisablePowerSupplies()
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogIo.FDwfAnalogIOEnableSet(deviceHandle, enable: false))
 			{
 				ThrowDeviceError("DisablePowerSupply");
-			}
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
 			}
 		}
 	}
 
 	public void ConfigureAnalogIn(int channelIndex, double rangeVolts, double offsetVolts, double sampleRate, int bufferSizeValue, int triggerChannel, double triggerLevel)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogIn.FDwfAnalogInChannelRangeSet(deviceHandle, channelIndex, rangeVolts))
 			{
 				ThrowDeviceError("PrepareAcquisition");
@@ -222,13 +193,6 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogIn.FDwfAnalogInTriggerConditionSet(deviceHandle, DwfAnalogIn.DwfTriggerSlope.RisingPositive);
 			Thread.Sleep(2000);
 		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
-			}
-		}
 		abortAcquisition = false;
 	}
 
@@ -239,10 +203,8 @@ internal class AnalogDiscoveryDevice : IDisposable
 
 	public double ConfigureAnalogInFrequency(double frequency, int bufferSizeValue, double triggerLevel)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogIn.FDwfAnalogInFrequencySet(deviceHandle, frequency))
 			{
 				ThrowDeviceError("UpdateAcquisition");
@@ -259,13 +221,6 @@ internal class AnalogDiscoveryDevice : IDisposable
 			Thread.Sleep(20);
 			return configuredFrequency;
 		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
-			}
-		}
 	}
 
 	public List<double[]> ReadAnalogInSamples(int bufferSizeValue, int channelCount)
@@ -276,10 +231,8 @@ internal class AnalogDiscoveryDevice : IDisposable
 			{
 				throw new ArgumentException("bufferSize");
 			}
-			bool lockTaken = false;
-			try
+			lock (this)
 			{
-				Monitor.Enter(this, ref lockTaken);
 				List<double[]> channelSamples = new List<double[]>();
 				if (!DwfAnalogIn.FDwfAnalogInConfigure(deviceHandle, reconfigure: true, start: true))
 				{
@@ -299,23 +252,14 @@ internal class AnalogDiscoveryDevice : IDisposable
 				}
 				return channelSamples;
 			}
-			finally
-			{
-				if (lockTaken)
-				{
-					Monitor.Exit(this);
-				}
-			}
 		}
 		throw new ArgumentException("channels");
 	}
 
 	public double ConfigureAnalogOut(int channelIndex, DwfAnalogOut.DwfFunction waveformFunction, double frequency, double amplitude, double offsetVolts)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogOut.FDwfAnalogOutNodeEnableSet_1(deviceHandle, channelIndex, DwfAnalogOut.DwfAnalogOutNode.Carrier, enable: true))
 			{
 				ThrowDeviceError("SetAnalogOutSimple");
@@ -328,21 +272,12 @@ internal class AnalogDiscoveryDevice : IDisposable
 			DwfAnalogOut.FDwfAnalogOutNodeFrequencyGet(deviceHandle, channelIndex, DwfAnalogOut.DwfAnalogOutNode.Carrier, ref configuredFrequency);
 			return configuredFrequency;
 		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
-			}
-		}
 	}
 
 	public double UpdateAnalogOut(int channelIndex, double amplitude, double frequency)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, channelIndex, start: false))
 			{
 				ThrowDeviceError("UpdateAnalogOutSimple");
@@ -355,51 +290,26 @@ internal class AnalogDiscoveryDevice : IDisposable
 			Thread.Sleep(20);
 			return configuredFrequency;
 		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
-			}
-		}
 	}
 
 	public void EnableAnalogOut(int channelIndex)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, channelIndex, start: true))
 			{
 				ThrowDeviceError("EnableAnalogOut");
-			}
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
 			}
 		}
 	}
 
 	public void DisableAnalogOut(int channelIndex)
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (!DwfAnalogOut.FDwfAnalogOutConfigure(deviceHandle, channelIndex, start: false))
 			{
 				ThrowDeviceError("DisableAnalogOut");
-			}
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
 			}
 		}
 	}
@@ -487,121 +397,93 @@ internal class AnalogDiscoveryDevice : IDisposable
 		{
 			ThrowDeviceError("QueryAndMapChannelNodes");
 		}
-		for (int i = 0; i < channelCount; i++)
+		for (int channelIndex = 0; channelIndex < channelCount; channelIndex++)
 		{
 			DwfAnalogIo.FDwfAnalogIOStatus(deviceHandle);
 			int nodeCount = 0;
 			StringBuilder channelNameBuffer = new StringBuilder();
 			StringBuilder channelLabelBuffer = new StringBuilder();
-			DwfAnalogIo.FDwfAnalogIOChannelName(deviceHandle, i, channelNameBuffer, channelLabelBuffer);
-			DwfAnalogIo.FDwfAnalogIOChannelInfo(deviceHandle, i, ref nodeCount);
-			string channelIdentifier = channelLabelBuffer.ToString();
-			if (!(channelIdentifier == "SYS"))
+			DwfAnalogIo.FDwfAnalogIOChannelName(deviceHandle, channelIndex, channelNameBuffer, channelLabelBuffer);
+			DwfAnalogIo.FDwfAnalogIOChannelInfo(deviceHandle, channelIndex, ref nodeCount);
+			switch (channelLabelBuffer.ToString())
 			{
-				if (!(channelIdentifier == "USB"))
-				{
-					if (channelIdentifier == "V+")
-					{
-						positiveSupplyChannelIndex = i;
-					}
-					else if (!(channelIdentifier == "V-"))
-					{
-						if (channelIdentifier == "V+-")
-						{
-							auxSupplyChannelIndex = i;
-						}
-						else if (channelIdentifier == "Aux")
-						{
-							auxSupplyChannelIndex = i;
-						}
-					}
-					else
-					{
-						negativeSupplyChannelIndex = i;
-					}
-				}
-				else
-				{
-					systemChannelIndex = i;
-				}
+			case "SYS":
+			case "USB":
+				systemChannelIndex = channelIndex;
+				break;
+			case "V+":
+				positiveSupplyChannelIndex = channelIndex;
+				break;
+			case "V-":
+				negativeSupplyChannelIndex = channelIndex;
+				break;
+			case "V+-":
+			case "Aux":
+				auxSupplyChannelIndex = channelIndex;
+				break;
 			}
-			else
-			{
-				systemChannelIndex = i;
-			}
-			for (int j = 0; j < nodeCount; j++)
+			for (int nodeIndex = 0; nodeIndex < nodeCount; nodeIndex++)
 			{
 				StringBuilder nodeNameBuffer = new StringBuilder();
 				StringBuilder nodeLabelBuffer = new StringBuilder();
-				DwfAnalogIo.FDwfAnalogIOChannelNodeName(deviceHandle, i, j, nodeNameBuffer, nodeLabelBuffer);
-				if (i != systemChannelIndex)
+				DwfAnalogIo.FDwfAnalogIOChannelNodeName(deviceHandle, channelIndex, nodeIndex, nodeNameBuffer, nodeLabelBuffer);
+				string nodeName = nodeNameBuffer.ToString();
+				if (channelIndex == systemChannelIndex)
 				{
-					if (i != positiveSupplyChannelIndex)
+					switch (nodeName)
 					{
-						if (i != negativeSupplyChannelIndex)
-						{
-							if (i != auxSupplyChannelIndex)
-							{
-								continue;
-							}
-							if (!(nodeNameBuffer.ToString() == "Voltage"))
-							{
-								if ((nodeNameBuffer.ToString() == "Current"))
-								{
-									auxSupplyCurrentNodeIndex = j;
-								}
-							}
-							else
-							{
-								auxSupplyVoltageNodeIndex = j;
-							}
-						}
-						else if ((nodeNameBuffer.ToString() == "Enable"))
-						{
-							negativeSupplyEnableNodeIndex = j;
-						}
-						else if (!(nodeNameBuffer.ToString() == "Current"))
-						{
-							if ((nodeNameBuffer.ToString() == "Voltage"))
-							{
-								negativeSupplyVoltageNodeIndex = j;
-							}
-						}
-						else
-						{
-							negativeSupplyCurrentNodeIndex = j;
-						}
-					}
-					else if ((nodeNameBuffer.ToString() == "Enable"))
-					{
-						positiveSupplyEnableNodeIndex = j;
-					}
-					else if ((nodeNameBuffer.ToString() == "Current"))
-					{
-						positiveSupplyCurrentNodeIndex = j;
-					}
-					else if ((nodeNameBuffer.ToString() == "Voltage"))
-					{
-						positiveSupplyVoltageNodeIndex = j;
+					case "Voltage":
+						systemVoltageNodeIndex = nodeIndex;
+						break;
+					case "Current":
+						systemCurrentNodeIndex = nodeIndex;
+						break;
+					case "Temperature":
+						systemTemperatureNodeIndex = nodeIndex;
+						break;
 					}
 				}
-				else if (!(nodeNameBuffer.ToString() == "Voltage"))
+				else if (channelIndex == positiveSupplyChannelIndex)
 				{
-					if (!(nodeNameBuffer.ToString() == "Current"))
+					switch (nodeName)
 					{
-						if ((nodeNameBuffer.ToString() == "Temperature"))
-						{
-							systemTemperatureNodeIndex = j;
-						}
-					}
-					else
-					{
-						systemCurrentNodeIndex = j;
+					case "Enable":
+						positiveSupplyEnableNodeIndex = nodeIndex;
+						break;
+					case "Current":
+						positiveSupplyCurrentNodeIndex = nodeIndex;
+						break;
+					case "Voltage":
+						positiveSupplyVoltageNodeIndex = nodeIndex;
+						break;
 					}
 				}
-				else
+				else if (channelIndex == negativeSupplyChannelIndex)
 				{
-					systemVoltageNodeIndex = j;
+					switch (nodeName)
+					{
+					case "Enable":
+						negativeSupplyEnableNodeIndex = nodeIndex;
+						break;
+					case "Current":
+						negativeSupplyCurrentNodeIndex = nodeIndex;
+						break;
+					case "Voltage":
+						negativeSupplyVoltageNodeIndex = nodeIndex;
+						break;
+					}
+				}
+				else if (channelIndex == auxSupplyChannelIndex)
+				{
+					switch (nodeName)
+					{
+					case "Voltage":
+						auxSupplyVoltageNodeIndex = nodeIndex;
+						break;
+					case "Current":
+						auxSupplyCurrentNodeIndex = nodeIndex;
+						break;
+					}
 				}
 			}
 		}

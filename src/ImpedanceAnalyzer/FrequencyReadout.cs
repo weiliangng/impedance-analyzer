@@ -22,20 +22,12 @@ public class FrequencyReadout : UserControl
 		int groupId;
 		for (groupId = 0; groupId < 4; groupId++)
 		{
-			IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator();
-			try
+			using (IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator())
 			{
 				while (itemEnumerator.MoveNext())
 				{
 					DataItem currentItem = itemEnumerator.Current;
 					detailsText.AppendLine((currentItem.ShortCode.PadRight(5) + ":" + UnitFormatter.FormatValue(currentItem.Value, 3, 8, addSpaceBeforeUnit: true, currentItem.Unit, useMetricPrefix: true)));
-				}
-			}
-			finally
-			{
-				if (itemEnumerator != null)
-				{
-					itemEnumerator.Dispose();
 				}
 			}
 			detailsText.AppendLine(" ");

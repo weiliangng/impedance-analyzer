@@ -50,7 +50,7 @@ foreach ($mode in @('cal', 'nocal')) {
     $diff = @(Compare-Object -ReferenceObject $a -DifferenceObject $b)
     $unexpected = @($diff | Where-Object { $_.InputObject -notmatch '^cal\.description=' })
     Write-Host ("[logic:{0}] lines orig={1} reb={2} diffs={3} unexpected={4}" -f $mode, $a.Count, $b.Count, $diff.Count, $unexpected.Count)
-    if ($a.Count -ne 887 -or $b.Count -ne 887 -or $unexpected.Count -ne 0) {
+    if ($a.Count -ne 903 -or $b.Count -ne 903 -or $unexpected.Count -ne 0) {
         $diff | Select-Object -First 20 | ForEach-Object { Write-Host ("  {0} {1}" -f $_.SideIndicator, $_.InputObject) }
         throw "Logic differential mismatch in mode $mode"
     }

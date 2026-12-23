@@ -31,18 +31,10 @@ internal static class AppInfo
 
 	public static void ShowErrorDialog(string message, IWin32Window owner)
 	{
-		ErrorDialogForm dialog = new ErrorDialogForm();
-		try
+		using (ErrorDialogForm dialog = new ErrorDialogForm())
 		{
 			dialog.Message = message;
 			dialog.ShowDialog(owner);
-		}
-		finally
-		{
-			if (dialog != null)
-			{
-				dialog.Dispose();
-			}
 		}
 	}
 

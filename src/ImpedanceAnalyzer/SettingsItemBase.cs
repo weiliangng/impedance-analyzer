@@ -46,13 +46,13 @@ public abstract class SettingsItemBase
 	private string GetSettingValue(string key)
 	{
 		PropertyInfo propertyInfo = FindPropertyByKey(key);
-		if ((propertyInfo.PropertyType == typeof(string)))
+		if (propertyInfo.PropertyType == typeof(string))
 		{
 			return (string)propertyInfo.GetValue(this, null);
 		}
 		if (!(propertyInfo.PropertyType == typeof(int)))
 		{
-			if ((propertyInfo.PropertyType == typeof(bool)))
+			if (propertyInfo.PropertyType == typeof(bool))
 			{
 				return propertyInfo.GetValue(this, null).ToString();
 			}
@@ -73,7 +73,7 @@ public abstract class SettingsItemBase
 	{
 		PropertyInfo propertyInfo = FindPropertyByKey(key);
 		int intValue;
-		if ((propertyInfo.PropertyType == typeof(string)))
+		if (propertyInfo.PropertyType == typeof(string))
 		{
 			propertyInfo.SetValue(this, rawValue, null);
 		}
@@ -116,7 +116,7 @@ public abstract class SettingsItemBase
 			object[] attributes = property.GetCustomAttributes(typeof(SettingsKeyAttribute), true);
 			for (int attributeIndex = 0; attributeIndex < attributes.Length; attributeIndex++)
 			{
-				if ((((SettingsKeyAttribute)attributes[attributeIndex]).Key == key))
+				if (((SettingsKeyAttribute)attributes[attributeIndex]).Key == key)
 				{
 					return property;
 				}

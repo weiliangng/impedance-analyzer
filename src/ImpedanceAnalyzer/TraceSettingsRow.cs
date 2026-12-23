@@ -152,13 +152,13 @@ public class TraceSettingsRow : UserControl
 		{
 			MaxScale = ((UnitOption)maxScaleComboBox.SelectedItem).Value,
 			MinScale = ((UnitOption)minScaleComboBox.SelectedItem).Value,
-			AutoMaxScale = ((maxScaleComboBox.SelectedItem.ToString() == "Auto") ? true : false),
-			AutoMinScale = ((minScaleComboBox.SelectedItem.ToString() == "Auto") ? true : false),
+			AutoMaxScale = maxScaleComboBox.SelectedItem.ToString() == "Auto",
+			AutoMinScale = minScaleComboBox.SelectedItem.ToString() == "Auto",
 			Color = colorBox.BackColor,
 			LineWidth = (float)widthNumericUpDown.Value,
-			DrawOnLeftAxis = ((leftRightComboBox.SelectedItem.ToString() == "Left") ? true : false),
-			IsLogarithmic = ((logLinComboBox.SelectedItem.ToString() == "Log") ? true : false),
-			ShowGridLines = !(leftRightComboBox.SelectedItem.ToString() == "None"),
+			DrawOnLeftAxis = leftRightComboBox.SelectedItem.ToString() == "Left",
+			IsLogarithmic = logLinComboBox.SelectedItem.ToString() == "Log",
+			ShowGridLines = leftRightComboBox.SelectedItem.ToString() != "None",
 			PlotNegative = negativeCheckBox.Checked
 		};
 	}
@@ -254,8 +254,7 @@ public class TraceSettingsRow : UserControl
 
 	private void OnColorClick(object sender, EventArgs e)
 	{
-		ColorDialog colorDialog = new ColorDialog();
-		try
+		using (ColorDialog colorDialog = new ColorDialog())
 		{
 			colorDialog.Color = colorBox.BackColor;
 			if (colorDialog.ShowDialog() == DialogResult.OK)
@@ -263,13 +262,6 @@ public class TraceSettingsRow : UserControl
 				colorBox.BackColor = colorDialog.Color;
 				chartSetting.Color = colorDialog.Color;
 				NotifySettingsChanged();
-			}
-		}
-		finally
-		{
-			if (colorDialog != null)
-			{
-				colorDialog.Dispose();
 			}
 		}
 	}

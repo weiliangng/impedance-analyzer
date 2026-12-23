@@ -53,34 +53,16 @@ public class SweepMeasurementWorker
 	{
 		get
 		{
-			bool lockTaken = false;
-			try
+			lock (this)
 			{
-				Monitor.Enter(this, ref lockTaken);
 				return abortRequested;
-			}
-			finally
-			{
-				if (lockTaken)
-				{
-					Monitor.Exit(this);
-				}
 			}
 		}
 		set
 		{
-			bool lockTaken = false;
-			try
+			lock (this)
 			{
-				Monitor.Enter(this, ref lockTaken);
 				abortRequested = value;
-			}
-			finally
-			{
-				if (lockTaken)
-				{
-					Monitor.Exit(this);
-				}
 			}
 		}
 	}
@@ -115,42 +97,24 @@ public class SweepMeasurementWorker
 
 	public void StartMeasurement()
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (measurementRunning)
 			{
 				AbortRequested = true;
-			}
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
 			}
 		}
 	}
 
 	public void StopMeasurement()
 	{
-		bool lockTaken = false;
-		try
+		lock (this)
 		{
-			Monitor.Enter(this, ref lockTaken);
 			if (measurementRunning)
 			{
 				throw new Exception("Measurement already running");
 			}
 			measurementRunning = true;
-		}
-		finally
-		{
-			if (lockTaken)
-			{
-				Monitor.Exit(this);
-			}
 		}
 		StatusBarHelper.SetStatusText("Preparing for measurement");
 		measurementThread = new Thread(RunMeasurement);

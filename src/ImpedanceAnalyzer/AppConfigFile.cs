@@ -33,8 +33,7 @@ public static class AppConfigFile
 		XmlNode appSettingsNode = xmlDocument.SelectSingleNode("//appSettings");
 		if (appSettingsNode != null)
 		{
-			IEnumerator<KeyValuePair<string, string>> enumerator = settings.GetEnumerator();
-			try
+			using (IEnumerator<KeyValuePair<string, string>> enumerator = settings.GetEnumerator())
 			{
 				while (enumerator.MoveNext())
 				{
@@ -51,13 +50,6 @@ public static class AppConfigFile
 					{
 						element.SetAttribute("value", setting.Value);
 					}
-				}
-			}
-			finally
-			{
-				if (enumerator != null)
-				{
-					enumerator.Dispose();
 				}
 			}
 			xmlDocument.Save(GetConfigFilePath());

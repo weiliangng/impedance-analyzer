@@ -77,17 +77,9 @@ public class MainForm : Form
 
 	private void OnAboutLabelClicked(object sender, EventArgs e)
 	{
-		AboutForm dialog = new AboutForm();
-		try
+		using (AboutForm dialog = new AboutForm())
 		{
 			dialog.ShowDialog(this);
-		}
-		finally
-		{
-			if (dialog != null)
-			{
-				dialog.Dispose();
-			}
 		}
 	}
 
@@ -131,36 +123,20 @@ public class MainForm : Form
 
 	private void OnAboutButtonClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		AboutForm dialog = new AboutForm();
-		try
+		using (AboutForm dialog = new AboutForm())
 		{
 			dialog.ShowInTaskbar = true;
 			dialog.ShowDialog(this);
-		}
-		finally
-		{
-			if (dialog != null)
-			{
-				dialog.Dispose();
-			}
 		}
 	}
 
 	private void OnSettingsLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		SettingsForm dialog = new SettingsForm();
-		try
+		using (SettingsForm dialog = new SettingsForm())
 		{
 			dialog.ShowInTaskbar = true;
 			dialog.UpdateView();
 			dialog.ShowDialog(this);
-		}
-		finally
-		{
-			if (dialog != null)
-			{
-				dialog.Dispose();
-			}
 		}
 	}
 

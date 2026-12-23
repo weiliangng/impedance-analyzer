@@ -144,8 +144,7 @@ public class TraceData
 
 	public void AddSeriesData(DataSeries series)
 	{
-		IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => (dataItem.Identity == identity)).GetEnumerator();
-		try
+		using (IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => (dataItem.Identity == identity)).GetEnumerator())
 		{
 			while (itemEnumerator.MoveNext())
 			{
@@ -159,13 +158,6 @@ public class TraceData
 				{
 					Points[currentItem.Frequency] = currentItem.Value;
 				}
-			}
-		}
-		finally
-		{
-			if (itemEnumerator != null)
-			{
-				itemEnumerator.Dispose();
 			}
 		}
 	}

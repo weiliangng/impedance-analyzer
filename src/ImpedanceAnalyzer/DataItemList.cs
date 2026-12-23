@@ -29,20 +29,12 @@ public class DataItemList : UserControl
 		int groupId;
 		for (groupId = 0; groupId < 4; groupId++)
 		{
-			IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator();
-			try
+			using (IEnumerator<DataItem> itemEnumerator = series.Items.Where((DataItem dataItem) => dataItem.GroupId == groupId).GetEnumerator())
 			{
 				while (itemEnumerator.MoveNext())
 				{
 					DataItem currentItem = itemEnumerator.Current;
 					UpdateOrAddItem(currentItem);
-				}
-			}
-			finally
-			{
-				if (itemEnumerator != null)
-				{
-					itemEnumerator.Dispose();
 				}
 			}
 		}
@@ -51,8 +43,7 @@ public class DataItemList : UserControl
 	public List<TraceData> GetEnabledTraceDataList()
 	{
 		List<TraceData> traceDataList = new List<TraceData>();
-		IEnumerator<TraceSettingsRow> rowEnumerator = traceRows.Where((TraceSettingsRow row) => row.ShowTrace).GetEnumerator();
-		try
+		using (IEnumerator<TraceSettingsRow> rowEnumerator = traceRows.Where((TraceSettingsRow row) => row.ShowTrace).GetEnumerator())
 		{
 			while (rowEnumerator.MoveNext())
 			{
@@ -60,13 +51,6 @@ public class DataItemList : UserControl
 				traceDataList.Add(rowItem.CreateTraceData());
 			}
 			return traceDataList;
-		}
-		finally
-		{
-			if (rowEnumerator != null)
-			{
-				rowEnumerator.Dispose();
-			}
 		}
 	}
 
