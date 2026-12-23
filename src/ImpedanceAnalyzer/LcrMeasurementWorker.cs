@@ -56,15 +56,15 @@ public class LcrMeasurementWorker
 	{
 		get
 		{
-			bool bool_ = false;
+			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref bool_);
+				Monitor.Enter(((object)this), ref lockTaken);
 				return frequency;
 			}
 			finally
 			{
-				if (bool_)
+				if (lockTaken)
 				{
 					Monitor.Exit(((object)this));
 				}
@@ -72,15 +72,15 @@ public class LcrMeasurementWorker
 		}
 		set
 		{
-			bool bool_ = false;
+			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref bool_);
+				Monitor.Enter(((object)this), ref lockTaken);
 				frequency = value;
 			}
 			finally
 			{
-				if (bool_)
+				if (lockTaken)
 				{
 					Monitor.Exit(((object)this));
 				}
@@ -92,15 +92,15 @@ public class LcrMeasurementWorker
 	{
 		get
 		{
-			bool bool_ = false;
+			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref bool_);
+				Monitor.Enter(((object)this), ref lockTaken);
 				return abortRequested;
 			}
 			finally
 			{
-				if (bool_)
+				if (lockTaken)
 				{
 					Monitor.Exit(((object)this));
 				}
@@ -108,15 +108,15 @@ public class LcrMeasurementWorker
 		}
 		set
 		{
-			bool bool_ = false;
+			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)this), ref bool_);
+				Monitor.Enter(((object)this), ref lockTaken);
 				abortRequested = value;
 			}
 			finally
 			{
-				if (bool_)
+				if (lockTaken)
 				{
 					Monitor.Exit(((object)this));
 				}
@@ -184,15 +184,15 @@ public class LcrMeasurementWorker
 		}
 	}
 
-	internal LcrMeasurementWorker(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0, double double_0, int int_0, bool bool_0, bool bool_1, bool bool_2, AcquisitionSpeed aagfvRbzePrSXXDPWVVcgwsNgtRX_0)
+	internal LcrMeasurementWorker(AnalogDiscoveryDevice deviceInstance, double frequencyHz, int shuntIndexValue, bool useCalibrationValue, bool isCalibrationValue, bool continuousValue, AcquisitionSpeed acquisitionSpeed)
 	{
-		device = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
-		shuntIndex = int_0;
-		useCalibration = bool_0;
-		continuous = bool_2;
-		isCalibration = bool_1;
-		speed = aagfvRbzePrSXXDPWVVcgwsNgtRX_0;
-		frequency = double_0;
+		device = deviceInstance;
+		shuntIndex = shuntIndexValue;
+		useCalibration = useCalibrationValue;
+		continuous = continuousValue;
+		isCalibration = isCalibrationValue;
+		speed = acquisitionSpeed;
+		frequency = frequencyHz;
 		if (!isCalibration)
 		{
 			amplitude = 1.6;
@@ -204,20 +204,20 @@ public class LcrMeasurementWorker
 		relayEnabled = true;
 	}
 
-	public void SetFrequency(double double_0)
+	public void SetFrequency(double newFrequency)
 	{
-		if (double_0 >= 1.0 && double_0 <= 20000000.0)
+		if (newFrequency >= 1.0 && newFrequency <= 20000000.0)
 		{
-			Frequency = double_0;
+			Frequency = newFrequency;
 		}
 	}
 
 	public void StartMeasurement()
 	{
-		bool bool_ = false;
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(((object)this), ref bool_);
+			Monitor.Enter(((object)this), ref lockTaken);
 			if (measurementRunning)
 			{
 				AbortRequested = true;
@@ -225,7 +225,7 @@ public class LcrMeasurementWorker
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
 				Monitor.Exit(((object)this));
 			}
@@ -234,10 +234,10 @@ public class LcrMeasurementWorker
 
 	public void StopMeasurement()
 	{
-		bool bool_ = false;
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(((object)this), ref bool_);
+			Monitor.Enter(((object)this), ref lockTaken);
 			if (measurementRunning)
 			{
 				throw new Exception("Measurement already running");
@@ -246,7 +246,7 @@ public class LcrMeasurementWorker
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
 				Monitor.Exit(((object)this));
 			}
@@ -260,87 +260,87 @@ public class LcrMeasurementWorker
 
 	private void RunMeasurement()
 	{
-		double num = amplitude;
+		double currentAmplitude = amplitude;
 		AbortRequested = false;
 		try
 		{
-			double num2 = device.ConfigureAnalogOut(0, DwfAnalogOut.DwfFunction.Sine, Frequency, amplitude, 0.0);
+			double measuredFrequency = device.ConfigureAnalogOut(0, DwfAnalogOut.DwfFunction.Sine, Frequency, amplitude, 0.0);
 			device.ConfigureAnalogIn(-1, 5.0, 0.0, 100000.0, bufferSize, 0, 0.0);
 			do
 			{
-				bool flag = false;
-				DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = null;
-				bool flag2 = false;
-				while (!flag)
+				bool retryMeasurement = false;
+				DataSeries series = null;
+				bool shuntSwitched = false;
+				while (!retryMeasurement)
 				{
-					flag = true;
+					retryMeasurement = true;
 					device.SetRelay(relayEnabled);
 					device.SetCalibrationGain(shuntIndex + 1);
 					shuntResistance = MeasurementEngine.GetCalibrationGain(shuntIndex);
-					num2 = device.UpdateAnalogOut(0, num, Frequency);
-					double double_ = GetMaxSampleRate(num2, speed);
-					double num3 = device.ConfigureAnalogInFrequency(double_, bufferSize, 0.0);
-					StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(num2, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true) + ", Shunt: " + UnitFormatter.FormatValue(shuntResistance, 3, 0, addSpaceBeforeUnit: true, "\u03a9", useMetricPrefix: true)));
-					List<double[]> list = AcquireAveragedSamples(num2, num3);
-					tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = ComputeSeriesFromSamples(list[0], list[1], num3, num2);
-					double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "DutVoltagePeakPeak")).Value;
-					gQoBAKAlGtmXHlVWDfuCMdfPDJgyA *= 8.0;
-					double num4 = num;
-					double num5 = amplitude;
-					if (!(gQoBAKAlGtmXHlVWDfuCMdfPDJgyA >= num5 * 0.99))
+					measuredFrequency = device.UpdateAnalogOut(0, currentAmplitude, Frequency);
+					double maxSampleRate = GetMaxSampleRate(measuredFrequency, speed);
+					double actualSampleRate = device.ConfigureAnalogInFrequency(maxSampleRate, bufferSize, 0.0);
+					StatusBarHelper.SetStatusText(("Freq: " + UnitFormatter.FormatValue(measuredFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true) + ", Shunt: " + UnitFormatter.FormatValue(shuntResistance, 3, 0, addSpaceBeforeUnit: true, "\u03a9", useMetricPrefix: true)));
+					List<double[]> samplePairs = AcquireAveragedSamples(measuredFrequency, actualSampleRate);
+					series = ComputeSeriesFromSamples(samplePairs[0], samplePairs[1], actualSampleRate, measuredFrequency);
+					double dutVoltagePeakPeak = series.Items.First((DataItem dataItem) => (dataItem.Identity == "DutVoltagePeakPeak")).Value;
+					dutVoltagePeakPeak *= 8.0;
+					double adjustedAmplitude = currentAmplitude;
+					double targetAmplitude = amplitude;
+					if (!(dutVoltagePeakPeak >= targetAmplitude * 0.99))
 					{
-						num4 = ((!(gQoBAKAlGtmXHlVWDfuCMdfPDJgyA >= num5 * 0.75)) ? (num4 * 1.25) : (num4 * 1.05));
+						adjustedAmplitude = ((!(dutVoltagePeakPeak >= targetAmplitude * 0.75)) ? (adjustedAmplitude * 1.25) : (adjustedAmplitude * 1.05));
 					}
-					else if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA > num5)
+					else if (dutVoltagePeakPeak > targetAmplitude)
 					{
-						num4 = ((!(gQoBAKAlGtmXHlVWDfuCMdfPDJgyA <= num5 * 1.5)) ? (num4 * 0.66) : (num4 * 0.95));
+						adjustedAmplitude = ((!(dutVoltagePeakPeak <= targetAmplitude * 1.5)) ? (adjustedAmplitude * 0.66) : (adjustedAmplitude * 0.95));
 					}
-					if (num4 > 1.6)
+					if (adjustedAmplitude > 1.6)
 					{
-						num4 = 1.6;
+						adjustedAmplitude = 1.6;
 					}
-					else if (num4 < 0.1)
+					else if (adjustedAmplitude < 0.1)
 					{
-						num4 = 0.1;
+						adjustedAmplitude = 0.1;
 					}
-					if (num4 != num)
+					if (adjustedAmplitude != currentAmplitude)
 					{
-						num = num4;
-						if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA > num5 || gQoBAKAlGtmXHlVWDfuCMdfPDJgyA < num5 * 0.5)
+						currentAmplitude = adjustedAmplitude;
+						if (dutVoltagePeakPeak > targetAmplitude || dutVoltagePeakPeak < targetAmplitude * 0.5)
 						{
 							StatusBarHelper.SetStatusText("Adjusting amplitude");
-							flag = false;
+							retryMeasurement = false;
 						}
 					}
 					if (isCalibration)
 					{
 						continue;
 					}
-					int num6 = 2;
-					double gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Impedance")).Value;
-					_ = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.First((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "SeriesResistance")).Value;
-					lastImpedance = gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2;
-					if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 >= AppSettings.Main.Shunt1Limit)
+					int newShuntIndex = 2;
+					double impedance = series.Items.First((DataItem dataItem) => (dataItem.Identity == "Impedance")).Value;
+					_ = series.Items.First((DataItem dataItem) => (dataItem.Identity == "SeriesResistance")).Value;
+					lastImpedance = impedance;
+					if (impedance >= AppSettings.Main.Shunt1Limit)
 					{
-						if (gQoBAKAlGtmXHlVWDfuCMdfPDJgyA2 < AppSettings.Main.Shunt2Limit)
+						if (impedance < AppSettings.Main.Shunt2Limit)
 						{
-							num6 = 1;
+							newShuntIndex = 1;
 						}
 					}
 					else
 					{
-						num6 = 0;
+						newShuntIndex = 0;
 					}
-					if (shuntIndex != num6 && !flag2)
+					if (shuntIndex != newShuntIndex && !shuntSwitched)
 					{
-						shuntIndex = num6;
-						flag = false;
-						flag2 = true;
+						shuntIndex = newShuntIndex;
+						retryMeasurement = false;
+						shuntSwitched = true;
 					}
 				}
 				if (this.measurementCompletedHandlers != null)
 				{
-					this.measurementCompletedHandlers(this, new MeasurementCompletedEventArgs(tuxmkENhMZAHmJEmfrIWkRcuOcGw2));
+					this.measurementCompletedHandlers(this, new MeasurementCompletedEventArgs(series));
 				}
 			}
 			while (!AbortRequested & continuous);
@@ -365,265 +365,265 @@ public class LcrMeasurementWorker
 		measurementRunning = false;
 	}
 
-	private List<double[]> AcquireAveragedSamples(double double_0, double double_1)
+	private List<double[]> AcquireAveragedSamples(double frequency, double sampleRate)
 	{
-		List<double[]> list = device.ReadAnalogInSamples(bufferSize, 2);
-		double[] array = new double[bufferSize];
-		((IEnumerable<double>)list[1]).Max();
-		((IEnumerable<double>)list[1]).Min();
-		double num = 1.0;
-		if (num <= 1.0)
+		List<double[]> samplePairs = device.ReadAnalogInSamples(bufferSize, 2);
+		double[] averagedSamples = new double[bufferSize];
+		((IEnumerable<double>)samplePairs[1]).Max();
+		((IEnumerable<double>)samplePairs[1]).Min();
+		double averagingCount = 1.0;
+		if (averagingCount <= 1.0)
 		{
-			array = list[1];
+			averagedSamples = samplePairs[1];
 		}
 		else
 		{
-			List<List<double[]>> list2 = new List<List<double[]>>();
-			list2.Add(list);
-			for (int i = 1; (double)i < num; i++)
+			List<List<double[]>> capturedSampleSets = new List<List<double[]>>();
+			capturedSampleSets.Add(samplePairs);
+			for (int i = 1; (double)i < averagingCount; i++)
 			{
-				device.ConfigureAnalogInFrequency(double_1, bufferSize, 0.0);
+				device.ConfigureAnalogInFrequency(sampleRate, bufferSize, 0.0);
 				Thread.Sleep(20);
-				list2.Add(device.ReadAnalogInSamples(bufferSize, 2));
+				capturedSampleSets.Add(device.ReadAnalogInSamples(bufferSize, 2));
 				Thread.Sleep(20);
 			}
-			for (int j = 0; (double)j < num; j++)
+			for (int j = 0; (double)j < averagingCount; j++)
 			{
 				for (int k = 0; k < bufferSize; k++)
 				{
-					array[k] += list2[j][1][k];
+					averagedSamples[k] += capturedSampleSets[j][1][k];
 				}
 			}
 			for (int l = 0; l < bufferSize; l++)
 			{
-				array[l] /= num;
+				averagedSamples[l] /= averagingCount;
 			}
 		}
 		return new List<double[]>
 		{
-			list[0],
-			array
+			samplePairs[0],
+			averagedSamples
 		};
 	}
 
-	private double GetMaxSampleRate(double double_0, AcquisitionSpeed aagfvRbzePrSXXDPWVVcgwsNgtRX_0)
+	private double GetMaxSampleRate(double frequency, AcquisitionSpeed acquisitionSpeed)
 	{
-		double num = aagfvRbzePrSXXDPWVVcgwsNgtRX_0 switch
+		double samplesPerPeriod = acquisitionSpeed switch
 		{
 			AcquisitionSpeed.High => 16.0, 
 			AcquisitionSpeed.Medium => 32.0, 
 			_ => 64.0, 
 		};
-		if (double_0 < 10.0)
+		if (frequency < 10.0)
 		{
-			switch (aagfvRbzePrSXXDPWVVcgwsNgtRX_0)
+			switch (acquisitionSpeed)
 			{
 			case AcquisitionSpeed.Low:
-				num = 16.0;
+				samplesPerPeriod = 16.0;
 				break;
 			case AcquisitionSpeed.Medium:
-				num = 8.0;
+				samplesPerPeriod = 8.0;
 				break;
 			case AcquisitionSpeed.High:
-				num = 2.0;
+				samplesPerPeriod = 2.0;
 				break;
 			}
 		}
-		else if (double_0 >= 100.0)
+		else if (frequency >= 100.0)
 		{
-			if (double_0 < 1000.0)
+			if (frequency < 1000.0)
 			{
-				switch (aagfvRbzePrSXXDPWVVcgwsNgtRX_0)
+				switch (acquisitionSpeed)
 				{
 				case AcquisitionSpeed.Low:
-					num = 64.0;
+					samplesPerPeriod = 64.0;
 					break;
 				case AcquisitionSpeed.Medium:
-					num = 32.0;
+					samplesPerPeriod = 32.0;
 					break;
 				case AcquisitionSpeed.High:
-					num = 8.0;
+					samplesPerPeriod = 8.0;
 					break;
 				}
 			}
 		}
 		else
 		{
-			switch (aagfvRbzePrSXXDPWVVcgwsNgtRX_0)
+			switch (acquisitionSpeed)
 			{
 			case AcquisitionSpeed.Low:
-				num = 32.0;
+				samplesPerPeriod = 32.0;
 				break;
 			case AcquisitionSpeed.Medium:
-				num = 16.0;
+				samplesPerPeriod = 16.0;
 				break;
 			case AcquisitionSpeed.High:
-				num = 4.0;
+				samplesPerPeriod = 4.0;
 				break;
 			}
 		}
-		double num2;
-		for (num2 = (double)bufferSize * double_0 / num; num2 > 100000000.0; num2 = (double)bufferSize * double_0 / num)
+		double sampleRate;
+		for (sampleRate = (double)bufferSize * frequency / samplesPerPeriod; sampleRate > 100000000.0; sampleRate = (double)bufferSize * frequency / samplesPerPeriod)
 		{
-			num += 2.0;
+			samplesPerPeriod += 2.0;
 		}
-		return num2;
+		return sampleRate;
 	}
 
-	private DataSeries ComputeSeriesFromSamples(double[] double_0, double[] double_1, double double_2, double double_3)
+	private DataSeries ComputeSeriesFromSamples(double[] referenceSamples, double[] dutSamples, double sampleRate, double frequency)
 	{
-		int num = 3;
-		int num2 = double_0.Length;
-		double[,] array = new double[3, 3];
-		double[,] array2 = new double[3, 3];
-		double[] array3 = new double[3];
-		double[] array4 = new double[3];
-		double[] array5 = new double[3];
-		DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = new DataSeries();
-		for (int i = 0; i < num2; i++)
+		int componentCount = 3;
+		int sampleLength = referenceSamples.Length;
+		double[,] referenceNormalMatrix = new double[3, 3];
+		double[,] dutNormalMatrix = new double[3, 3];
+		double[] referenceCoefficients = new double[3];
+		double[] dutCoefficients = new double[3];
+		double[] basisValues = new double[3];
+		DataSeries series = new DataSeries();
+		for (int i = 0; i < sampleLength; i++)
 		{
-			double double_4 = (double)(i * 2) * Math.PI * double_3 / double_2;
-			array5[0] = Math.Cos(double_4);
-			array5[1] = Math.Sin(double_4);
-			array5[2] = 1.0;
-			for (int j = 0; j < num; j++)
+			double samplePhase = (double)(i * 2) * Math.PI * frequency / sampleRate;
+			basisValues[0] = Math.Cos(samplePhase);
+			basisValues[1] = Math.Sin(samplePhase);
+			basisValues[2] = 1.0;
+			for (int j = 0; j < componentCount; j++)
 			{
-				for (int k = 0; k < num; k++)
+				for (int k = 0; k < componentCount; k++)
 				{
-					array[j, k] += array5[j] * array5[k];
-					array2[j, k] += array5[j] * array5[k];
+					referenceNormalMatrix[j, k] += basisValues[j] * basisValues[k];
+					dutNormalMatrix[j, k] += basisValues[j] * basisValues[k];
 				}
-				array3[j] += array5[j] * double_0[i];
-				array4[j] += array5[j] * double_1[i];
+				referenceCoefficients[j] += basisValues[j] * referenceSamples[i];
+				dutCoefficients[j] += basisValues[j] * dutSamples[i];
 			}
 		}
-		SolveLinearSystem(array, array3, num);
-		SolveLinearSystem(array2, array4, num);
-		double num3 = array3[0];
-		double num4 = 0.0 - array3[1];
-		double num5 = array4[0];
-		double num6 = 0.0 - array4[1];
-		Complex complex = new Complex(num5, num6);
-		Complex complex2 = new Complex(num3, num4);
+		SolveLinearSystem(referenceNormalMatrix, referenceCoefficients, componentCount);
+		SolveLinearSystem(dutNormalMatrix, dutCoefficients, componentCount);
+		double referenceReal = referenceCoefficients[0];
+		double referenceImaginary = 0.0 - referenceCoefficients[1];
+		double dutReal = dutCoefficients[0];
+		double dutImaginary = 0.0 - dutCoefficients[1];
+		Complex dutVoltagePhasor = new Complex(dutReal, dutImaginary);
+		Complex referenceVoltagePhasor = new Complex(referenceReal, referenceImaginary);
 		if (!isCalibration && AppSettings.Main.UsePhaseCompensation)
 		{
-			complex = Complex.FromPolarCoordinates(complex.Magnitude / MeasurementEngine.Gain, complex.Phase - MeasurementEngine.GetPhaseCompensation(double_3, shuntIndex, lastImpedance));
+			dutVoltagePhasor = Complex.FromPolarCoordinates(dutVoltagePhasor.Magnitude / MeasurementEngine.Gain, dutVoltagePhasor.Phase - MeasurementEngine.GetPhaseCompensation(frequency, shuntIndex, lastImpedance));
 		}
 		else
 		{
-			complex /= (Complex)MeasurementEngine.Gain;
+			dutVoltagePhasor /= (Complex)MeasurementEngine.Gain;
 		}
-		double magnitude = complex2.Magnitude;
-		double magnitude2 = complex.Magnitude;
+		double referenceVoltageMagnitude = referenceVoltagePhasor.Magnitude;
+		double dutVoltageMagnitude = dutVoltagePhasor.Magnitude;
 		_ = MeasurementEngine.Gain;
-		magnitude = Math.Max(1E-06, magnitude);
-		double double_5 = magnitude * (1.0 / Math.Sqrt(2.0));
-		double double_6 = magnitude2 * (1.0 / Math.Sqrt(2.0));
-		Complex complex3 = complex2 - complex;
-		Complex complex4 = complex;
-		double num7 = shuntResistance;
-		Complex complex5 = complex3 / num7;
-		Complex complex6 = complex4 / complex5;
-		Complex value = complex6;
+		referenceVoltageMagnitude = Math.Max(1E-06, referenceVoltageMagnitude);
+		double referenceVoltageRms = referenceVoltageMagnitude * (1.0 / Math.Sqrt(2.0));
+		double dutVoltageRms = dutVoltageMagnitude * (1.0 / Math.Sqrt(2.0));
+		Complex voltageAcrossShunt = referenceVoltagePhasor - dutVoltagePhasor;
+		Complex dutVoltage = dutVoltagePhasor;
+		double shuntResistanceValue = shuntResistance;
+		Complex currentPhasor = voltageAcrossShunt / shuntResistanceValue;
+		Complex measuredImpedance = dutVoltage / currentPhasor;
+		Complex uncalibratedImpedance = measuredImpedance;
 		if (useCalibration)
 		{
-			complex6 = MeasurementEngine.ApplyCalibration(double_3, complex6, shuntIndex, relayEnabled);
+			measuredImpedance = MeasurementEngine.ApplyCalibration(frequency, measuredImpedance, shuntIndex, relayEnabled);
 		}
-		double num8 = Math.PI * 2.0 * double_3;
-		Complex complex7 = 1 / complex6;
-		double double_7 = Math.Abs(complex6.Real);
-		double double_8 = Math.Abs(complex6.Imaginary);
-		double double_9 = complex6.Imaginary / num8;
-		double double_10 = -1.0 / (complex6.Imaginary * num8);
-		double double_11 = Math.Abs(complex6.Real / complex6.Imaginary);
-		double real = complex7.Real;
-		double imaginary = complex7.Imaginary;
-		double double_12 = 1.0 / real;
-		double double_13 = -1.0 / (num8 * imaginary);
-		double double_14 = imaginary / num8;
-		double double_15 = Complex.Abs(complex6);
-		double num9 = Complex.Abs(complex5);
-		double double_16 = complex6.Imaginary / complex6.Real;
-		double num10 = Math.Atan2(complex6.Imaginary, complex6.Real) * 180.0 / Math.PI;
-		if (num10 < -180.0)
+		double angularFrequency = Math.PI * 2.0 * frequency;
+		Complex admittance = 1 / measuredImpedance;
+		double seriesResistance = Math.Abs(measuredImpedance.Real);
+		double seriesReactance = Math.Abs(measuredImpedance.Imaginary);
+		double seriesInductance = measuredImpedance.Imaginary / angularFrequency;
+		double seriesCapacitance = -1.0 / (measuredImpedance.Imaginary * angularFrequency);
+		double dissipationFactor = Math.Abs(measuredImpedance.Real / measuredImpedance.Imaginary);
+		double parallelConductance = admittance.Real;
+		double parallelSusceptance = admittance.Imaginary;
+		double parallelResistance = 1.0 / parallelConductance;
+		double parallelInductance = -1.0 / (angularFrequency * parallelSusceptance);
+		double parallelCapacitance = parallelSusceptance / angularFrequency;
+		double impedanceMagnitude = Complex.Abs(measuredImpedance);
+		double currentMagnitude = Complex.Abs(currentPhasor);
+		double qualityFactor = measuredImpedance.Imaginary / measuredImpedance.Real;
+		double phaseDegrees = Math.Atan2(measuredImpedance.Imaginary, measuredImpedance.Real) * 180.0 / Math.PI;
+		if (phaseDegrees < -180.0)
 		{
-			num10 += 360.0;
+			phaseDegrees += 360.0;
 		}
-		else if (num10 > 180.0)
+		else if (phaseDegrees > 180.0)
 		{
-			num10 -= 360.0;
+			phaseDegrees -= 360.0;
 		}
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Frequency = double_3;
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, Complex.Abs(value), "ImpedanceNoCal", "\u03a9", "|Z|", -1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_3, "Frequency", "Hz", "Freq", 0));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_15, "Impedance", "\u03a9", "|Z|", 0));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num10, "Phase", "\u00b0", "Phase", 0));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_7, "SeriesResistance", "\u03a9", "Rs", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_8, "SeriesReactance", "\u03a9", "Xs", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_9, "SeriesInductance", "H", "Ls", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_10, "SeriesCapacitance", "F", "Cs", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_16, "QSeriesInductance", string.Empty, "Q", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_11, "DissipationFactor", string.Empty, "D", 1));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_12, "ParallelResistance", "\u03a9", "Rp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, real, "ParallelConductance", "S", "Gp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, imaginary, "ParallelSusceptance", "S", "Bp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_13, "ParallelInductance", "H", "Lp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_14, "ParallelCapacitance", "F", "Cp", 2));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, magnitude * 2.0, "RefVoltagePeakPeak", "Vpp", "Ref", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, magnitude2 * 2.0, "DutVoltagePeakPeak", "Vpp", "Dut", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num9 * 2.0, "CurrentPeakPeak", "App", "I", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num7, "Shunt", "\u03a9", "Shunt", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, complex6.Real, "ImpedanceReal", string.Empty, "Zreal", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, complex6.Imaginary, "ImpedanceImaginary", string.Empty, "Z imag", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_5, "RefVoltageRms", "Vrms", "Ref", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, double_6, "DutVoltageRms", "Vrms", "Dut", 3));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num3, "RefReal", string.Empty, "RefReal", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num4, "RefImaginary", string.Empty, "RefImag", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num5, "dutReal", string.Empty, "DutReal", 4));
-		tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(new DataItem(double_3, num6, "dutImaginary", string.Empty, "DutImag", 4));
-		return tuxmkENhMZAHmJEmfrIWkRcuOcGw2;
+		series.Frequency = frequency;
+		series.Items.Add(new DataItem(frequency, Complex.Abs(uncalibratedImpedance), "ImpedanceNoCal", "\u03a9", "|Z|", -1));
+		series.Items.Add(new DataItem(frequency, frequency, "Frequency", "Hz", "Freq", 0));
+		series.Items.Add(new DataItem(frequency, impedanceMagnitude, "Impedance", "\u03a9", "|Z|", 0));
+		series.Items.Add(new DataItem(frequency, phaseDegrees, "Phase", "\u00b0", "Phase", 0));
+		series.Items.Add(new DataItem(frequency, seriesResistance, "SeriesResistance", "\u03a9", "Rs", 1));
+		series.Items.Add(new DataItem(frequency, seriesReactance, "SeriesReactance", "\u03a9", "Xs", 1));
+		series.Items.Add(new DataItem(frequency, seriesInductance, "SeriesInductance", "H", "Ls", 1));
+		series.Items.Add(new DataItem(frequency, seriesCapacitance, "SeriesCapacitance", "F", "Cs", 1));
+		series.Items.Add(new DataItem(frequency, qualityFactor, "QSeriesInductance", string.Empty, "Q", 1));
+		series.Items.Add(new DataItem(frequency, dissipationFactor, "DissipationFactor", string.Empty, "D", 1));
+		series.Items.Add(new DataItem(frequency, parallelResistance, "ParallelResistance", "\u03a9", "Rp", 2));
+		series.Items.Add(new DataItem(frequency, parallelConductance, "ParallelConductance", "S", "Gp", 2));
+		series.Items.Add(new DataItem(frequency, parallelSusceptance, "ParallelSusceptance", "S", "Bp", 2));
+		series.Items.Add(new DataItem(frequency, parallelInductance, "ParallelInductance", "H", "Lp", 2));
+		series.Items.Add(new DataItem(frequency, parallelCapacitance, "ParallelCapacitance", "F", "Cp", 2));
+		series.Items.Add(new DataItem(frequency, referenceVoltageMagnitude * 2.0, "RefVoltagePeakPeak", "Vpp", "Ref", 3));
+		series.Items.Add(new DataItem(frequency, dutVoltageMagnitude * 2.0, "DutVoltagePeakPeak", "Vpp", "Dut", 3));
+		series.Items.Add(new DataItem(frequency, currentMagnitude * 2.0, "CurrentPeakPeak", "App", "I", 3));
+		series.Items.Add(new DataItem(frequency, shuntResistanceValue, "Shunt", "\u03a9", "Shunt", 3));
+		series.Items.Add(new DataItem(frequency, measuredImpedance.Real, "ImpedanceReal", string.Empty, "Zreal", 4));
+		series.Items.Add(new DataItem(frequency, measuredImpedance.Imaginary, "ImpedanceImaginary", string.Empty, "Z imag", 4));
+		series.Items.Add(new DataItem(frequency, referenceVoltageRms, "RefVoltageRms", "Vrms", "Ref", 3));
+		series.Items.Add(new DataItem(frequency, dutVoltageRms, "DutVoltageRms", "Vrms", "Dut", 3));
+		series.Items.Add(new DataItem(frequency, referenceReal, "RefReal", string.Empty, "RefReal", 4));
+		series.Items.Add(new DataItem(frequency, referenceImaginary, "RefImaginary", string.Empty, "RefImag", 4));
+		series.Items.Add(new DataItem(frequency, dutReal, "dutReal", string.Empty, "DutReal", 4));
+		series.Items.Add(new DataItem(frequency, dutImaginary, "dutImaginary", string.Empty, "DutImag", 4));
+		return series;
 	}
 
-	private void SolveLinearSystem(double[,] double_0, double[] double_1, int int_0)
+	private void SolveLinearSystem(double[,] matrix, double[] rightHandSide, int size)
 	{
-		for (int i = 0; i < int_0; i++)
+		for (int i = 0; i < size; i++)
 		{
-			double num = 0.0;
-			int num2 = i;
-			for (int j = i; j < int_0; j++)
+			double maxAbsoluteValue = 0.0;
+			int pivotRow = i;
+			for (int j = i; j < size; j++)
 			{
-				if (Math.Abs(double_0[j, i]) > num)
+				if (Math.Abs(matrix[j, i]) > maxAbsoluteValue)
 				{
-					num = Math.Abs(double_0[j, i]);
-					num2 = j;
+					maxAbsoluteValue = Math.Abs(matrix[j, i]);
+					pivotRow = j;
 				}
 			}
-			double num3;
-			for (int k = i; k < int_0; k++)
+			double temp;
+			for (int k = i; k < size; k++)
 			{
-				num3 = double_0[i, k];
-				double_0[i, k] = double_0[num2, k];
-				double_0[num2, k] = num3;
+				temp = matrix[i, k];
+				matrix[i, k] = matrix[pivotRow, k];
+				matrix[pivotRow, k] = temp;
 			}
-			num3 = double_1[i];
-			double_1[i] = double_1[num2];
-			double_1[num2] = num3;
-			double num4 = 1.0 / double_0[i, i];
-			for (int l = 0; l < int_0; l++)
+			temp = rightHandSide[i];
+			rightHandSide[i] = rightHandSide[pivotRow];
+			rightHandSide[pivotRow] = temp;
+			double factor = 1.0 / matrix[i, i];
+			for (int l = 0; l < size; l++)
 			{
-				double_0[i, l] *= num4;
+				matrix[i, l] *= factor;
 			}
-			double_1[i] *= num4;
-			for (int m = 0; m < int_0; m++)
+			rightHandSide[i] *= factor;
+			for (int m = 0; m < size; m++)
 			{
 				if (m != i)
 				{
-					num4 = double_0[m, i];
-					for (int n = 0; n < int_0; n++)
+					factor = matrix[m, i];
+					for (int n = 0; n < size; n++)
 					{
-						double_0[m, n] -= num4 * double_0[i, n];
+						matrix[m, n] -= factor * matrix[i, n];
 					}
-					double_1[m] -= num4 * double_1[i];
+					rightHandSide[m] -= factor * rightHandSide[i];
 				}
 			}
 		}

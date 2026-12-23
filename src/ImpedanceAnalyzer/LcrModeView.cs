@@ -94,7 +94,7 @@ public class LcrModeView : UserControl
 		}
 		else if (!(frequency < 1.0 || frequency > 20000000.0))
 		{
-			measurementWorker = new LcrMeasurementWorker(device, frequency, 0, bool_0: true, bool_1: false, bool_2: true, LcrMeasurementWorker.AcquisitionSpeed.High);
+			measurementWorker = new LcrMeasurementWorker(device, frequency, 0, useCalibrationValue: true, isCalibrationValue: false, continuousValue: true, LcrMeasurementWorker.AcquisitionSpeed.High);
 			measurementWorker.MeasurementCompleted += OnMeasurementCompleted;
 			measurementWorker.StopMeasurement();
 			((Control)startButton).Text = "Stop";

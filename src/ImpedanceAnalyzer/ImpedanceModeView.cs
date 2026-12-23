@@ -188,64 +188,64 @@ public class ImpedanceModeView : UserControl
 
 	private void OnMemoryCheckBoxChanged(object sender, EventArgs e)
 	{
-		if (!(sender is ThemedCheckBox xBRIXtIPckPCCLPHrkMwwYmkAUC))
+		if (!(sender is ThemedCheckBox memoryCheckBox))
 		{
 			return;
 		}
-		if (((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC).CheckState != CheckState.Checked || activeMemoryIndex == xBRIXtIPckPCCLPHrkMwwYmkAUC.Index)
+		if (((CheckBox)memoryCheckBox).CheckState != CheckState.Checked || activeMemoryIndex == memoryCheckBox.Index)
 		{
-			if (((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC).CheckState == CheckState.Indeterminate && memorySeries[xBRIXtIPckPCCLPHrkMwwYmkAUC.Index].Count == 0)
+			if (((CheckBox)memoryCheckBox).CheckState == CheckState.Indeterminate && memorySeries[memoryCheckBox.Index].Count == 0)
 			{
-				((CheckBox)xBRIXtIPckPCCLPHrkMwwYmkAUC).CheckState = CheckState.Checked;
+				((CheckBox)memoryCheckBox).CheckState = CheckState.Checked;
 				return;
 			}
 		}
 		else
 		{
-			((CheckBox)memoryCheckBoxes.Where((ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0) => xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == activeMemoryIndex).Single()).CheckState = CheckState.Unchecked;
-			activeMemoryIndex = xBRIXtIPckPCCLPHrkMwwYmkAUC.Index;
+			((CheckBox)memoryCheckBoxes.Where((ThemedCheckBox checkBox) => checkBox.Index == activeMemoryIndex).Single()).CheckState = CheckState.Unchecked;
+			activeMemoryIndex = memoryCheckBox.Index;
 		}
-		bool flag = false;
-		foreach (ThemedCheckBox item in memoryCheckBoxes)
+		bool hasCheckedMemory = false;
+		foreach (ThemedCheckBox checkBox in memoryCheckBoxes)
 		{
-			if (((CheckBox)item).CheckState == CheckState.Checked)
+			if (((CheckBox)checkBox).CheckState == CheckState.Checked)
 			{
-				flag = true;
+				hasCheckedMemory = true;
 				break;
 			}
 		}
-		if (!flag)
+		if (!hasCheckedMemory)
 		{
-			((CheckBox)memoryCheckBoxes.Where((ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0) => xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == activeMemoryIndex).Single()).CheckState = CheckState.Checked;
+			((CheckBox)memoryCheckBoxes.Where((ThemedCheckBox checkBox) => checkBox.Index == activeMemoryIndex).Single()).CheckState = CheckState.Checked;
 		}
-		foreach (ThemedCheckBox item2 in memoryCheckBoxes)
+		foreach (ThemedCheckBox checkBoxEntry in memoryCheckBoxes)
 		{
-			switch (((CheckBox)item2).CheckState)
+			switch (((CheckBox)checkBoxEntry).CheckState)
 			{
 			case CheckState.Unchecked:
-				if (memorySeries[item2.Index].Count != 0)
+				if (memorySeries[checkBoxEntry.Index].Count != 0)
 				{
-					toolTip.SetToolTip(((Control)item2), "Hidden results");
+					toolTip.SetToolTip(((Control)checkBoxEntry), "Hidden results");
 				}
 				else
 				{
-					toolTip.SetToolTip(((Control)item2), "Empty memory");
+					toolTip.SetToolTip(((Control)checkBoxEntry), "Empty memory");
 				}
 				break;
 			case CheckState.Checked:
-				toolTip.SetToolTip(((Control)item2), "Active memory");
+				toolTip.SetToolTip(((Control)checkBoxEntry), "Active memory");
 				break;
 			case CheckState.Indeterminate:
-				toolTip.SetToolTip(((Control)item2), "Display for comparison");
+				toolTip.SetToolTip(((Control)checkBoxEntry), "Display for comparison");
 				break;
 			}
 		}
 		UpdateTraces();
 	}
 
-	internal void AttachDevice(AnalogDiscoveryDevice ghieJIIhPbuwznuKIRfNdfesAcLk_0)
+	internal void AttachDevice(AnalogDiscoveryDevice deviceInstance)
 	{
-		device = ghieJIIhPbuwznuKIRfNdfesAcLk_0;
+		device = deviceInstance;
 		device.DeviceConnected += OnDeviceConnected;
 		device.DeviceError += OnDeviceError;
 		deviceStatusView.UpdateView(device);
@@ -257,7 +257,7 @@ public class ImpedanceModeView : UserControl
 		}
 	}
 
-	private void OnDeviceError(object object_0, DeviceErrorEventArgs hSrbTokTtkkGIfgaoFRqqfSVnovz_0)
+	private void OnDeviceError(object sender, DeviceErrorEventArgs e)
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
@@ -267,7 +267,7 @@ public class ImpedanceModeView : UserControl
 		}));
 	}
 
-	private void OnDeviceConnected(object object_0, DeviceConnectedEventArgs yCbHKdSWOSFmxhKEkaHiVTEPGxlz_0)
+	private void OnDeviceConnected(object sender, DeviceConnectedEventArgs e)
 	{
 		((Control)this).Invoke(((Delegate)(Action)delegate
 		{
@@ -305,48 +305,48 @@ public class ImpedanceModeView : UserControl
 
 	private List<TraceData> BuildComparisonTraces()
 	{
-		double num = 1.2;
-		List<TraceData> list = new List<TraceData>();
-		foreach (ThemedCheckBox item in memoryCheckBoxes)
+		double colorScale = 1.2;
+		List<TraceData> result = new List<TraceData>();
+		foreach (ThemedCheckBox memoryCheckBox in memoryCheckBoxes)
 		{
-			if (((CheckBox)item).CheckState != CheckState.Indeterminate)
+			if (((CheckBox)memoryCheckBox).CheckState != CheckState.Indeterminate)
 			{
 				continue;
 			}
-			List<TraceData> list2 = traceItemList.GetEnabledTraceDataList();
-			foreach (TraceData item2 in list2)
+			List<TraceData> traceList = traceItemList.GetEnabledTraceDataList();
+			foreach (TraceData trace in traceList)
 			{
-				byte red = (byte)(((double)(int)item2.Color.R * num > 255.0) ? 255.0 : ((double)(int)item2.Color.R * num));
-				byte green = (byte)(((double)(int)item2.Color.G * num > 255.0) ? 255.0 : ((double)(int)item2.Color.G * num));
-				byte blue = (byte)(((double)(int)item2.Color.B * num > 255.0) ? 255.0 : ((double)(int)item2.Color.B * num));
-				if (item2.LineWidth - 1f >= 1f)
+				byte red = (byte)(((double)(int)trace.Color.R * colorScale > 255.0) ? 255.0 : ((double)(int)trace.Color.R * colorScale));
+				byte green = (byte)(((double)(int)trace.Color.G * colorScale > 255.0) ? 255.0 : ((double)(int)trace.Color.G * colorScale));
+				byte blue = (byte)(((double)(int)trace.Color.B * colorScale > 255.0) ? 255.0 : ((double)(int)trace.Color.B * colorScale));
+				if (trace.LineWidth - 1f >= 1f)
 				{
-					item2.LineWidth -= 1f;
+					trace.LineWidth -= 1f;
 				}
-				item2.Color = Color.FromArgb(red, green, blue);
-				foreach (DataSeries item3 in memorySeries[item.Index])
+				trace.Color = Color.FromArgb(red, green, blue);
+				foreach (DataSeries series in memorySeries[memoryCheckBox.Index])
 				{
-					item2.AddDataPoint(item3);
+					trace.AddDataPoint(series);
 				}
 			}
-			list.AddRange(list2);
+			result.AddRange(traceList);
 		}
-		return list;
+		return result;
 	}
 
 	private void UpdateTraces()
 	{
 		comparisonTraces.Clear();
 		comparisonTraces.AddRange(BuildComparisonTraces());
-		List<TraceData> list = traceItemList.GetEnabledTraceDataList();
-		foreach (TraceData item in list)
+		List<TraceData> traceList = traceItemList.GetEnabledTraceDataList();
+		foreach (TraceData trace in traceList)
 		{
-			foreach (DataSeries item2 in memorySeries[activeMemoryIndex])
+			foreach (DataSeries series in memorySeries[activeMemoryIndex])
 			{
-				item.AddDataPoint(item2);
+				trace.AddDataPoint(series);
 			}
 		}
-		comparisonTraces.AddRange(list);
+		comparisonTraces.AddRange(traceList);
 		((Control)descriptionTextBox).Text = memoryDescriptions[activeMemoryIndex];
 		impedanceChart.UpdateTraces(comparisonTraces);
 	}
@@ -358,14 +358,14 @@ public class ImpedanceModeView : UserControl
 
 	private void OnFrequencyInputChanged(object sender, EventArgs e)
 	{
-		double double_ = 0.0;
-		if (TryGetStartFrequency(out double_))
+		double frequency = 0.0;
+		if (TryGetStartFrequency(out frequency))
 		{
-			AppSettings.Main.StartFrequency = double_;
+			AppSettings.Main.StartFrequency = frequency;
 		}
-		if (TryGetStopFrequency(out double_))
+		if (TryGetStopFrequency(out frequency))
 		{
-			AppSettings.Main.StopFrequency = double_;
+			AppSettings.Main.StopFrequency = frequency;
 		}
 		AppSettings.SaveToConfig();
 		startStopRadioButton.Checked = true;
@@ -397,24 +397,24 @@ public class ImpedanceModeView : UserControl
 		samplesComboBox.Items.Add(((object)1000));
 		((ListControl)samplesComboBox).SelectedIndex = 4;
 		startComboBox.Items.Clear();
-		ComboBox.ObjectCollection objectCollection_ = startComboBox.Items;
-		object[] object_ = UnitFormatter.GetFrequencyUnits();
-		objectCollection_.AddRange(object_);
+		ComboBox.ObjectCollection startItems = startComboBox.Items;
+		object[] frequencyUnits = UnitFormatter.GetFrequencyUnits();
+		startItems.AddRange(frequencyUnits);
 		((ListControl)startComboBox).SelectedIndex = 6;
 		stopComboBox.Items.Clear();
-		ComboBox.ObjectCollection objectCollection_2 = stopComboBox.Items;
-		object_ = UnitFormatter.GetFrequencyUnits();
-		objectCollection_2.AddRange(object_);
+		ComboBox.ObjectCollection stopItems = stopComboBox.Items;
+		frequencyUnits = UnitFormatter.GetFrequencyUnits();
+		stopItems.AddRange(frequencyUnits);
 		((ListControl)stopComboBox).SelectedIndex = 20;
 		centerComboBox.Items.Clear();
-		ComboBox.ObjectCollection objectCollection_3 = centerComboBox.Items;
-		object_ = UnitFormatter.GetFrequencyUnits();
-		objectCollection_3.AddRange(object_);
+		ComboBox.ObjectCollection centerItems = centerComboBox.Items;
+		frequencyUnits = UnitFormatter.GetFrequencyUnits();
+		centerItems.AddRange(frequencyUnits);
 		((ListControl)centerComboBox).SelectedIndex = 15;
 		spanComboBox.Items.Clear();
-		ComboBox.ObjectCollection objectCollection_4 = spanComboBox.Items;
-		object_ = UnitFormatter.GetFrequencyUnits();
-		objectCollection_4.AddRange(object_);
+		ComboBox.ObjectCollection spanItems = spanComboBox.Items;
+		frequencyUnits = UnitFormatter.GetFrequencyUnits();
+		spanItems.AddRange(frequencyUnits);
 		((ListControl)spanComboBox).SelectedIndex = 15;
 		((Control)startComboBox).Text = UnitFormatter.FormatValue(AppSettings.Main.StartFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
 		((Control)stopComboBox).Text = UnitFormatter.FormatValue(AppSettings.Main.StopFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
@@ -422,20 +422,20 @@ public class ImpedanceModeView : UserControl
 		speedComboBox.SelectedIndex = AppSettings.Main.Speed;
 	}
 
-	private void OnMeasurementProgress(object object_0, MeasurementProgressEventArgs njISvSQjmYOmlLRjOwzCxzBAbNcy_0)
+	private void OnMeasurementProgress(object sender, MeasurementProgressEventArgs e)
 	{
 		if ((measurementWorker != null && measurementWorker.IsRunning) || memorySeries[activeMemoryIndex] == null)
 		{
 			return;
 		}
-		List<DataSeries> object_1 = memorySeries[activeMemoryIndex];
-		bool bool_ = false;
+		List<DataSeries> seriesList = memorySeries[activeMemoryIndex];
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(((object)object_1), ref bool_);
+			Monitor.Enter(((object)seriesList), ref lockTaken);
 			for (int i = 1; i < memorySeries[activeMemoryIndex].Count; i++)
 			{
-				if (memorySeries[activeMemoryIndex][i - 1].Items[0].Frequency <= njISvSQjmYOmlLRjOwzCxzBAbNcy_0.Frequency && !(memorySeries[activeMemoryIndex][i].Items[0].Frequency < njISvSQjmYOmlLRjOwzCxzBAbNcy_0.Frequency))
+				if (memorySeries[activeMemoryIndex][i - 1].Items[0].Frequency <= e.Frequency && !(memorySeries[activeMemoryIndex][i].Items[0].Frequency < e.Frequency))
 				{
 					traceItemList.UpdateView(memorySeries[activeMemoryIndex][i]);
 					break;
@@ -444,9 +444,9 @@ public class ImpedanceModeView : UserControl
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
-				Monitor.Exit(((object)object_1));
+				Monitor.Exit(((object)seriesList));
 			}
 		}
 	}
@@ -472,52 +472,52 @@ public class ImpedanceModeView : UserControl
 		return int.Parse(((Control)samplesComboBox).Text);
 	}
 
-	private bool TryGetStartFrequency(out double double_0)
+	private bool TryGetStartFrequency(out double startFrequency)
 	{
-		double_0 = 0.0;
+		startFrequency = 0.0;
 		if (startStopRadioButton.Checked)
 		{
-			if (!UnitFormatter.TryParseFrequency(((Control)startComboBox).Text, out double_0))
+			if (!UnitFormatter.TryParseFrequency(((Control)startComboBox).Text, out startFrequency))
 			{
 				return false;
 			}
 		}
 		else
 		{
-			if (!UnitFormatter.TryParseFrequency(((Control)centerComboBox).Text, out var double_1))
+			if (!UnitFormatter.TryParseFrequency(((Control)centerComboBox).Text, out var centerFrequency))
 			{
 				return false;
 			}
-			if (!UnitFormatter.TryParseFrequency(((Control)spanComboBox).Text, out var double_2))
+			if (!UnitFormatter.TryParseFrequency(((Control)spanComboBox).Text, out var spanFrequency))
 			{
 				return false;
 			}
-			double_0 = double_1 - double_2 / 2.0;
+			startFrequency = centerFrequency - spanFrequency / 2.0;
 		}
 		return true;
 	}
 
-	private bool TryGetStopFrequency(out double double_0)
+	private bool TryGetStopFrequency(out double stopFrequency)
 	{
-		double_0 = 0.0;
+		stopFrequency = 0.0;
 		if (startStopRadioButton.Checked)
 		{
-			if (!UnitFormatter.TryParseFrequency(((Control)stopComboBox).Text, out double_0))
+			if (!UnitFormatter.TryParseFrequency(((Control)stopComboBox).Text, out stopFrequency))
 			{
 				return false;
 			}
 		}
 		else
 		{
-			if (!UnitFormatter.TryParseFrequency(((Control)centerComboBox).Text, out var double_1))
+			if (!UnitFormatter.TryParseFrequency(((Control)centerComboBox).Text, out var centerFrequency))
 			{
 				return false;
 			}
-			if (!UnitFormatter.TryParseFrequency(((Control)spanComboBox).Text, out var double_2))
+			if (!UnitFormatter.TryParseFrequency(((Control)spanComboBox).Text, out var spanFrequency))
 			{
 				return false;
 			}
-			double_0 = double_1 + double_2 / 2.0;
+			stopFrequency = centerFrequency + spanFrequency / 2.0;
 		}
 		return true;
 	}
@@ -532,8 +532,8 @@ public class ImpedanceModeView : UserControl
 			}
 			return;
 		}
-		bool bool_ = useCalibrationCheckBox.Checked;
-		if (!ValidateAndApplyFrequencyInputs(bool_, bool_1: false, bool_2: false))
+		bool useCalibration = useCalibrationCheckBox.Checked;
+		if (!ValidateAndApplyFrequencyInputs(useCalibration, continuous: false, isCalibration: false))
 		{
 			MessageBox.Show("Invalid frequency settings", "Impedance Analyzer");
 			return;
@@ -589,46 +589,46 @@ public class ImpedanceModeView : UserControl
 		}
 	}
 
-	private bool ValidateAndApplyFrequencyInputs(bool bool_0, bool bool_1, bool bool_2)
+	private bool ValidateAndApplyFrequencyInputs(bool useCalibration, bool continuous, bool isCalibration)
 	{
-		bool flag = true;
-		int num = GetSamplesInput();
-		double double_ = GetSelectedAmplitude();
-		if (!TryGetStartFrequency(out var double_2))
+		bool inputsValid = true;
+		int sampleCountValue = GetSamplesInput();
+		double amplitudeValue = GetSelectedAmplitude();
+		if (!TryGetStartFrequency(out var startFrequency))
 		{
-			flag = false;
+			inputsValid = false;
 		}
-		if (!TryGetStopFrequency(out var double_3))
+		if (!TryGetStopFrequency(out var stopFrequency))
 		{
-			flag = false;
+			inputsValid = false;
 		}
-		if (flag && !(double_2 >= double_3 || double_2 < 1.0 || double_3 > 20000000.0))
+		if (inputsValid && !(startFrequency >= stopFrequency || startFrequency < 1.0 || stopFrequency > 20000000.0))
 		{
 			if (startStopRadioButton.Checked)
 			{
-				((Control)centerComboBox).Text = UnitFormatter.FormatValue((double_3 - double_2) / 2.0 + double_2, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
-				((Control)spanComboBox).Text = UnitFormatter.FormatValue(double_3 - double_2, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
+				((Control)centerComboBox).Text = UnitFormatter.FormatValue((stopFrequency - startFrequency) / 2.0 + startFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
+				((Control)spanComboBox).Text = UnitFormatter.FormatValue(stopFrequency - startFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
 				startStopRadioButton.Checked = true;
 			}
 			else
 			{
-				((Control)startComboBox).Text = UnitFormatter.FormatValue(double_2, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
-				((Control)stopComboBox).Text = UnitFormatter.FormatValue(double_3, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
+				((Control)startComboBox).Text = UnitFormatter.FormatValue(startFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
+				((Control)stopComboBox).Text = UnitFormatter.FormatValue(stopFrequency, 3, 0, addSpaceBeforeUnit: true, "Hz", useMetricPrefix: true);
 				centerSpanRadioButton.Checked = true;
 			}
-			impedanceChart.SetAxisRange(double_2, double_3, bool_0: true);
-			List<DataSeries> object_ = memorySeries[activeMemoryIndex];
-			bool bool_3 = false;
+			impedanceChart.SetAxisRange(startFrequency, stopFrequency, isLogarithmic: true);
+			List<DataSeries> seriesList = memorySeries[activeMemoryIndex];
+			bool lockTaken = false;
 			try
 			{
-				Monitor.Enter(((object)object_), ref bool_3);
+				Monitor.Enter(((object)seriesList), ref lockTaken);
 				memorySeries[activeMemoryIndex] = new List<DataSeries>();
 			}
 			finally
 			{
-				if (bool_3)
+				if (lockTaken)
 				{
-					Monitor.Exit(((object)object_));
+					Monitor.Exit(((object)seriesList));
 				}
 			}
 			comparisonTraces.Clear();
@@ -636,20 +636,20 @@ public class ImpedanceModeView : UserControl
 			activeMeasurementTraces.Clear();
 			activeMeasurementTraces.AddRange(traceItemList.GetEnabledTraceDataList());
 			impedanceChart.SuppressCursorUpdates = true;
-			if (double_2 != double_3 && num > 1)
+			if (startFrequency != stopFrequency && sampleCountValue > 1)
 			{
-				double_2 *= 0.9;
-				double_3 *= 1.1;
-				if (double_2 < 1.0)
+				startFrequency *= 0.9;
+				stopFrequency *= 1.1;
+				if (startFrequency < 1.0)
 				{
-					double_2 = 1.0;
+					startFrequency = 1.0;
 				}
-				if (double_3 > 20000000.0)
+				if (stopFrequency > 20000000.0)
 				{
-					double_3 = 20000000.0;
+					stopFrequency = 20000000.0;
 				}
 			}
-			measurementWorker = new SweepMeasurementWorker(device, double_2, double_3, num, double_, shuntIndex, bool_0: true, bool_0, bool_2, bool_1, GetSelectedSpeed());
+			measurementWorker = new SweepMeasurementWorker(device, startFrequency, stopFrequency, sampleCountValue, amplitudeValue, shuntIndex, relayEnabledValue: true, useCalibration, isCalibration, continuous, GetSelectedSpeed());
 			measurementWorker.MeasurementFinished += OnBackgroundMeasurementFinished;
 			measurementWorker.MeasurementCompleted += OnMeasurementCompleted;
 			measurementWorker.StopMeasurement();
@@ -659,47 +659,47 @@ public class ImpedanceModeView : UserControl
 		return false;
 	}
 
-	private void OnMeasurementCompleted(object object_0, MeasurementCompletedEventArgs ytDSRLKBKLuNwRvxxiOxTQpOARyh_0)
+	private void OnMeasurementCompleted(object sender, MeasurementCompletedEventArgs e)
 	{
-		foreach (TraceData item in activeMeasurementTraces)
+		foreach (TraceData trace in activeMeasurementTraces)
 		{
-			item.AddDataPoint(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+			trace.AddDataPoint(e.Series);
 		}
 		List<TraceData> traces = new List<TraceData>();
 		traces.AddRange(comparisonTraces);
 		traces.AddRange(activeMeasurementTraces);
-		List<DataSeries> object_1 = memorySeries[activeMemoryIndex];
-		bool bool_ = false;
+		List<DataSeries> seriesList = memorySeries[activeMemoryIndex];
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(((object)object_1), ref bool_);
-			AddOrReplaceSeries(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+			Monitor.Enter(((object)seriesList), ref lockTaken);
+			AddOrReplaceSeries(e.Series);
 			((Control)this).Invoke(((Delegate)(Action)delegate
 			{
-				impedanceChart.SetCursorPosition(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series.Frequency);
+				impedanceChart.SetCursorPosition(e.Series.Frequency);
 				impedanceChart.UpdateTraces(traces);
-				traceItemList.UpdateView(ytDSRLKBKLuNwRvxxiOxTQpOARyh_0.Series);
+				traceItemList.UpdateView(e.Series);
 			}));
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
-				Monitor.Exit(((object)object_1));
+				Monitor.Exit(((object)seriesList));
 			}
 		}
 	}
 
-	private void AddOrReplaceSeries(DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0)
+	private void AddOrReplaceSeries(DataSeries series)
 	{
-		DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = memorySeries[activeMemoryIndex].FirstOrDefault((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw3) => tuxmkENhMZAHmJEmfrIWkRcuOcGw3.Frequency == tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency);
-		if (tuxmkENhMZAHmJEmfrIWkRcuOcGw2 == null)
+		DataSeries existingSeries = memorySeries[activeMemoryIndex].FirstOrDefault((DataSeries candidateSeries) => candidateSeries.Frequency == series.Frequency);
+		if (existingSeries == null)
 		{
-			memorySeries[activeMemoryIndex].Add(tuxmkENhMZAHmJEmfrIWkRcuOcGw_0);
+			memorySeries[activeMemoryIndex].Add(series);
 		}
 		else
 		{
-			tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items = tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Items;
+			existingSeries.Items = series.Items;
 		}
 	}
 
@@ -723,11 +723,11 @@ public class ImpedanceModeView : UserControl
 							if (((calibrationType == MeasurementEngine.CalibrationType.OpenShort) & (calibrationStage == MeasurementEngine.CalibrationStage.Short) & (shuntIndex == 0)) | ((calibrationType == MeasurementEngine.CalibrationType.OpenShortRef) & (calibrationStage == MeasurementEngine.CalibrationStage.Ref) & (shuntIndex == 0)))
 							{
 								MeasurementEngine.SaveCalibration();
-								double double_ = 0.0;
-								TryGetStartFrequency(out double_);
-								AppSettings.Main.CalibrationStart = double_;
-								TryGetStopFrequency(out double_);
-								AppSettings.Main.CalibrationEnd = double_;
+								double frequency = 0.0;
+								TryGetStartFrequency(out frequency);
+								AppSettings.Main.CalibrationStart = frequency;
+								TryGetStopFrequency(out frequency);
+								AppSettings.Main.CalibrationEnd = frequency;
 								StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 								if (AppSettings.Main.UseActivePlugIn)
 								{
@@ -754,20 +754,20 @@ public class ImpedanceModeView : UserControl
 							}
 							else
 							{
-								ReferenceResistorForm kyXKixqyFgCfQrHYGJpjJCoJvDZt = new ReferenceResistorForm();
+								ReferenceResistorForm referenceDialog = new ReferenceResistorForm();
 								try
 								{
-									kyXKixqyFgCfQrHYGJpjJCoJvDZt.UpdateView(AppSettings.Main.Reference);
-									if (((Form)kyXKixqyFgCfQrHYGJpjJCoJvDZt).ShowDialog(((IWin32Window)this)) == DialogResult.OK)
+									referenceDialog.UpdateView(AppSettings.Main.Reference);
+									if (((Form)referenceDialog).ShowDialog(((IWin32Window)this)) == DialogResult.OK)
 									{
-										AppSettings.Main.Reference = kyXKixqyFgCfQrHYGJpjJCoJvDZt.ResistorValue;
+										AppSettings.Main.Reference = referenceDialog.ResistorValue;
 									}
 								}
 								finally
 								{
-									if (kyXKixqyFgCfQrHYGJpjJCoJvDZt != null)
+									if (referenceDialog != null)
 									{
-										((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt).Dispose();
+										((IDisposable)referenceDialog).Dispose();
 									}
 								}
 								calibrationStage = MeasurementEngine.CalibrationStage.Ref;
@@ -779,7 +779,7 @@ public class ImpedanceModeView : UserControl
 								{
 									shuntIndex = 0;
 								}
-								ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
+								ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
 							}
 						}));
 						return;
@@ -796,7 +796,7 @@ public class ImpedanceModeView : UserControl
 						{
 							shuntIndex = 2;
 						}
-						ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
+						ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
 					}));
 				}
 				else
@@ -804,7 +804,7 @@ public class ImpedanceModeView : UserControl
 					((Control)this).Invoke(((Delegate)(Action)delegate
 					{
 						shuntIndex--;
-						ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
+						ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
 					}));
 				}
 			}
@@ -867,10 +867,10 @@ public class ImpedanceModeView : UserControl
 			}
 			return;
 		}
-		CalibrationModeForm ilaYOYwjTgwvqwGsaONgllyOMSah2 = new CalibrationModeForm();
+		CalibrationModeForm calibrationDialog = new CalibrationModeForm();
 		try
 		{
-			if (((Form)ilaYOYwjTgwvqwGsaONgllyOMSah2).ShowDialog() == DialogResult.OK)
+			if (((Form)calibrationDialog).ShowDialog() == DialogResult.OK)
 			{
 				((Control)calibrateButton).Enabled = true;
 				((Control)calibrateButton).Text = "Cancel";
@@ -889,9 +889,9 @@ public class ImpedanceModeView : UserControl
 				isCalibrating = true;
 				calibrationCancelRequested = false;
 				calibrationStage = MeasurementEngine.CalibrationStage.Open;
-				calibrationType = (ilaYOYwjTgwvqwGsaONgllyOMSah2.IsOpenShortSelected ? MeasurementEngine.CalibrationType.OpenShort : MeasurementEngine.CalibrationType.OpenShortRef);
+				calibrationType = (calibrationDialog.IsOpenShortSelected ? MeasurementEngine.CalibrationType.OpenShort : MeasurementEngine.CalibrationType.OpenShortRef);
 				MessageBox.Show(((IWin32Window)this), "Prepare for Open Probes Calibration", "Impedance Analyzer");
-				if (ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true))
+				if (ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true))
 				{
 					MeasurementEngine.LoadCalibration();
 					AppSettings.Main.CalibrationStart = double.NaN;
@@ -911,9 +911,9 @@ public class ImpedanceModeView : UserControl
 		}
 		finally
 		{
-			if (ilaYOYwjTgwvqwGsaONgllyOMSah2 != null)
+			if (calibrationDialog != null)
 			{
-				((IDisposable)ilaYOYwjTgwvqwGsaONgllyOMSah2).Dispose();
+				((IDisposable)calibrationDialog).Dispose();
 			}
 		}
 	}
@@ -962,8 +962,8 @@ public class ImpedanceModeView : UserControl
 			}
 			return;
 		}
-		bool bool_ = useCalibrationCheckBox.Checked;
-		if (ValidateAndApplyFrequencyInputs(bool_, bool_1: true, bool_2: false))
+		bool useCalibration = useCalibrationCheckBox.Checked;
+		if (ValidateAndApplyFrequencyInputs(useCalibration, continuous: true, isCalibration: false))
 		{
 			((Control)continuousButton).Text = "Stop";
 			((Control)calibrateButton).Enabled = false;
@@ -977,20 +977,20 @@ public class ImpedanceModeView : UserControl
 
 	private void OnShunt1LimitChanged(object sender, EventArgs e)
 	{
-		double result = 0.0;
-		if (double.TryParse(((Control)shunt1LimitTextBox).Text, out result))
+		double limitValue = 0.0;
+		if (double.TryParse(((Control)shunt1LimitTextBox).Text, out limitValue))
 		{
-			AppSettings.Main.Shunt1Limit = result;
+			AppSettings.Main.Shunt1Limit = limitValue;
 			AppSettings.SaveToConfig();
 		}
 	}
 
 	private void OnShunt2LimitChanged(object sender, EventArgs e)
 	{
-		double result = 0.0;
-		if (double.TryParse(((Control)shunt2LimitTextBox).Text, out result))
+		double limitValue = 0.0;
+		if (double.TryParse(((Control)shunt2LimitTextBox).Text, out limitValue))
 		{
-			AppSettings.Main.Shunt2Limit = result;
+			AppSettings.Main.Shunt2Limit = limitValue;
 			AppSettings.SaveToConfig();
 		}
 	}
@@ -1027,37 +1027,37 @@ public class ImpedanceModeView : UserControl
 		MessageBox.Show("Nothing to export", "Impedance Analyzer");
 	}
 
-	private void ExportCsv(string string_0)
+	private void ExportCsv(string filePath)
 	{
 		if (memorySeries[activeMemoryIndex] == null || memorySeries[activeMemoryIndex].Count == 0)
 		{
 			return;
 		}
-		StreamWriter streamWriter = File.CreateText(string_0);
+		StreamWriter writer = File.CreateText(filePath);
 		try
 		{
-			string string_1 = ("Description:" + HttpUtility.UrlEncode(memoryDescriptions[activeMemoryIndex]));
-			((TextWriter)streamWriter).WriteLine(string_1);
-			string[] string_2 = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in memorySeries[activeMemoryIndex][0].Items
-				where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0
-				select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity).ToArray();
-			string string_3 = string.Join(",", string_2);
-			((TextWriter)streamWriter).WriteLine(string_3);
-			foreach (DataSeries item in memorySeries[activeMemoryIndex])
+			string descriptionLine = ("Description:" + HttpUtility.UrlEncode(memoryDescriptions[activeMemoryIndex]));
+			((TextWriter)writer).WriteLine(descriptionLine);
+			string[] columnIdentities = (from dataItem in memorySeries[activeMemoryIndex][0].Items
+				where dataItem.GroupId >= 0
+				select dataItem.Identity).ToArray();
+			string columnHeaderLine = string.Join(",", columnIdentities);
+			((TextWriter)writer).WriteLine(columnHeaderLine);
+			foreach (DataSeries series in memorySeries[activeMemoryIndex])
 			{
-				double[] values = (from aaSxhnEtShaKErJkhuzEQsgTyVOe_0 in item.Items
-					where aaSxhnEtShaKErJkhuzEQsgTyVOe_0.GroupId >= 0
-					select aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Value).ToArray();
-				string string_4 = string.Join(",", values);
-				((TextWriter)streamWriter).WriteLine(string_4);
+				double[] values = (from dataItem in series.Items
+					where dataItem.GroupId >= 0
+					select dataItem.Value).ToArray();
+				string dataValuesLine = string.Join(",", values);
+				((TextWriter)writer).WriteLine(dataValuesLine);
 			}
-			((TextWriter)streamWriter).Flush();
+			((TextWriter)writer).Flush();
 		}
 		finally
 		{
-			if (streamWriter != null)
+			if (writer != null)
 			{
-				((IDisposable)streamWriter).Dispose();
+				((IDisposable)writer).Dispose();
 			}
 		}
 	}
@@ -1071,13 +1071,13 @@ public class ImpedanceModeView : UserControl
 			((FileDialog)openFileDialog).Title = "Import CSV";
 			if (((CommonDialog)openFileDialog).ShowDialog(((IWin32Window)this)) == DialogResult.OK)
 			{
-				string string_;
-				List<DataSeries> list = ImportCsv(((FileDialog)openFileDialog).FileName, out string_);
-				memorySeries[activeMemoryIndex] = list;
-				memoryDescriptions[activeMemoryIndex] = string_;
-				impedanceChart.SetAxisRange(list.Min((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency) * 1.111111, list.Max((DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw_0) => tuxmkENhMZAHmJEmfrIWkRcuOcGw_0.Frequency) * 0.9090909, bool_0: true);
-				((Control)descriptionTextBox).Text = string_;
-				traceItemList.UpdateView(list[0]);
+				string description;
+				List<DataSeries> importedSeries = ImportCsv(((FileDialog)openFileDialog).FileName, out description);
+				memorySeries[activeMemoryIndex] = importedSeries;
+				memoryDescriptions[activeMemoryIndex] = description;
+				impedanceChart.SetAxisRange(importedSeries.Min((DataSeries series) => series.Frequency) * 1.111111, importedSeries.Max((DataSeries series) => series.Frequency) * 0.9090909, isLogarithmic: true);
+				((Control)descriptionTextBox).Text = description;
+				traceItemList.UpdateView(importedSeries[0]);
 				UpdateTraces();
 			}
 		}
@@ -1090,235 +1090,235 @@ public class ImpedanceModeView : UserControl
 		}
 	}
 
-	private List<DataSeries> ImportCsv(string string_0, out string string_1)
+	private List<DataSeries> ImportCsv(string filePath, out string description)
 	{
-		List<DataSeries> list = new List<DataSeries>();
-		StreamReader streamReader = File.OpenText(string_0);
+		List<DataSeries> importedSeries = new List<DataSeries>();
+		StreamReader reader = File.OpenText(filePath);
 		try
 		{
-			string string_2 = ((TextReader)streamReader).ReadLine();
-			if (!string_2.StartsWith("Description:"))
+			string line = ((TextReader)reader).ReadLine();
+			if (!line.StartsWith("Description:"))
 			{
-				string_1 = Path.GetFileNameWithoutExtension(string_0);
+				description = Path.GetFileNameWithoutExtension(filePath);
 			}
 			else
 			{
-				string_1 = HttpUtility.UrlDecode(string_2.Substring(12));
-				string_2 = ((TextReader)streamReader).ReadLine();
+				description = HttpUtility.UrlDecode(line.Substring(12));
+				line = ((TextReader)reader).ReadLine();
 			}
-			List<string> list2 = string_2.Split((new char[1] { ',' })).ToList();
-			while (!streamReader.EndOfStream)
+			List<string> columnNames = line.Split((new char[1] { ',' })).ToList();
+			while (!reader.EndOfStream)
 			{
-				DataSeries tuxmkENhMZAHmJEmfrIWkRcuOcGw2 = new DataSeries();
-				string_2 = ((TextReader)streamReader).ReadLine();
-				List<string> list3 = string_2.Split((new char[1] { ',' })).ToList();
-				for (int i = 0; i < list3.Count; i++)
+				DataSeries series = new DataSeries();
+				line = ((TextReader)reader).ReadLine();
+				List<string> columnValues = line.Split((new char[1] { ',' })).ToList();
+				for (int i = 0; i < columnValues.Count; i++)
 				{
-					tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Add(CreateDataItemByIdentity(list2[i], 0.0, Convert.ToDouble(list3[i])));
+					series.Items.Add(CreateDataItemByIdentity(columnNames[i], 0.0, Convert.ToDouble(columnValues[i])));
 				}
-				tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Frequency = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items.Where((DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0) => (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == "Frequency")).FirstOrDefault().Value;
-				foreach (DataItem item in tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Items)
+				series.Frequency = series.Items.Where((DataItem dataItem) => (dataItem.Identity == "Frequency")).FirstOrDefault().Value;
+				foreach (DataItem seriesItem in series.Items)
 				{
-					item.Frequency = tuxmkENhMZAHmJEmfrIWkRcuOcGw2.Frequency;
+					seriesItem.Frequency = series.Frequency;
 				}
-				list.Add(tuxmkENhMZAHmJEmfrIWkRcuOcGw2);
+				importedSeries.Add(series);
 			}
-			return list;
+			return importedSeries;
 		}
 		finally
 		{
-			if (streamReader != null)
+			if (reader != null)
 			{
-				((IDisposable)streamReader).Dispose();
+				((IDisposable)reader).Dispose();
 			}
 		}
 	}
 
-	private DataItem CreateDataItemByIdentity(string string_0, double double_0, double double_1)
+	private DataItem CreateDataItemByIdentity(string identity, double frequency, double value)
 	{
-		switch (StringHash.ComputeFnv1aHash(string_0))
+		switch (StringHash.ComputeFnv1aHash(identity))
 		{
 		case 1614811524u:
-			if ((string_0 == "SeriesInductance"))
+			if ((identity == "SeriesInductance"))
 			{
-				return new DataItem(double_0, double_1, "SeriesInductance", "H", "Ls", 1);
+				return new DataItem(frequency, value, "SeriesInductance", "H", "Ls", 1);
 			}
 			break;
 		case 1304009052u:
-			if ((string_0 == "RefVoltagePeakPeak"))
+			if ((identity == "RefVoltagePeakPeak"))
 			{
-				return new DataItem(double_0, double_1, "RefVoltagePeakPeak", "Vpp", "Ref", 3);
+				return new DataItem(frequency, value, "RefVoltagePeakPeak", "Vpp", "Ref", 3);
 			}
 			break;
 		case 1235862979u:
-			if ((string_0 == "ParallelResistance"))
+			if ((identity == "ParallelResistance"))
 			{
-				return new DataItem(double_0, double_1, "ParallelResistance", "\u03a9", "Rp", 2);
+				return new DataItem(frequency, value, "ParallelResistance", "\u03a9", "Rp", 2);
 			}
 			break;
 		case 2069990259u:
-			if ((string_0 == "Impedance"))
+			if ((identity == "Impedance"))
 			{
-				return new DataItem(double_0, double_1, "Impedance", "\u03a9", "|Z|", 0);
+				return new DataItem(frequency, value, "Impedance", "\u03a9", "|Z|", 0);
 			}
 			break;
 		case 1699492114u:
-			if ((string_0 == "RefReal"))
+			if ((identity == "RefReal"))
 			{
-				return new DataItem(double_0, double_1, "RefReal", string.Empty, "RefReal", 4);
+				return new DataItem(frequency, value, "RefReal", string.Empty, "RefReal", 4);
 			}
 			break;
 		case 2129231573u:
-			if ((string_0 == "SeriesResistance"))
+			if ((identity == "SeriesResistance"))
 			{
-				return new DataItem(double_0, double_1, "SeriesResistance", "\u03a9", "Rs", 1);
+				return new DataItem(frequency, value, "SeriesResistance", "\u03a9", "Rs", 1);
 			}
 			break;
 		case 2136279596u:
-			if ((string_0 == "DutVoltagePeakPeak"))
+			if ((identity == "DutVoltagePeakPeak"))
 			{
-				return new DataItem(double_0, double_1, "DutVoltagePeakPeak", "Vpp", "Dut", 3);
+				return new DataItem(frequency, value, "DutVoltagePeakPeak", "Vpp", "Dut", 3);
 			}
 			break;
 		case 244786350u:
-			if ((string_0 == "SeriesCapacitance"))
+			if ((identity == "SeriesCapacitance"))
 			{
-				return new DataItem(double_0, double_1, "SeriesCapacitance", "F", "Cs", 1);
+				return new DataItem(frequency, value, "SeriesCapacitance", "F", "Cs", 1);
 			}
 			break;
 		case 350577679u:
-			if ((string_0 == "ImpedanceReal"))
+			if ((identity == "ImpedanceReal"))
 			{
-				return new DataItem(double_0, double_1, "ImpedanceReal", string.Empty, "Zreal", 4);
+				return new DataItem(frequency, value, "ImpedanceReal", string.Empty, "Zreal", 4);
 			}
 			break;
 		case 377317314u:
-			if ((string_0 == "dutReal"))
+			if ((identity == "dutReal"))
 			{
-				return new DataItem(double_0, double_1, "dutReal", string.Empty, "DutReal", 4);
+				return new DataItem(frequency, value, "dutReal", string.Empty, "DutReal", 4);
 			}
 			break;
 		case 671649908u:
-			if ((string_0 == "ImpedanceImaginary"))
+			if ((identity == "ImpedanceImaginary"))
 			{
-				return new DataItem(double_0, double_1, "ImpedanceImaginary", string.Empty, "Z imag", 4);
+				return new DataItem(frequency, value, "ImpedanceImaginary", string.Empty, "Z imag", 4);
 			}
 			break;
 		case 897923501u:
-			if ((string_0 == "QSeriesInductance"))
+			if ((identity == "QSeriesInductance"))
 			{
-				return new DataItem(double_0, double_1, "QSeriesInductance", string.Empty, "Q", 1);
+				return new DataItem(frequency, value, "QSeriesInductance", string.Empty, "Q", 1);
 			}
 			break;
 		case 1088273046u:
-			if ((string_0 == "CurrentPeakPeak"))
+			if ((identity == "CurrentPeakPeak"))
 			{
-				return new DataItem(double_0, double_1, "CurrentPeakPeak", "App", "I", 3);
+				return new DataItem(frequency, value, "CurrentPeakPeak", "App", "I", 3);
 			}
 			break;
 		case 3979438145u:
-			if ((string_0 == "DissipationFactor"))
+			if ((identity == "DissipationFactor"))
 			{
-				return new DataItem(double_0, double_1, "DissipationFactor", string.Empty, "D", 1);
+				return new DataItem(frequency, value, "DissipationFactor", string.Empty, "D", 1);
 			}
 			break;
 		case 4144213611u:
-			if ((string_0 == "RefImaginary"))
+			if ((identity == "RefImaginary"))
 			{
-				return new DataItem(double_0, double_1, "RefImaginary", string.Empty, "RefImag", 4);
+				return new DataItem(frequency, value, "RefImaginary", string.Empty, "RefImag", 4);
 			}
 			break;
 		case 3911679940u:
-			if ((string_0 == "ImpedanceNoCal"))
+			if ((identity == "ImpedanceNoCal"))
 			{
-				return new DataItem(double_0, double_1, "ImpedanceNoCal", "\u03a9", "|Z|", -1);
+				return new DataItem(frequency, value, "ImpedanceNoCal", "\u03a9", "|Z|", -1);
 			}
 			break;
 		case 3769533881u:
-			if ((string_0 == "ParallelConductance"))
+			if ((identity == "ParallelConductance"))
 			{
-				return new DataItem(double_0, double_1, "ParallelConductance", "S", "Gp", 2);
+				return new DataItem(frequency, value, "ParallelConductance", "S", "Gp", 2);
 			}
 			break;
 		case 3060057350u:
-			if ((string_0 == "ParallelInductance"))
+			if ((identity == "ParallelInductance"))
 			{
-				return new DataItem(double_0, double_1, "ParallelInductance", "H", "Lp", 2);
+				return new DataItem(frequency, value, "ParallelInductance", "H", "Lp", 2);
 			}
 			break;
 		case 3732249883u:
-			if ((string_0 == "Shunt"))
+			if ((identity == "Shunt"))
 			{
-				return new DataItem(double_0, double_1, "Shunt", "\u03a9", "Shunt", 3);
+				return new DataItem(frequency, value, "Shunt", "\u03a9", "Shunt", 3);
 			}
 			break;
 		case 3231412406u:
-			if ((string_0 == "DutVoltageRms"))
+			if ((identity == "DutVoltageRms"))
 			{
-				return new DataItem(double_0, double_1, "DutVoltageRms", "Vrms", "Dut", 3);
+				return new DataItem(frequency, value, "DutVoltageRms", "Vrms", "Dut", 3);
 			}
 			break;
 		case 2560383444u:
-			if ((string_0 == "ParallelSusceptance"))
+			if ((identity == "ParallelSusceptance"))
 			{
-				return new DataItem(double_0, double_1, "ParallelSusceptance", "S", "Bp", 2);
+				return new DataItem(frequency, value, "ParallelSusceptance", "S", "Bp", 2);
 			}
 			break;
 		case 2833102444u:
-			if ((string_0 == "ParallelCapacitance"))
+			if ((identity == "ParallelCapacitance"))
 			{
-				return new DataItem(double_0, double_1, "ParallelCapacitance", "F", "Cp", 2);
+				return new DataItem(frequency, value, "ParallelCapacitance", "F", "Cp", 2);
 			}
 			break;
 		case 3003893531u:
-			if ((string_0 == "dutImaginary"))
+			if ((identity == "dutImaginary"))
 			{
-				return new DataItem(double_0, double_1, "dutImaginary", string.Empty, "DutImag", 4);
+				return new DataItem(frequency, value, "dutImaginary", string.Empty, "DutImag", 4);
 			}
 			break;
 		case 2918522264u:
-			if ((string_0 == "Phase"))
+			if ((identity == "Phase"))
 			{
-				return new DataItem(double_0, double_1, "Phase", "\u00b0", "Phase", 0);
+				return new DataItem(frequency, value, "Phase", "\u00b0", "Phase", 0);
 			}
 			break;
 		case 2491134086u:
-			if ((string_0 == "RefVoltageRms"))
+			if ((identity == "RefVoltageRms"))
 			{
-				return new DataItem(double_0, double_1, "RefVoltageRms", "Vrms", "Ref", 3);
+				return new DataItem(frequency, value, "RefVoltageRms", "Vrms", "Ref", 3);
 			}
 			break;
 		case 2535283928u:
-			if ((string_0 == "SeriesReactance"))
+			if ((identity == "SeriesReactance"))
 			{
-				return new DataItem(double_0, double_1, "SeriesReactance", "\u03a9", "Xs", 1);
+				return new DataItem(frequency, value, "SeriesReactance", "\u03a9", "Xs", 1);
 			}
 			break;
 		case 2375157409u:
-			if ((string_0 == "Frequency"))
+			if ((identity == "Frequency"))
 			{
-				return new DataItem(double_0, double_1, "Frequency", "Hz", "Freq", 0);
+				return new DataItem(frequency, value, "Frequency", "Hz", "Freq", 0);
 			}
 			break;
 		}
-		return new DataItem(double_0, double_1, string_0, string_0, string_0, 6);
+		return new DataItem(frequency, value, identity, identity, identity, 6);
 	}
 
 	private void OnClearAllClick(object sender, EventArgs e)
 	{
-		foreach (List<DataSeries> item in memorySeries)
+		foreach (List<DataSeries> seriesList in memorySeries)
 		{
-			item.Clear();
+			seriesList.Clear();
 		}
 		for (int i = 0; i < 8; i++)
 		{
 			memoryDescriptions[i] = string.Empty;
 		}
-		foreach (ThemedCheckBox item2 in memoryCheckBoxes)
+		foreach (ThemedCheckBox memoryCheckBox in memoryCheckBoxes)
 		{
-			if (((CheckBox)item2).CheckState == CheckState.Indeterminate)
+			if (((CheckBox)memoryCheckBox).CheckState == CheckState.Indeterminate)
 			{
-				((CheckBox)item2).CheckState = CheckState.Unchecked;
+				((CheckBox)memoryCheckBox).CheckState = CheckState.Unchecked;
 			}
 		}
 		UpdateTraces();
@@ -2015,15 +2015,15 @@ public class ImpedanceModeView : UserControl
 	}
 
 	[CompilerGenerated]
-	private bool IsActiveMemorySlot(ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0)
+	private bool IsActiveMemorySlot(ThemedCheckBox checkBox)
 	{
-		return xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == activeMemoryIndex;
+		return checkBox.Index == activeMemoryIndex;
 	}
 
 	[CompilerGenerated]
-	private bool IsActiveMemorySlot2(ThemedCheckBox xbrixtIPckPCCLPHrkMwwYmkAUC_0)
+	private bool IsActiveMemorySlot2(ThemedCheckBox checkBox)
 	{
-		return xbrixtIPckPCCLPHrkMwwYmkAUC_0.Index == activeMemoryIndex;
+		return checkBox.Index == activeMemoryIndex;
 	}
 
 	[CompilerGenerated]
@@ -2068,7 +2068,7 @@ public class ImpedanceModeView : UserControl
 	private void AdvanceCalibrationShunt()
 	{
 		shuntIndex--;
-		ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
+		ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
 	}
 
 	[CompilerGenerated]
@@ -2084,7 +2084,7 @@ public class ImpedanceModeView : UserControl
 		{
 			shuntIndex = 2;
 		}
-		ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
+		ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
 	}
 
 	[CompilerGenerated]
@@ -2093,11 +2093,11 @@ public class ImpedanceModeView : UserControl
 		if (((calibrationType == MeasurementEngine.CalibrationType.OpenShort) & (calibrationStage == MeasurementEngine.CalibrationStage.Short) & (shuntIndex == 0)) | ((calibrationType == MeasurementEngine.CalibrationType.OpenShortRef) & (calibrationStage == MeasurementEngine.CalibrationStage.Ref) & (shuntIndex == 0)))
 		{
 			MeasurementEngine.SaveCalibration();
-			double double_ = 0.0;
-			TryGetStartFrequency(out double_);
-			AppSettings.Main.CalibrationStart = double_;
-			TryGetStopFrequency(out double_);
-			AppSettings.Main.CalibrationEnd = double_;
+			double frequency = 0.0;
+			TryGetStartFrequency(out frequency);
+			AppSettings.Main.CalibrationStart = frequency;
+			TryGetStopFrequency(out frequency);
+			AppSettings.Main.CalibrationEnd = frequency;
 			StatusBarHelper.SetCalibrationText(AppSettings.Main.CalibrationStart, AppSettings.Main.CalibrationEnd);
 			if (AppSettings.Main.UseActivePlugIn)
 			{
@@ -2123,20 +2123,20 @@ public class ImpedanceModeView : UserControl
 			UpdateTraces();
 			return;
 		}
-		ReferenceResistorForm kyXKixqyFgCfQrHYGJpjJCoJvDZt = new ReferenceResistorForm();
+		ReferenceResistorForm referenceDialog = new ReferenceResistorForm();
 		try
 		{
-			kyXKixqyFgCfQrHYGJpjJCoJvDZt.UpdateView(AppSettings.Main.Reference);
-			if (((Form)kyXKixqyFgCfQrHYGJpjJCoJvDZt).ShowDialog(((IWin32Window)this)) == DialogResult.OK)
+			referenceDialog.UpdateView(AppSettings.Main.Reference);
+			if (((Form)referenceDialog).ShowDialog(((IWin32Window)this)) == DialogResult.OK)
 			{
-				AppSettings.Main.Reference = kyXKixqyFgCfQrHYGJpjJCoJvDZt.ResistorValue;
+				AppSettings.Main.Reference = referenceDialog.ResistorValue;
 			}
 		}
 		finally
 		{
-			if (kyXKixqyFgCfQrHYGJpjJCoJvDZt != null)
+			if (referenceDialog != null)
 			{
-				((IDisposable)kyXKixqyFgCfQrHYGJpjJCoJvDZt).Dispose();
+				((IDisposable)referenceDialog).Dispose();
 			}
 		}
 		calibrationStage = MeasurementEngine.CalibrationStage.Ref;
@@ -2148,7 +2148,7 @@ public class ImpedanceModeView : UserControl
 		{
 			shuntIndex = 0;
 		}
-		ValidateAndApplyFrequencyInputs(bool_0: false, bool_1: false, bool_2: true);
+		ValidateAndApplyFrequencyInputs(useCalibration: false, continuous: false, isCalibration: true);
 	}
 
 	[CompilerGenerated]

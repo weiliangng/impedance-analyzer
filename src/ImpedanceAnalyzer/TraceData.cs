@@ -439,14 +439,14 @@ public class TraceData
 	}
 
 	[CompilerGenerated]
-	private bool IsMatchingItem(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	private bool IsMatchingItem(DataItem item)
 	{
-		return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity);
+		return (item.Identity == identity);
 	}
 
 	[CompilerGenerated]
-	private bool IsMatchingItem2(DataItem aaSxhnEtShaKErJkhuzEQsgTyVOe_0)
+	private bool IsMatchingItem2(DataItem item)
 	{
-		return (aaSxhnEtShaKErJkhuzEQsgTyVOe_0.Identity == identity);
+		return (item.Identity == identity);
 	}
 }

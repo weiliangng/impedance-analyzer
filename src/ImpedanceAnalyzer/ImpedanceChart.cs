@@ -92,27 +92,27 @@ public class ImpedanceChart : UserControl
 		traces = new List<TraceData>();
 	}
 
-	public void SetCursorPosition(double double_0)
+	public void SetCursorPosition(double frequency)
 	{
-		double num = (float)((double)((Control)this).Width / (Math.Log10(maxFrequency) - Math.Log10(minFrequency)));
-		int num2 = (int)((Math.Log10(double_0) - Math.Log10(minFrequency)) * num);
-		cursorX = num2;
+		double pixelsPerDecade = (float)((double)((Control)this).Width / (Math.Log10(maxFrequency) - Math.Log10(minFrequency)));
+		int cursorXPosition = (int)((Math.Log10(frequency) - Math.Log10(minFrequency)) * pixelsPerDecade);
+		cursorX = cursorXPosition;
 	}
 
-	public void SetAxisRange(double double_0, double double_1, bool bool_0)
+	public void SetAxisRange(double minimumFrequency, double maximumFrequency, bool isLogarithmic)
 	{
-		logarithmicAxis = bool_0;
-		minFrequency = double_0;
-		maxFrequency = double_1;
+		logarithmicAxis = isLogarithmic;
+		minFrequency = minimumFrequency;
+		maxFrequency = maximumFrequency;
 		UpdateBackBuffer();
 	}
 
-	public void UpdateTraces(List<TraceData> list_0)
+	public void UpdateTraces(List<TraceData> traceList)
 	{
 		traces.Clear();
-		foreach (TraceData item in list_0)
+		foreach (TraceData trace in traceList)
 		{
-			traces.Add(item.CloneTraceData());
+			traces.Add(trace.CloneTraceData());
 		}
 		RecalculateAndRedraw();
 		RenderGraph();
@@ -122,17 +122,17 @@ public class ImpedanceChart : UserControl
 	{
 		Color silver = Color.Silver;
 		Color black = Color.Black;
-		int num = ((Control)this).Height;
-		int num2 = ((Control)this).Width;
+		int height = ((Control)this).Height;
+		int width = ((Control)this).Width;
 		leftLabelOffset = 0;
 		rightLabelOffset = 0;
-		Dictionary<string, ChartPoint> dictionary = BuildChartPoints(traces, minFrequency, maxFrequency);
-		float num3 = (logarithmicAxis ? ((float)((double)num2 / (Math.Log10(maxFrequency) - Math.Log10(minFrequency)))) : ((float)((double)num2 / (maxFrequency - minFrequency))));
-		object obj = renderLock;
-		bool bool_ = false;
+		Dictionary<string, ChartPoint> chartPoints = BuildChartPoints(traces, minFrequency, maxFrequency);
+		float horizontalScale = (logarithmicAxis ? ((float)((double)width / (Math.Log10(maxFrequency) - Math.Log10(minFrequency)))) : ((float)((double)width / (maxFrequency - minFrequency))));
+		object lockObject = renderLock;
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(obj, ref bool_);
+			Monitor.Enter(lockObject, ref lockTaken);
 			if (backBuffer == null)
 			{
 				return;
@@ -140,72 +140,72 @@ public class ImpedanceChart : UserControl
 			using Graphics graphics = Graphics.FromImage(((Image)backBuffer));
 			graphics.SmoothingMode = SmoothingMode.AntiAlias;
 			graphics.Clear(Color.White);
-			DrawXAxisTicks(graphics, num3, silver, num, logarithmicAxis);
-			foreach (KeyValuePair<string, ChartPoint> item in dictionary)
+			DrawXAxisTicks(graphics, horizontalScale, silver, height, logarithmicAxis);
+			foreach (KeyValuePair<string, ChartPoint> chartPointEntry in chartPoints)
 			{
-				double double_ = (item.Value.IsLogarithmic ? ((double)(float)((double)num / (Math.Log10(item.Value.MaxValue) - Math.Log10(item.Value.MinValue)))) : ((double)(float)((double)num / (item.Value.MaxValue - item.Value.MinValue))));
-				if (item.Value.ShowGridLines)
+				double verticalScale = (chartPointEntry.Value.IsLogarithmic ? ((double)(float)((double)height / (Math.Log10(chartPointEntry.Value.MaxValue) - Math.Log10(chartPointEntry.Value.MinValue)))) : ((double)(float)((double)height / (chartPointEntry.Value.MaxValue - chartPointEntry.Value.MinValue))));
+				if (chartPointEntry.Value.ShowGridLines)
 				{
-					DrawYAxisTicks(graphics, silver, double_, num2, num, item.Value.MinValue, item.Value.MaxValue, item.Value.IsLogarithmic, item.Value.DivisionCount);
+					DrawYAxisTicks(graphics, silver, verticalScale, width, height, chartPointEntry.Value.MinValue, chartPointEntry.Value.MaxValue, chartPointEntry.Value.IsLogarithmic, chartPointEntry.Value.DivisionCount);
 				}
 			}
-			foreach (TraceData item2 in traces)
+			foreach (TraceData trace in traces)
 			{
-				ChartPoint nFVqAJLAHzoNgFUqKkfThjaJHGLO2 = dictionary[item2.Unit];
-				List<PointF> list = new List<PointF>();
-				Dictionary<double, double> vilimbyfwcxTKsgvGyvrsNYuFFnJA = item2.Points;
-				if (nFVqAJLAHzoNgFUqKkfThjaJHGLO2.IsLogarithmic)
+				ChartPoint chartPoint = chartPoints[trace.Unit];
+				List<PointF> points = new List<PointF>();
+				Dictionary<double, double> pointsByFrequency = trace.Points;
+				if (chartPoint.IsLogarithmic)
 				{
-					double double_ = (float)((double)num / (Math.Log10(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.MaxValue) - Math.Log10(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.MinValue)));
-					foreach (KeyValuePair<double, double> item3 in vilimbyfwcxTKsgvGyvrsNYuFFnJA)
+					double verticalScale = (float)((double)height / (Math.Log10(chartPoint.MaxValue) - Math.Log10(chartPoint.MinValue)));
+					foreach (KeyValuePair<double, double> point in pointsByFrequency)
 					{
-						double num4 = item3.Value;
-						if (num4 < 1E-12)
+						double value = point.Value;
+						if (value < 1E-12)
 						{
-							num4 = 1E-12;
+							value = 1E-12;
 						}
-						float num5 = 0f;
-						float num6 = 0f;
-						num5 = (logarithmicAxis ? ((float)((Math.Log10(item3.Key) - Math.Log10(minFrequency)) * (double)num3)) : ((float)((item3.Key - minFrequency) * (double)num3)));
-						num6 = (float)((double)num - (Math.Log10(num4) - Math.Log10(nFVqAJLAHzoNgFUqKkfThjaJHGLO2.MinValue)) * double_);
-						num5 = ClampFloat(num5, -1000f, 10000f);
-						num6 = ClampFloat(num6, -1000f, 10000f);
-						list.Add(new PointF(num5, num6));
+						float x = 0f;
+						float y = 0f;
+						x = (logarithmicAxis ? ((float)((Math.Log10(point.Key) - Math.Log10(minFrequency)) * (double)horizontalScale)) : ((float)((point.Key - minFrequency) * (double)horizontalScale)));
+						y = (float)((double)height - (Math.Log10(value) - Math.Log10(chartPoint.MinValue)) * verticalScale);
+						x = ClampFloat(x, -1000f, 10000f);
+						y = ClampFloat(y, -1000f, 10000f);
+						points.Add(new PointF(x, y));
 					}
 				}
 				else
 				{
-					double double_ = (float)((double)num / (nFVqAJLAHzoNgFUqKkfThjaJHGLO2.MaxValue - nFVqAJLAHzoNgFUqKkfThjaJHGLO2.MinValue));
-					foreach (KeyValuePair<double, double> item4 in item2.Points)
+					double verticalScale = (float)((double)height / (chartPoint.MaxValue - chartPoint.MinValue));
+					foreach (KeyValuePair<double, double> point in trace.Points)
 					{
-						float num7 = 0f;
-						float num8 = 0f;
-						num7 = (logarithmicAxis ? ((float)((Math.Log10(item4.Key) - Math.Log10(minFrequency)) * (double)num3)) : ((float)((item4.Key - minFrequency) * (double)num3)));
-						num8 = (float)((double)num - (item4.Value - nFVqAJLAHzoNgFUqKkfThjaJHGLO2.MinValue) * double_);
-						num7 = ClampFloat(num7, -1000f, 10000f);
-						num8 = ClampFloat(num8, -1000f, 10000f);
-						list.Add(new PointF(num7, num8));
+						float x = 0f;
+						float y = 0f;
+						x = (logarithmicAxis ? ((float)((Math.Log10(point.Key) - Math.Log10(minFrequency)) * (double)horizontalScale)) : ((float)((point.Key - minFrequency) * (double)horizontalScale)));
+						y = (float)((double)height - (point.Value - chartPoint.MinValue) * verticalScale);
+						x = ClampFloat(x, -1000f, 10000f);
+						y = ClampFloat(y, -1000f, 10000f);
+						points.Add(new PointF(x, y));
 					}
 				}
-				if (list.Count > 1)
+				if (points.Count > 1)
 				{
-					using Pen pen = new Pen(item2.Color);
-					pen.Width = item2.LineWidth;
+					using Pen pen = new Pen(trace.Color);
+					pen.Width = trace.LineWidth;
 					pen.LineJoin = LineJoin.Round;
-					graphics.DrawLines(pen, list.ToArray());
+					graphics.DrawLines(pen, points.ToArray());
 				}
 			}
-			foreach (KeyValuePair<string, ChartPoint> item5 in dictionary)
+			foreach (KeyValuePair<string, ChartPoint> chartPointEntry in chartPoints)
 			{
-				DrawYAxisLabels(double_0: (!item5.Value.IsLogarithmic) ? ((double)(float)((double)num / (item5.Value.MaxValue - item5.Value.MinValue))) : ((double)(float)((double)num / (Math.Log10(item5.Value.MaxValue) - Math.Log10(item5.Value.MinValue)))), graphics_0: graphics, color_0: item5.Value.Color, font_0: Font, bool_0: item5.Value.DrawOnLeftAxis, string_0: item5.Key, double_1: item5.Value.MaxValue, double_2: item5.Value.MinValue, int_0: num, int_1: num2, bool_1: item5.Value.IsLogarithmic, bool_2: item5.Value.UseMetricPrefix, int_2: item5.Value.DivisionCount);
+				DrawYAxisLabels(pixelsPerUnit: (!chartPointEntry.Value.IsLogarithmic) ? ((double)(float)((double)height / (chartPointEntry.Value.MaxValue - chartPointEntry.Value.MinValue))) : ((double)(float)((double)height / (Math.Log10(chartPointEntry.Value.MaxValue) - Math.Log10(chartPointEntry.Value.MinValue)))), graphics: graphics, color: chartPointEntry.Value.Color, font: Font, drawOnLeftAxis: chartPointEntry.Value.DrawOnLeftAxis, unit: chartPointEntry.Key, maxValue: chartPointEntry.Value.MaxValue, minValue: chartPointEntry.Value.MinValue, height: height, width: width, isLogarithmic: chartPointEntry.Value.IsLogarithmic, useMetricPrefix: chartPointEntry.Value.UseMetricPrefix, divisionCount: chartPointEntry.Value.DivisionCount);
 			}
-			DrawXAxisLabels(graphics, black, Font, num3, num, logarithmicAxis);
+			DrawXAxisLabels(graphics, black, Font, horizontalScale, height, logarithmicAxis);
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
-				Monitor.Exit(obj);
+				Monitor.Exit(lockObject);
 			}
 		}
 	}
@@ -222,110 +222,110 @@ public class ImpedanceChart : UserControl
 		RenderGraph();
 	}
 
-	internal static Dictionary<string, ChartPoint> BuildChartPoints(List<TraceData> list_0, double double_0, double double_1)
+	internal static Dictionary<string, ChartPoint> BuildChartPoints(List<TraceData> traceList, double axisMinFrequency, double axisMaxFrequency)
 	{
-		Dictionary<string, ChartPoint> dictionary = new Dictionary<string, ChartPoint>();
-		if (list_0.Count == 0)
+		Dictionary<string, ChartPoint> chartPoints = new Dictionary<string, ChartPoint>();
+		if (traceList.Count == 0)
 		{
-			return dictionary;
+			return chartPoints;
 		}
-		foreach (TraceData item in list_0)
+		foreach (TraceData trace in traceList)
 		{
-			double num;
-			if (item.AutoMinScale)
+			double value;
+			if (trace.AutoMinScale)
 			{
-				num = item.GetMinValueInRange(double_0, double_1);
-				if (item.IsLogarithmic | item.PlotNegative)
+				value = trace.GetMinValueInRange(axisMinFrequency, axisMaxFrequency);
+				if (trace.IsLogarithmic | trace.PlotNegative)
 				{
-					num *= ((num < 0.0) ? 1.01 : 0.99);
+					value *= ((value < 0.0) ? 1.01 : 0.99);
 				}
 				else
 				{
-					double num2 = Math.Abs((item.GetMaxValueInRange(double_0, double_1) - item.GetMinValueInRange(double_0, double_1))) * 0.1;
-					num = ((num < 0.0) ? (num + num2) : (num - num2));
+					double margin = Math.Abs((trace.GetMaxValueInRange(axisMinFrequency, axisMaxFrequency) - trace.GetMinValueInRange(axisMinFrequency, axisMaxFrequency))) * 0.1;
+					value = ((value < 0.0) ? (value + margin) : (value - margin));
 				}
 			}
 			else
 			{
-				num = item.MinScale;
+				value = trace.MinScale;
 			}
-			if (!dictionary.ContainsKey(item.Unit))
+			if (!chartPoints.ContainsKey(trace.Unit))
 			{
-				dictionary.Add(item.Unit, new ChartPoint
+				chartPoints.Add(trace.Unit, new ChartPoint
 				{
-					MinValue = num
+					MinValue = value
 				});
 			}
 			else
 			{
-				dictionary[item.Unit].MinValue = Math.Min(dictionary[item.Unit].MinValue, num);
+				chartPoints[trace.Unit].MinValue = Math.Min(chartPoints[trace.Unit].MinValue, value);
 			}
-			if (item.AutoMaxScale)
+			if (trace.AutoMaxScale)
 			{
-				if (!item.IsLogarithmic)
+				if (!trace.IsLogarithmic)
 				{
-					double num3 = Math.Abs((item.GetMaxValueInRange(double_0, double_1) - item.GetMinValueInRange(double_0, double_1))) * 0.1;
-					num = item.GetMaxValueInRange(double_0, double_1) + num3;
+					double margin = Math.Abs((trace.GetMaxValueInRange(axisMinFrequency, axisMaxFrequency) - trace.GetMinValueInRange(axisMinFrequency, axisMaxFrequency))) * 0.1;
+					value = trace.GetMaxValueInRange(axisMinFrequency, axisMaxFrequency) + margin;
 				}
 				else
 				{
-					num = item.GetMaxValueInRange(double_0, double_1) * 1.1;
+					value = trace.GetMaxValueInRange(axisMinFrequency, axisMaxFrequency) * 1.1;
 				}
 			}
 			else
 			{
-				num = item.MaxScale;
+				value = trace.MaxScale;
 			}
-			dictionary[item.Unit].MaxValue = Math.Max(dictionary[item.Unit].MaxValue, num);
-			dictionary[item.Unit].IsLogarithmic = item.IsLogarithmic;
-			dictionary[item.Unit].PlotNegative = item.PlotNegative;
-			if (!item.IsLogarithmic && !item.PlotNegative)
+			chartPoints[trace.Unit].MaxValue = Math.Max(chartPoints[trace.Unit].MaxValue, value);
+			chartPoints[trace.Unit].IsLogarithmic = trace.IsLogarithmic;
+			chartPoints[trace.Unit].PlotNegative = trace.PlotNegative;
+			if (!trace.IsLogarithmic && !trace.PlotNegative)
 			{
-				dictionary[item.Unit].MinValue = Math.Max(dictionary[item.Unit].MinValue, 0.0);
-				if (dictionary[item.Unit].MaxValue < 0.0)
+				chartPoints[trace.Unit].MinValue = Math.Max(chartPoints[trace.Unit].MinValue, 0.0);
+				if (chartPoints[trace.Unit].MaxValue < 0.0)
 				{
-					dictionary[item.Unit].MaxValue = 0.0;
+					chartPoints[trace.Unit].MaxValue = 0.0;
 				}
 			}
-			dictionary[item.Unit].ShowGridLines = item.ShowGridLines;
-			dictionary[item.Unit].DrawOnLeftAxis = item.DrawOnLeftAxis;
-			if (item.OverrideColor == Color.Empty)
+			chartPoints[trace.Unit].ShowGridLines = trace.ShowGridLines;
+			chartPoints[trace.Unit].DrawOnLeftAxis = trace.DrawOnLeftAxis;
+			if (trace.OverrideColor == Color.Empty)
 			{
-				dictionary[item.Unit].Color = item.Color;
+				chartPoints[trace.Unit].Color = trace.Color;
 			}
 			else
 			{
-				dictionary[item.Unit].Color = item.OverrideColor;
+				chartPoints[trace.Unit].Color = trace.OverrideColor;
 			}
-			dictionary[item.Unit].UseMetricPrefix = item.UseMetricPrefix;
-			dictionary[item.Unit].DivisionCount = item.DivisionCount;
+			chartPoints[trace.Unit].UseMetricPrefix = trace.UseMetricPrefix;
+			chartPoints[trace.Unit].DivisionCount = trace.DivisionCount;
 		}
-		IEnumerator<KeyValuePair<string, ChartPoint>> enumerator2 = dictionary.Where((KeyValuePair<string, ChartPoint> keyValuePair_0) => keyValuePair_0.Value.IsLogarithmic).GetEnumerator();
+		IEnumerator<KeyValuePair<string, ChartPoint>> logarithmicEnumerator = chartPoints.Where((KeyValuePair<string, ChartPoint> pair) => pair.Value.IsLogarithmic).GetEnumerator();
 		try
 		{
-			while (((IEnumerator)enumerator2).MoveNext())
+			while (((IEnumerator)logarithmicEnumerator).MoveNext())
 			{
-				KeyValuePair<string, ChartPoint> current2 = enumerator2.Current;
-				dictionary[current2.Key].MinValue = Math.Max(dictionary[current2.Key].MinValue, 1E-12);
-				double num4 = 10000.0;
-				while (!(num4 < 1E-12))
+				KeyValuePair<string, ChartPoint> entry = logarithmicEnumerator.Current;
+				chartPoints[entry.Key].MinValue = Math.Max(chartPoints[entry.Key].MinValue, 1E-12);
+				double threshold = 10000.0;
+				while (!(threshold < 1E-12))
 				{
-					if (dictionary[current2.Key].MinValue < num4)
+					if (chartPoints[entry.Key].MinValue < threshold)
 					{
-						num4 /= 10.0;
+						threshold /= 10.0;
 						continue;
 					}
-					dictionary[current2.Key].MinValue = num4;
+					chartPoints[entry.Key].MinValue = threshold;
 					break;
 				}
 			}
-			return dictionary;
+			return chartPoints;
 		}
 		finally
 		{
-			if (enumerator2 != null)
+			if (logarithmicEnumerator != null)
 			{
-				((IDisposable)enumerator2).Dispose();
+				((IDisposable)logarithmicEnumerator).Dispose();
 			}
 		}
 	}
@@ -334,20 +334,20 @@ public class ImpedanceChart : UserControl
 	{
 		if (!SuppressCursorUpdates && !(DateTime.Now < lastMouseMoveTime.AddMilliseconds(50.0)))
 		{
-			double double_;
+			double frequency;
 			if (!logarithmicAxis)
 			{
-				double num = (maxFrequency - minFrequency) / (double)base.Width;
-				double_ = minFrequency + num * (double)e.X;
+				double frequencyStep = (maxFrequency - minFrequency) / (double)base.Width;
+				frequency = minFrequency + frequencyStep * (double)e.X;
 			}
 			else
 			{
-				double num2 = (Math.Log(maxFrequency) - Math.Log(minFrequency)) / (double)base.Width;
-				double_ = Math.Exp(Math.Log(minFrequency) + num2 * (double)e.X);
+				double logFrequencyStep = (Math.Log(maxFrequency) - Math.Log(minFrequency)) / (double)base.Width;
+				frequency = Math.Exp(Math.Log(minFrequency) + logFrequencyStep * (double)e.X);
 			}
 			if (this.cursorFrequencyChangedHandlers != null)
 			{
-				this.cursorFrequencyChangedHandlers(this, new MeasurementProgressEventArgs(double_));
+				this.cursorFrequencyChangedHandlers(this, new MeasurementProgressEventArgs(frequency));
 			}
 			cursorX = e.X;
 			RenderGraph();
@@ -359,24 +359,24 @@ public class ImpedanceChart : UserControl
 	{
 		if (backBuffer == null)
 		{
-			Graphics graphics = Graphics.FromHwnd(GetHandle());
+			Graphics clearGraphics = Graphics.FromHwnd(GetHandle());
 			try
 			{
-				graphics.Clear(Color.White);
+				clearGraphics.Clear(Color.White);
 				return;
 			}
 			finally
 			{
-				if (graphics != null)
+				if (clearGraphics != null)
 				{
-					((IDisposable)graphics).Dispose();
+					((IDisposable)clearGraphics).Dispose();
 				}
 			}
 		}
-		Graphics graphics2 = Graphics.FromHwnd(GetHandle());
+		Graphics paintGraphics = Graphics.FromHwnd(GetHandle());
 		try
 		{
-			graphics2.DrawImageUnscaled(((Image)backBuffer), Point.Empty);
+			paintGraphics.DrawImageUnscaled(((Image)backBuffer), Point.Empty);
 			if (!((cursorX >= 0) & (cursorX <= 100000000)))
 			{
 				return;
@@ -385,7 +385,7 @@ public class ImpedanceChart : UserControl
 			try
 			{
 				pen.Width = 2f;
-				graphics2.DrawLine(pen, cursorX, 0, cursorX, (((Control)this).Height - 1));
+				paintGraphics.DrawLine(pen, cursorX, 0, cursorX, (((Control)this).Height - 1));
 			}
 			finally
 			{
@@ -397,9 +397,9 @@ public class ImpedanceChart : UserControl
 		}
 		finally
 		{
-			if (graphics2 != null)
+			if (paintGraphics != null)
 			{
-				((IDisposable)graphics2).Dispose();
+				((IDisposable)paintGraphics).Dispose();
 			}
 		}
 	}
@@ -419,105 +419,105 @@ public class ImpedanceChart : UserControl
 		UpdateBackBuffer();
 	}
 
-	private Dictionary<double, double> SmoothTraceValues(Dictionary<double, double> dictionary_0, int int_0)
+	private Dictionary<double, double> SmoothTraceValues(Dictionary<double, double> sourcePoints, int windowSize)
 	{
-		_ = new double[dictionary_0.Count];
-		double[] array = new double[dictionary_0.Count];
-		Dictionary<double, double> dictionary = new Dictionary<double, double>();
-		int num = 0;
-		foreach (KeyValuePair<double, double> item in dictionary_0)
+		_ = new double[sourcePoints.Count];
+		double[] values = new double[sourcePoints.Count];
+		Dictionary<double, double> smoothedPoints = new Dictionary<double, double>();
+		int index = 0;
+		foreach (KeyValuePair<double, double> point in sourcePoints)
 		{
-			array[num++] = item.Value;
+			values[index++] = point.Value;
 		}
-		for (num = array.Length - 1; num > 0; num--)
+		for (index = values.Length - 1; index > 0; index--)
 		{
-			double num2 = 0.0;
-			double num3 = 0.0;
-			int num4 = num;
-			while (num4 > 0 && num4 > num - int_0)
+			double sum = 0.0;
+			double count = 0.0;
+			int sampleIndex = index;
+			while (sampleIndex > 0 && sampleIndex > index - windowSize)
 			{
-				num2 += array[num4];
-				num3 += 1.0;
-				num4--;
+				sum += values[sampleIndex];
+				count += 1.0;
+				sampleIndex--;
 			}
-			array[num] = num2 / num3;
+			values[index] = sum / count;
 		}
-		num = 0;
-		foreach (KeyValuePair<double, double> item2 in dictionary_0)
+		index = 0;
+		foreach (KeyValuePair<double, double> point in sourcePoints)
 		{
-			dictionary.Add(item2.Key, array[num++]);
+			smoothedPoints.Add(point.Key, values[index++]);
 		}
-		return dictionary;
+		return smoothedPoints;
 	}
 
-	private float ClampFloat(float float_0, float float_1, float float_2)
+	private float ClampFloat(float value, float minimum, float maximum)
 	{
-		if (float_0 < float_1)
+		if (value < minimum)
 		{
-			return float_1;
+			return minimum;
 		}
-		if (float_0 <= float_2)
+		if (value <= maximum)
 		{
-			return float_0;
+			return value;
 		}
-		return float_2;
+		return maximum;
 	}
 
-	private void DrawXAxisLabels(Graphics graphics_0, Color color_0, Font font_0, double double_0, int int_0, bool bool_0)
+	private void DrawXAxisLabels(Graphics graphics, Color color, Font font, double pixelsPerUnit, int height, bool isLogarithmic)
 	{
-		if (bool_0)
+		if (isLogarithmic)
 		{
-			using (SolidBrush brush = new SolidBrush(color_0))
+			using (SolidBrush brush = new SolidBrush(color))
 			{
-				for (double num = 0.001; num <= 10000000.0; num *= 10.0)
+				for (double frequency = 0.001; frequency <= 10000000.0; frequency *= 10.0)
 				{
-					if ((int)((Math.Log10(num) - Math.Log10(minFrequency)) * double_0) > 50)
+					if ((int)((Math.Log10(frequency) - Math.Log10(minFrequency)) * pixelsPerUnit) > 50)
 					{
-						string text = UnitFormatter.FormatValue(num, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
-						double num2 = graphics_0.MeasureString(text, ((Control)this).Font).Width;
-						graphics_0.DrawString(text, font_0, brush, (int)((Math.Log10(num) - Math.Log10(minFrequency)) * double_0) - (int)(num2 / 2.0), int_0 - 20);
+						string text = UnitFormatter.FormatValue(frequency, 0, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
+						double textWidth = graphics.MeasureString(text, ((Control)this).Font).Width;
+						graphics.DrawString(text, font, brush, (int)((Math.Log10(frequency) - Math.Log10(minFrequency)) * pixelsPerUnit) - (int)(textWidth / 2.0), height - 20);
 					}
 				}
 				return;
 			}
 		}
-		int num3 = 10;
-		double num4 = (maxFrequency - minFrequency) / 10.0;
-		using SolidBrush brush2 = new SolidBrush(color_0);
-		for (int i = 1; i < num3; i++)
+		int tickCount = 10;
+		double frequencyStep = (maxFrequency - minFrequency) / 10.0;
+		using SolidBrush brush2 = new SolidBrush(color);
+		for (int i = 1; i < tickCount; i++)
 		{
-			float num5 = (float)((double)i * num4 * double_0);
-			string s = UnitFormatter.FormatValue(minFrequency + num4 * (double)i, 2, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
-			double num6 = graphics_0.MeasureString(s, Font).Width;
-			graphics_0.DrawString(s, font_0, brush2, num5 - (float)(int)(num6 / 2.0), int_0 - 20);
+			float tickX = (float)((double)i * frequencyStep * pixelsPerUnit);
+			string labelText = UnitFormatter.FormatValue(minFrequency + frequencyStep * (double)i, 2, 0, addSpaceBeforeUnit: false, string.Empty, useMetricPrefix: true);
+			double labelWidth = graphics.MeasureString(labelText, Font).Width;
+			graphics.DrawString(labelText, font, brush2, tickX - (float)(int)(labelWidth / 2.0), height - 20);
 		}
 	}
 
-	private void DrawXAxisTicks(Graphics graphics_0, double double_0, Color color_0, int int_0, bool bool_0)
+	private void DrawXAxisTicks(Graphics graphics, double pixelsPerUnit, Color color, int height, bool isLogarithmic)
 	{
-		Pen pen = new Pen(color_0);
+		Pen pen = new Pen(color);
 		try
 		{
-			if (bool_0)
+			if (isLogarithmic)
 			{
-				for (double num = 0.001; num < 100000000.0; num *= 10.0)
+				for (double decade = 0.001; decade < 100000000.0; decade *= 10.0)
 				{
-					for (double num2 = num; num2 <= num * 10.0; num2 += num)
+					for (double tickFrequency = decade; tickFrequency <= decade * 10.0; tickFrequency += decade)
 					{
-						int int_1 = (int)((Math.Log10(num2) - Math.Log10(minFrequency)) * double_0);
-						int_1 = ClampInt(int_1, -10, ((Control)this).Width);
-						graphics_0.DrawLine(pen, int_1, 0, int_1, (int_0 - 1));
+						int tickX = (int)((Math.Log10(tickFrequency) - Math.Log10(minFrequency)) * pixelsPerUnit);
+						tickX = ClampInt(tickX, -10, ((Control)this).Width);
+						graphics.DrawLine(pen, tickX, 0, tickX, (height - 1));
 					}
 				}
 			}
 			else
 			{
-				int num3 = 10;
-				double num4 = (maxFrequency - minFrequency) / 10.0;
-				for (int i = 1; i < num3; i++)
+				int tickCount = 10;
+				double frequencyStep = (maxFrequency - minFrequency) / 10.0;
+				for (int i = 1; i < tickCount; i++)
 				{
-					float num5 = (float)((Control)this).Width - (float)((double)i * num4 * double_0);
-					graphics_0.DrawLine(pen, num5, 0f, num5, ((float)(int_0 - 1)));
+					float tickX = (float)((Control)this).Width - (float)((double)i * frequencyStep * pixelsPerUnit);
+					graphics.DrawLine(pen, tickX, 0f, tickX, ((float)(height - 1)));
 				}
 			}
 		}
@@ -530,113 +530,113 @@ public class ImpedanceChart : UserControl
 		}
 	}
 
-	private int ClampInt(int int_0, int int_1, int int_2)
+	private int ClampInt(int value, int minimum, int maximum)
 	{
-		if (int_0 < int_1)
+		if (value < minimum)
 		{
-			return int_1;
+			return minimum;
 		}
-		if (int_0 > int_2)
+		if (value > maximum)
 		{
-			return int_2;
+			return maximum;
 		}
-		return int_0;
+		return value;
 	}
 
-	private void DrawYAxisLabels(Graphics graphics_0, Color color_0, Font font_0, bool bool_0, string string_0, double double_0, double double_1, double double_2, int int_0, int int_1, bool bool_1, bool bool_2, int int_2)
+	private void DrawYAxisLabels(Graphics graphics, Color color, Font font, bool drawOnLeftAxis, string unit, double pixelsPerUnit, double maxValue, double minValue, int height, int width, bool isLogarithmic, bool useMetricPrefix, int divisionCount)
 	{
-		double num = 0.0;
-		using (SolidBrush brush = new SolidBrush(color_0))
+		double maxLabelWidth = 0.0;
+		using (SolidBrush textBrush = new SolidBrush(color))
 		{
-			if (bool_1)
+			if (isLogarithmic)
 			{
-				for (double num2 = 1E-12; num2 < 10000000.0; num2 *= 10.0)
+				for (double value = 1E-12; value < 10000000.0; value *= 10.0)
 				{
-					string text = UnitFormatter.FormatValue(num2, 0, 0, addSpaceBeforeUnit: false, string_0, bool_2);
-					SizeF sizeF = graphics_0.MeasureString(text, ((Control)this).Font);
-					float num3 = (float)int_0 - ((float)((Math.Log10(num2) - Math.Log10(double_2)) * double_0) + sizeF.Height / 2f);
-					if (num3 > 0f - sizeF.Height && num3 < (float)int_0)
+					string labelText = UnitFormatter.FormatValue(value, 0, 0, addSpaceBeforeUnit: false, unit, useMetricPrefix);
+					SizeF labelSize = graphics.MeasureString(labelText, ((Control)this).Font);
+					float labelY = (float)height - ((float)((Math.Log10(value) - Math.Log10(minValue)) * pixelsPerUnit) + labelSize.Height / 2f);
+					if (labelY > 0f - labelSize.Height && labelY < (float)height)
 					{
-						num = Math.Max(sizeF.Width, num);
-						float num4 = (bool_0 ? ((float)leftLabelOffset) : ((float)(int_1 - ((int)sizeF.Width + 5) - rightLabelOffset)));
-						graphics_0.DrawString(text, font_0, brush, num4, num3);
+						maxLabelWidth = Math.Max(labelSize.Width, maxLabelWidth);
+						float labelX = (drawOnLeftAxis ? ((float)leftLabelOffset) : ((float)(width - ((int)labelSize.Width + 5) - rightLabelOffset)));
+						graphics.DrawString(labelText, font, textBrush, labelX, labelY);
 					}
 				}
 			}
 			else
 			{
-				double num5 = (double_1 - double_2) / (double)int_2;
-				for (int i = 1; i < int_2; i++)
+				double valueStep = (maxValue - minValue) / (double)divisionCount;
+				for (int tickIndex = 1; tickIndex < divisionCount; tickIndex++)
 				{
-					string s = UnitFormatter.FormatValue((double)i * num5 + double_2, 4, 0, addSpaceBeforeUnit: false, string_0, bool_2);
-					SizeF sizeF2 = graphics_0.MeasureString(s, Font);
-					float num6 = (float)int_0 - ((float)((double)i * num5 * double_0) + sizeF2.Height / 2f);
-					if (num6 > 0f - sizeF2.Height && num6 < (float)int_0)
+					string labelText = UnitFormatter.FormatValue((double)tickIndex * valueStep + minValue, 4, 0, addSpaceBeforeUnit: false, unit, useMetricPrefix);
+					SizeF labelSize = graphics.MeasureString(labelText, Font);
+					float labelY = (float)height - ((float)((double)tickIndex * valueStep * pixelsPerUnit) + labelSize.Height / 2f);
+					if (labelY > 0f - labelSize.Height && labelY < (float)height)
 					{
-						num = Math.Max(sizeF2.Width, num);
-						float num7 = (bool_0 ? ((float)leftLabelOffset) : ((float)(int_1 - ((int)sizeF2.Width + 5) - rightLabelOffset)));
-						graphics_0.DrawString(s, font_0, brush, num7, num6);
+						maxLabelWidth = Math.Max(labelSize.Width, maxLabelWidth);
+						float labelX = (drawOnLeftAxis ? ((float)leftLabelOffset) : ((float)(width - ((int)labelSize.Width + 5) - rightLabelOffset)));
+						graphics.DrawString(labelText, font, textBrush, labelX, labelY);
 					}
 				}
 			}
 		}
-		if (bool_0)
+		if (drawOnLeftAxis)
 		{
-			leftLabelOffset += (int)num - 10;
+			leftLabelOffset += (int)maxLabelWidth - 10;
 		}
 		else
 		{
-			rightLabelOffset += (int)num - 10;
+			rightLabelOffset += (int)maxLabelWidth - 10;
 		}
 	}
 
-	private void DrawYAxisTicks(Graphics graphics_0, Color color_0, double double_0, int int_0, int int_1, double double_1, double double_2, bool bool_0, int int_2)
+	private void DrawYAxisTicks(Graphics graphics, Color color, double pixelsPerUnit, int width, int height, double minValue, double maxValue, bool isLogarithmic, int divisionCount)
 	{
-		Pen pen = new Pen(color_0);
+		Pen tickPen = new Pen(color);
 		try
 		{
-			if (bool_0)
+			if (isLogarithmic)
 			{
-				long num = 1L;
-				while ((double)num < 1000000000000.0)
+				long decade = 1L;
+				while ((double)decade < 1000000000000.0)
 				{
-					for (long num2 = num; num2 <= num * 10L; num2 += num)
+					for (long tickValue = decade; tickValue <= decade * 10L; tickValue += decade)
 					{
-						int int_3 = int_1 - (int)(Math.Log10(((double)num2)) * double_0);
-						int_3 = ClampInt(int_3, -10, int_1);
-						graphics_0.DrawLine(pen, 0, int_3, (int_0 - 1), int_3);
+						int tickY = height - (int)(Math.Log10(((double)tickValue)) * pixelsPerUnit);
+						tickY = ClampInt(tickY, -10, height);
+						graphics.DrawLine(tickPen, 0, tickY, (width - 1), tickY);
 					}
-					num *= 10L;
+					decade *= 10L;
 				}
 				return;
 			}
-			double num3 = (double_2 - double_1) / (double)int_2;
-			for (int i = 1; i < int_2; i++)
+			double valueStep = (maxValue - minValue) / (double)divisionCount;
+			for (int i = 1; i < divisionCount; i++)
 			{
-				float num4 = (float)int_1 - (float)((double)i * num3 * double_0);
-				if (!float.IsNaN(num4))
+				float tickY = (float)height - (float)((double)i * valueStep * pixelsPerUnit);
+				if (!float.IsNaN(tickY))
 				{
-					graphics_0.DrawLine(pen, 0f, num4, ((float)(int_0 - 1)), num4);
+					graphics.DrawLine(tickPen, 0f, tickY, ((float)(width - 1)), tickY);
 				}
 			}
 		}
 		finally
 		{
-			if (pen != null)
+			if (tickPen != null)
 			{
-				((IDisposable)pen).Dispose();
+				((IDisposable)tickPen).Dispose();
 			}
 		}
 	}
 
 	private void UpdateBackBuffer()
 	{
-		object object_ = renderLock;
-		bool bool_ = false;
+		object lockObject = renderLock;
+		bool lockTaken = false;
 		try
 		{
-			Monitor.Enter(object_, ref bool_);
-			Bitmap dHIiCEIexJZzMsfFHpVJGCqKDxlHA = backBuffer;
+			Monitor.Enter(lockObject, ref lockTaken);
+			Bitmap previousBuffer = backBuffer;
 			if (((Control)this).Width <= 0 || ((Control)this).Height <= 0)
 			{
 				backBuffer = null;
@@ -645,16 +645,16 @@ public class ImpedanceChart : UserControl
 			{
 				backBuffer = new Bitmap(((Control)this).Width, ((Control)this).Height);
 			}
-			if (dHIiCEIexJZzMsfFHpVJGCqKDxlHA != null)
+			if (previousBuffer != null)
 			{
-				((Image)dHIiCEIexJZzMsfFHpVJGCqKDxlHA).Dispose();
+				((Image)previousBuffer).Dispose();
 			}
 		}
 		finally
 		{
-			if (bool_)
+			if (lockTaken)
 			{
-				Monitor.Exit(object_);
+				Monitor.Exit(lockObject);
 			}
 		}
 		RecalculateAndRedraw();
