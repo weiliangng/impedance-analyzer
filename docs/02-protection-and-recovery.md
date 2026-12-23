@@ -187,5 +187,5 @@ worker API (`StartMeasurement`, `StopMeasurement`, `SetFrequency`) and major
   `Cal: 0.000 Hz - 0.000 Hz (No Calibration available)`.
 - Same launch/screenshot of the pristine original showed the identical About dialog and main
   window title (after ~20 s startup delay).
-- `App.config` settings survive into the built `ImpedanceAnalyzer.exe.config`; only a binding
-  redirect for `System.Resources.Extensions` is added.
+- `App.config` settings survive into the built `ImpedanceAnalyzer.exe.config` unchanged, with no
+  extra binding redirects (resources are embedded as precompiled `.resources`).

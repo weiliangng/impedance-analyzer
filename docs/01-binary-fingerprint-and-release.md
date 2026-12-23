@@ -91,9 +91,10 @@ Key settings in the shipped config:
 | Chart list | `ChartSettingList/count=18`; traces 1–18: Frequency, Impedance, Phase, SeriesResistance, SeriesReactance, SeriesInductance, SeriesCapacitance, QSeriesInductance, DissipationFactor, ParallelResistance, ParallelConductance, ParallelSusceptance, ParallelInductance, ParallelCapacitance, RefVoltagePeakPeak, DutVoltagePeakPeak, CurrentPeakPeak, Shunt. Enabled by default: `Impedance` and `SeriesResistance` only. |
 | Misc | `ClientSettingsProvider.ServiceUri` empty; `<system.web>` ClientForms auth providers (WinForms template boilerplate) |
 
-The rebuilt project keeps this config as `src/ImpedanceAnalyzer/App.config`. At build time the SDK
-adds only a `System.Resources.Extensions` binding redirect to the generated
-`ImpedanceAnalyzer.exe.config`; all `appSettings` keys are unchanged.
+The rebuilt project keeps this config as `src/ImpedanceAnalyzer/App.config`. The generated
+`ImpedanceAnalyzer.exe.config` carries all original `appSettings` keys unchanged and has no
+`System.Resources.Extensions` binding redirect (the precompiled `.resources` approach needs no
+support DLLs).
 
 ## Runtime dependencies
 

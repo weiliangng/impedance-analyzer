@@ -100,7 +100,7 @@ itself is a separate WinForms executable.
 | Hardware | Analog Discovery 2 (AD2) over USB; AD2 also requires its own WaveForms device calibration before impedance calibration |
 | Plugin | Impedance Analyzer Plug-in v2.2 (AD8039, 74HC4053, BAV99, MSMF6 array, 68 Ω/1 kΩ/10 kΩ shunt pairs, 10 pF C15/C16), or passive 100 Ω configuration |
 | Build tooling used for reconstruction | .NET SDK 8.0.428, `ilspycmd` 9.1.0.7988, `de4dot-cex`, Python 3 (`dnfile`, `pefile`, `capstone`, `dncil`), Ghidra 12.2/JDK 25 workspace |
-| NuGet packages for rebuild | `Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3`, `System.Resources.Extensions 8.0.0` (pulls System.Buffers, System.Memory, System.Numerics.Vectors, System.Runtime.CompilerServices.Unsafe) |
+| NuGet packages for rebuild | `Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3` only (WinForms `.resx` files are precompiled to embedded `.resources` with .NET Framework tooling, so no `System.Resources.Extensions` runtime DLLs are needed) |
 | Docs in package | Impedance Analyzer manual PDF (750,750 bytes), Keysight Impedance Measurement Handbook PDF (4,444,627 bytes), plugin schematic/board PDFs, passive schematic PDF, photo, Gerbers |
 
 ## Third-party acknowledgements embedded in the app (About dialog)
